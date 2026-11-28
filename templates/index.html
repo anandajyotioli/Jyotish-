@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#54258a">
+
+    <title>नेपाली ज्योतिष | जन्मकुण्डली</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <div class="brand-icon">ॐ</div>
+        <div>
+            <h1>नेपाली ज्योतिष</h1>
+            <p>वैदिक ज्योतिष गणना प्रणाली</p>
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>जन्मकुण्डली निर्माण</h2>
+        <p>आफ्नो सही जन्म विवरण राखेर जन्मकुण्डली गणना गर्नुहोस्।</p>
+    </section>
+
+    <section class="form-card">
+
+        <h3>जन्म विवरण</h3>
+
+        <form id="birthForm">
+
+            <div class="form-group">
+                <label for="birthDate">जन्म मिति</label>
+                <input
+                    type="date"
+                    id="birthDate"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="birthTime">जन्म समय</label>
+                <input
+                    type="time"
+                    id="birthTime"
+                    required
+                >
+            </div>
+
+            <div class="form-group location-group">
+                <label for="birthPlace">जन्मस्थान</label>
+
+                <input
+                    type="text"
+                    id="birthPlace"
+                    placeholder="जस्तै: Kathmandu, Nepal"
+                    autocomplete="off"
+                    required
+                >
+
+                <div id="locationResults" class="location-results"></div>
+            </div>
+
+            <input type="hidden" id="latitude">
+            <input type="hidden" id="longitude">
+            <input type="hidden" id="timezone">
+
+            <p id="selectedLocation" class="selected-location">
+                कृपया सूचीबाट आफ्नो जन्मस्थान छान्नुहोस्।
+            </p>
+
+            <button type="submit" id="calculateButton">
+                जन्मकुण्डली गणना गर्नुहोस्
+            </button>
+
+        </form>
+
+        <div id="statusMessage" class="status-message"></div>
+
+    </section>
+
+    <section id="resultSection" class="results-section" hidden>
+
+        <div class="result-heading">
+            <h2>तपाईंको जन्मकुण्डली</h2>
+            <p id="birthSummary"></p>
+        </div>
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <span>लग्न</span>
+                <strong id="ascendantResult">—</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>चन्द्र राशि</span>
+                <strong id="moonSignResult">—</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>जन्म नक्षत्र</span>
+                <strong id="nakshatraResult">—</strong>
+            </div>
+
+            <div class="summary-card">
+                <span>नक्षत्र चरण</span>
+                <strong id="padaResult">—</strong>
+            </div>
+
+        </div>
+
+        <div class="result-card">
+            <h3>ग्रहहरूको स्थिति</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ग्रह</th>
+                            <th>राशि</th>
+                            <th>अंश</th>
+                            <th>नक्षत्र</th>
+                            <th>चरण</th>
+                            <th>भाव</th>
+                            <th>अवस्था</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="planetTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="result-card">
+            <h3>१२ भावको विवरण</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>भाव</th>
+                            <th>राशि</th>
+                            <th>अंश</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="houseTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="result-card">
+            <h3>पञ्चाङ्ग</h3>
+            <div id="panchangResult" class="panchang-grid"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>वर्ग कुण्डली D1–D60</h3>
+
+            <label for="vargaSelect">कुण्डली छान्नुहोस्</label>
+
+            <select id="vargaSelect">
+                <option value="1">D1 - राशि</option>
+                <option value="2">D2 - होरा</option>
+                <option value="3">D3 - द्रेष्काण</option>
+                <option value="4">D4 - चतुर्थांश</option>
+                <option value="7">D7 - सप्तमांश</option>
+                <option value="9">D9 - नवांश</option>
+                <option value="10">D10 - दशांश</option>
+                <option value="12">D12 - द्वादशांश</option>
+                <option value="16">D16 - षोडशांश</option>
+                <option value="20">D20 - विंशांश</option>
+                <option value="24">D24 - चतुर्विंशांश</option>
+                <option value="27">D27 - भांश</option>
+                <option value="30">D30 - त्रिंशांश</option>
+                <option value="40">D40 - खवेदांश</option>
+                <option value="45">D45 - अक्षवेदांश</option>
+                <option value="60">D60 - षष्ट्यांश</option>
+            </select>
+
+            <div id="vargaResult" class="varga-grid"></div>
+
+            <details>
+                <summary>सबै D1–D60 कुण्डली हेर्नुहोस्</summary>
+                <div id="allVargasResult"></div>
+            </details>
+        </div>
+
+        <div class="result-card">
+            <h3>ग्रहहरूको दृष्टि</h3>
+            <div id="aspectResult"></div>
+        </div>
+
+        <div class="result-card">
+            <h3>गणना विवरण</h3>
+            <div id="calculationInfo"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>नेपाली ज्योतिष © 2026</p>
+    <p>ज्योतिषीय गणना परम्परागत नियममा आधारित छ।</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
