@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Vedic Jyotish</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <h1>🔱 वैदिक ज्योतिष</h1>
+    <p>Advanced Vedic Kundali System</p>
+</header>
+
+<main>
+    <section class="card">
+        <h2>जन्म विवरण</h2>
+
+        <form id="birthForm">
+
+            <label>जन्म मिति</label>
+            <input type="date" id="birthDate" required>
+
+            <label>जन्म समय</label>
+            <input type="time" id="birthTime" required>
+
+            <label>जन्मस्थान खोज्नुहोस्</label>
+            <input
+                type="text"
+                id="birthPlace"
+                placeholder="जस्तै Kathmandu, Nepal"
+                autocomplete="off"
+                required
+            >
+
+            <div id="placeSuggestions"></div>
+
+            <p id="selectedPlace">जन्मस्थान छानिएको छैन।</p>
+
+            <input type="hidden" id="latitude">
+            <input type="hidden" id="longitude">
+
+            <label>Timezone (UTC Offset)</label>
+            <input
+                type="number"
+                id="timezone"
+                value="5.75"
+                step="0.25"
+                required
+            >
+
+            <button type="submit" id="calculateBtn">
+                कुण्डली गणना गर्नुहोस्
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+    </section>
+
+    <section id="result" class="card" hidden>
+        <h2>जन्म कुण्डली नतिजा</h2>
+
+        <div id="summary"></div>
+
+        <h3>ग्रहहरूको स्थिति</h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ग्रह</th>
+                        <th>राशि</th>
+                        <th>अंश</th>
+                        <th>नक्षत्र</th>
+                    </tr>
+                </thead>
+                <tbody id="planetTable"></tbody>
+            </table>
+        </div>
+
+        <h3>D1 - जन्म कुण्डली</h3>
+        <div id="d1Chart" class="chart-grid"></div>
+
+        <h3>D9 - नवांश कुण्डली</h3>
+        <div id="d9Chart" class="chart-grid"></div>
+    </section>
+</main>
+
+<footer>
+    <p>Vedic Jyotish Calculation System</p>
+</footer>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
