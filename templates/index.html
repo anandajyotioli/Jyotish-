@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Jyotish | वैदिक ज्योतिष</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+    <h1>✦ Advanced Jyotish</h1>
+    <p>आधुनिक वैदिक ज्योतिष गणना केन्द्र</p>
+</header><main>
+    <section class="hero">
+        <h2>आफ्नो जन्मकुण्डली निकाल्नुहोस्</h2>
+        <p>जन्म विवरण राखेर आफ्नो ग्रहस्थिति हेर्नुहोस्।</p>
+    </section><section class="panel">
+    <form id="chartForm">
+        <label>जन्म मिति</label>
+        <input type="date" id="date" required>
+
+        <label>जन्म समय</label>
+        <input type="time" id="time" required>
+
+        <label>जन्मस्थान Latitude</label>
+        <input type="number" id="latitude" step="any" placeholder="27.7172" required>
+
+        <label>जन्मस्थान Longitude</label>
+        <input type="number" id="longitude" step="any" placeholder="85.3240" required>
+
+        <label>UTC Offset (घण्टा)</label>
+        <input type="number" id="utc_offset" step="0.25" placeholder="नेपाल 5.75" required>
+
+        <button type="submit" id="submitBtn">कुण्डली गणना गर्नुहोस्</button>
+    </form>
+</section>
+
+<div id="message"></div>
+
+<section id="results" hidden>
+    <div class="panel">
+        <h2>जन्मकुण्डली विवरण</h2>
+        <div id="summaryGrid"></div>
+    </div>
+
+    <div class="panel">
+        <h2>ग्रह स्थिति — D1</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ग्रह</th><th>राशि</th><th>डिग्री</th>
+                        <th>नक्षत्र</th><th>पाद</th><th>भाव</th>
+                    </tr>
+                </thead>
+                <tbody id="planetRows"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>नवांश कुण्डली — D9</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ग्रह</th><th>नवांश राशि</th><th>भाव</th></tr></thead>
+                <tbody id="navamsaRows"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+</main><footer>Advanced Jyotish — गणनामा आधारित वैदिक ज्योतिष प्लेटफर्म</footer>
+<script src="/static/script.js"></script>
+</body>
+</html>
