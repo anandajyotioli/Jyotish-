@@ -852,6 +852,74 @@ def single_varga(division):
 # --------------------------------------------------
 # RUN
 # --------------------------------------------------
+# VIMSHOTTARI DASHA API
+# --------------------------------------------------
+
+@app.route("/api/dasha", methods=["POST"])
+def dasha_api():
+    try:
+        data = request.get_json(silent=True) or {}
+
+        date_value = data.get("date")
+        time_value = data.get("time")
+        lat = float(data.get("lat"))
+        lon = float(data.get("lon"))
+        timezone_name = data.get("timezone")
+
+        if not date_value or not time_value:
+            return jsonify({
+                "error": "जन्ममिति र जन्मसमय आवश्यक छ।"
+            }), 400
+
+        if not -90 <= lat <= 90 or not -180 <= lon <= 180:
+            return jsonify({
+                "error": "अक्षांश वा देशान्तर गलत छ।"
+            }), 400
+
+        jd, timezone_name, local_time, utc_time = get_birth_julian(
+            date_value,
+            time_value,
+            lat,
+            lon,
+            timezone_name
+        )
+
+        positions = calculate_planets(jd)
+
+        moon_longitude = positions["Moon"]["longitude"]
+
+        birth_datetime = datetime.fromisoformat(local_time)
+
+        result = calculate_vimshottari(
+            moon_longitude=moon_longitude,
+            birth_datetime=birth_datetime,
+            include_pratyantardasha=True
+        )
+
+        if "error" in result:
+            return jsonify(result), 400
+
+        return jsonify({
+            "success": True,
+            "birth": {
+                "date": date_value,
+                "time": time_value,
+                "place": data.get("place", ""),
+                "timezone": timezone_name,
+                "local_datetime": local_time,
+                "utc_datetime": utc_time
+            },
+            "dasha": result
+        })
+
+    except Exception as error:
+        app.logger.exception("Dasha calculation failed")
+
+        return jsonify({
+            "error": "दशा गणना गर्दा समस्या भयो।",
+            "detail": str(error)
+        }), 500
+# --------------------------------------------------
 
 if __name__ == "__main__":
     app.run(
