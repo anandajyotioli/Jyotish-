@@ -223,7 +223,7 @@ def calculate_sarvashtakavarga(bav):
         "total": sum(sav)
     }
 
-   def analyze_ashtakavarga(bav, sav):
+def analyze_ashtakavarga(bav, sav):
     """
     Basic traditional bindu interpretation.
 
@@ -307,7 +307,8 @@ def calculate_trikona_shodhana(bav):
         }
 
     return result
-    def calculate_ashtakavarga(positions, ascendant_sign):
+    
+def calculate_ashtakavarga(positions, ascendant_sign):
 
     bav = calculate_bhinnashtakavarga(
         positions,
@@ -324,7 +325,7 @@ def calculate_trikona_shodhana(bav):
     # Trikona Shodhana
     trikona_bav = calculate_trikona_shodhana(bav)
 
-    # Shodhana पछि नयाँ SAV
+    # Shodhana पछि SAV
     trikona_sav = calculate_sarvashtakavarga(
         trikona_bav
     )
