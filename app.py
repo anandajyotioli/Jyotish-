@@ -4,6 +4,7 @@ import requests
 import swisseph as swe
 
 from dasha import calculate_vimshottari
+from strength import calculate_ashtakavarga
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -848,6 +849,80 @@ def single_varga(division):
             "error": "वर्ग कुण्डली निकाल्न समस्या भयो।",
             "detail": str(error)
         }), 400
+        # --------------------------------------------------
+# ASHTAKAVARGA API
+# --------------------------------------------------
+
+@app.route("/api/strength", methods=["POST"])
+def strength_api():
+    try:
+        data = request.get_json(silent=True) or {}
+
+        date_value = data.get("date")
+        time_value = data.get("time")
+
+        if not date_value or not time_value:
+            return jsonify({
+                "error": "जन्ममिति र जन्मसमय आवश्यक छ।"
+            }), 400
+
+        lat = float(data.get("lat"))
+        lon = float(data.get("lon"))
+
+        if not -90 <= lat <= 90 or not -180 <= lon <= 180:
+            return jsonify({
+                "error": "अक्षांश वा देशान्तर गलत छ।"
+            }), 400
+
+        jd, timezone_name, local_time, utc_time = get_birth_julian(
+            date_value,
+            time_value,
+            lat,
+            lon,
+            data.get("timezone")
+        )
+
+        positions = calculate_planets(jd)
+
+        asc, mc, houses = calculate_houses(
+            jd,
+            lat,
+            lon
+        )
+
+        asc_details = sign_details(asc)
+
+        result = calculate_ashtakavarga(
+            positions,
+            asc_details["sign_index"]
+        )
+
+        return jsonify({
+            "success": True,
+            "birth": {
+                "date": date_value,
+                "time": time_value,
+                "place": data.get("place", ""),
+                "timezone": timezone_name,
+                "local_datetime": local_time,
+                "utc_datetime": utc_time
+            },
+            "ascendant": asc_details,
+            "ashtakavarga": result
+        })
+
+    except ValueError as error:
+        return jsonify({
+            "error": str(error)
+        }), 400
+
+    except Exception as error:
+        app.logger.exception("Ashtakavarga calculation failed")
+
+        return jsonify({
+            "error": "अष्टकवर्ग गणना गर्दा समस्या भयो।",
+            "detail": str(error)
+        }), 500
 
 
 # --------------------------------------------------
