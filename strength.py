@@ -223,8 +223,7 @@ def calculate_sarvashtakavarga(bav):
         "total": sum(sav)
     }
 
-
-def analyze_ashtakavarga(bav, sav):
+   def analyze_ashtakavarga(bav, sav):
     """
     Basic traditional bindu interpretation.
 
@@ -261,7 +260,7 @@ def analyze_ashtakavarga(bav, sav):
 
     return analysis
    
-    def calculate_trikona_shodhana(bav):
+def calculate_trikona_shodhana(bav):
     """
     Apply Parashari Trikona Shodhana
     separately to each planet's BAV.
@@ -308,7 +307,6 @@ def analyze_ashtakavarga(bav, sav):
         }
 
     return result
-
 
 def calculate_ashtakavarga(positions, ascendant_sign):
 
