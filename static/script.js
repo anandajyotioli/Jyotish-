@@ -252,6 +252,7 @@ $("birthForm").addEventListener("submit", async event => {
 
         // Calculate Vimshottari Dasha
         await loadAndDisplayDasha(payload);
+        await loadAndDisplayAshtakavarga(payload);
 
         $("resultSection").scrollIntoView({
             behavior: "smooth",
@@ -773,3 +774,297 @@ async function loadAndDisplayDasha(payload) {
         $("dashaContent").hidden = true;
     }
           }
+// ==================================================
+// ASHTAKAVARGA (BAV + SAV)
+// ==================================================
+
+const signNamesNepali = [
+    "मेष", "वृष", "मिथुन", "कर्कट",
+    "सिंह", "कन्या", "तुला", "वृश्चिक",
+    "धनु", "मकर", "कुम्भ", "मीन"
+];
+
+function createAshtakavargaSection() {
+    let section = $("ashtakavargaSection");
+
+    if (section) return section;
+
+    section = document.createElement("section");
+    section.id = "ashtakavargaSection";
+    section.className = "result-card";
+
+    section.innerHTML = `
+        <h3>🔱 अष्टकवर्ग विश्लेषण</h3>
+
+        <div id="ashtakavargaLoading"
+             class="status-message info">
+            अष्टकवर्ग गणना हुँदैछ...
+        </div>
+
+        <div id="ashtakavargaContent" hidden>
+
+            <h4>सर्वाष्टकवर्ग (SAV)</h4>
+            <p>१२ राशिमा सात ग्रहको संयुक्त बिन्दु।</p>
+
+            <div id="savSummary"></div>
+
+            <div id="savTable"></div>
+
+            <h4 style="margin-top:22px;">
+                सर्वाष्टकवर्ग विश्लेषण
+            </h4>
+
+            <div id="savAnalysis"></div>
+
+            <h4 style="margin-top:25px;">
+                भिन्नाष्टकवर्ग (BAV)
+            </h4>
+
+            <p>प्रत्येक ग्रहको छुट्टाछुट्टै बिन्दु विवरण।</p>
+
+            <div id="bavResult"></div>
+
+            <p style="font-size:12px;color:#766d82;margin-top:15px;">
+                गणना आधार: पाराशरी अष्टकवर्ग।
+                त्रिकोण शोधन र एकाधिपत्य शोधन
+                यस संस्करणमा समावेश छैनन्।
+            </p>
+
+        </div>
+    `;
+
+    $("resultSection").appendChild(section);
+
+    return section;
+}
+
+
+function displayAshtakavarga(result) {
+
+    if (!result || result.error) {
+        throw new Error(
+            result?.error || "अष्टकवर्ग विवरण उपलब्ध भएन।"
+        );
+    }
+
+    const bav = result.bhinnashtakavarga;
+    const sav = result.sarvashtakavarga;
+    const analysis = result.analysis;
+
+    if (!bav || !sav || !Array.isArray(sav.bindus)) {
+        throw new Error("अष्टकवर्गको नतिजा अपूर्ण छ।");
+    }
+
+    $("ashtakavargaLoading").hidden = true;
+    $("ashtakavargaContent").hidden = false;
+
+    // ----------------------------------------------
+    // SAV SUMMARY
+    // ----------------------------------------------
+
+    $("savSummary").innerHTML = `
+        <div class="panchang-grid">
+
+            <div class="panchang-item">
+                <span>कुल सर्वाष्टकवर्ग बिन्दु</span>
+                <strong>${Number(sav.total)}</strong>
+            </div>
+
+            <div class="panchang-item">
+                <span>राशिको संख्या</span>
+                <strong>१२</strong>
+            </div>
+
+            <div class="panchang-item">
+                <span>योगदान गर्ने ग्रह</span>
+                <strong>७</strong>
+            </div>
+
+        </div>
+    `;
+
+    // ----------------------------------------------
+    // SAV TABLE
+    // ----------------------------------------------
+
+    $("savTable").innerHTML = `
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>राशि</th>
+                        <th>बिन्दु</th>
+                        <th>स्तर</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${sav.bindus.map((value, index) => {
+
+                        const item = analysis?.[String(index)] || {};
+
+                        return `
+                            <tr>
+                                <td>${signNamesNepali[index]}</td>
+                                <td><strong>${Number(value)}</strong></td>
+                                <td>${escapeHTML(item.level || "—")}</td>
+                            </tr>
+                        `;
+
+                    }).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+
+    // ----------------------------------------------
+    // SAV ANALYSIS
+    // ----------------------------------------------
+
+    $("savAnalysis").innerHTML = `
+        <div class="panchang-grid">
+
+            ${sav.bindus.map((value, index) => {
+
+                const item = analysis?.[String(index)] || {};
+
+                return `
+                    <div class="panchang-item">
+                        <span>${signNamesNepali[index]}</span>
+                        <strong>${Number(value)} बिन्दु</strong>
+                        <small>${escapeHTML(item.meaning || "")}</small>
+                    </div>
+                `;
+
+            }).join("")}
+
+        </div>
+    `;
+
+    // ----------------------------------------------
+    // BAV TABLES
+    // ----------------------------------------------
+
+    const bavBox = $("bavResult");
+
+    bavBox.innerHTML = "";
+
+    const order = [
+        "Sun",
+        "Moon",
+        "Mars",
+        "Mercury",
+        "Jupiter",
+        "Venus",
+        "Saturn"
+    ];
+
+    order.forEach(planet => {
+
+        const item = bav[planet];
+
+        if (!item || !Array.isArray(item.bindus)) {
+            return;
+        }
+
+        const details = document.createElement("details");
+
+        details.innerHTML = `
+            <summary>
+                ${escapeHTML(planetNames[planet] || planet)}
+                — कुल ${Number(item.total)} बिन्दु
+            </summary>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>राशि</th>
+                            <th>बिन्दु</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${item.bindus.map((value, index) => `
+                            <tr>
+                                <td>${signNamesNepali[index]}</td>
+                                <td>${Number(value)}</td>
+                            </tr>
+                        `).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        bavBox.appendChild(details);
+
+    });
+
+}
+
+
+// ==================================================
+// LOAD ASHTAKAVARGA FROM SERVER
+// ==================================================
+
+async function loadAndDisplayAshtakavarga(payload) {
+
+    createAshtakavargaSection();
+
+    $("ashtakavargaLoading").hidden = false;
+
+    $("ashtakavargaLoading").className =
+        "status-message info";
+
+    $("ashtakavargaLoading").textContent =
+        "अष्टकवर्ग गणना हुँदैछ...";
+
+    $("ashtakavargaContent").hidden = true;
+
+    try {
+
+        const response = await fetch(
+            `${API_BASE}/api/strength`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(payload)
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+
+            throw new Error(
+                result.detail ||
+                result.error ||
+                "अष्टकवर्ग गणना असफल भयो।"
+            );
+
+        }
+
+        displayAshtakavarga(result.ashtakavarga);
+
+    } catch (error) {
+
+        console.error("Ashtakavarga error:", error);
+
+        $("ashtakavargaLoading").hidden = false;
+
+        $("ashtakavargaLoading").className =
+            "status-message error";
+
+        $("ashtakavargaLoading").textContent =
+            "अष्टकवर्ग गणना गर्न समस्या भयो: " +
+            error.message;
+
+        $("ashtakavargaContent").hidden = true;
+
+    }
+
+}
