@@ -260,6 +260,54 @@ def analyze_ashtakavarga(bav, sav):
         }
 
     return analysis
+   
+    def calculate_trikona_shodhana(bav):
+    """
+    Apply Parashari Trikona Shodhana
+    separately to each planet's BAV.
+    """
+
+    trikona_groups = [
+        (0, 4, 8),    # मेष, सिंह, धनु
+        (1, 5, 9),    # वृष, कन्या, मकर
+        (2, 6, 10),   # मिथुन, तुला, कुम्भ
+        (3, 7, 11)    # कर्कट, वृश्चिक, मीन
+    ]
+
+    result = {}
+
+    for planet, data in bav.items():
+
+        bindus = list(data["bindus"])
+
+        if len(bindus) != 12:
+            raise ValueError(
+                f"Invalid BAV table for {planet}"
+            )
+
+        for group in trikona_groups:
+
+            values = [
+                bindus[index]
+                for index in group
+            ]
+
+            # कुनै एक राशि शून्य भए शोधन हुँदैन
+            if 0 in values:
+                continue
+
+            minimum = min(values)
+
+            # तीनवटै राशिबाट न्यूनतम बिन्दु घटाउने
+            for index in group:
+                bindus[index] -= minimum
+
+        result[planet] = {
+            "bindus": bindus,
+            "total": sum(bindus)
+        }
+
+    return result
 
 
 def calculate_ashtakavarga(positions, ascendant_sign):
