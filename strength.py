@@ -307,8 +307,7 @@ def calculate_trikona_shodhana(bav):
         }
 
     return result
-
-def calculate_ashtakavarga(positions, ascendant_sign):
+    def calculate_ashtakavarga(positions, ascendant_sign):
 
     bav = calculate_bhinnashtakavarga(
         positions,
@@ -322,16 +321,31 @@ def calculate_ashtakavarga(positions, ascendant_sign):
         sav
     )
 
+    # Trikona Shodhana
+    trikona_bav = calculate_trikona_shodhana(bav)
+
+    # Shodhana पछि नयाँ SAV
+    trikona_sav = calculate_sarvashtakavarga(
+        trikona_bav
+    )
+
     return {
         "success": True,
         "method": "Parashari Ashtakavarga",
+
         "bhinnashtakavarga": bav,
         "sarvashtakavarga": sav,
         "analysis": analysis,
+
+        "trikona_shodhana": {
+            "bhinnashtakavarga": trikona_bav,
+            "sarvashtakavarga": trikona_sav
+        },
+
         "notes": [
-            "गणनामा सात ग्रह र लग्नलाई योगदानकर्ता मानिएको छ।",
-            "सर्वाष्टकवर्ग सात ग्रहका भिन्नाष्टकवर्गको योग हो।",
-            "बिन्दु मात्रबाट अन्तिम फलादेश गर्नु हुँदैन।",
-            "त्रिकोण शोधन र एकाधिपत्य शोधन यस संस्करणमा समावेश छैन।"
+            "मूल BAV र SAV सुरक्षित राखिएको छ।",
+            "सातै ग्रहको BAV मा त्रिकोण शोधन गरिएको छ।",
+            "शोधन गरिएको BAV बाट नयाँ SAV निकालिएको छ।",
+            "एकाधिपत्य शोधन अझै समावेश छैन।"
         ]
-}
+    }
