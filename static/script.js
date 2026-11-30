@@ -775,7 +775,7 @@ async function loadAndDisplayDasha(payload) {
     }
           }
 // ==================================================
-// ASHTAKAVARGA (BAV + SAV)
+// ASHTAKAVARGA (BAV + SAV + SHODHANA)
 // ==================================================
 
 const signNamesNepali = [
@@ -784,7 +784,13 @@ const signNamesNepali = [
     "धनु", "मकर", "कुम्भ", "मीन"
 ];
 
+const ashtakavargaPlanetOrder = [
+    "Sun", "Moon", "Mars", "Mercury",
+    "Jupiter", "Venus", "Saturn"
+];
+
 function createAshtakavargaSection() {
+
     let section = $("ashtakavargaSection");
 
     if (section) return section;
@@ -803,32 +809,38 @@ function createAshtakavargaSection() {
 
         <div id="ashtakavargaContent" hidden>
 
-            <h4>सर्वाष्टकवर्ग (SAV)</h4>
-            <p>१२ राशिमा सात ग्रहको संयुक्त बिन्दु।</p>
-
+            <h4>१. मूल सर्वाष्टकवर्ग (SAV)</h4>
             <div id="savSummary"></div>
-
             <div id="savTable"></div>
 
             <h4 style="margin-top:22px;">
-                सर्वाष्टकवर्ग विश्लेषण
+                मूल सर्वाष्टकवर्ग विश्लेषण
             </h4>
-
             <div id="savAnalysis"></div>
 
             <h4 style="margin-top:25px;">
-                भिन्नाष्टकवर्ग (BAV)
+                २. भिन्नाष्टकवर्ग (BAV)
             </h4>
-
-            <p>प्रत्येक ग्रहको छुट्टाछुट्टै बिन्दु विवरण।</p>
-
+            <p>सात ग्रहको छुट्टाछुट्टै बिन्दु विवरण।</p>
             <div id="bavResult"></div>
 
-            <p style="font-size:12px;color:#766d82;margin-top:15px;">
-                गणना आधार: पाराशरी अष्टकवर्ग।
-                त्रिकोण शोधन र एकाधिपत्य शोधन
-                यस संस्करणमा समावेश छैनन्।
-            </p>
+            <h4 style="margin-top:28px;">
+                ३. त्रिकोण शोधन
+            </h4>
+            <p>प्रत्येक ग्रहको BAV मा त्रिकोण शोधनपछिको परिणाम।</p>
+            <div id="trikonaSummary"></div>
+            <div id="trikonaBavResult"></div>
+            <div id="trikonaSavResult"></div>
+
+            <h4 style="margin-top:28px;">
+                ४. एकाधिपत्य शोधन
+            </h4>
+            <p>त्रिकोण शोधनपछि एकाधिपत्य शोधन गरिएको परिणाम।</p>
+            <div id="ekadhipatyaBavResult"></div>
+            <div id="ekadhipatyaSavResult"></div>
+
+            <div id="ashtakavargaNotes"
+                 style="margin-top:20px;"></div>
 
         </div>
     `;
@@ -839,127 +851,76 @@ function createAshtakavargaSection() {
 }
 
 
-function displayAshtakavarga(result) {
+// --------------------------------------------------
+// REUSABLE SAV TABLE
+// --------------------------------------------------
 
-    if (!result || result.error) {
-        throw new Error(
-            result?.error || "अष्टकवर्ग विवरण उपलब्ध भएन।"
-        );
+function renderSavTable(sav, containerId, title) {
+
+    const box = $(containerId);
+
+    if (!sav || !Array.isArray(sav.bindus)) {
+        box.innerHTML = "<p>विवरण उपलब्ध छैन।</p>";
+        return;
     }
 
-    const bav = result.bhinnashtakavarga;
-    const sav = result.sarvashtakavarga;
-    const analysis = result.analysis;
+    box.innerHTML = `
+        <h5 style="margin:12px 0;">
+            ${escapeHTML(title)}
+        </h5>
 
-    if (!bav || !sav || !Array.isArray(sav.bindus)) {
-        throw new Error("अष्टकवर्गको नतिजा अपूर्ण छ।");
-    }
-
-    $("ashtakavargaLoading").hidden = true;
-    $("ashtakavargaContent").hidden = false;
-
-    // ----------------------------------------------
-    // SAV SUMMARY
-    // ----------------------------------------------
-
-    $("savSummary").innerHTML = `
         <div class="panchang-grid">
-
             <div class="panchang-item">
-                <span>कुल सर्वाष्टकवर्ग बिन्दु</span>
+                <span>कुल बिन्दु</span>
                 <strong>${Number(sav.total)}</strong>
             </div>
-
-            <div class="panchang-item">
-                <span>राशिको संख्या</span>
-                <strong>१२</strong>
-            </div>
-
-            <div class="panchang-item">
-                <span>योगदान गर्ने ग्रह</span>
-                <strong>७</strong>
-            </div>
-
         </div>
-    `;
 
-    // ----------------------------------------------
-    // SAV TABLE
-    // ----------------------------------------------
-
-    $("savTable").innerHTML = `
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
                         <th>राशि</th>
                         <th>बिन्दु</th>
-                        <th>स्तर</th>
                     </tr>
                 </thead>
 
                 <tbody>
-                    ${sav.bindus.map((value, index) => {
-
-                        const item = analysis?.[String(index)] || {};
-
-                        return `
-                            <tr>
-                                <td>${signNamesNepali[index]}</td>
-                                <td><strong>${Number(value)}</strong></td>
-                                <td>${escapeHTML(item.level || "—")}</td>
-                            </tr>
-                        `;
-
-                    }).join("")}
+                    ${sav.bindus.map((value, index) => `
+                        <tr>
+                            <td>${signNamesNepali[index]}</td>
+                            <td><strong>${Number(value)}</strong></td>
+                        </tr>
+                    `).join("")}
                 </tbody>
             </table>
         </div>
     `;
+}
 
-    // ----------------------------------------------
-    // SAV ANALYSIS
-    // ----------------------------------------------
 
-    $("savAnalysis").innerHTML = `
-        <div class="panchang-grid">
+// --------------------------------------------------
+// REUSABLE BAV TABLE
+// --------------------------------------------------
 
-            ${sav.bindus.map((value, index) => {
+function renderBavTables(bav, containerId, title) {
 
-                const item = analysis?.[String(index)] || {};
+    const box = $(containerId);
 
-                return `
-                    <div class="panchang-item">
-                        <span>${signNamesNepali[index]}</span>
-                        <strong>${Number(value)} बिन्दु</strong>
-                        <small>${escapeHTML(item.meaning || "")}</small>
-                    </div>
-                `;
+    box.innerHTML = "";
 
-            }).join("")}
+    if (!bav) {
+        box.innerHTML = "<p>विवरण उपलब्ध छैन।</p>";
+        return;
+    }
 
-        </div>
-    `;
+    const heading = document.createElement("h5");
+    heading.textContent = title;
+    heading.style.margin = "15px 0";
 
-    // ----------------------------------------------
-    // BAV TABLES
-    // ----------------------------------------------
+    box.appendChild(heading);
 
-    const bavBox = $("bavResult");
-
-    bavBox.innerHTML = "";
-
-    const order = [
-        "Sun",
-        "Moon",
-        "Mars",
-        "Mercury",
-        "Jupiter",
-        "Venus",
-        "Saturn"
-    ];
-
-    order.forEach(planet => {
+    ashtakavargaPlanetOrder.forEach(planet => {
 
         const item = bav[planet];
 
@@ -996,16 +957,198 @@ function displayAshtakavarga(result) {
             </div>
         `;
 
-        bavBox.appendChild(details);
-
+        box.appendChild(details);
     });
-
 }
 
 
-// ==================================================
+// --------------------------------------------------
+// ORIGINAL SAV ANALYSIS
+// --------------------------------------------------
+
+function renderSavAnalysis(sav, analysis) {
+
+    const box = $("savAnalysis");
+
+    if (!sav || !Array.isArray(sav.bindus)) {
+        box.innerHTML = "";
+        return;
+    }
+
+    box.innerHTML = `
+        <div class="panchang-grid">
+
+            ${sav.bindus.map((value, index) => {
+
+                const item = analysis?.[String(index)] || {};
+
+                return `
+                    <div class="panchang-item">
+                        <span>${signNamesNepali[index]}</span>
+
+                        <strong>
+                            ${Number(value)} बिन्दु
+                        </strong>
+
+                        <small>
+                            ${escapeHTML(item.level || "")}
+                        </small>
+
+                        <small>
+                            ${escapeHTML(item.meaning || "")}
+                        </small>
+                    </div>
+                `;
+
+            }).join("")}
+
+        </div>
+    `;
+}
+
+
+// --------------------------------------------------
+// DISPLAY ASHTAKAVARGA
+// --------------------------------------------------
+
+function displayAshtakavarga(result) {
+
+    if (!result || result.error) {
+        throw new Error(
+            result?.error || "अष्टकवर्ग विवरण उपलब्ध भएन।"
+        );
+    }
+
+    const bav = result.bhinnashtakavarga;
+    const sav = result.sarvashtakavarga;
+
+    if (!bav || !sav || !Array.isArray(sav.bindus)) {
+        throw new Error("अष्टकवर्गको नतिजा अपूर्ण छ।");
+    }
+
+    $("ashtakavargaLoading").hidden = true;
+    $("ashtakavargaContent").hidden = false;
+
+    // 1. ORIGINAL SAV
+
+    $("savSummary").innerHTML = `
+        <div class="panchang-grid">
+
+            <div class="panchang-item">
+                <span>कुल सर्वाष्टकवर्ग बिन्दु</span>
+                <strong>${Number(sav.total)}</strong>
+            </div>
+
+            <div class="panchang-item">
+                <span>राशिको संख्या</span>
+                <strong>१२</strong>
+            </div>
+
+            <div class="panchang-item">
+                <span>योगदान गर्ने ग्रह</span>
+                <strong>७</strong>
+            </div>
+
+        </div>
+    `;
+
+    renderSavTable(
+        sav,
+        "savTable",
+        "मूल सर्वाष्टकवर्ग"
+    );
+
+    renderSavAnalysis(
+        sav,
+        result.analysis
+    );
+
+    // 2. ORIGINAL BAV
+
+    renderBavTables(
+        bav,
+        "bavResult",
+        "ग्रहगत मूल भिन्नाष्टकवर्ग"
+    );
+
+    // 3. TRIKONA SHODHANA
+
+    const trikona = result.trikona_shodhana;
+
+    if (trikona) {
+
+        $("trikonaSummary").innerHTML = `
+            <div class="panchang-item">
+                <span>त्रिकोण शोधन</span>
+                <strong>गणना उपलब्ध</strong>
+            </div>
+        `;
+
+        renderBavTables(
+            trikona.bhinnashtakavarga,
+            "trikonaBavResult",
+            "त्रिकोण शोधनपछिको BAV"
+        );
+
+        renderSavTable(
+            trikona.sarvashtakavarga,
+            "trikonaSavResult",
+            "त्रिकोण शोधनपछिको SAV"
+        );
+
+    } else {
+
+        $("trikonaSummary").textContent =
+            "त्रिकोण शोधनको विवरण उपलब्ध छैन।";
+
+    }
+
+    // 4. EKADHIPATYA SHODHANA
+
+    const ekadhipatya = result.ekadhipatya_shodhana;
+
+    if (ekadhipatya) {
+
+        renderBavTables(
+            ekadhipatya.bhinnashtakavarga,
+            "ekadhipatyaBavResult",
+            "एकाधिपत्य शोधनपछिको BAV"
+        );
+
+        renderSavTable(
+            ekadhipatya.sarvashtakavarga,
+            "ekadhipatyaSavResult",
+            "एकाधिपत्य शोधनपछिको SAV"
+        );
+
+    } else {
+
+        $("ekadhipatyaBavResult").textContent =
+            "एकाधिपत्य शोधनको विवरण उपलब्ध छैन।";
+
+        $("ekadhipatyaSavResult").innerHTML = "";
+
+    }
+
+    // 5. NOTES
+
+    const notes = result.notes || [];
+
+    $("ashtakavargaNotes").innerHTML = `
+        <h5>गणना सम्बन्धी जानकारी</h5>
+
+        <ul style="padding-left:20px;">
+            ${notes.map(note => `
+                <li>${escapeHTML(note)}</li>
+            `).join("")}
+        </ul>
+    `;
+}
+
+
+// --------------------------------------------------
 // LOAD ASHTAKAVARGA FROM SERVER
-// ==================================================
+// --------------------------------------------------
 
 async function loadAndDisplayAshtakavarga(payload) {
 
@@ -1066,5 +1209,4 @@ async function loadAndDisplayAshtakavarga(payload) {
         $("ashtakavargaContent").hidden = true;
 
     }
-
 }
