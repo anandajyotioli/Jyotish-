@@ -27,6 +27,7 @@ app = Flask(
 CORS(app)
 
 tf = TimezoneFinder()
+app.register_blueprint(calendar_bp)
 
 swe.set_sid_mode(swe.SIDM_LAHIRI)
 
