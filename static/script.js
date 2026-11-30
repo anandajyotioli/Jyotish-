@@ -900,13 +900,12 @@ function renderSavTable(sav, containerId, title) {
 
 
 // --------------------------------------------------
-// REUSABLE BAV TABLE
+// BAV TABLES - SHOW ALL PLANETS
 // --------------------------------------------------
 
 function renderBavTables(bav, containerId, title) {
 
     const box = $(containerId);
-
     box.innerHTML = "";
 
     if (!bav) {
@@ -928,13 +927,19 @@ function renderBavTables(bav, containerId, title) {
             return;
         }
 
-        const details = document.createElement("details");
+        const total = item.bindus.reduce(
+            (sum, value) => sum + Number(value),
+            0
+        );
 
-        details.innerHTML = `
-            <summary>
+        const section = document.createElement("div");
+        section.style.marginBottom = "22px";
+
+        section.innerHTML = `
+            <h5 style="margin:12px 0;">
                 ${escapeHTML(planetNames[planet] || planet)}
                 — कुल ${Number(item.total)} बिन्दु
-            </summary>
+            </h5>
 
             <div class="table-wrap">
                 <table>
@@ -955,9 +960,16 @@ function renderBavTables(bav, containerId, title) {
                     </tbody>
                 </table>
             </div>
+
+            <p style="font-size:12px;margin-top:6px;">
+                तालिकाको जोड: ${total}
+                ${total === Number(item.total)
+                    ? "✓ कुल बिन्दुसँग मिल्यो"
+                    : "⚠ कुल बिन्दुसँग मिलेन"}
+            </p>
         `;
 
-        box.appendChild(details);
+        box.appendChild(section);
     });
 }
 
