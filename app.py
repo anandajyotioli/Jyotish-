@@ -403,73 +403,51 @@ def get_birth_julian(
     lon,
     timezone_name=None
 ):
+    """
+    Convert local birth date and time into UTC
+    and calculate Julian Day using Swiss Ephemeris.
+    """
 
     try:
-        birth = datetime.strptime(
-            f"{date_text} {time_text}",
-            "%Y-%m-%d %H:%M"
+        parsed = parse_birth_datetime(
+            birth_date=date_text,
+            birth_time=time_text,
+            latitude=lat,
+            longitude=lon,
+            timezone_name=timezone_name
         )
-    except ValueError:
+
+        utc_birth = parsed["utc_datetime_object"]
+
+        utc_hour = (
+            utc_birth.hour
+            + utc_birth.minute / 60.0
+            + utc_birth.second / 3600.0
+            + utc_birth.microsecond / 3600000000.0
+        )
+
+        jd = swe.julday(
+            utc_birth.year,
+            utc_birth.month,
+            utc_birth.day,
+            utc_hour,
+            swe.GREG_CAL
+        )
+
+        return (
+            jd,
+            parsed["timezone"],
+            parsed["local_datetime"],
+            parsed["utc_datetime"]
+        )
+
+    except LocationTimeError as exc:
+        raise ValueError(str(exc)) from exc
+
+    except (TypeError, ValueError) as exc:
         raise ValueError(
-            "जन्ममिति वा समय सही ढाँचामा राख्नुहोस्।"
-        )
-
-    if not -90 <= lat <= 90:
-        raise ValueError("अक्षांश -90 देखि 90 बीच हुनुपर्छ।")
-
-    if not -180 <= lon <= 180:
-        raise ValueError("देशान्तर -180 देखि 180 बीच हुनुपर्छ।")
-
-    if timezone_name:
-
-        try:
-            local_zone = ZoneInfo(timezone_name)
-        except (ZoneInfoNotFoundError, TypeError):
-            raise ValueError("समय क्षेत्र गलत छ।")
-
-    else:
-
-        found = tf.timezone_at(
-            lat=lat,
-            lng=lon
-        )
-
-        if not found:
-            raise ValueError(
-                "जन्मस्थानको समय क्षेत्र पत्ता लागेन।"
-            )
-
-        timezone_name = found
-
-        try:
-            local_zone = ZoneInfo(timezone_name)
-        except ZoneInfoNotFoundError:
-            raise ValueError("समय क्षेत्र उपलब्ध छैन।")
-
-    aware = birth.replace(tzinfo=local_zone)
-
-    utc_birth = aware.astimezone(timezone.utc)
-
-    hour = (
-        utc_birth.hour
-        + utc_birth.minute / 60.0
-        + utc_birth.second / 3600.0
-        + utc_birth.microsecond / 3600000000.0
-    )
-
-    jd = swe.julday(
-        utc_birth.year,
-        utc_birth.month,
-        utc_birth.day,
-        hour
-    )
-
-    return (
-        jd,
-        timezone_name,
-        aware.isoformat(),
-        utc_birth.isoformat()
-    )
+            f"जन्म मिति, समय वा स्थान गलत छ: {exc}"
+        ) from exc
 
 
 # ==================================================
