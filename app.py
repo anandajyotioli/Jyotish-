@@ -2,6 +2,7 @@ import os
 import requests
 import swisseph as swe
 
+from nepal_locations import nepal_locations_bp
 from location_time import parse_birth_datetime, LocationTimeError
 from nepali_calendar import calendar_bp
 from datetime import datetime, timezone
@@ -29,6 +30,7 @@ CORS(app)
 
 tf = TimezoneFinder()
 app.register_blueprint(calendar_bp)
+app.register_blueprint(nepal_locations_bp)
 
 swe.set_sid_mode(swe.SIDM_LAHIRI)
 
