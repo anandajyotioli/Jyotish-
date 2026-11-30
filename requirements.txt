@@ -5,3 +5,4 @@ gunicorn==22.0.0
 requests==2.32.3
 timezonefinder==6.5.9
 tzdata
+sambat==0.1.0
