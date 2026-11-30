@@ -800,74 +800,156 @@ def health():
 # GEOCODING API
 # ==================================================
 
-@app.route("/api/geocode")
+@app.route("/api/geocode", methods=["GET"])
 def geocode():
-
     query = request.args.get("q", "").strip()
 
     if len(query) < 2:
         return jsonify({
-            "error": "स्थानको नाम लेख्नुहोस्।"
-        }), 400
+            "results": [],
+            "success": True
+        })
 
-    try:
+    results = []
+    seen = set()
 
-        response = requests.get(
-            "https://geocoding-api.open-meteo.com/v1/search",
-            params={
-                "name": query,
-                "count": 7,
-                "language": "en",
-                "format": "json"
-            },
-            timeout=15
-        )
+    def add_result(name, admin1, country, lat, lon, timezone_name=None, admin2=""):
+        try:
+            lat = float(lat)
+            lon = float(lon)
 
-        response.raise_for_status()
+            if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+                return
 
-        data = response.json()
+            key = (round(lat, 5), round(lon, 5))
 
-        results = []
+            if key in seen:
+                return
 
-        for item in data.get("results", []):
+            seen.add(key)
 
-            lat = item.get("latitude")
-            lon = item.get("longitude")
-
-            timezone_name = item.get("timezone")
-
-            if (
-                not timezone_name
-                and lat is not None
-                and lon is not None
-            ):
-
+            if not timezone_name:
                 timezone_name = tf.timezone_at(
                     lat=lat,
                     lng=lon
                 )
 
+            if not timezone_name and country and country.lower() in (
+                "nepal", "नेपाल"
+            ):
+                timezone_name = "Asia/Kathmandu"
+
             results.append({
-                "name": item.get("name"),
-                "country": item.get("country", ""),
-                "admin1": item.get("admin1", ""),
+                "name": str(name or "Unknown"),
+                "admin1": str(admin1 or ""),
+                "admin2": str(admin2 or ""),
+                "country": str(country or ""),
                 "lat": lat,
                 "lon": lon,
-                "timezone": timezone_name
+                "timezone": timezone_name or ""
             })
 
-        return jsonify({
-            "results": results
-        })
+        except (TypeError, ValueError):
+            return
 
-    except Exception as error:
+    # -----------------------------------------
+    # SOURCE 1: PHOTON / OPENSTREETMAP
+    # -----------------------------------------
 
-        app.logger.exception("Geocoding failed")
+    try:
+        photon_response = requests.get(
+            "https://photon.komoot.io/api/",
+            params={
+                "q": query,
+                "limit": 15,
+                "lang": "en"
+            },
+            headers={
+                "User-Agent": "NepaliJyotish/2.1 location-search"
+            },
+            timeout=8
+        )
 
-        return jsonify({
-            "error": "स्थान खोज्न समस्या भयो।",
-            "detail": str(error)
-        }), 502
+        if photon_response.ok:
+            photon_data = photon_response.json()
+
+            for feature in photon_data.get("features", []):
+                properties = feature.get("properties", {})
+                coordinates = feature.get(
+                    "geometry", {}
+                ).get("coordinates", [])
+
+                if len(coordinates) < 2:
+                    continue
+
+                lon, lat = coordinates[0], coordinates[1]
+
+                name = properties.get("name", "")
+
+                admin1 = (
+                    properties.get("state")
+                    or properties.get("county")
+                    or ""
+                )
+
+                admin2 = (
+                    properties.get("district")
+                    or properties.get("county")
+                    or ""
+                )
+
+                country = properties.get("country", "")
+
+                add_result(
+                    name=name,
+                    admin1=admin1,
+                    admin2=admin2,
+                    country=country,
+                    lat=lat,
+                    lon=lon
+                )
+
+    except (requests.RequestException, ValueError):
+        pass
+
+    # -----------------------------------------
+    # SOURCE 2: OPEN-METEO FALLBACK
+    # -----------------------------------------
+
+    try:
+        openmeteo_response = requests.get(
+            "https://geocoding-api.open-meteo.com/v1/search",
+            params={
+                "name": query,
+                "count": 15,
+                "language": "en",
+                "format": "json"
+            },
+            timeout=8
+        )
+
+        if openmeteo_response.ok:
+            openmeteo_data = openmeteo_response.json()
+
+            for item in openmeteo_data.get("results", []):
+                add_result(
+                    name=item.get("name", ""),
+                    admin1=item.get("admin1", ""),
+                    admin2=item.get("admin2", ""),
+                    country=item.get("country", ""),
+                    lat=item.get("latitude"),
+                    lon=item.get("longitude"),
+                    timezone_name=item.get("timezone")
+                )
+
+    except (requests.RequestException, ValueError):
+        pass
+
+    return jsonify({
+        "success": True,
+        "count": len(results),
+        "results": results
+    })
 
 
 # ==================================================
