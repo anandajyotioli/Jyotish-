@@ -555,65 +555,80 @@
 
     function initialize() {
 
-        if (!el("nepaliCalendar")) return;
+    if (!el("nepaliCalendar")) return;
 
-        const selector = el("calendarLanguage");
+    const selector = el("calendarLanguage");
 
-        const savedLanguage =
-            localStorage.getItem(
-                "nepaliJyotish_calendar_language"
-            ) || "ne";
+    const savedLanguage =
+        localStorage.getItem(
+            "nepaliJyotish_calendar_language"
+        ) || "ne";
 
-        if (selector) {
-            selector.value = savedLanguage;
-        }
+    if (selector) {
 
-        if (el("previousBSMonth")) {
-            el("previousBSMonth").addEventListener(
-                "click",
-                () => changeMonth(-1)
+        selector.value = savedLanguage;
+
+        // भाषा परिवर्तन गर्ने मुख्य व्यवस्था
+        selector.addEventListener("change", function () {
+
+            const selectedLanguage = selector.value;
+
+            if (!TEXT[selectedLanguage]) return;
+
+            localStorage.setItem(
+                "nepaliJyotish_calendar_language",
+                selectedLanguage
             );
-        }
 
-        if (el("nextBSMonth")) {
-            el("nextBSMonth").addEventListener(
-                "click",
-                () => changeMonth(1)
+            applyLanguage(selectedLanguage);
+
+            document.dispatchEvent(
+                new CustomEvent("jyotishLanguageChanged", {
+                    detail: {
+                        type: "calendar",
+                        language: selectedLanguage
+                    }
+                })
             );
-        }
 
-        if (el("convertADDate")) {
-            el("convertADDate").addEventListener(
-                "click",
-                convertDate
-            );
-        }
+        });
+    }
 
-        document.addEventListener(
-            "jyotishLanguageChanged",
-            function (event) {
+    if (el("previousBSMonth")) {
+        el("previousBSMonth").addEventListener(
+            "click",
+            () => changeMonth(-1)
+        );
+    }
 
-                if (
-                    event.detail &&
-                    event.detail.type === "calendar"
-                ) {
-                    applyLanguage(event.detail.language);
-                }
+    if (el("nextBSMonth")) {
+        el("nextBSMonth").addEventListener(
+            "click",
+            () => changeMonth(1)
+        );
+    }
 
+    if (el("convertADDate")) {
+        el("convertADDate").addEventListener(
+            "click",
+            convertDate
+        );
+    }
+
+    document.addEventListener(
+        "jyotishLanguageChanged",
+        function (event) {
+
+            if (
+                event.detail &&
+                event.detail.type === "calendar" &&
+                event.detail.language !== currentLanguage
+            ) {
+                applyLanguage(event.detail.language);
             }
-        );
 
-        applyLanguage(savedLanguage);
+        }
+    );
+
+    applyLanguage(savedLanguage);
     }
-
-
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            initialize
-        );
-    } else {
-        initialize();
-    }
-
-})();
