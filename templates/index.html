@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ne">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>नेपाली पात्रो | नेपाली ज्योतिष</title>
+
+    <meta name="description"
+          content="नेपाली पात्रो, विक्रम संवत् मिति, मासिक पात्रो तथा AD-BS मिति रूपान्तरण।">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="brand">
+        <div class="brand-icon">ॐ</div>
+
+        <div>
+            <h1 data-i18n="brand">नेपाली ज्योतिष</h1>
+            <p data-i18n="brandSubtitle">नेपाली पात्रो तथा वैदिक ज्योतिष</p>
+        </div>
+    </div>
+
+    <nav class="page-navigation">
+        <a href="/" class="active" data-i18n="navCalendar">
+            नेपाली पात्रो
+        </a>
+
+        <a href="/jyotish" data-i18n="navJyotish">
+            ज्योतिष / जन्मकुण्डली
+        </a>
+    </nav>
+
+    <div class="language-settings">
+        <div class="language-box">
+            <label for="calendarLanguage" data-i18n="languageLabel">
+                भाषा
+            </label>
+
+            <select id="calendarLanguage">
+                <option value="ne">नेपाली</option>
+                <option value="hi">हिन्दी</option>
+                <option value="en">English</option>
+                <option value="sa">संस्कृतम्</option>
+            </select>
+        </div>
+    </div>
+
+</header>
+
+
+<main class="container">
+
+    <section class="welcome-section">
+
+        <h2 data-i18n="welcomeTitle">नेपाली पात्रो</h2>
+
+        <p data-i18n="welcomeDescription">
+            विक्रम संवत् अनुसार नेपाली मिति र मासिक पात्रो।
+        </p>
+
+    </section>
+
+
+    <section class="result-card nepali-calendar-card"
+             id="nepaliCalendar">
+
+        <h2 data-i18n="calendarTitle">नेपाली पात्रो</h2>
+
+
+        <!-- TODAY -->
+
+        <div class="calendar-today">
+
+            <p data-i18n="todayLabel">आजको नेपाली मिति</p>
+
+            <h2 id="calendarTodayBS">
+                लोड हुँदैछ...
+            </h2>
+
+            <p id="calendarTodayAD"></p>
+
+        </div>
+
+
+        <!-- MONTH NAVIGATION -->
+
+        <div class="calendar-navigation">
+
+            <button
+                type="button"
+                id="previousBSMonth"
+                data-i18n-aria="previousMonth"
+                aria-label="अघिल्लो महिना">
+                ❮
+            </button>
+
+            <h3 id="calendarMonthTitle">
+                महिना लोड हुँदैछ...
+            </h3>
+
+            <button
+                type="button"
+                id="nextBSMonth"
+                data-i18n-aria="nextMonth"
+                aria-label="अर्को महिना">
+                ❯
+            </button>
+
+        </div>
+
+
+        <!-- MONTH CALENDAR -->
+
+        <div class="table-responsive">
+
+            <table class="bs-calendar-table">
+
+                <thead>
+                    <tr id="calendarWeekdays">
+                        <th>आइत</th>
+                        <th>सोम</th>
+                        <th>मङ्गल</th>
+                        <th>बुध</th>
+                        <th>बिही</th>
+                        <th>शुक्र</th>
+                        <th>शनि</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bsCalendarBody">
+                    <tr>
+                        <td colspan="7" data-i18n="loading">
+                            पात्रो लोड हुँदैछ...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <p id="calendarStatus"
+           role="status"
+           aria-live="polite"></p>
+
+
+        <!-- AD TO BS CONVERTER -->
+
+        <section class="ad-converter">
+
+            <h3 data-i18n="converterTitle">
+                अङ्ग्रेजी मितिलाई नेपाली मितिमा बदल्नुहोस्
+            </h3>
+
+            <label for="adDateInput" data-i18n="dateLabel">
+                अङ्ग्रेजी मिति छान्नुहोस्
+            </label>
+
+            <input
+                type="date"
+                id="adDateInput"
+            >
+
+            <button
+                type="button"
+                id="convertADDate"
+                data-i18n="convertButton">
+                नेपाली मिति निकाल्नुहोस्
+            </button>
+
+            <div id="convertedBSDate"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+    </section>
+
+
+    <!-- CALENDAR INFORMATION -->
+
+    <section class="result-card">
+
+        <h2 data-i18n="informationTitle">
+            नेपाली पात्रोबारे
+        </h2>
+
+        <p data-i18n="informationText1">
+            यो पात्रो विक्रम संवत् र उपलब्ध पात्रो तथ्याङ्कमा आधारित छ।
+            हाल प्रमाणित गरिएको मिति दायरा वि.सं. २०८३ सम्म हो।
+        </p>
+
+        <p data-i18n="informationText2">
+            भविष्यका वर्षका अप्रमाणित मितिलाई सही पात्रो भनेर प्रस्तुत
+            गरिने छैन।
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <p data-i18n="footerTitle">
+        नेपाली ज्योतिष © 2026
+    </p>
+
+    <p data-i18n="footerDescription">
+        नेपाली पात्रो तथा ज्योतिषीय जानकारी।
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='calendar.js') }}"></script>
+
+</body>
+</html>
