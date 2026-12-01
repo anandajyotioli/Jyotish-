@@ -659,3 +659,122 @@ th,
 summary {
     overflow-wrap: anywhere;
   }
+/* =====================================
+   NEPALI CALENDAR DESIGN
+===================================== */
+
+.nepali-calendar-card {
+    margin-top: 25px;
+}
+
+.calendar-today {
+    text-align: center;
+    padding: 20px 10px;
+    margin: 15px 0;
+    background: #f5effb;
+    border-radius: 12px;
+}
+
+.calendar-today h2 {
+    color: #54258a;
+    margin: 8px 0;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 20px 0 12px;
+}
+
+.calendar-navigation h3 {
+    text-align: center;
+    font-size: 17px;
+}
+
+.calendar-navigation button,
+.ad-converter button {
+    padding: 10px 12px;
+    border: none;
+    border-radius: 7px;
+    background: #54258a;
+    color: white;
+    cursor: pointer;
+}
+
+.calendar-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bs-calendar-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.bs-calendar-table th,
+.bs-calendar-table td {
+    border: 1px solid #e4dbea;
+    padding: 12px 3px;
+}
+
+.bs-calendar-table th {
+    background: #54258a;
+    color: white;
+    font-size: 12px;
+}
+
+.bs-calendar-table td {
+    height: 48px;
+    font-size: 15px;
+}
+
+.bs-calendar-table .saturday {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+.bs-calendar-table .today-highlight {
+    background: #e7d8fa;
+    color: #54258a;
+    font-weight: bold;
+    border: 2px solid #54258a;
+}
+
+.bs-calendar-table .empty-day {
+    background: #fafafa;
+}
+
+.calendar-status {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.ad-converter {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f8f5fa;
+    border-radius: 10px;
+}
+
+.ad-converter h3 {
+    margin-bottom: 12px;
+}
+
+.ad-converter input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+#convertedBSDate {
+    margin-top: 12px;
+    font-weight: bold;
+    color: #54258a;
+}
