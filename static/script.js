@@ -1222,3 +1222,234 @@ async function loadAndDisplayAshtakavarga(payload) {
 
     }
 }
+/* ==========================================
+   NEPALI JYOTISH
+   SEPARATE LANGUAGE SYSTEM
+   Calendar + Kundali
+========================================== */
+
+(function () {
+    "use strict";
+
+    const translations = {
+
+        ne: {
+            calendar: "नेपाली पात्रो",
+            kundali: "जन्मकुण्डली",
+            panchanga: "पञ्चाङ्ग",
+            rashifal: "राशिफल",
+            dasha: "दशा तथा गोचर",
+            matching: "विवाह मिलान",
+            calendarLanguage: "पात्रोको भाषा",
+            kundaliLanguage: "ज्योतिष तथा कुण्डलीको भाषा"
+        },
+
+        hi: {
+            calendar: "नेपाली पंचांग",
+            kundali: "जन्मकुंडली",
+            panchanga: "पंचांग",
+            rashifal: "राशिफल",
+            dasha: "दशा तथा गोचर",
+            matching: "विवाह मिलान",
+            calendarLanguage: "पंचांग की भाषा",
+            kundaliLanguage: "ज्योतिष तथा कुंडली की भाषा"
+        },
+
+        en: {
+            calendar: "Nepali Calendar",
+            kundali: "Birth Chart",
+            panchanga: "Panchanga",
+            rashifal: "Horoscope",
+            dasha: "Dasha & Transit",
+            matching: "Marriage Matching",
+            calendarLanguage: "Calendar Language",
+            kundaliLanguage: "Astrology & Kundali Language"
+        },
+
+        sa: {
+            calendar: "नेपाली पञ्चाङ्गम्",
+            kundali: "जन्मकुण्डली",
+            panchanga: "पञ्चाङ्गम्",
+            rashifal: "राशिफलम्",
+            dasha: "दशा तथा गोचरः",
+            matching: "विवाहमेलनम्",
+            calendarLanguage: "पञ्चाङ्गस्य भाषा",
+            kundaliLanguage: "ज्योतिषस्य कुण्डल्याश्च भाषा"
+        }
+    };
+
+
+    /* LANGUAGE SELECTORS */
+
+    const calendarSelector =
+        document.getElementById("calendarLanguage");
+
+    const kundaliSelector =
+        document.getElementById("kundaliLanguage");
+
+
+    /* SAVE SELECTED LANGUAGES */
+
+    function saveLanguage(type, language) {
+
+        if (!translations[language]) {
+            return;
+        }
+
+        localStorage.setItem(
+            "nepaliJyotish_" + type + "_language",
+            language
+        );
+
+        document.documentElement.setAttribute(
+            type === "calendar" ?
+            "data-calendar-language" :
+            "data-kundali-language",
+            language
+        );
+
+        document.dispatchEvent(
+            new CustomEvent("jyotishLanguageChanged", {
+                detail: {
+                    type: type,
+                    language: language
+                }
+            })
+        );
+    }
+
+
+    /* APPLY MENU LANGUAGE */
+
+    function applyKundaliLanguage(language) {
+
+        const words = translations[language];
+
+        if (!words) return;
+
+        const menu = document.querySelectorAll(
+            ".main-navigation a"
+        );
+
+        const menuKeys = [
+            "calendar",
+            "kundali",
+            "panchanga",
+            "rashifal",
+            "dasha",
+            "matching"
+        ];
+
+        menu.forEach(function (item, index) {
+
+            if (menuKeys[index]) {
+                item.textContent =
+                    words[menuKeys[index]];
+            }
+
+        });
+
+        const kundaliLabel = document.querySelector(
+            'label[for="kundaliLanguage"]'
+        );
+
+        if (kundaliLabel) {
+            kundaliLabel.textContent =
+                words.kundaliLanguage;
+        }
+    }
+
+
+    /* APPLY CALENDAR LANGUAGE */
+
+    function applyCalendarLanguage(language) {
+
+        const words = translations[language];
+
+        if (!words) return;
+
+        const calendarLabel = document.querySelector(
+            'label[for="calendarLanguage"]'
+        );
+
+        if (calendarLabel) {
+            calendarLabel.textContent =
+                words.calendarLanguage;
+        }
+    }
+
+
+    /* INITIALIZE LANGUAGE SETTINGS */
+
+    function initializeLanguages() {
+
+        const savedCalendar =
+            localStorage.getItem(
+                "nepaliJyotish_calendar_language"
+            ) || "ne";
+
+        const savedKundali =
+            localStorage.getItem(
+                "nepaliJyotish_kundali_language"
+            ) || "ne";
+
+
+        if (calendarSelector) {
+
+            calendarSelector.value = savedCalendar;
+
+            applyCalendarLanguage(savedCalendar);
+
+            saveLanguage("calendar", savedCalendar);
+
+            calendarSelector.addEventListener(
+                "change",
+                function () {
+
+                    const language = this.value;
+
+                    applyCalendarLanguage(language);
+
+                    saveLanguage("calendar", language);
+                }
+            );
+        }
+
+
+        if (kundaliSelector) {
+
+            kundaliSelector.value = savedKundali;
+
+            applyKundaliLanguage(savedKundali);
+
+            saveLanguage("kundali", savedKundali);
+
+            kundaliSelector.addEventListener(
+                "change",
+                function () {
+
+                    const language = this.value;
+
+                    applyKundaliLanguage(language);
+
+                    saveLanguage("kundali", language);
+                }
+            );
+        }
+    }
+
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeLanguages
+        );
+
+    } else {
+
+        initializeLanguages();
+
+    }
+
+})();
