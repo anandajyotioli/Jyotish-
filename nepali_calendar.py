@@ -24,6 +24,7 @@ calendar_bp = Blueprint(
 )
 
 NEPAL_TZ = ZoneInfo("Asia/Kathmandu")
+MAX_VERIFIED_BS_YEAR = 2083
 
 MONTHS_NE = [
     "बैशाख",
@@ -151,6 +152,12 @@ def calendar_convert():
         ad_date = GregorianDate.fromisoformat(ad_text)
         bs_date = convert_ad_to_bs(ad_date)
 
+if bs_date.year > MAX_VERIFIED_BS_YEAR:
+    return jsonify({
+        "success": False,
+        "error": "२०८३ सालभन्दा अगाडिको प्रमाणित मिति उपलब्ध छैन।"
+    }), 400
+
         return jsonify({
             "success": True,
             "ad_date": ad_date.isoformat(),
@@ -179,10 +186,16 @@ def calendar_month():
         month = request.args.get("month", default=today_bs.month, type=int)
 
         if not 1 <= month <= 12:
-            return jsonify({
-                "success": False,
-                "error": "महिना १ देखि १२ सम्म हुनुपर्छ।"
-            }), 400
+    return jsonify({
+        "success": False,
+        "error": "महिना १ देखि १२ सम्म हुनुपर्छ।"
+    }), 400
+
+if year > MAX_VERIFIED_BS_YEAR:
+    return jsonify({
+        "success": False,
+        "error": "२०८३ सालभन्दा अगाडिको प्रमाणित पात्रो उपलब्ध छैन।"
+    }), 400
 
         first_day = BSDate(year, month, 1)
         total_days = first_day.days_in_month()
