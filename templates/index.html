@@ -30,6 +30,56 @@
     </section>
 
     <section class="form-card">
+        <section class="result-card nepali-calendar-card" id="nepaliCalendar">
+
+    <h2>नेपाली पात्रो</h2>
+
+    <div class="calendar-today">
+        <p>आजको नेपाली मिति</p>
+        <h2 id="calendarTodayBS">लोड हुँदैछ...</h2>
+        <p id="calendarTodayAD"></p>
+    </div>
+
+    <div class="calendar-navigation">
+        <button type="button" id="previousBSMonth">‹ अघिल्लो</button>
+        <h3 id="calendarMonthTitle">नेपाली पात्रो</h3>
+        <button type="button" id="nextBSMonth">अर्को ›</button>
+    </div>
+
+    <div class="calendar-table-wrap">
+        <table class="bs-calendar-table">
+            <thead>
+                <tr>
+                    <th>आइत</th>
+                    <th>सोम</th>
+                    <th>मङ्गल</th>
+                    <th>बुध</th>
+                    <th>बिही</th>
+                    <th>शुक्र</th>
+                    <th>शनि</th>
+                </tr>
+            </thead>
+            <tbody id="bsCalendarBody"></tbody>
+        </table>
+    </div>
+
+    <p id="calendarStatus" class="calendar-status"></p>
+
+    <div class="ad-converter">
+        <h3>अंग्रेजी मितिबाट नेपाली मिति</h3>
+
+        <label for="adDateInput">अंग्रेजी मिति छान्नुहोस्</label>
+
+        <input type="date" id="adDateInput">
+
+        <button type="button" id="convertADDate">
+            नेपाली मिति निकाल्नुहोस्
+        </button>
+
+        <p id="convertedBSDate"></p>
+    </div>
+
+        </section>
 
         <h3>जन्म विवरण</h3>
 
