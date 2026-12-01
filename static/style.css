@@ -1,0 +1,985 @@
+/* ==========================================
+   NEPALI JYOTISH
+   COMPLETE RESPONSIVE DESIGN
+   Calendar + Jyotish
+========================================== */
+
+
+/* ==========================================
+   1. GLOBAL RESET
+========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family:
+        "Noto Sans Devanagari",
+        "Nirmala UI",
+        Arial,
+        sans-serif;
+    background: #f4f6fa;
+    color: #263238;
+    line-height: 1.7;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* ==========================================
+   2. HEADER
+========================================== */
+
+.site-header {
+    width: 100%;
+    background: #142b4a;
+    color: #ffffff;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.12);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #f0bd55;
+    color: #142b4a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.brand h1 {
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #d6e1ef;
+}
+
+
+/* ==========================================
+   3. NAVIGATION
+========================================== */
+
+.page-navigation,
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.page-navigation a,
+.main-navigation a {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.page-navigation a:hover,
+.main-navigation a:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.page-navigation a.active {
+    background: #f0bd55;
+    color: #142b4a;
+    font-weight: bold;
+}
+
+
+/* ==========================================
+   4. LANGUAGE SETTINGS
+========================================== */
+
+.language-settings {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.language-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.language-box label {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.language-box select {
+    min-width: 110px;
+    padding: 8px 10px;
+    border: 1px solid #d5deeb;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #263238;
+}
+
+
+/* ==========================================
+   5. MAIN CONTAINER
+========================================== */
+
+.container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 50px;
+}
+
+.welcome-section {
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 20px;
+}
+
+.welcome-section h2 {
+    font-size: 28px;
+    color: #142b4a;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #65758b;
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   6. GENERAL CARDS
+========================================== */
+
+.form-card,
+.result-card {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e5eaf1;
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px rgba(20, 43, 74, 0.05);
+}
+
+.form-card h2,
+.result-card h2 {
+    color: #142b4a;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.result-card h3 {
+    color: #274b76;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.form-card > p {
+    color: #718096;
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   7. FORM ELEMENTS
+========================================== */
+
+.form-group {
+    width: 100%;
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.form-group label,
+.ad-converter label {
+    display: block;
+    margin-bottom: 7px;
+    color: #34465d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.ad-converter input,
+.form-card select,
+.result-card select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #ccd6e2;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #263238;
+    outline: none;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.ad-converter input:focus,
+.result-card select:focus {
+    border-color: #2874b8;
+    box-shadow: 0 0 0 3px rgba(40, 116, 184, 0.12);
+}
+
+.form-group select:disabled {
+    background: #edf0f4;
+    color: #8995a5;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   8. BUTTONS
+========================================== */
+
+.primary-button,
+.ad-converter button {
+    display: inline-block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #1766a8;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.primary-button:hover,
+.ad-converter button:hover {
+    background: #104d83;
+    transform: translateY(-1px);
+}
+
+.primary-button:disabled {
+    background: #8ba5bd;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ==========================================
+   9. LOCATION SEARCH
+========================================== */
+
+#locationResults {
+    position: absolute;
+    z-index: 1000;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #d8e0e9;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+#locationResults:empty {
+    display: none;
+}
+
+#locationResults > div,
+#locationResults button {
+    width: 100%;
+    display: block;
+    padding: 11px 13px;
+    text-align: left;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #edf0f4;
+    color: #263238;
+}
+
+#locationResults > div:hover,
+#locationResults button:hover {
+    background: #edf5fc;
+}
+
+#nepalLocationStatus,
+#statusMessage {
+    margin: 10px 0;
+    font-size: 13px;
+    color: #52718d;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   10. RESULTS SECTION
+========================================== */
+
+.results-section {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.results-section > h2 {
+    color: #142b4a;
+    margin-bottom: 18px;
+    font-size: 25px;
+}
+
+#resultSection[hidden] {
+    display: none !important;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.result-grid .result-card {
+    margin-bottom: 0;
+}
+
+.result-grid h3 {
+    font-size: 15px;
+}
+
+.result-grid > div {
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   11. TABLES
+========================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+}
+
+table th {
+    background: #eaf1f8;
+    color: #193b60;
+    font-weight: bold;
+}
+
+table th,
+table td {
+    padding: 11px 12px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    font-size: 14px;
+}
+
+table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+table tbody tr:hover {
+    background: #edf5fc;
+}
+
+
+/* ==========================================
+   12. PANCHANG
+========================================== */
+
+#panchangResult {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#panchangResult > div {
+    background: #f4f7fb;
+    padding: 13px;
+    border-radius: 8px;
+    border-left: 3px solid #d4a63c;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   13. VARGA CHART
+========================================== */
+
+#vargaSelect {
+    max-width: 320px;
+    margin-bottom: 18px;
+}
+
+#vargaResult,
+#allVargasResult {
+    width: 100%;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+#allVargasResult {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#allVargasResult > div {
+    padding: 14px;
+    border: 1px solid #e1e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+
+/* ==========================================
+   14. DASHA
+========================================== */
+
+#dashaSection {
+    margin-top: 22px;
+}
+
+#dashaSection .result-card {
+    margin-bottom: 18px;
+}
+
+#dashaSection table {
+    min-width: 550px;
+}
+
+
+/* ==========================================
+   15. ASHTAKAVARGA
+========================================== */
+
+#ashtakavargaSection {
+    margin-top: 22px;
+}
+
+#ashtakavargaSection .result-card {
+    margin-bottom: 18px;
+}
+
+#ashtakavargaSection table {
+    min-width: 550px;
+}
+
+
+/* ==========================================
+   16. PLANETARY ASPECTS
+========================================== */
+
+#aspectResult {
+    width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#aspectResult > div {
+    padding: 12px;
+    margin-bottom: 9px;
+    background: #f5f8fc;
+    border-left: 3px solid #c59b45;
+    border-radius: 7px;
+}
+
+
+/* ==========================================
+   17. CALCULATION INFORMATION
+========================================== */
+
+#calculationInfo {
+    color: #596a7d;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   18. NEPALI CALENDAR
+========================================== */
+
+.nepali-calendar-card {
+    width: 100%;
+    padding: 25px;
+}
+
+.nepali-calendar-card > h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+
+/* TODAY */
+
+.calendar-today {
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 22px;
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        #142b4a,
+        #28649b
+    );
+    color: #ffffff;
+}
+
+.calendar-today p {
+    color: #dce9f7;
+    font-size: 14px;
+}
+
+.calendar-today h2 {
+    font-size: 30px;
+    margin: 8px 0;
+    color: #ffffff;
+}
+
+#calendarTodayAD {
+    font-size: 14px;
+}
+
+
+/* MONTH NAVIGATION */
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.calendar-navigation h3 {
+    flex: 1;
+    text-align: center;
+    color: #173e65;
+    font-size: 20px;
+}
+
+.calendar-navigation button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 8px;
+    background: #eaf1f8;
+    color: #173e65;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.calendar-navigation button:hover {
+    background: #d4e5f5;
+}
+
+
+/* CALENDAR TABLE */
+
+.bs-calendar-table {
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 4px;
+}
+
+.bs-calendar-table th {
+    background: #173e65;
+    color: #ffffff;
+    padding: 10px 3px;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.bs-calendar-table td {
+    height: 66px;
+    padding: 7px 3px;
+    background: #f4f7fb;
+    border: 1px solid #e6ebf1;
+    border-radius: 7px;
+    vertical-align: middle;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.bs-calendar-table td:empty {
+    background: transparent;
+    border: none;
+}
+
+.bs-calendar-table td.today,
+.bs-calendar-table td.today-highlight {
+    background: #fff0c9;
+    border: 2px solid #d99b27;
+    color: #80520a;
+    font-weight: bold;
+}
+
+.bs-calendar-table td.saturday,
+.bs-calendar-table td.is-saturday {
+    color: #d12d36;
+}
+
+.bs-calendar-table td .ad-date {
+    display: block;
+    font-size: 10px;
+    color: #8190a2;
+}
+
+
+/* CALENDAR STATUS */
+
+#calendarStatus {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13px;
+    color: #65758b;
+}
+
+
+/* AD CONVERTER */
+
+.ad-converter {
+    margin-top: 28px;
+    padding: 22px;
+    background: #f5f8fc;
+    border: 1px solid #e3eaf2;
+    border-radius: 11px;
+}
+
+.ad-converter h3 {
+    color: #173e65;
+    margin-bottom: 16px;
+}
+
+.ad-converter input {
+    margin-bottom: 14px;
+}
+
+#convertedBSDate {
+    margin-top: 15px;
+    padding: 13px;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #173e65;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   19. FOOTER
+========================================== */
+
+footer {
+    width: 100%;
+    padding: 25px 15px;
+    background: #142b4a;
+    color: #ffffff;
+    text-align: center;
+    margin-top: 35px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #d6e1ef;
+    margin: 4px 0;
+}
+
+
+/* ==========================================
+   20. RESPONSIVE TABLET
+========================================== */
+
+@media (max-width: 900px) {
+
+    .site-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .brand {
+        justify-content: center;
+    }
+
+    .container {
+        padding: 22px 16px 40px;
+    }
+
+    .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ==========================================
+   21. RESPONSIVE MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .site-header {
+        padding: 15px 12px;
+        gap: 13px;
+    }
+
+    .brand {
+        width: 100%;
+        justify-content: center;
+        text-align: left;
+    }
+
+    .brand-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 25px;
+    }
+
+    .brand h1 {
+        font-size: 19px;
+    }
+
+    .brand p {
+        font-size: 11px;
+    }
+
+    .page-navigation {
+        width: 100%;
+        gap: 5px;
+    }
+
+    .page-navigation a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .language-settings {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .container {
+        padding: 15px 10px 30px;
+    }
+
+    .welcome-section {
+        padding: 18px 8px;
+    }
+
+    .welcome-section h2 {
+        font-size: 23px;
+    }
+
+    .welcome-section p {
+        font-size: 13px;
+    }
+
+    .form-card,
+    .result-card {
+        padding: 16px 13px;
+        border-radius: 11px;
+        margin-bottom: 15px;
+    }
+
+    .form-card h2,
+    .result-card h2 {
+        font-size: 18px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .result-grid .result-card {
+        margin-bottom: 0;
+    }
+
+    .primary-button {
+        font-size: 14px;
+    }
+
+    #panchangResult {
+        grid-template-columns: 1fr;
+    }
+
+    #allVargasResult {
+        grid-template-columns: 1fr;
+    }
+
+    .nepali-calendar-card {
+        padding: 14px 9px;
+    }
+
+    .nepali-calendar-card > h2 {
+        font-size: 21px;
+    }
+
+    .calendar-today {
+        padding: 20px 10px;
+    }
+
+    .calendar-today h2 {
+        font-size: 23px;
+    }
+
+    .calendar-navigation {
+        gap: 5px;
+    }
+
+    .calendar-navigation h3 {
+        font-size: 16px;
+    }
+
+    .calendar-navigation button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .bs-calendar-table {
+        border-spacing: 2px;
+    }
+
+    .bs-calendar-table th {
+        padding: 8px 1px;
+        font-size: 10px;
+    }
+
+    .bs-calendar-table td {
+        height: 48px;
+        padding: 3px 1px;
+        font-size: 12px;
+        border-radius: 4px;
+    }
+
+    .ad-converter {
+        padding: 14px 10px;
+    }
+
+    .ad-converter h3 {
+        font-size: 16px;
+    }
+
+    table th,
+    table td {
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+
+    footer {
+        padding: 20px 10px;
+    }
+
+}
+
+
+/* ==========================================
+   22. SMALL MOBILE
+========================================== */
+
+@media (max-width: 360px) {
+
+    .brand h1 {
+        font-size: 17px;
+    }
+
+    .page-navigation a {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    .bs-calendar-table th {
+        font-size: 9px;
+    }
+
+    .bs-calendar-table td {
+        height: 42px;
+        font-size: 11px;
+    }
+
+    .calendar-today h2 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ==========================================
+   23. ACCESSIBILITY
+========================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #e6ad36;
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
