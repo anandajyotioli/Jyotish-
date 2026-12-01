@@ -778,3 +778,119 @@ summary {
     font-weight: bold;
     color: #54258a;
 }
+/* ======================================
+   NEPALI JYOTISH - MAIN NAVIGATION
+====================================== */
+
+.main-navigation {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 12px;
+    margin: 12px auto;
+    background: #54258a;
+    border-radius: 12px;
+}
+
+.main-navigation a {
+    display: inline-block;
+    padding: 10px 16px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.main-navigation a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* ======================================
+   LANGUAGE SETTINGS
+====================================== */
+
+.language-settings {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin: 15px auto 22px;
+}
+
+.language-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e2d8ed;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.language-box label {
+    color: #54258a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.language-box select {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid #cfc2df;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #292033;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+.language-box select:focus {
+    border-color: #54258a;
+    box-shadow: 0 0 0 2px rgba(84, 37, 138, 0.12);
+}
+
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 600px) {
+
+    .main-navigation {
+        justify-content: flex-start;
+        gap: 7px;
+        padding: 10px;
+    }
+
+    .main-navigation a {
+        padding: 9px 11px;
+        font-size: 13px;
+    }
+
+    .language-settings {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .language-box {
+        padding: 12px;
+    }
+
+    .language-box label {
+        font-size: 13px;
+    }
+
+    .language-box select {
+        min-height: 46px;
+        font-size: 14px;
+    }
+}
