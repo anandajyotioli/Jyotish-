@@ -786,7 +786,10 @@ def get_birth_data(data):
 @app.route("/")
 def home():
     return render_template("index.html")
-
+    
+@app.route("/jyotish")
+def jyotish():
+    return render_template("jyotish.html")
 
 @app.route("/health")
 def health():
