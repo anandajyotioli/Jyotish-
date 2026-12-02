@@ -1456,8 +1456,8 @@ async function loadAndDisplayAshtakavarga(payload) {
 /* ==================================================
    NEPALI JYOTISH
    COMPLETE KUNDALI LANGUAGE ENGINE
-   NE / HI / EN / SA
-   Independent Calendar Language
+   Nepali / Hindi / English / Sanskrit
+   Calendar language remains independent
 ================================================== */
 
 (function () {
@@ -1469,8 +1469,9 @@ async function loadAndDisplayAshtakavarga(payload) {
 
     const STORAGE_KEY = "nepaliJyotish_kundali_language";
 
+    // [Hindi, English, Sanskrit]
     const dictionary = {
-
+        // HEADER AND NAVIGATION
         "नेपाली ज्योतिष": ["नेपाली ज्योतिष", "Nepali Astrology", "नेपाली ज्योतिषम्"],
         "वैदिक ज्योतिष तथा जन्मकुण्डली": ["वैदिक ज्योतिष तथा जन्मकुंडली", "Vedic Astrology & Birth Chart", "वैदिकज्योतिषं जन्मकुण्डली च"],
         "नेपाली पात्रो": ["नेपाली पंचांग", "Nepali Calendar", "नेपाली पञ्चाङ्गम्"],
@@ -1478,31 +1479,43 @@ async function loadAndDisplayAshtakavarga(payload) {
         "भाषा": ["भाषा", "Language", "भाषा"],
         "ज्योतिष तथा कुण्डलीको भाषा": ["ज्योतिष तथा कुंडली की भाषा", "Astrology & Birth Chart Language", "ज्योतिषस्य कुण्डल्याश्च भाषा"],
 
+        // MAIN FORM
         "जन्मकुण्डली निर्माण": ["जन्मकुंडली निर्माण", "Birth Chart Generation", "जन्मकुण्डली निर्माणम्"],
         "जन्म विवरण": ["जन्म विवरण", "Birth Details", "जन्मविवरणम्"],
         "जन्म विवरण राखेर वैदिक ज्योतिषीय गणना गर्नुहोस्।": ["जन्म विवरण भरकर वैदिक ज्योतिषीय गणना करें।", "Enter your birth details for Vedic astrology calculations.", "जन्मविवरणं दत्त्वा वैदिकज्योतिषगणनां कुर्वन्तु।"],
         "सही जन्म मिति, समय र स्थान राख्नुहोस्।": ["सही जन्म तिथि, समय और स्थान दर्ज करें।", "Enter your correct birth date, time and place.", "सम्यक् जन्मतिथिं समयं स्थानं च लिखन्तु।"],
         "जन्म मिति": ["जन्म तिथि", "Date of Birth", "जन्मतिथिः"],
+        "जन्ममिति": ["जन्मतिथि", "Birth Date", "जन्मतिथिः"],
         "जन्म समय": ["जन्म समय", "Time of Birth", "जन्मसमयः"],
+        "जन्मस्थान": ["जन्मस्थान", "Birth Place", "जन्मस्थानम्"],
         "जन्मस्थान खोज्नुहोस्": ["जन्म स्थान खोजें", "Search Birth Place", "जन्मस्थानम् अन्विष्यताम्"],
         "प्रदेश": ["प्रदेश", "Province", "प्रदेशः"],
         "जिल्ला": ["जिला", "District", "जनपदः"],
         "स्थानीय तह": ["स्थानीय निकाय", "Local Level", "स्थानीयप्रशासनम्"],
         "प्रदेश छान्नुहोस्": ["प्रदेश चुनें", "Select Province", "प्रदेशं चिनुत"],
+        "जिल्ला छान्नुहोस्": ["जिला चुनें", "Select District", "जनपदं चिनुत"],
+        "स्थानीय तह छान्नुहोस्": ["स्थानीय निकाय चुनें", "Select Local Level", "स्थानीयप्रशासनं चिनुत"],
         "पहिले प्रदेश छान्नुहोस्": ["पहले प्रदेश चुनें", "Select Province First", "प्रथमं प्रदेशं चिनुत"],
         "पहिले जिल्ला छान्नुहोस्": ["पहले जिला चुनें", "Select District First", "प्रथमं जनपदं चिनुत"],
         "जन्मकुण्डली गणना गर्नुहोस्": ["जन्मकुंडली की गणना करें", "Calculate Birth Chart", "जन्मकुण्डलीं गणयन्तु"],
         "तपाईंको जन्मकुण्डली": ["आपकी जन्मकुंडली", "Your Birth Chart", "भवतः जन्मकुण्डली"],
 
+        // CHART SUMMARY
         "लग्न": ["लग्न", "Ascendant", "लग्नम्"],
         "चन्द्र राशि": ["चंद्र राशि", "Moon Sign", "चन्द्रराशिः"],
         "नक्षत्र": ["नक्षत्र", "Nakshatra", "नक्षत्रम्"],
         "नक्षत्र पाद": ["नक्षत्र चरण", "Nakshatra Pada", "नक्षत्रपादः"],
+        "चरण": ["चरण", "Pada", "पादः"],
         "ग्रहस्थिति": ["ग्रह स्थिति", "Planetary Positions", "ग्रहस्थितिः"],
+        "ग्रह स्थिति": ["ग्रह स्थिति", "Planetary Positions", "ग्रहस्थितिः"],
         "ग्रह": ["ग्रह", "Planet", "ग्रहः"],
         "राशि": ["राशि", "Zodiac Sign", "राशिः"],
         "अंश": ["अंश", "Degree", "अंशः"],
         "भाव": ["भाव", "House", "भावः"],
+        "स्थिति": ["स्थिति", "Status", "स्थितिः"],
+        "१२ भाव विश्लेषण": ["१२ भाव विश्लेषण", "12 Houses Analysis", "द्वादशभावविश्लेषणम्"],
+
+        // HOUSES
         "पहिलो भाव": ["पहला भाव", "First House", "प्रथमभावः"],
         "दोस्रो भाव": ["दूसरा भाव", "Second House", "द्वितीयभावः"],
         "तेस्रो भाव": ["तीसरा भाव", "Third House", "तृतीयभावः"],
@@ -1515,21 +1528,23 @@ async function loadAndDisplayAshtakavarga(payload) {
         "दशौँ भाव": ["दसवाँ भाव", "Tenth House", "दशमभावः"],
         "एघारौँ भाव": ["ग्यारहवाँ भाव", "Eleventh House", "एकादशभावः"],
         "बाह्रौँ भाव": ["बारहवाँ भाव", "Twelfth House", "द्वादशभावः"],
-        "स्थिति": ["स्थिति", "Status", "स्थितिः"],
-        "१२ भाव विश्लेषण": ["१२ भाव विश्लेषण", "12 Houses Analysis", "द्वादशभावविश्लेषणम्"],
 
+        // PANCHANGA
         "जन्म पञ्चाङ्ग": ["जन्म पंचांग", "Birth Panchanga", "जन्मपञ्चाङ्गम्"],
+        "पञ्चाङ्ग": ["पंचांग", "Panchanga", "पञ्चाङ्गम्"],
         "तिथि": ["तिथि", "Tithi", "तिथिः"],
         "पक्ष": ["पक्ष", "Paksha", "पक्षः"],
         "नक्षत्र चरण": ["नक्षत्र चरण", "Nakshatra Pada", "नक्षत्रपादः"],
         "योग": ["योग", "Yoga", "योगः"],
         "करण": ["करण", "Karana", "करणम्"],
 
+        // VARGA
         "वर्ग कुण्डली": ["वर्ग कुंडली", "Divisional Chart", "वर्गकुण्डली"],
         "वर्ग कुण्डली छान्नुहोस्": ["वर्ग कुंडली चुनें", "Select Divisional Chart", "वर्गकुण्डलीं चिनुत"],
         "वर्ग कुण्डली D1–D60": ["वर्ग कुंडली D1–D60", "Divisional Charts D1–D60", "वर्गकुण्डली D1–D60"],
         "यो कुण्डली उपलब्ध छैन।": ["यह कुंडली उपलब्ध नहीं है।", "This chart is not available.", "एषा कुण्डली उपलब्धा नास्ति।"],
 
+        // ASPECTS AND CALCULATION
         "ग्रह दृष्टि": ["ग्रह दृष्टि", "Planetary Aspects", "ग्रहदृष्टिः"],
         "औँ दृष्टि": ["वीं दृष्टि", "Aspect", "दृष्टिः"],
         "गणना जानकारी": ["गणना जानकारी", "Calculation Information", "गणनाविवरणम्"],
@@ -1537,6 +1552,40 @@ async function loadAndDisplayAshtakavarga(payload) {
         "अयनांश:": ["अयनांश:", "Ayanamsa:", "अयनांशः:"],
         "अयनांश मान:": ["अयनांश मान:", "Ayanamsa Value:", "अयनांशमानम्:"],
 
+        // PLANET NAMES
+        "सूर्य": ["सूर्य", "Sun", "सूर्यः"],
+        "चन्द्र": ["चंद्र", "Moon", "चन्द्रः"],
+        "मंगल": ["मंगल", "Mars", "मङ्गलः"],
+        "बुध": ["बुध", "Mercury", "बुधः"],
+        "बृहस्पति": ["बृहस्पति", "Jupiter", "बृहस्पतिः"],
+        "शुक्र": ["शुक्र", "Venus", "शुक्रः"],
+        "शनि": ["शनि", "Saturn", "शनिः"],
+        "राहु": ["राहु", "Rahu", "राहुः"],
+        "केतु": ["केतु", "Ketu", "केतुः"],
+
+        // ZODIAC SIGNS
+        "मेष": ["मेष", "Aries", "मेषः"],
+        "वृष": ["वृषभ", "Taurus", "वृषभः"],
+        "मिथुन": ["मिथुन", "Gemini", "मिथुनम्"],
+        "कर्कट": ["कर्क", "Cancer", "कर्कटः"],
+        "सिंह": ["सिंह", "Leo", "सिंहः"],
+        "कन्या": ["कन्या", "Virgo", "कन्या"],
+        "तुला": ["तुला", "Libra", "तुला"],
+        "वृश्चिक": ["वृश्चिक", "Scorpio", "वृश्चिकः"],
+        "धनु": ["धनु", "Sagittarius", "धनुः"],
+        "मकर": ["मकर", "Capricorn", "मकरः"],
+        "कुम्भ": ["कुंभ", "Aquarius", "कुम्भः"],
+        "मीन": ["मीन", "Pisces", "मीनम्"],
+
+        // PLANET CONDITIONS
+        "वक्री": ["वक्री", "Retrograde", "वक्री"],
+        "अस्त": ["अस्त", "Combust", "अस्त"],
+        "सामान्य": ["सामान्य", "Normal", "सामान्यम्"],
+        "उच्च": ["उच्च", "Exalted", "उच्चः"],
+        "नीच": ["नीच", "Debilitated", "नीचः"],
+        "स्वगृही": ["स्वगृही", "Own Sign", "स्वक्षेत्री"],
+
+        // VIMSHOTTARI DASHA
         "विम्शोत्तरी दशा": ["विंशोत्तरी दशा", "Vimshottari Dasha", "विंशोत्तरीदशा"],
         "दशा गणना हुँदैछ...": ["दशा की गणना हो रही है...", "Calculating Dasha...", "दशागणना प्रचलति..."],
         "विम्शोत्तरी दशा गणना हुँदैछ...": ["विंशोत्तरी दशा की गणना हो रही है...", "Calculating Vimshottari Dasha...", "विंशोत्तरीदशागणना प्रचलति..."],
@@ -1556,7 +1605,11 @@ async function loadAndDisplayAshtakavarga(payload) {
         "को प्रत्यन्तरदशा हेर्नुहोस्": ["की प्रत्यंतरदशा देखें", "View Pratyantardasha", "प्रत्यन्तर्दशां पश्यन्तु"],
         "अवधि उपलब्ध छैन।": ["अवधि उपलब्ध नहीं है।", "Period is not available.", "अवधिः उपलब्धा नास्ति।"],
         "महादशा विवरण उपलब्ध भएन।": ["महादशा विवरण उपलब्ध नहीं है।", "Mahadasha details are not available.", "महादशाविवरणम् उपलब्धं नास्ति।"],
+        "बाँकी वर्ष": ["शेष वर्ष", "Remaining Years", "अवशिष्टवर्षाणि"],
+        "बाँकी दिन": ["शेष दिन", "Remaining Days", "अवशिष्टदिनानि"],
+        "बितिसकेको वर्ष": ["बीत चुके वर्ष", "Elapsed Years", "व्यतीतवर्षाणि"],
 
+        // ASHTAKAVARGA
         "अष्टकवर्ग विश्लेषण": ["अष्टकवर्ग विश्लेषण", "Ashtakavarga Analysis", "अष्टकवर्गविश्लेषणम्"],
         "अष्टकवर्ग गणना हुँदैछ...": ["अष्टकवर्ग की गणना हो रही है...", "Calculating Ashtakavarga...", "अष्टकवर्गगणना प्रचलति..."],
         "मूल सर्वाष्टकवर्ग": ["मूल सर्वाष्टकवर्ग", "Original Sarvashtakavarga", "मूलसर्वाष्टकवर्गः"],
@@ -1581,12 +1634,7 @@ async function loadAndDisplayAshtakavarga(payload) {
         "कुल बिन्दुसँग मिल्यो": ["कुल बिंदु से मेल खाता है", "Matches total points", "कुलबिन्दुभिः समानम्"],
         "कुल बिन्दुसँग मिलेन": ["कुल बिंदु से मेल नहीं खाता", "Does not match total points", "कुलबिन्दुभिः समानं नास्ति"],
 
-        "वक्री": ["वक्री", "Retrograde", "वक्री"],
-        "अस्त": ["अस्त", "Combust", "अस्त"],
-        "सामान्य": ["सामान्य", "Normal", "सामान्यम्"],
-        "चरण": ["चरण", "Pada", "पादः"],
-        "उपलब्ध छैन": ["उपलब्ध नहीं", "Not Available", "उपलब्धं नास्ति"],
-
+        // LOCATION SEARCH
         "स्थान खोज्दै...": ["स्थान खोजा जा रहा है...", "Searching location...", "स्थानम् अन्विष्यते..."],
         "स्थान भेटिएन। अर्को नाम प्रयास गर्नुहोस्।": ["स्थान नहीं मिला। दूसरा नाम आज़माएँ।", "Location not found. Try another name.", "स्थानं न प्राप्तम्। अन्यं नाम प्रयतन्ताम्।"],
         "स्थान खोज्न सकिएन।": ["स्थान खोजा नहीं जा सका।", "Could not search for location.", "स्थानम् अन्वेष्टुं न शक्यते।"],
@@ -1594,7 +1642,9 @@ async function loadAndDisplayAshtakavarga(payload) {
         "कृपया सूचीबाट आफ्नो जन्मस्थान छान्नुहोस्।": ["कृपया सूची से अपना जन्मस्थान चुनें।", "Please select your birthplace from the list.", "कृपया सूचीतः जन्मस्थानं चिनुत।"],
         "चयन गरिएको स्थान:": ["चुना गया स्थान:", "Selected Location:", "चयनितं स्थानम्:"],
         "समय क्षेत्र:": ["समय क्षेत्र:", "Time Zone:", "समयक्षेत्रम्:"],
+        "उपलब्ध छैन": ["उपलब्ध नहीं", "Not Available", "उपलब्धं नास्ति"],
 
+        // STATUS AND ERRORS
         "कुण्डली गणना हुँदैछ...": ["कुंडली की गणना हो रही है...", "Calculating birth chart...", "कुण्डलीगणना प्रचलति..."],
         "जन्मकुण्डली गणना भइरहेको छ। कृपया पर्खनुहोस्।": ["जन्मकुंडली की गणना हो रही है। कृपया प्रतीक्षा करें।", "Your birth chart is being calculated. Please wait.", "जन्मकुण्डलीगणना प्रचलति। कृपया प्रतीक्षध्वम्।"],
         "जन्ममिति र जन्मसमय भर्नुहोस्।": ["जन्म तिथि और समय भरें।", "Please enter your date and time of birth.", "जन्मतिथिं जन्मसमयं च लिखन्तु।"],
@@ -1605,59 +1655,31 @@ async function loadAndDisplayAshtakavarga(payload) {
         "अष्टकवर्ग गणना गर्न समस्या भयो:": ["अष्टकवर्ग गणना में समस्या हुई:", "Ashtakavarga calculation failed:", "अष्टकवर्गगणनायां समस्या जाता:"]
     };
 
-    const signs = {
-        "मेष": ["मेष", "Aries", "मेष"],
-        "वृष": ["वृषभ", "Taurus", "वृषभः"],
-        "मिथुन": ["मिथुन", "Gemini", "मिथुनम्"],
-        "कर्कट": ["कर्क", "Cancer", "कर्कटः"],
-        "सिंह": ["सिंह", "Leo", "सिंहः"],
-        "कन्या": ["कन्या", "Virgo", "कन्या"],
-        "तुला": ["तुला", "Libra", "तुला"],
-        "वृश्चिक": ["वृश्चिक", "Scorpio", "वृश्चिकः"],
-        "धनु": ["धनु", "Sagittarius", "धनुः"],
-        "मकर": ["मकर", "Capricorn", "मकरः"],
-        "कुम्भ": ["कुंभ", "Aquarius", "कुम्भः"],
-        "मीन": ["मीन", "Pisces", "मीनम्"]
-    };
-
-    const planets = {
-        "सूर्य": ["सूर्य", "Sun", "सूर्यः"],
-        "चन्द्र": ["चंद्र", "Moon", "चन्द्रः"],
-        "मंगल": ["मंगल", "Mars", "मङ्गलः"],
-        "बुध": ["बुध", "Mercury", "बुधः"],
-        "बृहस्पति": ["बृहस्पति", "Jupiter", "बृहस्पतिः"],
-        "शुक्र": ["शुक्र", "Venus", "शुक्रः"],
-        "शनि": ["शनि", "Saturn", "शनिः"],
-        "राहु": ["राहु", "Rahu", "राहुः"],
-        "केतु": ["केतु", "Ketu", "केतुः"]
-    };
-
     const originalText = new WeakMap();
     const originalAttributes = new WeakMap();
 
-    function languageIndex() {
-        return ({
+    function getLanguageIndex() {
+        return {
             hi: 0,
             en: 1,
             sa: 2
-        })[selector.value] ?? -1;
+        }[selector.value] ?? -1;
     }
 
-    function translateString(source) {
-        const index = languageIndex();
+    const translationEntries = Object.entries(dictionary)
+        .sort((a, b) => b[0].length - a[0].length);
 
-        if (index < 0) return source;
+    function translateString(source) {
+        const index = getLanguageIndex();
+
+        if (index < 0) {
+            return source;
+        }
 
         let result = String(source);
 
-        const allEntries = [
-            ...Object.entries(dictionary),
-            ...Object.entries(signs),
-            ...Object.entries(planets)
-        ].sort((a, b) => b[0].length - a[0].length);
-
-        for (const [sourceText, values] of allEntries) {
-            result = result.split(sourceText).join(values[index]);
+        for (const [nepali, values] of translationEntries) {
+            result = result.split(nepali).join(values[index]);
         }
 
         return result;
@@ -1666,7 +1688,7 @@ async function loadAndDisplayAshtakavarga(payload) {
     function translateTree(root) {
         if (!root) return;
 
-        // Handle a text node added directly by JavaScript.
+        // Direct text node
         if (root.nodeType === Node.TEXT_NODE) {
             if (!originalText.has(root)) {
                 originalText.set(root, root.nodeValue);
@@ -1679,18 +1701,19 @@ async function loadAndDisplayAshtakavarga(payload) {
             return;
         }
 
+        // All text nodes inside the element
         const walker = document.createTreeWalker(
             root,
             NodeFilter.SHOW_TEXT
         );
 
-        const nodes = [];
+        const textNodes = [];
 
         while (walker.nextNode()) {
-            nodes.push(walker.currentNode);
+            textNodes.push(walker.currentNode);
         }
 
-        nodes.forEach(node => {
+        textNodes.forEach(node => {
             if (!originalText.has(node)) {
                 originalText.set(node, node.nodeValue);
             }
@@ -1700,6 +1723,7 @@ async function loadAndDisplayAshtakavarga(payload) {
             );
         });
 
+        // Translate placeholders and accessibility labels
         const elements = [];
 
         if (root.nodeType === Node.ELEMENT_NODE) {
@@ -1711,7 +1735,12 @@ async function loadAndDisplayAshtakavarga(payload) {
         }
 
         elements.forEach(element => {
-            ["placeholder", "title", "aria-label"].forEach(attribute => {
+            [
+                "placeholder",
+                "title",
+                "aria-label"
+            ].forEach(attribute => {
+
                 if (!element.hasAttribute(attribute)) return;
 
                 let saved = originalAttributes.get(element);
@@ -1722,7 +1751,8 @@ async function loadAndDisplayAshtakavarga(payload) {
                 }
 
                 if (!(attribute in saved)) {
-                    saved[attribute] = element.getAttribute(attribute);
+                    saved[attribute] =
+                        element.getAttribute(attribute);
                 }
 
                 element.setAttribute(
@@ -1742,30 +1772,33 @@ async function loadAndDisplayAshtakavarga(payload) {
 
         document.documentElement.lang = language;
 
-        document.documentElement.dataset.kundaliLanguage = language;
+        document.documentElement.dataset.kundaliLanguage =
+            language;
 
         localStorage.setItem(STORAGE_KEY, language);
 
-        // Do not change calendar language.
+        // Only Kundali page language changes.
+        // Calendar language is not changed.
         translateTree(document.body);
 
         document.dispatchEvent(
             new CustomEvent("jyotishLanguageChanged", {
                 detail: {
                     type: "kundali",
-                    language
+                    language: language
                 }
             })
         );
     }
 
-    // Restore saved language.
+    // Load previously selected Kundali language
     const savedLanguage =
         localStorage.getItem(STORAGE_KEY) || "ne";
 
     selector.value = savedLanguage;
 
-    // Watch newly generated chart, dasha and Ashtakavarga content.
+    // Translate dynamically generated content:
+    // Chart, D1-D60, Dasha, Ashtakavarga and location results.
     const observer = new MutationObserver(records => {
         records.forEach(record => {
             record.addedNodes.forEach(node => {
@@ -1784,8 +1817,10 @@ async function loadAndDisplayAshtakavarga(payload) {
         subtree: true
     });
 
+    // Change language immediately when selector changes
     selector.addEventListener("change", applyLanguage);
 
+    // Apply saved language on page load
     applyLanguage();
 
 })();
