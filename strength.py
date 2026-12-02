@@ -569,107 +569,88 @@ def calculate_shodhya_pinda(
     return results
 
 
-# ==================================================
-# MAIN CALCULATION
-# ==================================================
+==================================================
+
+MAIN CALCULATION
+
+==================================================
 
 def calculate_ashtakavarga(
-    positions,
-    ascendant_sign
+positions,
+ascendant_sign
 ):
 
-    # Step 1: Original BAV
-    bav = calculate_bhinnashtakavarga(
-        positions,
-        ascendant_sign
-    )
+# Step 1: Original BAV
+bav = calculate_bhinnashtakavarga(
+    positions,
+    ascendant_sign
+)
 
-    # Step 2: Original SAV
-    sav = calculate_sarvashtakavarga(bav)
+# Step 2: Original SAV
+sav = calculate_sarvashtakavarga(bav)
 
-    # Step 3: Original SAV analysis
-    analysis = analyze_ashtakavarga(
-        bav,
-        sav
-    )
+# Step 3: Original SAV analysis
+analysis = analyze_ashtakavarga(
+    bav,
+    sav
+)
 
-    # Step 4: Trikona Shodhana
-    trikona_bav = calculate_trikona_shodhana(
-        bav
-    )
+# Step 4: Trikona Shodhana
+trikona_bav = calculate_trikona_shodhana(bav)
 
-    trikona_sav = calculate_sarvashtakavarga(
-        trikona_bav
-    )
+trikona_sav = calculate_sarvashtakavarga(
+    trikona_bav
+)
 
-    # Step 5: Ekadhipatya Shodhana
-    ekadhipatya_bav = calculate_ekadhipatya_shodhana(
-        trikona_bav,
-        positions
-    )
-    # Step 6: Shodhya Pinda
-    shodhya_pinda = calculate_shodhya_pinda(
-        ekadhipatya_bav,
-        positions
-    )
+# Step 5: Ekadhipatya Shodhana
+ekadhipatya_bav = calculate_ekadhipatya_shodhana(
+    trikona_bav,
+    positions
+)
 
-    ekadhipatya_sav = calculate_sarvashtakavarga(
-        ekadhipatya_bav
-    )
+ekadhipatya_sav = calculate_sarvashtakavarga(
+    ekadhipatya_bav
+)
 
-        return {
+# Step 6: Shodhya Pinda
+shodhya_pinda = calculate_shodhya_pinda(
+    ekadhipatya_bav,
+    positions
+)
 
-        "success": True,
+return {
+    "success": True,
 
-        "method": "Parashari Ashtakavarga",
+    "method": "Parashari Ashtakavarga",
 
-        "bhinnashtakavarga": bav,
+    "bhinnashtakavarga": bav,
 
-        "sarvashtakavarga": sav,
+    "sarvashtakavarga": sav,
 
-        "analysis": analysis,
+    "analysis": analysis,
 
-        "trikona_shodhana": {
+    "trikona_shodhana": {
+        "bhinnashtakavarga": trikona_bav,
+        "sarvashtakavarga": trikona_sav
+    },
 
-            "bhinnashtakavarga": trikona_bav,
+    "ekadhipatya_shodhana": {
+        "bhinnashtakavarga": ekadhipatya_bav,
+        "sarvashtakavarga": ekadhipatya_sav
+    },
 
-            "sarvashtakavarga": trikona_sav
+    "shodhya_pinda": shodhya_pinda,
 
-        },
-
-        "ekadhipatya_shodhana": {
-
-            "bhinnashtakavarga": ekadhipatya_bav,
-
-            "sarvashtakavarga": ekadhipatya_sav
-
-        },
-
-        "shodhya_pinda": shodhya_pinda,
-
-        "notes": [
-
-            "मूल BAV र SAV सुरक्षित राखिएको छ।",
-
-            "BAV मा सात शास्त्रीय ग्रहका योगदान नियम प्रयोग गरिएको छ।",
-
-            "त्रिकोण शोधन मूल BAV पछि गरिएको छ।",
-
-            "एकाधिपत्य शोधन त्रिकोण शोधनपछि गरिएको छ।",
-
-            "एकाधिपत्य शोधनमा सात शास्त्रीय ग्रहको राशि उपस्थिति जाँचिएको छ।",
-
-            "राहु र केतुलाई यस संस्करणको ग्रह उपस्थिति जाँचमा समावेश गरिएको छैन।",
-
-            "मूल SAV र शोधनपछिको SAV फरक परिणाम हुन्।",
-
-            "३५ वा बढी बिन्दुको उच्च स्तर व्याख्यात्मक वर्गीकरण हो।",
-
-            "शोधन पिण्ड एकाधिपत्य शोधनपछिको BAV बाट गणना गरिएको छ।",
-
-            "शोधन पिण्डमा राशि पिण्ड र ग्रह पिण्ड दुवै समावेश छन्।"
-
-        ]
-
-        }
-
+    "notes": [
+        "मूल BAV र SAV सुरक्षित राखिएको छ।",
+        "BAV मा सात शास्त्रीय ग्रहका योगदान नियम प्रयोग गरिएको छ।",
+        "त्रिकोण शोधन मूल BAV पछि गरिएको छ।",
+        "एकाधिपत्य शोधन त्रिकोण शोधनपछि गरिएको छ।",
+        "एकाधिपत्य शोधनमा सात शास्त्रीय ग्रहको राशि उपस्थिति जाँचिएको छ।",
+        "राहु र केतुलाई यस संस्करणको ग्रह उपस्थिति जाँचमा समावेश गरिएको छैन।",
+        "मूल SAV र शोधनपछिको SAV फरक परिणाम हुन्।",
+        "३५ वा बढी बिन्दुको उच्च स्तर व्याख्यात्मक वर्गीकरण हो।",
+        "शोधन पिण्ड एकाधिपत्य शोधनपछिको BAV बाट गणना गरिएको छ।",
+        "शोधन पिण्डमा राशि पिण्ड र ग्रह पिण्ड दुवै समावेश छन्।"
+    ]
+}
