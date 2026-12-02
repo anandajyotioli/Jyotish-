@@ -1757,7 +1757,7 @@ async function loadAndDisplayAshtakavarga(payload) {
     "शोध्य पिंड का विवरण उपलब्ध नहीं है।",
     "Shodhya Pinda details are unavailable.",
     "शोध्यपिण्डविवरणम् उपलब्धं नास्ति।"
-]
+], 
 
         // LOCATION SEARCH
         "स्थान खोज्दै...": ["स्थान खोजा जा रहा है...", "Searching location...", "स्थानम् अन्विष्यते..."],
