@@ -617,7 +617,7 @@ def calculate_ashtakavarga(
         ekadhipatya_bav
     )
 
-    return {
+        return {
 
         "success": True,
 
@@ -637,15 +637,15 @@ def calculate_ashtakavarga(
 
         },
 
-        "ekadhipatya_shodhana": {        
-            
-            "shodhya_pinda": shodhya_pinda,
+        "ekadhipatya_shodhana": {
 
             "bhinnashtakavarga": ekadhipatya_bav,
 
             "sarvashtakavarga": ekadhipatya_sav
 
         },
+
+        "shodhya_pinda": shodhya_pinda,
 
         "notes": [
 
@@ -668,6 +668,7 @@ def calculate_ashtakavarga(
             "शोधन पिण्ड एकाधिपत्य शोधनपछिको BAV बाट गणना गरिएको छ।",
 
             "शोधन पिण्डमा राशि पिण्ड र ग्रह पिण्ड दुवै समावेश छन्।"
+
         ]
 
-  }
+        }
