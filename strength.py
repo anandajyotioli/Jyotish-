@@ -672,3 +672,4 @@ def calculate_ashtakavarga(
         ]
 
         }
+
