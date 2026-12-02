@@ -1,8 +1,6 @@
-"""Small compatibility layer for the existing Jyotish page UI.
-
-Loaded after script.js to align table labels with the rendered columns and
-preserve the birth-zone offset when presenting Dasha period timestamps.
-"""
+// Small compatibility layer for the existing Jyotish page UI.
+// Loaded after script.js to align table labels with rendered columns and
+// preserve the birth-zone offset when presenting Dasha period timestamps.
 
 (() => {
     "use strict";
@@ -26,8 +24,8 @@ preserve the birth-zone offset when presenting Dasha period timestamps.
     setHeaders("planetTable", planetHeaders);
     setHeaders("houseTable", houseHeaders);
 
-    // API timestamps are already in the birth timezone; don't silently
-    // reinterpret them in the viewer's browser timezone or label them UTC.
+    // API timestamps already carry the birth timezone's offset. Display their
+    // wall time and offset without converting to the viewer's local timezone.
     window.formatDashaDate = function formatDashaDate(value) {
         if (!value) return "—";
         const text = String(value);
