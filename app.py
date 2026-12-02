@@ -14,7 +14,7 @@ from timezonefinder import TimezoneFinder
 
 from dasha import calculate_vimshottari
 from strength import calculate_ashtakavarga
-
+from ephemeris_validation import run_j2000_test
 
 # ==================================================
 # APP SETTINGS
@@ -799,6 +799,32 @@ def health():
         "service": "Nepali Jyotish",
         "version": "2.1"
     })
+    # ==================================================
+# EPHEMERIS VALIDATION API
+# ==================================================
+
+@app.route("/api/ephemeris-test", methods=["GET"])
+def ephemeris_test():
+
+    try:
+
+        result = run_j2000_test()
+
+        return jsonify({
+            "success": True,
+            "result": result
+        }), 200
+
+    except Exception as error:
+
+        app.logger.exception(
+            "Ephemeris validation failed"
+        )
+
+        return jsonify({
+            "success": False,
+            "error": str(error)
+        }), 500
 
 
 # ==================================================
