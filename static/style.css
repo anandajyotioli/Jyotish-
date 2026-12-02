@@ -983,3 +983,66 @@ select:focus-visible {
 [hidden] {
     display: none !important;
 }
+/* ==========================================
+   MOBILE TABLE HORIZONTAL SCROLL FIX
+   Applies to D1-D60, Dasha and Ashtakavarga
+========================================== */
+
+.table-wrap,
+.table-responsive {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+}
+
+.table-wrap table,
+.table-responsive table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+}
+
+#dashaSection .table-wrap table,
+#ashtakavargaSection .table-wrap table {
+    min-width: 550px;
+}
+
+#vargaResult,
+#allVargasResult,
+#dashaSection,
+#ashtakavargaSection {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+#allVargasResult details {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+
+    .table-wrap,
+    .table-responsive {
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .table-wrap table,
+    .table-responsive table {
+        min-width: 480px;
+    }
+
+    #dashaSection .table-wrap table,
+    #ashtakavargaSection .table-wrap table {
+        min-width: 550px;
+    }
+}in 
