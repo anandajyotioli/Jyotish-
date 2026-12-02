@@ -838,6 +838,16 @@ function createAshtakavargaSection() {
             <p>त्रिकोण शोधनपछि एकाधिपत्य शोधन गरिएको परिणाम।</p>
             <div id="ekadhipatyaBavResult"></div>
             <div id="ekadhipatyaSavResult"></div>
+            <h4 style="margin-top:28px;">
+    ५. शोधन पिण्ड (Shodhya Pinda)
+</h4>
+
+<p>
+    एकाधिपत्य शोधनपछिको BAV बाट राशि पिण्ड,
+    ग्रह पिण्ड र शोधन पिण्डको गणना।
+</p>
+
+<div id="shodhyaPindaResult"></div>
 
             <div id="ashtakavargaNotes"
                  style="margin-top:20px;"></div>
@@ -1020,6 +1030,88 @@ function renderSavAnalysis(sav, analysis) {
 
 
 // --------------------------------------------------
+// SHODHYA PINDA DISPLAY
+// --------------------------------------------------
+
+function renderShodhyaPinda(data) {
+
+    const box = $("shodhyaPindaResult");
+
+    if (!data || typeof data !== "object") {
+        box.innerHTML =
+            "<p>शोधन पिण्डको विवरण उपलब्ध छैन।</p>";
+        return;
+    }
+
+    const rows = ashtakavargaPlanetOrder
+        .filter(planet => data[planet])
+        .map(planet => {
+
+            const item = data[planet];
+
+            const rashiPinda = Number(item.rashi_pinda);
+            const grahaPinda = Number(item.graha_pinda);
+            const shodhyaPinda = Number(item.shodhya_pinda);
+
+            if (
+                !Number.isFinite(rashiPinda) ||
+                !Number.isFinite(grahaPinda) ||
+                !Number.isFinite(shodhyaPinda)
+            ) {
+                return "";
+            }
+
+            return `
+                <tr>
+                    <td>
+                        ${escapeHTML(
+                            planetNames[planet] || planet
+                        )}
+                    </td>
+
+                    <td>${rashiPinda}</td>
+
+                    <td>${grahaPinda}</td>
+
+                    <td>
+                        <strong>${shodhyaPinda}</strong>
+                    </td>
+                </tr>
+            `;
+        })
+        .join("");
+
+    if (!rows) {
+        box.innerHTML =
+            "<p>शोधन पिण्डको गणना परिणाम उपलब्ध छैन।</p>";
+        return;
+    }
+
+    box.innerHTML = `
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ग्रह</th>
+                        <th>राशि पिण्ड</th>
+                        <th>ग्रह पिण्ड</th>
+                        <th>शोधन पिण्ड</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    ${rows}
+                </tbody>
+            </table>
+        </div>
+
+        <p style="font-size:12px;margin-top:10px;">
+            शोधन पिण्ड = राशि पिण्ड + ग्रह पिण्ड।
+        </p>
+    `;
+}
+
+// --------------------------------------------------
 // DISPLAY ASHTAKAVARGA
 // --------------------------------------------------
 
@@ -1140,9 +1232,13 @@ function displayAshtakavarga(result) {
 
         $("ekadhipatyaSavResult").innerHTML = "";
 
-    }
+    } 
 
-    // 5. NOTES
+    // 5. SHODHYA PINDA
+
+    renderShodhyaPinda(result.shodhya_pinda);
+
+    // 6. NOTES
 
     const notes = result.notes || [];
 
@@ -1633,6 +1729,35 @@ async function loadAndDisplayAshtakavarga(payload) {
         "तालिकाको जोड:": ["तालिका का योग:", "Table Sum:", "सारण्याः योगः:"],
         "कुल बिन्दुसँग मिल्यो": ["कुल बिंदु से मेल खाता है", "Matches total points", "कुलबिन्दुभिः समानम्"],
         "कुल बिन्दुसँग मिलेन": ["कुल बिंदु से मेल नहीं खाता", "Does not match total points", "कुलबिन्दुभिः समानं नास्ति"],
+        "शोधन पिण्ड": [
+    "शोध्य पिंड",
+    "Shodhya Pinda",
+    "शोध्यपिण्डः"
+],
+
+"शोधन पिण्ड (Shodhya Pinda)": [
+    "शोध्य पिंड (Shodhya Pinda)",
+    "Shodhya Pinda",
+    "शोध्यपिण्डम्"
+],
+
+"राशि पिण्ड": [
+    "राशि पिंड",
+    "Rashi Pinda",
+    "राशिपिण्डम्"
+],
+
+"ग्रह पिण्ड": [
+    "ग्रह पिंड",
+    "Graha Pinda",
+    "ग्रहपिण्डम्"
+],
+
+"शोधन पिण्डको विवरण उपलब्ध छैन।": [
+    "शोध्य पिंड का विवरण उपलब्ध नहीं है।",
+    "Shodhya Pinda details are unavailable.",
+    "शोध्यपिण्डविवरणम् उपलब्धं नास्ति।"
+]
 
         // LOCATION SEARCH
         "स्थान खोज्दै...": ["स्थान खोजा जा रहा है...", "Searching location...", "स्थानम् अन्विष्यते..."],
