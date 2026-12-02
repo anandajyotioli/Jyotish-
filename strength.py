@@ -495,6 +495,78 @@ def calculate_ekadhipatya_shodhana(
         }
 
     return result
+    
+
+# ==================================================
+# SHODHYA PINDA
+# BPHS CHAPTER 69
+# ==================================================
+
+RASHI_MULTIPLIERS = [
+    7, 10, 8, 4, 10, 5,
+    7, 8, 9, 5, 11, 12
+]
+
+GRAHA_MULTIPLIERS = {
+    "Sun": 5,
+    "Moon": 5,
+    "Mars": 8,
+    "Mercury": 5,
+    "Jupiter": 10,
+    "Venus": 7,
+    "Saturn": 5
+}
+
+
+def calculate_shodhya_pinda(
+    shodhita_bav,
+    positions
+):
+    """
+    Calculate Rashi Pinda, Graha Pinda
+    and Shodhya Pinda for all seven planets.
+
+    Uses BAV after Trikona and Ekadhipatya
+    Shodhana.
+    """
+
+    validate_bav_table(shodhita_bav)
+    contributor_signs = validate_positions(positions)
+
+    results = {}
+
+    for target_planet in PLANETS:
+
+        bindus = shodhita_bav[target_planet]["bindus"]
+
+        # Rashi Pinda
+        rashi_pinda = sum(
+            bindus[index] * RASHI_MULTIPLIERS[index]
+            for index in range(12)
+        )
+
+        # Graha Pinda
+        graha_pinda = 0
+
+        for contributor in PLANETS:
+
+            occupied_sign = contributor_signs[contributor]
+
+            graha_pinda += (
+                bindus[occupied_sign]
+                * GRAHA_MULTIPLIERS[contributor]
+            )
+
+        # Shodhya Pinda
+        shodhya_pinda = rashi_pinda + graha_pinda
+
+        results[target_planet] = {
+            "rashi_pinda": rashi_pinda,
+            "graha_pinda": graha_pinda,
+            "shodhya_pinda": shodhya_pinda
+        }
+
+    return results
 
 
 # ==================================================
