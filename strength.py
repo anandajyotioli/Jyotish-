@@ -607,6 +607,11 @@ def calculate_ashtakavarga(
         trikona_bav,
         positions
     )
+    # Step 6: Shodhya Pinda
+    shodhya_pinda = calculate_shodhya_pinda(
+        ekadhipatya_bav,
+        positions
+    )
 
     ekadhipatya_sav = calculate_sarvashtakavarga(
         ekadhipatya_bav
@@ -632,7 +637,9 @@ def calculate_ashtakavarga(
 
         },
 
-        "ekadhipatya_shodhana": {
+        "ekadhipatya_shodhana": {        
+            
+            "shodhya_pinda": shodhya_pinda,
 
             "bhinnashtakavarga": ekadhipatya_bav,
 
@@ -658,8 +665,9 @@ def calculate_ashtakavarga(
 
             "३५ वा बढी बिन्दुको उच्च स्तर व्याख्यात्मक वर्गीकरण हो।",
 
-            "शोधन पिण्ड यस संस्करणमा समावेश छैन।"
+            "शोधन पिण्ड एकाधिपत्य शोधनपछिको BAV बाट गणना गरिएको छ।",
 
+            "शोधन पिण्डमा राशि पिण्ड र ग्रह पिण्ड दुवै समावेश छन्।"
         ]
 
   }
