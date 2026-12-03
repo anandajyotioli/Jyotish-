@@ -13,6 +13,7 @@ from flask_cors import CORS
 from timezonefinder import TimezoneFinder
 
 from dasha import calculate_vimshottari
+from yoga_dosha import calculate_yogas_doshas
 from strength import calculate_ashtakavarga
 from ephemeris_validation import run_j2000_test
 
@@ -653,6 +654,7 @@ def chart():
         vargas = build_vargas(positions, ascendant_longitude=asc)
         aspects = get_aspects(positions, asc_details["sign_index"])
         panchang = calculate_panchang(jd, positions)
+        yogas_doshas = calculate_yogas_doshas(positions)
         return jsonify({
             "success": True,
             "birth": {"date": data.get("date"), "time": data.get("time"), "place": data.get("place", ""), "latitude": lat, "longitude": lon, "timezone": timezone_name, "local_datetime": local_time, "utc_datetime": utc_time, "julian_day": jd},
@@ -666,6 +668,7 @@ def chart():
             "aspects": aspects,
             "vargas": vargas,
             "panchang": panchang,
+            "yogas_doshas": yogas_doshas,
             "calculation": {"engine": "Swiss Ephemeris", "ayanamsa": "Lahiri", "zodiac": "Sidereal", "house_cusp_system": "Placidus", "planet_house_assignment": "Whole Sign", "varga_note": "D1-D60 उपलब्ध छन्; D1-D60 वर्गमा लग्न पनि समावेश छ। प्रत्येक वर्गको परम्परागत सूत्र समुदायअनुसार फरक हुन सक्ने भएकाले परिणामलाई आफ्नो परम्परागत पञ्चाङ्गसँग जाँच्नुहोस्।"}
         })
     except ValueError as error:
