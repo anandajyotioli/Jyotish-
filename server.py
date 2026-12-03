@@ -75,6 +75,15 @@ def add_security_headers(response):
     response.headers.setdefault("Permissions-Policy", "geolocation=(self)")
     response.headers.setdefault("Cache-Control", "no-store")
 
+    # Do not return exception details from calculation or upstream-data failures.
+    # Log the original exception at its source; expose a stable, safe API error.
+    if response.status_code >= 500 and request.path.startswith("/api") and response.is_json:
+        if request.path.startswith("/api/nepal/"):
+            message = "स्थान सेवा अस्थायी रूपमा उपलब्ध छैन।"
+        else:
+            message = "सर्भरमा अस्थायी समस्या आयो।"
+        response.set_data(app.json.dumps({"success": False, "error": message}))
+
     # The chart API's birth Panchanga needs sunrise, which is place/date-based.
     # Preserve the point-in-time birth Panchanga and add sunrise-based details.
     if request.path == "/api/chart" and response.is_json and response.status_code == 200:
