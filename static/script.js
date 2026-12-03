@@ -777,7 +777,21 @@ if (yogaDiv && data.yogas_doshas) {
     html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${gajakesari.is_present ? '#5cb85c' : '#d9534f'}; background: #f9f9f9;">
         <strong>गजकेसरी योग:</strong> ${gajakesari.description}
     </div>`;
-    
+
+// कालसर्प र पितृ दोष को कोड
+const kaalSarp = data.yogas_doshas.kaal_sarp_dosha;
+if (kaalSarp) {
+    html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${kaalSarp.is_present ? '#d9534f' : '#5cb85c'}; background: #f9f9f9;">
+        <strong>कालसर्प दोष:</strong> ${kaalSarp.description}
+    </div>`;
+}
+
+const pitru = data.yogas_doshas.pitru_dosha;
+if (pitru) {
+    html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${pitru.is_present ? '#d9534f' : '#5cb85c'}; background: #f9f9f9;">
+        <strong>पितृ दोष:</strong> ${pitru.description}
+    </div>`;
+                                }
     yogaDiv.innerHTML = html;
 }
     } catch (error) {
