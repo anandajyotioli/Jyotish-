@@ -763,27 +763,43 @@ async function loadAndDisplayDasha(payload) {
 
         displayDasha(result.dasha);
         
-// योग र दोष डिस्प्ले कोड
-const yogaDiv = document.getElementById("yogaDoshaResult");
-if (yogaDiv && data.yogas_doshas) {
-    let html = "";
-    const manglik = data.yogas_doshas.manglik_dosha;
-    const gajakesari = data.yogas_doshas.gajakesari_yoga;
-    
-    html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${manglik.is_present ? '#d9534f' : '#5cb85c'}; background: #f9f9f9;">
-        <strong>मांगलिक दोष:</strong> ${manglik.description}
-    </div>`;
-    
-    html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${gajakesari.is_present ? '#5cb85c' : '#d9534f'}; background: #f9f9f9;">
-        <strong>गजकेसरी योग:</strong> ${gajakesari.description}
-    </div>`;
+displayDasha(result.dasha);
 
-// कालसर्प र पितृ दोष को कोड
-const kaalSarp = data.yogas_doshas.kaal_sarp_dosha;
-if (kaalSarp) {
-    html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${kaalSarp.is_present ? '#d9534f' : '#5cb85c'}; background: #f9f9f9;">
-        <strong>कालसर्प दोष:</strong> ${kaalSarp.description}
-    </div>`;
+// योग र दोष डिस्प्ले कोड (सुरु)
+const yogaDiv = document.getElementById("yogaDoshaResult");
+if (yogaDiv && result.yogas_doshas) { // यहाँ data लाई result बनाइयो
+    let html = "";
+    const manglik = result.yogas_doshas.manglik_dosha;
+    const gajakesari = result.yogas_doshas.gajakesari_yoga;
+    
+    if (manglik) {
+        html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${manglik.is_present ? '#d9534f' : '#5cb85c'}; background: #f9f9f9;">
+            <strong>मांगलिक दोष:</strong> ${manglik.description}
+        </div>`;
+    }
+    
+    if (gajakesari) {
+        html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${gajakesari.is_present ? '#5cb85c' : '#d9534f'}; background: #f9f9f9;">
+            <strong>गजकेसरी योग:</strong> ${gajakesari.description}
+        </div>`;
+    }
+
+    const kaalSarp = result.yogas_doshas.kaal_sarp_dosha;
+    if (kaalSarp) {
+        html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${kaalSarp.is_present ? '#d9534f' : '#5cb85c'}; background: #f9f9f9;">
+            <strong>कालसर्प दोष:</strong> ${kaalSarp.description}
+        </div>`;
+    }
+    
+    const pitru = result.yogas_doshas.pitru_dosha;
+    if (pitru) {
+        html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${pitru.is_present ? '#d9534f' : '#5cb85c'}; background: #f9f9f9;">
+            <strong>पितृ दोष:</strong> ${pitru.description}
+        </div>`;
+    }
+    
+    // यो लाइन सबैभन्दा महत्त्वपूर्ण छ, जसले HTML लाई स्क्रिनमा राख्छ
+    yogaDiv.innerHTML = html;
 }
 
 const pitru = data.yogas_doshas.pitru_dosha;
