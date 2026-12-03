@@ -7,13 +7,14 @@ Features:
 - Nepal local date (Asia/Kathmandu)
 - Nepali month and weekday names
 - Full BS month calendar
+- Sunrise-based daily Panchanga
 - Verified calendar limit through BS 2083
 """
 
 from datetime import date as GregorianDate, datetime
 from zoneinfo import ZoneInfo
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, render_template, request
 from sambat import date as BSDate
 
 from panchanga import calculate_daily_panchanga
@@ -277,3 +278,9 @@ def daily_panchanga():
             "success": False,
             "error": "पञ्चाङ्ग गणना गर्न सकिएन।"
         }), 500
+
+
+@calendar_bp.get("/panchanga/page")
+def daily_panchanga_page():
+    """Render the interactive daily Panchanga page."""
+    return render_template("daily_panchanga.html")

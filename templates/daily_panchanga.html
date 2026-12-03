@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="स्थान र मिति अनुसार सूर्योदयमा आधारित नेपाली दैनिक पञ्चाङ्ग।">
+    <title>दैनिक पञ्चाङ्ग | नेपाली ज्योतिष</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .panchanga-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; align-items:end; }
+        .panchanga-form label { display:block; font-weight:600; margin-bottom:5px; }
+        .panchanga-form input { width:100%; min-height:44px; padding:9px 11px; border:1px solid #ccd6e2; border-radius:8px; }
+        .panchanga-actions { display:flex; gap:10px; flex-wrap:wrap; }
+        .panchanga-actions button { min-height:44px; padding:9px 16px; border:0; border-radius:8px; background:#1766a8; color:white; font-weight:600; }
+        #panchangaResult { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:20px; }
+        .panchanga-limb { padding:15px; border-left:4px solid #d4a63c; border-radius:8px; background:#f4f7fb; }
+        .panchanga-limb h3 { margin:0 0 7px; color:#173e65; }
+        .panchanga-limb p { margin:3px 0; }
+        #panchangaStatus { margin-top:12px; min-height:1.5em; }
+        .panchanga-meta { color:#52657b; margin-top:14px; }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="brand"><div class="brand-icon">ॐ</div><div><h1>नेपाली ज्योतिष</h1><p>दैनिक पञ्चाङ्ग</p></div></div>
+    <nav class="page-navigation">
+        <a href="/">नेपाली पात्रो</a>
+        <a href="/jyotish">जन्मकुण्डली</a>
+        <a href="/api/calendar/panchanga/page" class="active">दैनिक पञ्चाङ्ग</a>
+    </nav>
+</header>
+<main class="container">
+    <section class="welcome-section">
+        <h2>स्थानअनुसार दैनिक पञ्चाङ्ग</h2>
+        <p>स्थानीय सूर्योदयको समयका आधारमा वार, तिथि, नक्षत्र, योग र करण हेर्नुहोस्।</p>
+    </section>
+    <section class="form-card">
+        <h2>मिति र स्थान</h2>
+        <form id="dailyPanchangaForm" class="panchanga-form">
+            <div><label for="panchangaDate">मिति</label><input id="panchangaDate" type="date" required></div>
+            <div><label for="panchangaLatitude">अक्षांश</label><input id="panchangaLatitude" type="number" min="-90" max="90" step="any" value="27.7172" required></div>
+            <div><label for="panchangaLongitude">देशान्तर</label><input id="panchangaLongitude" type="number" min="-180" max="180" step="any" value="85.3240" required></div>
+            <div><label for="panchangaTimezone">समय क्षेत्र (वैकल्पिक)</label><input id="panchangaTimezone" type="text" placeholder="Asia/Kathmandu" value="Asia/Kathmandu"></div>
+            <div class="panchanga-actions">
+                <button type="submit">पञ्चाङ्ग निकाल्नुहोस्</button>
+                <button type="button" id="useMyLocation">मेरो स्थान प्रयोग गर्नुहोस्</button>
+            </div>
+        </form>
+        <p id="panchangaStatus" role="status" aria-live="polite"></p>
+        <div id="panchangaResult" aria-live="polite"></div>
+        <p id="panchangaMeta" class="panchanga-meta"></p>
+    </section>
+    <p>गणना Swiss Ephemeris र लाहिरी अयनांशमा आधारित छ। स्थानीय क्षितिज/उचाइका कारण सूर्योदयको समय केही फरक हुन सक्छ।</p>
+</main>
+<footer><p>नेपाली ज्योतिष © 2026</p><p>ज्योतिषीय गणनालाई आफ्नो परम्परागत पञ्चाङ्गसँग जाँच्नुहोस्।</p></footer>
+<script src="{{ url_for('static', filename='daily-panchanga.js') }}"></script>
+</body>
+</html>
