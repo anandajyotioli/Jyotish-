@@ -762,7 +762,24 @@ async function loadAndDisplayDasha(payload) {
         }
 
         displayDasha(result.dasha);
-
+        
+// योग र दोष डिस्प्ले कोड
+const yogaDiv = document.getElementById("yogaDoshaResult");
+if (yogaDiv && data.yogas_doshas) {
+    let html = "";
+    const manglik = data.yogas_doshas.manglik_dosha;
+    const gajakesari = data.yogas_doshas.gajakesari_yoga;
+    
+    html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${manglik.is_present ? '#d9534f' : '#5cb85c'}; background: #f9f9f9;">
+        <strong>मांगलिक दोष:</strong> ${manglik.description}
+    </div>`;
+    
+    html += `<div style="margin-bottom: 10px; padding: 10px; border-left: 4px solid ${gajakesari.is_present ? '#5cb85c' : '#d9534f'}; background: #f9f9f9;">
+        <strong>गजकेसरी योग:</strong> ${gajakesari.description}
+    </div>`;
+    
+    yogaDiv.innerHTML = html;
+}
     } catch (error) {
         console.error("Dasha error:", error);
 
