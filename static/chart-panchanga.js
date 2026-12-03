@@ -18,6 +18,38 @@
         parent.appendChild(item);
     }
 
+    function formatLocalTimestamp(value, timezoneName) {
+        if (!value) return "—";
+
+        const instant = new Date(value);
+        if (Number.isNaN(instant.getTime())) return String(value);
+
+        const language = document.documentElement.lang || "ne";
+        const locale = {
+            ne: "ne-NP-u-ca-gregory",
+            hi: "hi-IN-u-ca-gregory",
+            en: "en-GB-u-ca-gregory",
+            sa: "sa-IN-u-ca-gregory"
+        }[language] || "ne-NP-u-ca-gregory";
+
+        try {
+            return new Intl.DateTimeFormat(locale, {
+                timeZone: timezoneName || undefined,
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hourCycle: "h23"
+            }).format(instant);
+        } catch (_error) {
+            // Preserve the server's timezone-bearing ISO value if the browser
+            // does not recognize the supplied IANA timezone or locale.
+            return String(value).replace("T", " ").replace(/([+-]\d{2}:\d{2})$/, " (UTC$1)");
+        }
+    }
+
     async function loadBirthPanchanga() {
         // chartData is a top-level lexical binding from static/script.js.
         if (typeof chartData === "undefined" || !chartData?.birth) return;
@@ -42,15 +74,16 @@
                 throw new Error(payload.error || "पञ्चाङ्ग उपलब्ध भएन।");
             }
             const data = payload.panchanga;
+            const formatTime = value => formatLocalTimestamp(value, data.timezone);
             const grid = document.createElement("div");
             grid.className = "panchang-grid";
             addLine(grid, "वार", data.weekday);
-            addLine(grid, "सूर्योदय", data.sunrise);
-            addLine(grid, "सूर्यास्त", data.sunset);
-            addLine(grid, "तिथि", `${data.tithi.name} · ${data.tithi.paksha}${data.tithi.ends_at ? ` · समाप्ति ${data.tithi.ends_at}` : ""}`);
-            addLine(grid, "नक्षत्र", `${data.nakshatra.name} · पाद ${data.nakshatra.pada}${data.nakshatra.ends_at ? ` · समाप्ति ${data.nakshatra.ends_at}` : ""}`);
-            addLine(grid, "योग", `${data.yoga.name}${data.yoga.ends_at ? ` · समाप्ति ${data.yoga.ends_at}` : ""}`);
-            addLine(grid, "करण", `${data.karana.name}${data.karana.ends_at ? ` · समाप्ति ${data.karana.ends_at}` : ""}`);
+            addLine(grid, "सूर्योदय", formatTime(data.sunrise));
+            addLine(grid, "सूर्यास्त", formatTime(data.sunset));
+            addLine(grid, "तिथि", `${data.tithi.name} · ${data.tithi.paksha}${data.tithi.ends_at ? ` · समाप्ति ${formatTime(data.tithi.ends_at)}` : ""}`);
+            addLine(grid, "नक्षत्र", `${data.nakshatra.name} · पाद ${data.nakshatra.pada}${data.nakshatra.ends_at ? ` · समाप्ति ${formatTime(data.nakshatra.ends_at)}` : ""}`);
+            addLine(grid, "योग", `${data.yoga.name}${data.yoga.ends_at ? ` · समाप्ति ${formatTime(data.yoga.ends_at)}` : ""}`);
+            addLine(grid, "करण", `${data.karana.name}${data.karana.ends_at ? ` · समाप्ति ${formatTime(data.karana.ends_at)}` : ""}`);
             output.replaceChildren(grid);
         } catch (error) {
             output.textContent = `सूर्योदय पञ्चाङ्ग निकाल्न सकिएन: ${error.message}`;

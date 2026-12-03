@@ -3,7 +3,9 @@
 import unittest
 from unittest.mock import patch
 
-from server import app
+from flask import jsonify
+
+from server import add_security_headers, app
 
 
 class ServerTests(unittest.TestCase):
@@ -42,6 +44,34 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("error", response.get_json())
 
+    def test_api_server_errors_do_not_expose_exception_details(self):
+        with app.test_request_context("/api/chart", method="POST"):
+            response = jsonify({
+                "success": False,
+                "error": "calculation failed",
+                "detail": "private traceback detail",
+            })
+            response.status_code = 500
+            response = add_security_headers(response)
+
+        payload = response.get_json()
+        self.assertEqual(payload, {
+            "success": False,
+            "error": "सर्भरमा अस्थायी समस्या आयो।",
+        })
+        self.assertNotIn("detail", payload)
+
+    def test_location_upstream_errors_use_safe_message(self):
+        with app.test_request_context("/api/nepal/provinces", method="GET"):
+            response = jsonify({"success": False, "error": "private upstream URL"})
+            response.status_code = 503
+            response = add_security_headers(response)
+
+        self.assertEqual(response.get_json(), {
+            "success": False,
+            "error": "स्थान सेवा अस्थायी रूपमा उपलब्ध छैन।",
+        })
+
     @patch("server.calculate_daily_panchanga", create=True)
     def test_successful_chart_gets_sunrise_panchanga(self, daily):
         daily.return_value = {"sunrise": "2000-01-01T06:00:00+05:45"}
@@ -54,8 +84,6 @@ class ServerTests(unittest.TestCase):
         }
         # Exercise only the response integration without repeating chart math.
         with app.test_request_context("/api/chart", method="POST"):
-            from flask import jsonify
-            from server import add_security_headers
             response = add_security_headers(jsonify(payload))
         self.assertEqual(response.get_json()["birth"]["daily_panchanga"]["sunrise"],
                          "2000-01-01T06:00:00+05:45")
