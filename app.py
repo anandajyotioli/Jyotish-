@@ -638,7 +638,6 @@ def geocode():
 # ==================================================
 # MAIN CHART API
 # ==================================================
-
 @app.route("/api/chart", methods=["POST"])
 def chart():
     try:
@@ -656,8 +655,12 @@ def chart():
         aspects = get_aspects(positions, asc_details["sign_index"])
         panchang = calculate_panchang(jd, positions)
         
-        # योग र दोष गणना
-        yogas_doshas = calculate_yogas_doshas(positions)
+        # योग र दोष गणना (यदि यसमा एरर आयो भने पनि कुण्डली रोकिन्न)
+        try:
+            yogas_doshas = calculate_yogas_doshas(positions)
+        except Exception as e:
+            app.logger.error(f"Yoga Dosha Error: {str(e)}")
+            yogas_doshas = {}
 
         return jsonify({
             "success": True,
@@ -680,6 +683,7 @@ def chart():
     except Exception as error:
         app.logger.exception("Chart calculation failed")
         return jsonify({"error": "कुण्डली गणना गर्दा समस्या भयो।", "detail": str(error)}), 500
+
 
 
 # ==================================================
