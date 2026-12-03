@@ -7,7 +7,6 @@ Features:
 - Nepal local date (Asia/Kathmandu)
 - Nepali month and weekday names
 - Full BS month calendar
-- Calendar month validation
 - Verified calendar limit through BS 2083
 """
 
@@ -16,6 +15,8 @@ from zoneinfo import ZoneInfo
 
 from flask import Blueprint, jsonify, request
 from sambat import date as BSDate
+
+from panchanga import calculate_daily_panchanga
 
 
 calendar_bp = Blueprint(
@@ -247,4 +248,32 @@ def calendar_month():
         return jsonify({
             "success": False,
             "error": "महिनाको पात्रो निकाल्न सकिएन।"
+        }), 500
+
+
+@calendar_bp.get("/panchanga")
+def daily_panchanga():
+    """Return the sunrise-based daily Panchanga for a date and coordinates."""
+    date_text = request.args.get("date", "").strip()
+    latitude = request.args.get("lat", type=float)
+    longitude = request.args.get("lon", type=float)
+    timezone_name = request.args.get("timezone", default=None, type=str)
+
+    if not date_text or latitude is None or longitude is None:
+        return jsonify({
+            "success": False,
+            "error": "date, lat र lon आवश्यक छन्।"
+        }), 400
+
+    try:
+        result = calculate_daily_panchanga(
+            date_text, latitude, longitude, timezone_name
+        )
+        return jsonify({"success": True, "panchanga": result})
+    except ValueError as error:
+        return jsonify({"success": False, "error": str(error)}), 400
+    except Exception:
+        return jsonify({
+            "success": False,
+            "error": "पञ्चाङ्ग गणना गर्न सकिएन।"
         }), 500
