@@ -71,7 +71,7 @@ ENGLISH_SIGNS = [
 NAKSHATRAS = [
     "अश्विनी", "भरणी", "कृत्तिका", "रोहिणी",
     "मृगशिरा", "आर्द्रा", "पुनर्वसु", "पुष्य",
-    "आश्लेषा", "मघा", "पूर्वाफाल्गुनी", "उत्तराफाल्गुनी",
+    "आश्लेषा", "मघा", "पूर्वाफाल्ग���नी", "उत्तराफाल्गुनी",
     "हस्त", "चित्रा", "स्वाती", "विशाखा",
     "अनुराधा", "ज्येष्ठा", "मूल", "पूर्वाषाढा",
     "उत्तराषाढा", "श्रवण", "धनिष्ठा", "शतभिषा",
@@ -183,9 +183,12 @@ def planet_dignity(name, sign_index):
 
 def varga_sign(longitude, division):
 
-    if not 1 <= division <= 60:
-        raise ValueError("D1 देखि D60 सम्म मात्र उपलब्ध छ।")
+    if isinstance(division, bool) or not isinstance(division, int) or not 1 <= division <= 60:
+        raise ValueError("वर्ग संख्या 1 देखि 60 सम्मको पूर्णाङ्क हुनुपर्छ।")
 
+    longitude = float(longitude)
+    if not __import__("math").isfinite(longitude):
+        raise ValueError("ग्रहको longitude सीमित संख्यात्मक मान हुनुपर्छ।")
     longitude = normalize(longitude)
 
     rashi = int(longitude // 30)
@@ -214,54 +217,27 @@ def varga_sign(longitude, division):
         return (rashi + part * 3) % 12
 
     if division == 7:
-        start = (
-            rashi
-            if rashi % 2 == 0
-            else (rashi + 6) % 12
-        )
+        start = rashi if rashi % 2 == 0 else (rashi + 6) % 12
         return (start + part) % 12
 
     if division == 9:
         modality = rashi % 3
-
-        if modality == 0:
-            start = rashi
-        elif modality == 1:
-            start = (rashi + 8) % 12
-        else:
-            start = (rashi + 4) % 12
-
+        start = (rashi, (rashi + 8) % 12, (rashi + 4) % 12)[modality]
         return (start + part) % 12
 
     if division == 10:
-        start = (
-            rashi
-            if rashi % 2 == 0
-            else (rashi + 8) % 12
-        )
+        start = rashi if rashi % 2 == 0 else (rashi + 8) % 12
         return (start + part) % 12
 
     if division == 12:
         return (rashi + part) % 12
 
     if division == 16:
-        modality = rashi % 3
-        start = [
-            rashi,
-            (rashi + 4) % 12,
-            (rashi + 8) % 12
-        ][modality]
-
+        start = (rashi, (rashi + 4) % 12, (rashi + 8) % 12)[rashi % 3]
         return (start + part) % 12
 
     if division == 20:
-        modality = rashi % 3
-        start = [
-            rashi,
-            (rashi + 8) % 12,
-            (rashi + 4) % 12
-        ][modality]
-
+        start = (rashi, (rashi + 8) % 12, (rashi + 4) % 12)[rashi % 3]
         return (start + part) % 12
 
     if division == 24:
@@ -269,34 +245,17 @@ def varga_sign(longitude, division):
         return (start + part) % 12
 
     if division == 27:
-        element_starts = [0, 3, 6, 9]
-        start = element_starts[rashi % 4]
-
+        start = (0, 3, 6, 9)[rashi % 4]
         return (start + part) % 12
 
     if division == 30:
-
         if rashi % 2 == 0:
-            sections = [
-                (5, 0),
-                (10, 10),
-                (18, 8),
-                (25, 2),
-                (30, 6)
-            ]
+            sections = ((5, 0), (10, 10), (18, 8), (25, 2), (30, 6))
         else:
-            sections = [
-                (5, 1),
-                (12, 5),
-                (20, 11),
-                (25, 9),
-                (30, 7)
-            ]
-
+            sections = ((5, 1), (12, 5), (20, 11), (25, 9), (30, 7))
         for limit, target in sections:
             if degree < limit:
                 return target
-
         return rashi
 
     if division == 40:
@@ -304,53 +263,36 @@ def varga_sign(longitude, division):
         return (start + part) % 12
 
     if division == 45:
-        modality = rashi % 3
-        start = [0, 4, 8][modality]
-
+        start = (0, 4, 8)[rashi % 3]
         return (start + part) % 12
 
     if division == 60:
-        start = (
-            rashi
-            if rashi % 2 == 0
-            else (rashi + 6) % 12
-        )
-
+        start = rashi if rashi % 2 == 0 else (rashi + 6) % 12
         return (start + part) % 12
 
-    # अन्य वर्गहरूको सामान्य विभाजन विधि।
-    start = (
-        rashi
-        if rashi % 2 == 0
-        else (rashi + 6) % 12
-    )
-
+    # For divisions without a dedicated classical mapping in this engine,
+    # retain the documented odd/even sign-counting convention.
+    start = rashi if rashi % 2 == 0 else (rashi + 6) % 12
     return (start + part) % 12
 
 
-def build_vargas(positions):
-
+def build_vargas(positions, ascendant_longitude=None):
+    """Build D1-D60, including the Ascendant when its longitude is supplied."""
     result = {}
+    chart_positions = dict(positions)
+    if ascendant_longitude is not None:
+        chart_positions["Ascendant"] = {"longitude": ascendant_longitude}
 
     for division in range(1, 61):
-
         chart = {}
-
-        for name, planet in positions.items():
-
-            target_sign = varga_sign(
-                planet["longitude"],
-                division
-            )
-
+        for name, planet in chart_positions.items():
+            target_sign = varga_sign(planet["longitude"], division)
             chart[name] = {
                 "sign": SIGNS[target_sign],
                 "sign_en": ENGLISH_SIGNS[target_sign],
                 "sign_index": target_sign
             }
-
         result[f"D{division}"] = chart
-
     return result
 
 
@@ -405,11 +347,7 @@ def get_birth_julian(
     lon,
     timezone_name=None
 ):
-    """
-    Convert local birth date and time into UTC
-    and calculate Julian Day using Swiss Ephemeris.
-    """
-
+    """Convert local birth date and time into UTC, then calculate Julian Day."""
     try:
         parsed = parse_birth_datetime(
             birth_date=date_text,
@@ -420,7 +358,6 @@ def get_birth_julian(
         )
 
         utc_birth = parsed["utc_datetime_object"]
-
         utc_hour = (
             utc_birth.hour
             + utc_birth.minute / 60.0
@@ -447,9 +384,7 @@ def get_birth_julian(
         raise ValueError(str(exc)) from exc
 
     except (TypeError, ValueError) as exc:
-        raise ValueError(
-            f"जन्म मिति, समय वा स्थान गलत छ: {exc}"
-        ) from exc
+        raise ValueError(f"जन्म मिति, समय वा स्थान गलत छ: {exc}") from exc
 
 
 # ==================================================
@@ -457,80 +392,51 @@ def get_birth_julian(
 # ==================================================
 
 def calculate_planets(jd):
-
     positions = {}
-
     for name, planet_id in PLANETS.items():
-
-        values, retflag = swe.calc_ut(
-            jd,
-            planet_id,
-            FLAGS
-        )
-
+        values, retflag = swe.calc_ut(jd, planet_id, FLAGS)
         longitude = normalize(values[0])
         speed = values[3]
-
         details = sign_details(longitude)
         nak = nakshatra_details(longitude)
-
         positions[name] = {
             "longitude": longitude,
             "latitude": round(values[1], 6),
             "distance": round(values[2], 6),
             "speed": round(speed, 6),
             "retrograde": speed < 0,
-
             "sign": details["sign"],
             "sign_en": details["sign_en"],
             "sign_index": details["sign_index"],
-
             "degree_in_sign": details["degree_in_sign"],
             "degree_text": details["degree_text"],
-
             "nakshatra": nak["name"],
             "nakshatra_number": nak["index"],
             "pada": nak["pada"],
-
-            "dignity": planet_dignity(
-                name,
-                details["sign_index"]
-            )
+            "dignity": planet_dignity(name, details["sign_index"])
         }
 
-    # Ketu is 180 degrees opposite Rahu.
     rahu = positions["Rahu"]
-
-    ketu_longitude = normalize(
-        rahu["longitude"] + 180
-    )
-
+    ketu_longitude = normalize(rahu["longitude"] + 180)
     ketu_details = sign_details(ketu_longitude)
     ketu_nak = nakshatra_details(ketu_longitude)
-
     ketu_speed = rahu["speed"]
-
     positions["Ketu"] = {
         "longitude": ketu_longitude,
         "latitude": 0,
         "distance": 0,
         "speed": ketu_speed,
         "retrograde": ketu_speed < 0,
-
         "sign": ketu_details["sign"],
         "sign_en": ketu_details["sign_en"],
         "sign_index": ketu_details["sign_index"],
-
         "degree_in_sign": ketu_details["degree_in_sign"],
         "degree_text": ketu_details["degree_text"],
-
         "nakshatra": ketu_nak["name"],
         "nakshatra_number": ketu_nak["index"],
         "pada": ketu_nak["pada"],
-
         "dignity": "तटस्थ"
     }
-
     return positions
 
 
@@ -539,34 +445,14 @@ def calculate_planets(jd):
 # ==================================================
 
 def calculate_houses(jd, lat, lon):
-
-    """
-    Calculate actual sidereal Ascendant and Placidus cusps.
-
-    If Swiss Ephemeris cannot calculate the requested
-    house system, return an error instead of using
-    the Sun longitude as a fake Ascendant.
-    """
-
+    """Calculate sidereal Ascendant and Placidus cusps; fail explicitly if unavailable."""
     try:
-
-        cusps, ascmc = swe.houses_ex(
-            jd,
-            lat,
-            lon,
-            b"P",
-            swe.FLG_SIDEREAL
-        )
-
+        cusps, ascmc = swe.houses_ex(jd, lat, lon, b"P", swe.FLG_SIDEREAL)
         ascendant = normalize(ascmc[0])
         mc = normalize(ascmc[1])
-
         house_list = []
-
         for index, cusp in enumerate(cusps):
-
             details = sign_details(cusp)
-
             house_list.append({
                 "house": index + 1,
                 "longitude": normalize(cusp),
@@ -574,11 +460,8 @@ def calculate_houses(jd, lat, lon):
                 "sign_en": details["sign_en"],
                 "degree": details["degree_in_sign"]
             })
-
         return ascendant, mc, house_list
-
     except Exception as error:
-
         raise ValueError(
             "यस जन्मस्थान र समयका लागि Placidus भाव गणना "
             f"हुन सकेन। विवरण: {str(error)}"
@@ -586,20 +469,9 @@ def calculate_houses(jd, lat, lon):
 
 
 def assign_houses(positions, ascendant_sign):
-
-    """
-    Assign whole-sign houses.
-
-    This is explicitly labelled Whole Sign.
-    It is not the same as Placidus house placement.
-    """
-
+    """Assign and label whole-sign houses (distinct from Placidus cusps)."""
     for name, planet in positions.items():
-
-        house_number = (
-            (planet["sign_index"] - ascendant_sign) % 12
-        ) + 1
-
+        house_number = ((planet["sign_index"] - ascendant_sign) % 12) + 1
         planet["house"] = house_number
         planet["whole_sign_house"] = house_number
         planet["house_method"] = "Whole Sign"
@@ -610,26 +482,12 @@ def assign_houses(positions, ascendant_sign):
 # ==================================================
 
 def combustion_status(name, positions):
-
     if name in ("Sun", "Rahu", "Ketu"):
         return False
-
     sun = positions["Sun"]["longitude"]
     planet = positions[name]["longitude"]
-
-    difference = abs(
-        (sun - planet + 180) % 360 - 180
-    )
-
-    limits = {
-        "Moon": 12,
-        "Mars": 17,
-        "Mercury": 14,
-        "Jupiter": 11,
-        "Venus": 10,
-        "Saturn": 15
-    }
-
+    difference = abs((sun - planet + 180) % 360 - 180)
+    limits = {"Moon": 12, "Mars": 17, "Mercury": 14, "Jupiter": 11, "Venus": 10, "Saturn": 15}
     return difference <= limits.get(name, 10)
 
 
@@ -638,85 +496,26 @@ def combustion_status(name, positions):
 # ==================================================
 
 def calculate_panchang(jd, positions):
-
     sun = positions["Sun"]["longitude"]
     moon = positions["Moon"]["longitude"]
-
     elongation = normalize(moon - sun)
-
-    tithi_number = min(
-        int(elongation / 12) + 1,
-        30
-    )
-
-    paksha = (
-        "शुक्ल पक्ष"
-        if tithi_number <= 15
-        else "कृष्ण पक्ष"
-    )
-
-    tithi_names = [
-        "प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी",
-        "पञ्चमी", "षष्ठी", "सप्तमी", "अष्टमी",
-        "नवमी", "दशमी", "एकादशी", "द्वादशी",
-        "त्रयोदशी", "चतुर्दशी", "पूर्णिमा"
-    ]
-
-    if tithi_number == 30:
-        tithi_name = "अमावस्या"
-    else:
-        tithi_name = tithi_names[
-            (tithi_number - 1) % 15
-        ]
-
+    tithi_number = min(int(elongation / 12) + 1, 30)
+    paksha = "शुक्ल पक्ष" if tithi_number <= 15 else "कृष्ण पक्ष"
+    tithi_names = ["प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी", "पञ्चमी", "षष्ठी", "सप्तमी", "अष्टमी", "नवमी", "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी", "पूर्णिमा"]
+    tithi_name = "अमावस्या" if tithi_number == 30 else tithi_names[(tithi_number - 1) % 15]
     yoga_value = normalize(sun + moon)
-
-    yoga_names = [
-        "विष्कम्भ", "प्रीति", "आयुष्मान", "सौभाग्य",
-        "शोभन", "अतिगण्ड", "सुकर्मा", "धृति",
-        "शूल", "गण्ड", "वृद्धि", "ध्रुव",
-        "व्याघात", "हर्षण", "वज्र", "सिद्धि",
-        "व्यतीपात", "वरीयान", "परिघ", "शिव",
-        "सिद्ध", "साध्य", "शुभ", "शुक्ल",
-        "ब्रह्म", "इन्द्र", "वैधृति"
-    ]
-
-    yoga_number = min(
-        int(yoga_value / (360.0 / 27.0)),
-        26
-    )
-
+    yoga_names = ["विष्कम्भ", "प्रीति", "आयुष्मान", "सौभाग्य", "शोभन", "अतिगण्ड", "सुकर्मा", "धृति", "शूल", "गण्ड", "वृद्धि", "ध्रुव", "व्याघात", "हर्षण", "वज्र", "सिद्धि", "व्यतीपात", "वरीयान", "परिघ", "शिव", "सिद्ध", "साध्य", "शुभ", "शुक्ल", "ब्रह्म", "इन्द्र", "वैधृति"]
+    yoga_number = min(int(yoga_value / (360.0 / 27.0)), 26)
     karana_number = int(elongation / 6)
-
-    karana_names = [
-        "बव", "बालव", "कौलव", "तैतिल",
-        "गर", "वणिज", "विष्टि"
-    ]
-
+    karana_names = ["बव", "बालव", "कौलव", "तैतिल", "गर", "वणिज", "विष्टि"]
     if karana_number == 0:
-
         karana = "किंस्तुघ्न"
-
     elif karana_number >= 57:
-
-        fixed_karanas = [
-            "शकुनि",
-            "चतुष्पद",
-            "नाग"
-        ]
-
-        karana = fixed_karanas[
-            min(karana_number - 57, 2)
-        ]
-
+        fixed_karanas = ["शकुनि", "चतुष्पद", "नाग"]
+        karana = fixed_karanas[min(karana_number - 57, 2)]
     else:
-
-        karana = karana_names[
-            (karana_number - 1) % 7
-        ]
-
+        karana = karana_names[(karana_number - 1) % 7]
     nak = nakshatra_details(moon)
-
     return {
         "tithi_number": tithi_number,
         "tithi": tithi_name,
@@ -725,11 +524,7 @@ def calculate_panchang(jd, positions):
         "nakshatra_pada": nak["pada"],
         "yoga": yoga_names[yoga_number],
         "karana": karana,
-        "note": (
-            "यो आधारभूत पञ्चाङ्ग विवरण हो। "
-            "सूर्योदयअनुसारको पूर्ण पञ्चाङ्ग "
-            "अझै थप्न बाँकी छ।"
-        )
+        "note": "यो आधारभूत पञ्चाङ्ग विवरण हो। सूर्योदयअनुसारको पूर्ण पञ्चाङ्ग अझै थप्न बाँकी छ।"
     }
 
 
@@ -738,45 +533,21 @@ def calculate_panchang(jd, positions):
 # ==================================================
 
 def get_birth_data(data):
-
     date_value = data.get("date")
     time_value = data.get("time")
-
     if not date_value or not time_value:
-        raise ValueError(
-            "जन्ममिति र जन्मसमय आवश्यक छ।"
-        )
-
+        raise ValueError("जन्ममिति र जन्मसमय आवश्यक छ।")
     try:
         lat = float(data.get("lat"))
         lon = float(data.get("lon"))
     except (TypeError, ValueError):
-        raise ValueError(
-            "जन्मस्थानको अक्षांश र देशान्तर आवश्यक छ।"
-        )
-
+        raise ValueError("जन्मस्थानको अक्षांश र देशान्तर आवश्यक छ।")
     if not -90 <= lat <= 90:
         raise ValueError("अक्षांश गलत छ।")
-
     if not -180 <= lon <= 180:
         raise ValueError("देशान्तर गलत छ।")
-
-    jd, timezone_name, local_time, utc_time = get_birth_julian(
-        date_value,
-        time_value,
-        lat,
-        lon,
-        data.get("timezone")
-    )
-
-    return (
-        jd,
-        lat,
-        lon,
-        timezone_name,
-        local_time,
-        utc_time
-    )
+    jd, timezone_name, local_time, utc_time = get_birth_julian(date_value, time_value, lat, lon, data.get("timezone"))
+    return jd, lat, lon, timezone_name, local_time, utc_time
 
 
 # ==================================================
@@ -786,45 +557,27 @@ def get_birth_data(data):
 @app.route("/")
 def home():
     return render_template("index.html")
-    
+
 @app.route("/jyotish")
 def jyotish():
     return render_template("jyotish.html")
 
 @app.route("/health")
 def health():
+    return jsonify({"status": "ok", "service": "Nepali Jyotish", "version": "2.1"})
 
-    return jsonify({
-        "status": "ok",
-        "service": "Nepali Jyotish",
-        "version": "2.1"
-    })
-    # ==================================================
+# ==================================================
 # EPHEMERIS VALIDATION API
 # ==================================================
 
 @app.route("/api/ephemeris-test", methods=["GET"])
 def ephemeris_test():
-
     try:
-
         result = run_j2000_test()
-
-        return jsonify({
-            "success": True,
-            "result": result
-        }), 200
-
+        return jsonify({"success": True, "result": result}), 200
     except Exception as error:
-
-        app.logger.exception(
-            "Ephemeris validation failed"
-        )
-
-        return jsonify({
-            "success": False,
-            "error": str(error)
-        }), 500
+        app.logger.exception("Ephemeris validation failed")
+        return jsonify({"success": False, "error": str(error)}), 500
 
 
 # ==================================================
@@ -834,13 +587,8 @@ def ephemeris_test():
 @app.route("/api/geocode", methods=["GET"])
 def geocode():
     query = request.args.get("q", "").strip()
-
     if len(query) < 2:
-        return jsonify({
-            "results": [],
-            "success": True
-        })
-
+        return jsonify({"results": [], "success": True})
     results = []
     seen = set()
 
@@ -848,139 +596,41 @@ def geocode():
         try:
             lat = float(lat)
             lon = float(lon)
-
             if not (-90 <= lat <= 90 and -180 <= lon <= 180):
                 return
-
             key = (round(lat, 5), round(lon, 5))
-
             if key in seen:
                 return
-
             seen.add(key)
-
             if not timezone_name:
-                timezone_name = tf.timezone_at(
-                    lat=lat,
-                    lng=lon
-                )
-
-            if not timezone_name and country and country.lower() in (
-                "nepal", "नेपाल"
-            ):
+                timezone_name = tf.timezone_at(lat=lat, lng=lon)
+            if not timezone_name and country and country.lower() in ("nepal", "नेपाल"):
                 timezone_name = "Asia/Kathmandu"
-
-            results.append({
-                "name": str(name or "Unknown"),
-                "admin1": str(admin1 or ""),
-                "admin2": str(admin2 or ""),
-                "country": str(country or ""),
-                "lat": lat,
-                "lon": lon,
-                "timezone": timezone_name or ""
-            })
-
+            results.append({"name": str(name or "Unknown"), "admin1": str(admin1 or ""), "admin2": str(admin2 or ""), "country": str(country or ""), "lat": lat, "lon": lon, "timezone": timezone_name or ""})
         except (TypeError, ValueError):
             return
 
-    # -----------------------------------------
-    # SOURCE 1: PHOTON / OPENSTREETMAP
-    # -----------------------------------------
-
     try:
-        photon_response = requests.get(
-            "https://photon.komoot.io/api/",
-            params={
-                "q": query,
-                "limit": 15,
-                "lang": "en"
-            },
-            headers={
-                "User-Agent": "NepaliJyotish/2.1 location-search"
-            },
-            timeout=8
-        )
-
+        photon_response = requests.get("https://photon.komoot.io/api/", params={"q": query, "limit": 15, "lang": "en"}, headers={"User-Agent": "NepaliJyotish/2.1 location-search"}, timeout=8)
         if photon_response.ok:
-            photon_data = photon_response.json()
-
-            for feature in photon_data.get("features", []):
+            for feature in photon_response.json().get("features", []):
                 properties = feature.get("properties", {})
-                coordinates = feature.get(
-                    "geometry", {}
-                ).get("coordinates", [])
-
+                coordinates = feature.get("geometry", {}).get("coordinates", [])
                 if len(coordinates) < 2:
                     continue
-
                 lon, lat = coordinates[0], coordinates[1]
-
-                name = properties.get("name", "")
-
-                admin1 = (
-                    properties.get("state")
-                    or properties.get("county")
-                    or ""
-                )
-
-                admin2 = (
-                    properties.get("district")
-                    or properties.get("county")
-                    or ""
-                )
-
-                country = properties.get("country", "")
-
-                add_result(
-                    name=name,
-                    admin1=admin1,
-                    admin2=admin2,
-                    country=country,
-                    lat=lat,
-                    lon=lon
-                )
-
+                add_result(properties.get("name", ""), properties.get("state") or properties.get("county") or "", properties.get("country", ""), lat, lon, admin2=properties.get("district") or properties.get("county") or "")
     except (requests.RequestException, ValueError):
         pass
-
-    # -----------------------------------------
-    # SOURCE 2: OPEN-METEO FALLBACK
-    # -----------------------------------------
 
     try:
-        openmeteo_response = requests.get(
-            "https://geocoding-api.open-meteo.com/v1/search",
-            params={
-                "name": query,
-                "count": 15,
-                "language": "en",
-                "format": "json"
-            },
-            timeout=8
-        )
-
+        openmeteo_response = requests.get("https://geocoding-api.open-meteo.com/v1/search", params={"name": query, "count": 15, "language": "en", "format": "json"}, timeout=8)
         if openmeteo_response.ok:
-            openmeteo_data = openmeteo_response.json()
-
-            for item in openmeteo_data.get("results", []):
-                add_result(
-                    name=item.get("name", ""),
-                    admin1=item.get("admin1", ""),
-                    admin2=item.get("admin2", ""),
-                    country=item.get("country", ""),
-                    lat=item.get("latitude"),
-                    lon=item.get("longitude"),
-                    timezone_name=item.get("timezone")
-                )
-
+            for item in openmeteo_response.json().get("results", []):
+                add_result(item.get("name", ""), item.get("admin1", ""), item.get("country", ""), item.get("latitude"), item.get("longitude"), timezone_name=item.get("timezone"), admin2=item.get("admin2", ""))
     except (requests.RequestException, ValueError):
         pass
-
-    return jsonify({
-        "success": True,
-        "count": len(results),
-        "results": results
-    })
+    return jsonify({"success": True, "count": len(results), "results": results})
 
 
 # ==================================================
@@ -989,127 +639,40 @@ def geocode():
 
 @app.route("/api/chart", methods=["POST"])
 def chart():
-
     try:
-
         data = request.get_json(silent=True) or {}
-
-        (
-            jd,
-            lat,
-            lon,
-            timezone_name,
-            local_time,
-            utc_time
-        ) = get_birth_data(data)
-
+        jd, lat, lon, timezone_name, local_time, utc_time = get_birth_data(data)
         positions = calculate_planets(jd)
-
-        asc, mc, houses = calculate_houses(
-            jd,
-            lat,
-            lon
-        )
-
+        asc, mc, houses = calculate_houses(jd, lat, lon)
         asc_details = sign_details(asc)
         mc_details = sign_details(mc)
-
-        assign_houses(
-            positions,
-            asc_details["sign_index"]
-        )
-
+        assign_houses(positions, asc_details["sign_index"])
         for name in positions:
-
-            positions[name]["combust"] = combustion_status(
-                name,
-                positions
-            )
-
-        moon_nak = nakshatra_details(
-            positions["Moon"]["longitude"]
-        )
-
-        vargas = build_vargas(positions)
-
-        aspects = get_aspects(
-            positions,
-            asc_details["sign_index"]
-        )
-
-        panchang = calculate_panchang(
-            jd,
-            positions
-        )
-
+            positions[name]["combust"] = combustion_status(name, positions)
+        moon_nak = nakshatra_details(positions["Moon"]["longitude"])
+        vargas = build_vargas(positions, ascendant_longitude=asc)
+        aspects = get_aspects(positions, asc_details["sign_index"])
+        panchang = calculate_panchang(jd, positions)
         return jsonify({
-
             "success": True,
-
-            "birth": {
-                "date": data.get("date"),
-                "time": data.get("time"),
-                "place": data.get("place", ""),
-                "latitude": lat,
-                "longitude": lon,
-                "timezone": timezone_name,
-                "local_datetime": local_time,
-                "utc_datetime": utc_time,
-                "julian_day": jd
-            },
-
-            "ayanamsa": round(
-                swe.get_ayanamsa_ut(jd),
-                6
-            ),
-
-            "ascendant": {
-                **asc_details,
-                "nakshatra": nakshatra_details(asc)["name"],
-                "pada": nakshatra_details(asc)["pada"]
-            },
-
+            "birth": {"date": data.get("date"), "time": data.get("time"), "place": data.get("place", ""), "latitude": lat, "longitude": lon, "timezone": timezone_name, "local_datetime": local_time, "utc_datetime": utc_time, "julian_day": jd},
+            "ayanamsa": round(swe.get_ayanamsa_ut(jd), 6),
+            "ascendant": {**asc_details, "nakshatra": nakshatra_details(asc)["name"], "pada": nakshatra_details(asc)["pada"]},
             "midheaven": mc_details,
-
             "moon_sign": positions["Moon"]["sign"],
             "moon_nakshatra": moon_nak,
-
             "planets": positions,
             "houses": houses,
             "aspects": aspects,
             "vargas": vargas,
             "panchang": panchang,
-
-            "calculation": {
-                "engine": "Swiss Ephemeris",
-                "ayanamsa": "Lahiri",
-                "zodiac": "Sidereal",
-                "house_cusp_system": "Placidus",
-                "planet_house_assignment": "Whole Sign",
-                "varga_note": (
-                    "D1-D60 उपलब्ध छन्। सबै वर्गको "
-                    "परम्परागत गणना विधिको स्वतन्त्र "
-                    "प्रमाणीकरण अझै आवश्यक छ।"
-                )
-            }
+            "calculation": {"engine": "Swiss Ephemeris", "ayanamsa": "Lahiri", "zodiac": "Sidereal", "house_cusp_system": "Placidus", "planet_house_assignment": "Whole Sign", "varga_note": "D1-D60 उपलब्ध छन्; D1-D60 वर्गमा लग्न पनि समावेश छ। प्रत्येक वर्गको परम्परागत सूत्र समुदायअनुसार फरक हुन सक्ने भएकाले परिणामलाई आफ्नो परम्परागत पञ्चाङ्गसँग जाँच्नुहोस्।"}
         })
-
     except ValueError as error:
-
-        return jsonify({
-            "error": str(error)
-        }), 400
-
+        return jsonify({"error": str(error)}), 400
     except Exception as error:
-
-        app.logger.exception(
-            "Chart calculation failed"
-        )
-
-        return jsonify({
-            "error": "कुण्डली गणना गर्दा समस्या भयो।",
-            "detail": str(error)
-        }), 500
+        app.logger.exception("Chart calculation failed")
+        return jsonify({"error": "कुण्डली गणना गर्दा समस्या भयो।", "detail": str(error)}), 500
 
 
 # ==================================================
@@ -1118,74 +681,24 @@ def chart():
 
 @app.route("/api/varga/<int:division>", methods=["POST"])
 def single_varga(division):
-
     if not 1 <= division <= 60:
-        return jsonify({
-            "error": "D1 देखि D60 सम्म मात्र उपलब्ध छ।"
-        }), 400
-
+        return jsonify({"error": "D1 देखि D60 सम्म मात्र उपलब्ध छ।"}), 400
     try:
-
         data = request.get_json(silent=True) or {}
-
-        (
-            jd,
-            lat,
-            lon,
-            timezone_name,
-            local_time,
-            utc_time
-        ) = get_birth_data(data)
-
+        jd, lat, lon, timezone_name, local_time, utc_time = get_birth_data(data)
         positions = calculate_planets(jd)
-
-        asc, mc, houses = calculate_houses(
-            jd,
-            lat,
-            lon
-        )
-
-        positions["Ascendant"] = {
-            "longitude": asc
-        }
-
+        asc, mc, houses = calculate_houses(jd, lat, lon)
+        positions["Ascendant"] = {"longitude": asc}
         result = {}
-
         for name, planet in positions.items():
-
-            sign_index = varga_sign(
-                planet["longitude"],
-                division
-            )
-
-            result[name] = {
-                "sign": SIGNS[sign_index],
-                "sign_en": ENGLISH_SIGNS[sign_index],
-                "sign_index": sign_index
-            }
-
-        return jsonify({
-            "success": True,
-            "division": f"D{division}",
-            "chart": result
-        })
-
+            sign_index = varga_sign(planet["longitude"], division)
+            result[name] = {"sign": SIGNS[sign_index], "sign_en": ENGLISH_SIGNS[sign_index], "sign_index": sign_index}
+        return jsonify({"success": True, "division": f"D{division}", "chart": result})
     except ValueError as error:
-
-        return jsonify({
-            "error": str(error)
-        }), 400
-
+        return jsonify({"error": str(error)}), 400
     except Exception as error:
-
-        app.logger.exception(
-            "Varga calculation failed"
-        )
-
-        return jsonify({
-            "error": "वर्ग कुण्डली निकाल्न समस्या भयो।",
-            "detail": str(error)
-        }), 500
+        app.logger.exception("Varga calculation failed")
+        return jsonify({"error": "वर्ग कुण्डली निकाल्न समस्या भयो।", "detail": str(error)}), 500
 
 
 # ==================================================
@@ -1194,68 +707,19 @@ def single_varga(division):
 
 @app.route("/api/strength", methods=["POST"])
 def strength_api():
-
     try:
-
         data = request.get_json(silent=True) or {}
-
-        (
-            jd,
-            lat,
-            lon,
-            timezone_name,
-            local_time,
-            utc_time
-        ) = get_birth_data(data)
-
+        jd, lat, lon, timezone_name, local_time, utc_time = get_birth_data(data)
         positions = calculate_planets(jd)
-
-        asc, mc, houses = calculate_houses(
-            jd,
-            lat,
-            lon
-        )
-
+        asc, mc, houses = calculate_houses(jd, lat, lon)
         asc_details = sign_details(asc)
-
-        result = calculate_ashtakavarga(
-            positions,
-            asc_details["sign_index"]
-        )
-
-        return jsonify({
-
-            "success": True,
-
-            "birth": {
-                "date": data.get("date"),
-                "time": data.get("time"),
-                "place": data.get("place", ""),
-                "timezone": timezone_name,
-                "local_datetime": local_time,
-                "utc_datetime": utc_time
-            },
-
-            "ascendant": asc_details,
-            "ashtakavarga": result
-        })
-
+        result = calculate_ashtakavarga(positions, asc_details["sign_index"])
+        return jsonify({"success": True, "birth": {"date": data.get("date"), "time": data.get("time"), "place": data.get("place", ""), "timezone": timezone_name, "local_datetime": local_time, "utc_datetime": utc_time}, "ascendant": asc_details, "ashtakavarga": result})
     except ValueError as error:
-
-        return jsonify({
-            "error": str(error)
-        }), 400
-
+        return jsonify({"error": str(error)}), 400
     except Exception as error:
-
-        app.logger.exception(
-            "Ashtakavarga calculation failed"
-        )
-
-        return jsonify({
-            "error": "अष्टकवर्ग गणना गर्दा समस्या भयो।",
-            "detail": str(error)
-        }), 500
+        app.logger.exception("Ashtakavarga calculation failed")
+        return jsonify({"error": "अष्टकवर्ग गणना गर्दा समस्या भयो।", "detail": str(error)}), 500
 
 
 # ==================================================
@@ -1264,72 +728,20 @@ def strength_api():
 
 @app.route("/api/dasha", methods=["POST"])
 def dasha_api():
-
     try:
-
         data = request.get_json(silent=True) or {}
-
-        (
-            jd,
-            lat,
-            lon,
-            timezone_name,
-            local_time,
-            utc_time
-        ) = get_birth_data(data)
-
+        jd, lat, lon, timezone_name, local_time, utc_time = get_birth_data(data)
         positions = calculate_planets(jd)
-
-        moon_longitude = positions["Moon"]["longitude"]
-
-        birth_datetime = datetime.fromisoformat(
-            local_time
-        )
-
-        result = calculate_vimshottari(
-            moon_longitude=moon_longitude,
-            birth_datetime=birth_datetime,
-            include_pratyantardasha=True
-        )
-
+        birth_datetime = datetime.fromisoformat(local_time)
+        result = calculate_vimshottari(positions["Moon"]["longitude"], birth_datetime, include_pratyantardasha=True)
         if "error" in result:
-
-            return jsonify({
-                "error": result["error"]
-            }), 400
-
-        return jsonify({
-
-            "success": True,
-
-            "birth": {
-                "date": data.get("date"),
-                "time": data.get("time"),
-                "place": data.get("place", ""),
-                "timezone": timezone_name,
-                "local_datetime": local_time,
-                "utc_datetime": utc_time
-            },
-
-            "dasha": result
-        })
-
+            return jsonify({"error": result["error"]}), 400
+        return jsonify({"success": True, "birth": {"date": data.get("date"), "time": data.get("time"), "place": data.get("place", ""), "timezone": timezone_name, "local_datetime": local_time, "utc_datetime": utc_time}, "dasha": result})
     except ValueError as error:
-
-        return jsonify({
-            "error": str(error)
-        }), 400
-
+        return jsonify({"error": str(error)}), 400
     except Exception as error:
-
-        app.logger.exception(
-            "Dasha calculation failed"
-        )
-
-        return jsonify({
-            "error": "दशा गणना गर्दा समस्या भयो।",
-            "detail": str(error)
-        }), 500
+        app.logger.exception("Dasha calculation failed")
+        return jsonify({"error": "दशा गणना गर्दा समस्या भयो।", "detail": str(error)}), 500
 
 
 # ==================================================
@@ -1337,8 +749,4 @@ def dasha_api():
 # ==================================================
 
 if __name__ == "__main__":
-
-    app.run(
-        host="0.0.0.0",
-        port=int(os.environ.get("PORT", 5000))
-    )
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
