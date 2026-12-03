@@ -3,341 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>ज्योतिष तथा जन्मकुण्डली | नेपाली ज्योतिष</title>
-
-    <meta name="description"
-          content="नेपाली ज्योतिष, जन्मकुण्डली, ग्रहस्थिति, दशा र अष्टकवर्ग गणना।">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <meta name="description" content="नेपाली ज्योतिष, जन्मकुण्डली, ग्रहस्थिति, दशा र अष्टकवर्ग गणना।">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
 <header class="site-header">
-
-    <div class="brand">
-        <div class="brand-icon">ॐ</div>
-
-        <div>
-            <h1>नेपाली ज्योतिष</h1>
-            <p>वैदिक ज्योतिष तथा जन्मकुण्डली</p>
-        </div>
-    </div>
-
+    <div class="brand"><div class="brand-icon">ॐ</div><div><h1>नेपाली ज्योतिष</h1><p>वैदिक ज्योतिष तथा जन्मकुण्डली</p></div></div>
     <nav class="page-navigation">
         <a href="/">नेपाली पात्रो</a>
         <a href="/jyotish" class="active">ज्योतिष / जन्मकुण्डली</a>
+        <a href="/api/calendar/panchanga/page">दैनिक पञ्चाङ्ग</a>
     </nav>
-
-    <div class="language-settings">
-        <div class="language-box">
-            <label for="kundaliLanguage">भाषा</label>
-
-            <select id="kundaliLanguage">
-                <option value="ne">नेपाली</option>
-                <option value="hi">हिन्दी</option>
-                <option value="en">English</option>
-                <option value="sa">संस्कृत</option>
-            </select>
-        </div>
-    </div>
-
+    <div class="language-settings"><div class="language-box">
+        <label for="kundaliLanguage">भाषा</label>
+        <select id="kundaliLanguage"><option value="ne">नेपाली</option><option value="hi">हिन्दी</option><option value="en">English</option><option value="sa">संस्कृत</option></select>
+    </div></div>
 </header>
-
-
 <main class="container">
-
-    <section class="welcome-section">
-        <h2>जन्मकुण्डली निर्माण</h2>
-
-        <p>
-            जन्म विवरण राखेर वैदिक ज्योतिषीय गणना गर्नुहोस्।
-        </p>
-    </section>
-
-
-    <!-- BIRTH DETAILS -->
-
+    <section class="welcome-section"><h2>जन्मकुण्डली निर्माण</h2><p>जन्म विवरण राखेर वैदिक ज्योतिषीय गणना गर्नुहोस्।</p></section>
     <section class="form-card">
-
-        <h2>जन्म विवरण</h2>
-
-        <p>
-            सही जन्म मिति, समय र स्थान राख्नुहोस्।
-        </p>
-
+        <h2>जन्म विवरण</h2><p>सही जन्म मिति, समय र स्थान राख्नुहोस्।</p>
         <form id="birthForm">
-
-            <div class="form-group">
-                <label for="birthDate">जन्म मिति</label>
-
-                <input
-                    type="date"
-                    id="birthDate"
-                    required
-                >
-            </div>
-
-
-            <div class="form-group">
-                <label for="birthTime">जन्म समय</label>
-
-                <input
-                    type="time"
-                    id="birthTime"
-                    required
-                >
-            </div>
-
-
-            <div class="form-group">
-                <label for="birthPlace">जन्मस्थान खोज्नुहोस्</label>
-
-                <input
-                    type="text"
-                    id="birthPlace"
-                    placeholder="जस्तै: Kathmandu, Nepal"
-                    autocomplete="off"
-                    required
-                >
-
-                <div id="locationResults"></div>
-            </div>
-
-
+            <div class="form-group"><label for="birthDate">जन्म मिति</label><input type="date" id="birthDate" required></div>
+            <div class="form-group"><label for="birthTime">जन्म समय</label><input type="time" id="birthTime" required></div>
+            <div class="form-group location-group"><label for="birthPlace">जन्मस्थान खोज्नुहोस्</label><input type="text" id="birthPlace" placeholder="जस्तै: Kathmandu, Nepal" autocomplete="off" required><div id="locationResults"></div></div>
             <h3>नेपालको प्रशासनिक स्थान</h3>
-
-            <div class="form-group">
-                <label for="nepalProvince">प्रदेश</label>
-
-                <select id="nepalProvince">
-                    <option value="">प्रदेश छान्नुहोस्</option>
-                </select>
-            </div>
-
-
-            <div class="form-group">
-                <label for="nepalDistrict">जिल्ला</label>
-
-                <select id="nepalDistrict" disabled>
-                    <option value="">पहिले प्रदेश छान्नुहोस्</option>
-                </select>
-            </div>
-
-
-            <div class="form-group">
-                <label for="nepalLocalLevel">स्थानीय तह</label>
-
-                <select id="nepalLocalLevel" disabled>
-                    <option value="">पहिले जिल्ला छान्नुहोस्</option>
-                </select>
-            </div>
-
-
+            <div class="form-group"><label for="nepalProvince">प्रदेश</label><select id="nepalProvince"><option value="">प्रदेश छान्नुहोस्</option></select></div>
+            <div class="form-group"><label for="nepalDistrict">जिल्ला</label><select id="nepalDistrict" disabled><option value="">पहिले प्रदेश छान्नुहोस्</option></select></div>
+            <div class="form-group"><label for="nepalLocalLevel">स्थानीय तह</label><select id="nepalLocalLevel" disabled><option value="">पहिले जिल्ला छान्नुहोस्</option></select></div>
             <p id="nepalLocationStatus"></p>
-
-
-            <!-- LOCATION COORDINATES -->
-
-            <input
-                type="hidden"
-                id="latitude"
-            >
-
-            <input
-                type="hidden"
-                id="longitude"
-            >
-
-            <input
-                type="hidden"
-                id="timezone"
-            >
-
-            <input
-                type="hidden"
-                id="selectedLocation"
-            >
-
-
-            <button
-                type="submit"
-                id="calculateButton"
-                class="primary-button"
-            >
-                जन्मकुण्डली गणना गर्नुहोस्
-            </button>
-
+            <input type="hidden" id="latitude"><input type="hidden" id="longitude"><input type="hidden" id="timezone"><input type="hidden" id="selectedLocation">
+            <button type="submit" id="calculateButton" class="primary-button">जन्मकुण्डली गणना गर्नुहोस्</button>
             <p id="statusMessage"></p>
-
         </form>
-
     </section>
-
-
-    <!-- KUNDALI RESULTS -->
-
     <section id="resultSection" class="results-section" hidden>
-
         <h2>तपाईंको जन्मकुण्डली</h2>
-
-
         <div id="birthSummary" class="result-card"></div>
-
-
         <div class="result-grid">
-
-            <div class="result-card">
-                <h3>लग्न</h3>
-                <div id="ascendantResult"></div>
-            </div>
-
-            <div class="result-card">
-                <h3>चन्द्र राशि</h3>
-                <div id="moonSignResult"></div>
-            </div>
-
-            <div class="result-card">
-                <h3>नक्षत्र</h3>
-                <div id="nakshatraResult"></div>
-            </div>
-
-            <div class="result-card">
-                <h3>नक्षत्र पाद</h3>
-                <div id="padaResult"></div>
-            </div>
-
+            <div class="result-card"><h3>लग्न</h3><div id="ascendantResult"></div></div>
+            <div class="result-card"><h3>चन्द्र राशि</h3><div id="moonSignResult"></div></div>
+            <div class="result-card"><h3>नक्षत्र</h3><div id="nakshatraResult"></div></div>
+            <div class="result-card"><h3>नक्षत्र पाद</h3><div id="padaResult"></div></div>
         </div>
-
-
-        <!-- PLANET DETAILS -->
-
-        <section class="result-card">
-            <h2>ग्रहस्थिति</h2>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ग्रह</th>
-                            <th>राशि</th>
-                            <th>अंश</th>
-                            <th>नक्षत्र</th>
-                            <th>पाद</th>
-                            <th>भाव</th>
-                            <th>स्थिति</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="planetTable"></tbody>
-                </table>
-            </div>
-        </section>
-
-
-        <!-- HOUSE DETAILS -->
-
-        <section class="result-card">
-            <h2>१२ भाव विश्लेषण</h2>
-
-            <div class="table-responsive">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>भाव</th>
-                            <th>राशि</th>
-                            <th>भाव आरम्भ अंश</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="houseTable"></tbody>
-                </table>
-            </div>
-        </section>
-
-
-        <!-- PANCHANG -->
-
-        <section class="result-card">
-            <h2>जन्म पञ्चाङ्ग</h2>
-
-            <div id="panchangResult"></div>
-        </section>
-
-
-        <!-- VARGA CHARTS -->
-
-        <section class="result-card">
-            <h2>वर्ग कुण्डली D1–D60</h2>
-
-            <label for="vargaSelect">
-                वर्ग कुण्डली छान्नुहोस्
-            </label>
-
-            <select id="vargaSelect">
-                <option value="1">D1 - राशि</option>
-                <option value="2">D2 - होरा</option>
-                <option value="3">D3 - द्रेष्काण</option>
-                <option value="4">D4 - चतुर्थांश</option>
-                <option value="7">D7 - सप्तमांश</option>
-                <option value="9">D9 - नवमांश</option>
-                <option value="10">D10 - दशमांश</option>
-                <option value="12">D12 - द्वादशांश</option>
-                <option value="16">D16 - षोडशांश</option>
-                <option value="20">D20 - विंशांश</option>
-                <option value="24">D24 - चतुर्विंशांश</option>
-                <option value="27">D27 - सप्तविंशांश</option>
-                <option value="30">D30 - त्रिंशांश</option>
-                <option value="40">D40 - खवेदांश</option>
-                <option value="45">D45 - अक्षवेदांश</option>
-                <option value="60">D60 - षष्ट्यंश</option>
-            </select>
-
-            <div id="vargaResult"></div>
-
-            <div id="allVargasResult"></div>
-        </section>
-
-
-        <!-- PLANETARY ASPECTS -->
-
-        <section class="result-card">
-            <h2>ग्रह दृष्टि</h2>
-
-            <div id="aspectResult"></div>
-        </section>
-
-
-        <!-- DASHA AND ASHTAKAVARGA ARE LOADED BY script.js -->
-
-
-        <!-- CALCULATION INFORMATION -->
-
-        <section class="result-card">
-            <h2>गणना जानकारी</h2>
-
-            <div id="calculationInfo"></div>
-        </section>
-
+        <section class="result-card"><h2>ग्रहस्थिति</h2><div class="table-responsive"><table><thead><tr><th>ग्रह</th><th>राशि</th><th>अंश</th><th>नक्षत्र</th><th>पाद</th><th>भाव</th><th>स्थिति</th></tr></thead><tbody id="planetTable"></tbody></table></div></section>
+        <section class="result-card"><h2>१२ भाव विश्लेषण</h2><div class="table-responsive"><table><thead><tr><th>भाव</th><th>राशि</th><th>भाव आरम्भ अंश</th></tr></thead><tbody id="houseTable"></tbody></table></div></section>
+        <section class="result-card"><h2>जन्म समयमा पञ्चाङ्ग</h2><div id="panchangResult"></div><p>यो विवरण जन्मको ठीक समयमा आधारित छ। तलको दैनिक पञ्चाङ्ग स्थानीय सूर्योदयमा आधारित हुन्छ।</p></section>
+        <section class="result-card"><h2>जन्मदिनको सूर्योदय पञ्चाङ्ग</h2><div id="birthDailyPanchanga" aria-live="polite">सूर्योदय पञ्चाङ्ग लोड हुँदैछ...</div></section>
+        <section class="result-card"><h2>वर्ग कुण्डली D1–D60</h2><label for="vargaSelect">वर्ग कुण्डली छान्नुहोस्</label><select id="vargaSelect"></select><div id="vargaResult"></div><div id="allVargasResult"></div></section>
+        <section class="result-card"><h2>ग्रह दृष्टि</h2><div id="aspectResult"></div></section>
+        <section class="result-card"><h2>गणना जानकारी</h2><div id="calculationInfo"></div></section>
     </section>
-
 </main>
-
-
-<footer>
-    <p>नेपाली ज्योतिष © 2026</p>
-
-    <p>
-        ज्योतिषीय गणना परम्परागत नियममा आधारित छ।
-    </p>
-</footer>
-
-
+<footer><p>नेपाली ज्योतिष © 2026</p><p>ज्योतिषीय गणना परम्परागत नियममा आधारित छ।</p></footer>
 <script src="{{ url_for('static', filename='nepal-location.js') }}"></script>
 <script src="{{ url_for('static', filename='script.js') }}"></script>
 <script src="{{ url_for('static', filename='frontend-integration.js') }}"></script>
-
+<script src="{{ url_for('static', filename='chart-panchanga.js') }}"></script>
 </body>
 </html>
