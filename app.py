@@ -746,6 +746,35 @@ def dasha_api():
     except Exception as error:
         app.logger.exception("Dasha calculation failed")
         return jsonify({"error": "दशा गणना गर्दा समस्या भयो।", "detail": str(error)}), 500
+@app.route("/api/match", methods=["POST"])
+def match_api():
+    try:
+        data = request.get_json(silent=True) or {}
+        
+        # वर को विवरण
+        boy_jd, _, _, _, _, _ = get_birth_data(data.get("boy", {}))
+        boy_positions = calculate_planets(boy_jd)
+        boy_moon = nakshatra_details(boy_positions["Moon"]["longitude"])
+        boy_moon_sign = boy_positions["Moon"]["sign_index"]
+        
+        # वधू को विवरण
+        girl_jd, _, _, _, _, _ = get_birth_data(data.get("girl", {}))
+        girl_positions = calculate_planets(girl_jd)
+        girl_moon = nakshatra_details(girl_positions["Moon"]["longitude"])
+        girl_moon_sign = girl_positions["Moon"]["sign_index"]
+
+        result = calculate_matching(boy_moon["index"] - 1, boy_moon_sign, girl_moon["index"] - 1, girl_moon_sign)
+        
+        return jsonify({"success": True, "matching": result})
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
+    except Exception as error:
+        app.logger.exception("Matching calculation failed")
+        return jsonify({"error": "मिलान गणना गर्दा समस्या भयो।"}), 500
+
+@app.route("/matching")
+def matching_page():
+    return render_template("matching.html")
 
 
 # ==================================================
