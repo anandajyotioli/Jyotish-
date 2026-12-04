@@ -822,6 +822,7 @@ def chart():
             "planets": positions,
             "houses": houses,
             "aspects": aspects,
+            "aspect_analysis": aspect_analysis,
             "vargas": vargas,
             "panchang": panchang,
             "yogas_doshas": yogas_doshas,
