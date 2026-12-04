@@ -798,6 +798,10 @@ def chart():
         moon_nak = nakshatra_details(positions["Moon"]["longitude"])
         vargas = build_vargas(positions, ascendant_longitude=asc)
         aspects = get_aspects(positions, asc_details["sign_index"])
+        aspect_analysis = build_aspect_analysis(
+    positions,
+    asc_details["sign_index"]
+)
         panchang = calculate_panchang(jd, positions)
         
         # योग र दोष गणना (यदि यसमा एरर आयो भने पनि कुण्डली रोकिन्न)
