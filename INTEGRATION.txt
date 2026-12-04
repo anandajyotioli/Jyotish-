@@ -1,0 +1,10 @@
+NEPALI JYOTISH — PERSONALIZED ASPECT INTERPRETATION
+
+Files in this package:
+1) aspect_interpretation.py — new backend module.
+2) static/script.js — full frontend script.js based on the latest script.js shared in the conversation; displayAspects now expands each aspect.
+3) static/aspect-interpretation.css — styles to append to static/style.css (or link from jyotish.html).
+
+APP.PY INTEGRATION (do not replace the entire app.py):
+A. Add this import with the other imports:
+   from aspect_interpretation
