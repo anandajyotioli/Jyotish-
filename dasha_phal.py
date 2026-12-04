@@ -1,0 +1,1005 @@
+"""
+Nepali Jyotish
+Dasha Phala and Traditional Remedies Engine
+
+Purpose:
+- Mahadasha, Antardasha and Pratyantardasha interpretation
+- Birth-chart-based planetary condition
+- Sanskrit traditional Navagraha verses
+- Nepali, Hindi and English explanations
+- No modification to existing Vimshottari date calculations
+
+Important:
+This module provides traditional astrological interpretations,
+not scientifically established predictions.
+"""
+
+from typing import Any, Dict, Optional
+
+
+SUPPORTED_PLANETS = (
+    "Sun", "Moon", "Mars", "Mercury", "Jupiter",
+    "Venus", "Saturn", "Rahu", "Ketu"
+)
+
+
+# --------------------------------------------------
+# 1. MULTILINGUAL LABELS
+# --------------------------------------------------
+
+LABELS = {
+    "ne": {
+        "title": "दशा फल तथा परम्परागत उपाय",
+        "planet": "ग्रह",
+        "house": "भाव",
+        "sign": "राशि",
+        "condition": "ग्रहको अवस्था",
+        "favorable": "सम्भावित शुभ प्रभाव",
+        "challenges": "सम्भावित चुनौती",
+        "influence": "ज्योतिषीय विश्लेषण",
+        "remedy": "परम्परागत उपाय",
+        "mantra": "संस्कृत मन्त्र",
+        "meaning": "मन्त्रको अर्थ",
+        "method": "जप विधि",
+        "caution": "महत्त्वपूर्ण जानकारी",
+        "not_available": "पर्याप्त जन्मकुण्डली विवरण उपलब्ध छैन।",
+        "caution_text": (
+            "यो परम्परागत वैदिक ज्योतिषमा आधारित सम्भावित फल हो। "
+            "यसलाई निश्चित भविष्यवाणी वा वैज्ञानिक प्रमाणित तथ्य मान्नु हुँदैन।"
+        ),
+        "house_unknown": "भावको जानकारी उपलब्ध छैन।",
+        "dignity_unknown": "ग्रहको राशि बल उपलब्ध छैन।",
+        "retrograde": "ग्रह वक्री अवस्थामा छ।",
+        "combust": "ग्रह अस्त अवस्थामा छ।",
+        "strong": "ग्रहको अवस्था तुलनात्मक रूपमा अनुकूल छ।",
+        "weak": "ग्रहको अवस्था चुनौतीपूर्ण हुन सक्छ।",
+        "neutral": "ग्रहको अवस्था मिश्रित वा सामान्य देखिन्छ।",
+    },
+
+    "hi": {
+        "title": "दशा फल तथा पारंपरिक उपाय",
+        "planet": "ग्रह",
+        "house": "भाव",
+        "sign": "राशि",
+        "condition": "ग्रह की स्थिति",
+        "favorable": "संभावित शुभ प्रभाव",
+        "challenges": "संभावित चुनौतियाँ",
+        "influence": "ज्योतिषीय विश्लेषण",
+        "remedy": "पारंपरिक उपाय",
+        "mantra": "संस्कृत मंत्र",
+        "meaning": "मंत्र का अर्थ",
+        "method": "जप विधि",
+        "caution": "महत्त्वपूर्ण जानकारी",
+        "not_available": "पर्याप्त जन्मकुंडली विवरण उपलब्ध नहीं है।",
+        "caution_text": (
+            "यह पारंपरिक वैदिक ज्योतिष पर आधारित संभावित फल है। "
+            "इसे निश्चित भविष्यवाणी या वैज्ञानिक रूप से प्रमाणित तथ्य न मानें।"
+        ),
+        "house_unknown": "भाव की जानकारी उपलब्ध नहीं है।",
+        "dignity_unknown": "ग्रह की राशि-बल संबंधी जानकारी उपलब्ध नहीं है।",
+        "retrograde": "ग्रह वक्री अवस्था में है।",
+        "combust": "ग्रह अस्त अवस्था में है।",
+        "strong": "ग्रह की स्थिति तुलनात्मक रूप से अनुकूल है।",
+        "weak": "ग्रह की स्थिति चुनौतीपूर्ण हो सकती है।",
+        "neutral": "ग्रह की स्थिति मिश्रित या सामान्य है।",
+    },
+
+    "en": {
+        "title": "Dasha Results and Traditional Remedies",
+        "planet": "Planet",
+        "house": "House",
+        "sign": "Sign",
+        "condition": "Planetary condition",
+        "favorable": "Potential favorable influences",
+        "challenges": "Potential challenges",
+        "influence": "Astrological analysis",
+        "remedy": "Traditional remedies",
+        "mantra": "Sanskrit mantra",
+        "meaning": "Meaning",
+        "method": "Chanting method",
+        "caution": "Important information",
+        "not_available": "Insufficient birth-chart information is available.",
+        "house_unknown": "House information is unavailable.",
+        "dignity_unknown": "Planetary sign strength is unavailable.",
+        "retrograde": "The planet is retrograde.",
+        "combust": "The planet is combust.",
+        "strong": "The planetary condition appears relatively favorable.",
+        "weak": "The planetary condition may be challenging.",
+        "neutral": "The planetary condition appears mixed or neutral.",
+        "caution_text": (
+            "These are possible interpretations based on traditional "
+            "Vedic astrology. They are not certain predictions or "
+            "scientifically established facts."
+        ),
+    },
+}
+
+
+# --------------------------------------------------
+# 2. PLANETARY TRADITIONAL CONTENT
+# --------------------------------------------------
+
+PLANET_DATA = {
+
+    "Sun": {
+        "ne": {
+            "name": "सूर्य",
+            "themes": ["आत्मविश्वास", "नेतृत्व", "पिता", "अधिकार", "प्रतिष्ठा"],
+            "positive": [
+                "नेतृत्व क्षमता र आत्मविश्वास विकास गर्ने अवसर।",
+                "सरकारी काम, प्रशासन तथा जिम्मेवारीमा प्रगतिको सम्भावना।",
+                "सामाजिक प्रतिष्ठा र निर्णय क्षमतामा सुधारको सम्भावना।",
+            ],
+            "negative": [
+                "अहंकार, क्रोध वा अरूसँग विचार नमिल्ने समस्या आउन सक्छ।",
+                "अधिकार प्राप्त व्यक्तिसँग मतभेद हुन सक्छ।",
+                "जिम्मेवारी र प्रतिष्ठासम्बन्धी दबाब अनुभव हुन सक्छ।",
+            ],
+            "meaning": "यो मन्त्रले सूर्यको तेज, प्रकाश र जीवनदायी शक्तिको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार बिहान सूर्यलाई अर्घ्य दिएर श्रद्धापूर्वक जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "सूर्य",
+            "positive": [
+                "नेतृत्व क्षमता और आत्मविश्वास बढ़ाने के अवसर।",
+                "प्रशासन, सरकारी कार्य और जिम्मेदारियों में प्रगति की संभावना।",
+                "प्रतिष्ठा और निर्णय क्षमता में सुधार की संभावना।",
+            ],
+            "negative": [
+                "अहंकार, क्रोध या वैचारिक मतभेद हो सकते हैं।",
+                "अधिकार प्राप्त व्यक्तियों से मतभेद संभव हैं।",
+                "जिम्मेदारियों और प्रतिष्ठा का दबाव महसूस हो सकता है।",
+            ],
+            "meaning": "यह मंत्र सूर्य के तेज, प्रकाश और जीवनदायी शक्ति की स्तुति करता है।",
+            "method": "परंपरा के अनुसार सुबह सूर्य को अर्घ्य देकर श्रद्धापूर्वक जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Sun",
+            "positive": [
+                "Opportunities to develop confidence and leadership.",
+                "Possible progress in administration and positions of responsibility.",
+                "Potential improvement in public standing and decision-making.",
+            ],
+            "negative": [
+                "Pride, anger or disagreements may become challenges.",
+                "Differences with authority figures may arise.",
+                "Responsibilities or reputation may create pressure.",
+            ],
+            "meaning": "The verse praises the Sun's radiance, light and life-giving power.",
+            "method": "Traditionally, the mantra is recited respectfully in the morning after offering water to the Sun.",
+        },
+
+        "sa": {
+            "name": "सूर्यः",
+            "positive": ["आत्मविश्वासस्य नेतृत्वशक्तेश्च विकासः।"],
+            "negative": ["अहङ्कारः क्रोधः अधिकारिभिः सह मतभेदाश्च सम्भवन्ति।"],
+            "meaning": "सूर्यस्य तेजसः प्रकाशस्य जीवनदायिन्याः शक्तेश्च स्तुतिः।",
+            "method": "प्रातःकाले सूर्याय अर्घ्यं दत्त्वा श्रद्धया मन्त्रजपः करणीयः।",
+        },
+
+        "mantra": "जपाकुसुमसङ्काशं काश्यपेयं महाद्युतिम्।\nतमोऽरिं सर्वपापघ्नं प्रणतोऽस्मि दिवाकरम्॥",
+    },
+
+
+    "Moon": {
+        "ne": {
+            "name": "चन्द्र",
+            "themes": ["मन", "भावना", "माता", "सुख", "मानसिक शान्ति"],
+            "positive": [
+                "मानसिक शान्ति र भावनात्मक समझ विकास गर्ने अवसर।",
+                "पारिवारिक सम्बन्ध र मातृ पक्षमा सहयोगको सम्भावना।",
+                "जनसम्पर्क, सेवा र सिर्जनात्मक क्षेत्रमा रुचि बढ्न सक्छ।",
+            ],
+            "negative": [
+                "मनमा चञ्चलता वा भावनात्मक उतारचढाव हुन सक्छ।",
+                "निर्णयमा अनिश्चितता वा अत्यधिक संवेदनशीलता आउन सक्छ।",
+                "पारिवारिक विषयले मानसिक दबाब दिन सक्छ।",
+            ],
+            "meaning": "यो मन्त्रले चन्द्रमाको शीतलता र सौम्य स्वरूपको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार सोमबार शान्त मनले मन्त्र जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "चंद्र",
+            "positive": [
+                "मानसिक शांति और भावनात्मक समझ विकसित करने के अवसर।",
+                "पारिवारिक संबंधों में सहयोग की संभावना।",
+                "जनसंपर्क, सेवा और रचनात्मक कार्यों में रुचि बढ़ सकती है।",
+            ],
+            "negative": [
+                "मन की चंचलता और भावनात्मक उतार-चढ़ाव हो सकते हैं।",
+                "निर्णय लेने में अनिश्चितता हो सकती है।",
+                "पारिवारिक विषय मानसिक दबाव दे सकते हैं।",
+            ],
+            "meaning": "यह मंत्र चंद्रमा की शीतलता और सौम्य स्वरूप की स्तुति करता है।",
+            "method": "परंपरा के अनुसार सोमवार को शांत मन से मंत्र जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Moon",
+            "positive": [
+                "Opportunities to develop emotional understanding and calmness.",
+                "Potential support in family relationships.",
+                "Greater interest in service, communication or creative activities.",
+            ],
+            "negative": [
+                "Emotional fluctuations or restlessness may occur.",
+                "Indecision or heightened sensitivity may become challenging.",
+                "Family matters may create emotional pressure.",
+            ],
+            "meaning": "The verse praises the Moon's cooling and gentle nature.",
+            "method": "Traditionally, the mantra is recited calmly on Mondays.",
+        },
+
+        "sa": {
+            "name": "चन्द्रः",
+            "positive": ["मानसिकशान्तेः भावनात्मकसमझस्य च विकासः।"],
+            "negative": ["मनसः चञ्चलता भावनात्मकपरिवर्तनानि च सम्भवन्ति।"],
+            "meaning": "चन्द्रस्य शीतलस्वरूपस्य सौम्यगुणानां च स्तुतिः।",
+            "method": "सोमवासरे शान्तचित्तेन मन्त्रजपः करणीयः।",
+        },
+
+        "mantra": "दधिशङ्खतुषाराभं क्षीरोदार्णवसम्भवम्।\nनमामि शशिनं सोमं शम्भोर्मुकुटभूषणम्॥",
+    },
+
+
+    "Mars": {
+        "ne": {
+            "name": "मंगल",
+            "themes": ["साहस", "ऊर्जा", "भूमि", "भाइबहिनी", "प्रतिस्पर्धा"],
+            "positive": [
+                "साहस, सक्रियता र प्रतिस्पर्धात्मक क्षमतामा वृद्धि हुन सक्छ।",
+                "प्राविधिक, खेलकुद तथा शारीरिक परिश्रमका काममा अवसर।",
+                "भूमि, निर्माण वा सम्पत्तिसम्बन्धी काममा सक्रियता बढ्न सक्छ।",
+            ],
+            "negative": [
+                "हतार, क्रोध वा विवाद बढ्न सक्छ।",
+                "आवेगमा निर्णय गर्दा आर्थिक वा सम्बन्धगत समस्या आउन सक्छ।",
+                "प्रतिस्पर्धा र पारिवारिक मतभेद चुनौती बन्न सक्छन्।",
+            ],
+            "meaning": "यो मन्त्रले भूमिपुत्र मंगलको शक्ति र तेजको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार मंगलबार श्रद्धापूर्वक मन्त्र जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "मंगल",
+            "positive": [
+                "साहस, ऊर्जा और प्रतिस्पर्धात्मक क्षमता बढ़ सकती है।",
+                "तकनीकी कार्य, खेल और परिश्रम वाले क्षेत्रों में अवसर।",
+                "भूमि और निर्माण से जुड़े कार्यों में सक्रियता बढ़ सकती है।",
+            ],
+            "negative": [
+                "जल्दबाजी, क्रोध और विवाद बढ़ सकते हैं।",
+                "आवेग में लिए गए निर्णय आर्थिक या संबंधों की समस्या बन सकते हैं।",
+                "प्रतिस्पर्धा और पारिवारिक मतभेद चुनौती बन सकते हैं।",
+            ],
+            "meaning": "यह मंत्र भूमिपुत्र मंगल की शक्ति और तेज की स्तुति करता है।",
+            "method": "परंपरा के अनुसार मंगलवार को श्रद्धापूर्वक मंत्र जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Mars",
+            "positive": [
+                "Courage, energy and competitive ability may increase.",
+                "Opportunities in technical work, sports and demanding tasks.",
+                "Greater activity in property or construction matters.",
+            ],
+            "negative": [
+                "Impatience, anger or disputes may increase.",
+                "Impulsive decisions may affect finances or relationships.",
+                "Competition and family disagreements may become challenging.",
+            ],
+            "meaning": "The verse praises the strength and radiance of Mars, the son of Earth.",
+            "method": "Traditionally, the mantra is recited respectfully on Tuesdays.",
+        },
+
+        "sa": {
+            "name": "मङ्गलः",
+            "positive": ["साहसस्य ऊर्जायाः प्रतिस्पर्धाशक्तेश्च वृद्धिः।"],
+            "negative": ["आवेगः क्रोधः विवादाश्च सम्भवन्ति।"],
+            "meaning": "भूमिपुत्रस्य मङ्गलस्य शक्तेः तेजसश्च स्तुतिः।",
+            "method": "मङ्गलवासरे श्रद्धया मन्त्रजपः करणीयः।",
+        },
+
+        "mantra": "धरणीगर्भसम्भूतं विद्युत्कान्तिसमप्रभम्।\nकुमारं शक्तिहस्तं च मङ्गलं प्रणमाम्यहम्॥",
+    },
+
+
+    "Mercury": {
+        "ne": {
+            "name": "बुध",
+            "themes": ["बुद्धि", "शिक्षा", "व्यापार", "वाणी", "लेखन"],
+            "positive": [
+                "अध्ययन, लेखन र सञ्चार क्षमतामा सुधारको सम्भावना।",
+                "व्यापार, हिसाबकिताब र विश्लेषणात्मक काममा अवसर।",
+                "नयाँ सीप सिक्ने र बौद्धिक विकास गर्ने समय हुन सक्छ।",
+            ],
+            "negative": [
+                "अत्यधिक सोचाइ वा निर्णयमा दोधार हुन सक्छ।",
+                "गलत सञ्चारले व्यापारिक वा व्यक्तिगत विवाद निम्त्याउन सक्छ।",
+                "काममा एकाग्रता कायम गर्न कठिन हुन सक्छ।",
+            ],
+            "meaning": "यो मन्त्रले बुध ग्रहको बुद्धि र सौम्य स्वरूपको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार बुधबार श्रद्धापूर्वक मन्त्र जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "बुध",
+            "positive": [
+                "अध्ययन, लेखन और संचार क्षमता में सुधार की संभावना।",
+                "व्यापार, गणना और विश्लेषणात्मक कार्यों में अवसर।",
+                "नई चीजें सीखने का समय हो सकता है।",
+            ],
+            "negative": [
+                "अत्यधिक सोच और निर्णय में दुविधा हो सकती है।",
+                "गलत संवाद से व्यापारिक या व्यक्तिगत विवाद हो सकते हैं।",
+                "एकाग्रता बनाए रखना कठिन हो सकता है।",
+            ],
+            "meaning": "यह मंत्र बुध ग्रह की बुद्धि और सौम्य स्वरूप की स्तुति करता है।",
+            "method": "परंपरा के अनुसार बुधवार को श्रद्धापूर्वक मंत्र जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Mercury",
+            "positive": [
+                "Potential improvement in learning, writing and communication.",
+                "Opportunities in business, calculation and analytical work.",
+                "A favorable period for acquiring new skills.",
+            ],
+            "negative": [
+                "Overthinking or indecision may arise.",
+                "Miscommunication may lead to business or personal disputes.",
+                "Maintaining concentration may become difficult.",
+            ],
+            "meaning": "The verse praises Mercury's intelligence and gentle nature.",
+            "method": "Traditionally, the mantra is recited respectfully on Wednesdays.",
+        },
+
+        "sa": {
+            "name": "बुधः",
+            "positive": ["अध्ययनस्य वाक्शक्तेः बुद्धेः च विकासः।"],
+            "negative": ["अतिचिन्तनं निर्णयद्वन्द्वं च सम्भवति।"],
+            "meaning": "बुधग्रहस्य बुद्धेः सौम्यस्वरूपस्य च स्तुतिः।",
+            "method": "बुधवासरे श्रद्धया मन्त्रजपः करणीयः।",
+        },
+
+        "mantra": "प्रियङ्गुकलिकाश्यामं रूपेणाप्रतिमं बुधम्।\nसौम्यं सौम्यगुणोपेतं तं बुधं प्रणमाम्यहम्॥",
+    },
+
+
+    "Jupiter": {
+        "ne": {
+            "name": "बृहस्पति",
+            "themes": ["ज्ञान", "गुरु", "धर्म", "सन्तान", "विस्तार"],
+            "positive": [
+                "शिक्षा, ज्ञान र मार्गदर्शनमा प्रगतिको सम्भावना।",
+                "गुरु, शिक्षक वा अनुभवी व्यक्तिबाट सहयोग मिल्न सक्छ।",
+                "धार्मिक, दार्शनिक र सामाजिक कार्यमा रुचि बढ्न सक्छ।",
+            ],
+            "negative": [
+                "अत्यधिक आशावाद वा अव्यावहारिक योजना समस्या बन्न सक्छ।",
+                "आर्थिक विस्तारमा सावधानी आवश्यक हुन सक्छ।",
+                "सल्लाह नलिई ठूलो निर्णय गर्दा कठिनाइ आउन सक्छ।",
+            ],
+            "meaning": "यो मन्त्रले देवगुरु बृहस्पतिको ज्ञान र मार्गदर्शक स्वरूपको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार बिहीबार श्रद्धापूर्वक मन्त्र जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "बृहस्पति",
+            "positive": [
+                "शिक्षा, ज्ञान और मार्गदर्शन में प्रगति की संभावना।",
+                "गुरु, शिक्षक या अनुभवी व्यक्ति से सहयोग मिल सकता है।",
+                "धार्मिक और दार्शनिक कार्यों में रुचि बढ़ सकती है।",
+            ],
+            "negative": [
+                "अत्यधिक आशावाद या अव्यावहारिक योजनाएँ समस्या बन सकती हैं।",
+                "आर्थिक विस्तार में सावधानी आवश्यक हो सकती है।",
+                "बिना सलाह बड़े निर्णय लेने से कठिनाई हो सकती है।",
+            ],
+            "meaning": "यह मंत्र देवगुरु बृहस्पति के ज्ञान और मार्गदर्शक स्वरूप की स्तुति करता है।",
+            "method": "परंपरा के अनुसार गुरुवार को श्रद्धापूर्वक मंत्र जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Jupiter",
+            "positive": [
+                "Potential progress in education, wisdom and guidance.",
+                "Support may come from teachers or experienced mentors.",
+                "Interest in philosophical, spiritual or community activities may grow.",
+            ],
+            "negative": [
+                "Excessive optimism or unrealistic plans may create difficulties.",
+                "Financial expansion may require careful judgment.",
+                "Major decisions without advice may become challenging.",
+            ],
+            "meaning": "The verse praises Jupiter as the divine teacher and guide.",
+            "method": "Traditionally, the mantra is recited respectfully on Thursdays.",
+        },
+
+        "sa": {
+            "name": "बृहस्पतिः",
+            "positive": ["विद्यायाः ज्ञानस्य मार्गदर्शनस्य च वृद्धिः।"],
+            "negative": ["अतिशयाशावादः अव्यावहारिकयोजनाश्च बाधकाः भवितुमर्हन्ति।"],
+            "meaning": "देवगुरोः बृहस्पतेः ज्ञानस्वरूपस्य मार्गदर्शकत्वस्य च स्तुतिः।",
+            "method": "गुरुवासरे श्रद्धया मन्त्रजपः करणीयः।",
+        },
+
+        "mantra": "देवानां च ऋषीणां च गुरुं काञ्चनसन्निभम्।\nबुद्धिभूतं त्रिलोकेशं तं नमामि बृहस्पतिम्॥",
+    },
+
+
+    "Venus": {
+        "ne": {
+            "name": "शुक्र",
+            "themes": ["विवाह", "प्रेम", "कला", "सौन्दर्य", "सुखसुविधा"],
+            "positive": [
+                "कला, सिर्जना र सौन्दर्यसम्बन्धी क्षेत्रमा अवसर।",
+                "सम्बन्ध र वैवाहिक जीवनमा समझदारी बढाउने सम्भावना।",
+                "सुखसुविधा र आर्थिक व्यवस्थापनमा रुचि बढ्न सक्छ।",
+            ],
+            "negative": [
+                "अनावश्यक विलासिता वा खर्च बढ्न सक्छ।",
+                "सम्बन्धमा अपेक्षा र वास्तविकताबीच असन्तुलन आउन सक्छ।",
+                "आकर्षण वा भावनाका कारण गलत निर्णय हुन सक्छ।",
+            ],
+            "meaning": "यो मन्त्रले शुक्र ग्रहको तेज र सौन्दर्यको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार शुक्रबार श्रद्धापूर्वक मन्त्र जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "शुक्र",
+            "positive": [
+                "कला, रचनात्मकता और सौंदर्य से जुड़े क्षेत्रों में अवसर।",
+                "संबंधों में समझदारी बढ़ने की संभावना।",
+                "सुख-सुविधा और आर्थिक प्रबंधन में रुचि बढ़ सकती है।",
+            ],
+            "negative": [
+                "अनावश्यक विलासिता और खर्च बढ़ सकते हैं।",
+                "संबंधों में अपेक्षा और वास्तविकता के बीच असंतुलन हो सकता है।",
+                "आकर्षण के कारण गलत निर्णय हो सकते हैं।",
+            ],
+            "meaning": "यह मंत्र शुक्र ग्रह के तेज और सौंदर्य की स्तुति करता है।",
+            "method": "परंपरा के अनुसार शुक्रवार को श्रद्धापूर्वक मंत्र जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Venus",
+            "positive": [
+                "Opportunities in art, creativity and aesthetic fields.",
+                "Potential for greater understanding in relationships.",
+                "Increased interest in comfort and financial management.",
+            ],
+            "negative": [
+                "Unnecessary luxury or spending may increase.",
+                "Expectations and reality may become unbalanced in relationships.",
+                "Attraction or emotion may influence poor decisions.",
+            ],
+            "meaning": "The verse praises Venus's radiance and beauty.",
+            "method": "Traditionally, the mantra is recited respectfully on Fridays.",
+        },
+
+        "sa": {
+            "name": "शुक्रः",
+            "positive": ["कलायाः सौन्दर्यस्य सम्बन्धानां च विकासः।"],
+            "negative": ["अनावश्यकव्ययः विलासितायाः अतिवृद्धिश्च सम्भवति।"],
+            "meaning": "शुक्रग्रहस्य तेजसः सौन्दर्यस्य च स्तुतिः।",
+            "method": "शुक्रवासरे श्रद्धया मन्त्रजपः करणीयः।",
+        },
+
+        "mantra": "हिमकुन्दमृणालाभं दैत्यानां परमं गुरुम्।\nसर्वशास्त्रप्रवक्तारं भार्गवं प्रणमाम्यहम्॥",
+    },
+
+
+    "Saturn": {
+        "ne": {
+            "name": "शनि",
+            "themes": ["कर्म", "अनुशासन", "परिश्रम", "समय", "जिम्मेवारी"],
+            "positive": [
+                "धैर्य, अनुशासन र दीर्घकालीन मेहनतबाट उपलब्धि प्राप्त गर्ने अवसर।",
+                "जिम्मेवारी पूरा गर्दा स्थायी प्रगतिको सम्भावना।",
+                "व्यवस्थापन, सेवा र श्रमसम्बन्धी काममा अनुभव बढ्न सक्छ।",
+            ],
+            "negative": [
+                "काममा ढिलाइ वा बढी जिम्मेवारी अनुभव हुन सक्छ।",
+                "परिणाम प्राप्त गर्न अपेक्षाभन्दा बढी धैर्य चाहिन सक्छ।",
+                "एक्लोपन वा निराशाको भावना आउन सक्छ।",
+            ],
+            "meaning": "यो मन्त्रले शनिको गम्भीर र नीलवर्ण स्वरूपको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार शनिबार सेवा, दान र श्रद्धापूर्वक मन्त्र जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "शनि",
+            "positive": [
+                "धैर्य, अनुशासन और दीर्घकालीन परिश्रम से उपलब्धि के अवसर।",
+                "जिम्मेदारियाँ निभाने से स्थायी प्रगति की संभावना।",
+                "सेवा और श्रम से जुड़े कार्यों में अनुभव बढ़ सकता है।",
+            ],
+            "negative": [
+                "काम में देरी या अधिक जिम्मेदारियाँ हो सकती हैं।",
+                "परिणाम पाने के लिए अधिक धैर्य रखना पड़ सकता है।",
+                "अकेलेपन या निराशा की भावना हो सकती है।",
+            ],
+            "meaning": "यह मंत्र शनि के गंभीर और नीलवर्ण स्वरूप की स्तुति करता है।",
+            "method": "परंपरा के अनुसार शनिवार को सेवा, दान और श्रद्धापूर्वक मंत्र जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Saturn",
+            "positive": [
+                "Opportunities through patience, discipline and sustained effort.",
+                "Steady progress may come from fulfilling responsibilities.",
+                "Experience may grow through service and demanding work.",
+            ],
+            "negative": [
+                "Delays or increased responsibilities may occur.",
+                "Results may require more patience than expected.",
+                "Feelings of isolation or discouragement may arise.",
+            ],
+            "meaning": "The verse praises Saturn's solemn and dark-blue appearance.",
+            "method": "Traditionally, Saturday is associated with service, charity and respectful mantra recitation.",
+        },
+
+        "sa": {
+            "name": "शनिः",
+            "positive": ["धैर्येण अनुशासनेन दीर्घप्रयत्नेन च सिद्धिः।"],
+            "negative": ["कार्येषु विलम्बः अतिरिक्तदायित्वं च सम्भवति।"],
+            "meaning": "शनिग्रहस्य गम्भीरस्वरूपस्य नीलवर्णस्य च स्तुतिः।",
+            "method": "शनिवासरे सेवाकार्यं दानं श्रद्धया मन्त्रजपं च कुर्वीत।",
+        },
+
+        "mantra": "नीलाञ्जनसमाभासं रविपुत्रं यमाग्रजम्।\nछायामार्तण्डसम्भूतं तं नमामि शनैश्चरम्॥",
+    },
+
+
+    "Rahu": {
+        "ne": {
+            "name": "राहु",
+            "themes": ["महत्त्वाकाङ्क्षा", "विदेश", "नयाँ प्रविधि", "असामान्य अनुभव"],
+            "positive": [
+                "नयाँ प्रविधि, अनुसन्धान र अपरम्परागत क्षेत्रमा अवसर।",
+                "विदेशी सम्पर्क वा फरक संस्कृतिसँग सम्बन्ध बढ्न सक्छ।",
+                "ठूलो लक्ष्य प्राप्त गर्ने महत्त्वाकाङ्क्षा जाग्न सक्छ।",
+            ],
+            "negative": [
+                "भ्रम, अत्यधिक इच्छा वा गलत अनुमानले समस्या निम्त्याउन सक्छ।",
+                "अचानक परिवर्तनले अस्थिरता अनुभव हुन सक्छ।",
+                "जोखिमपूर्ण निर्णय र अनावश्यक विवादबाट सावधानी आवश्यक हुन्छ।",
+            ],
+            "meaning": "यो मन्त्रले राहुको असामान्य स्वरूप र शक्तिको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार श्रद्धापूर्वक मन्त्र जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "राहु",
+            "positive": [
+                "तकनीक, अनुसंधान और नए क्षेत्रों में अवसर।",
+                "विदेशी संपर्क और अलग संस्कृतियों से जुड़ाव बढ़ सकता है।",
+                "बड़े लक्ष्य प्राप्त करने की महत्वाकांक्षा बढ़ सकती है।",
+            ],
+            "negative": [
+                "भ्रम, अत्यधिक इच्छाएँ या गलत अनुमान समस्या बन सकते हैं।",
+                "अचानक परिवर्तन से अस्थिरता हो सकती है।",
+                "जोखिमपूर्ण निर्णयों से सावधानी आवश्यक है।",
+            ],
+            "meaning": "यह मंत्र राहु के असामान्य स्वरूप और शक्ति की स्तुति करता है।",
+            "method": "परंपरा के अनुसार श्रद्धापूर्वक मंत्र जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Rahu",
+            "positive": [
+                "Opportunities in technology, research and unconventional fields.",
+                "Foreign connections or cross-cultural experiences may increase.",
+                "Ambition to pursue major goals may grow.",
+            ],
+            "negative": [
+                "Confusion, excessive desire or poor assumptions may create problems.",
+                "Sudden changes may produce instability.",
+                "Risky decisions require caution.",
+            ],
+            "meaning": "The verse praises Rahu's unusual form and power.",
+            "method": "Traditionally, the mantra is recited with respect and devotion.",
+        },
+
+        "sa": {
+            "name": "राहुः",
+            "positive": ["नवीनप्रौद्योगिक्यां अनुसन्धानक्षेत्रे च अवसराः।"],
+            "negative": ["भ्रमः अतिलालसा आकस्मिकपरिवर्तनानि च बाधकानि भवितुमर्हन्ति।"],
+            "meaning": "राहोः असामान्यस्वरूपस्य शक्तेश्च स्तुतिः।",
+            "method": "श्रद्धया भक्त्या च मन्त्रजपः करणीयः।",
+        },
+
+        "mantra": "अर्धकायं महावीर्यं चन्द्रादित्यविमर्दनम्।\nसिंहिकागर्भसम्भूतं तं राहुं प्रणमाम्यहम्॥",
+    },
+
+
+    "Ketu": {
+        "ne": {
+            "name": "केतु",
+            "themes": ["आध्यात्मिकता", "अनुसन्धान", "वैराग्य", "अन्तर्ज्ञान"],
+            "positive": [
+                "आध्यात्मिक अध्ययन र आत्मचिन्तनमा रुचि बढ्न सक्छ।",
+                "अनुसन्धान र गहिरो अध्ययनमा अवसर।",
+                "अनावश्यक आसक्तिबाट टाढा रहने प्रेरणा मिल्न सक्छ।",
+            ],
+            "negative": [
+                "अस्पष्टता वा एक्लोपनको अनुभव हुन सक्छ।",
+                "अचानक परिवर्तनले योजनामा बाधा पुर्‍याउन सक्छ।",
+                "व्यावहारिक जिम्मेवारीबाट टाढा रहने प्रवृत्ति बढ्न सक्छ।",
+            ],
+            "meaning": "यो मन्त्रले केतुको तेजस्वी स्वरूपको स्तुति गर्दछ।",
+            "method": "परम्पराअनुसार श्रद्धापूर्वक मन्त्र जप गरिन्छ।",
+        },
+
+        "hi": {
+            "name": "केतु",
+            "positive": [
+                "आध्यात्मिक अध्ययन और आत्मचिंतन में रुचि बढ़ सकती है।",
+                "अनुसंधान और गहन अध्ययन के अवसर।",
+                "अनावश्यक आसक्ति से दूर रहने की प्रेरणा मिल सकती है।",
+            ],
+            "negative": [
+                "अस्पष्टता या अकेलेपन का अनुभव हो सकता है।",
+                "अचानक परिवर्तन योजनाओं में बाधा डाल सकते हैं।",
+                "व्यावहारिक जिम्मेदारियों से दूरी बढ़ सकती है।",
+            ],
+            "meaning": "यह मंत्र केतु के तेजस्वी स्वरूप की स्तुति करता है।",
+            "method": "परंपरा के अनुसार श्रद्धापूर्वक मंत्र जप किया जाता है।",
+        },
+
+        "en": {
+            "name": "Ketu",
+            "positive": [
+                "Interest in spiritual study and self-reflection may increase.",
+                "Opportunities for research and deep study.",
+                "A desire to reduce unnecessary attachments may develop.",
+            ],
+            "negative": [
+                "Uncertainty or isolation may be experienced.",
+                "Sudden changes may interrupt plans.",
+                "Practical responsibilities may be neglected.",
+            ],
+            "meaning": "The verse praises Ketu's radiant form.",
+            "method": "Traditionally, the mantra is recited with respect and devotion.",
+        },
+
+        "sa": {
+            "name": "केतुः",
+            "positive": ["आध्यात्मिकाध्ययने आत्मचिन्तने च रुचिवृद्धिः।"],
+            "negative": ["अस्पष्टता एकान्तभावना आकस्मिकपरिवर्तनानि च सम्भवन्ति।"],
+            "meaning": "केतोः तेजस्विनः स्वरूपस्य स्तुतिः।",
+            "method": "श्रद्धया भक्त्या च मन्त्रजपः करणीयः।",
+        },
+
+        "mantra": "पलाशपुष्पसङ्काशं तारकाग्रहमस्तकम्।\nरौद्रं रौद्रात्मकं घोरं तं केतुं प्रणमाम्यहम्॥",
+    },
+}
+
+
+# --------------------------------------------------
+# 3. HOUSE THEMES
+# --------------------------------------------------
+
+HOUSE_THEMES = {
+    1: {
+        "ne": "व्यक्तित्व, शरीर, आत्मविश्वास र जीवनको दिशा",
+        "hi": "व्यक्तित्व, शरीर, आत्मविश्वास और जीवन की दिशा",
+        "en": "Personality, body, confidence and life direction",
+    },
+    2: {
+        "ne": "धन, बचत, परिवार, वाणी र खानपान",
+        "hi": "धन, बचत, परिवार, वाणी और खानपान",
+        "en": "Wealth, savings, family, speech and food",
+    },
+    3: {
+        "ne": "साहस, सञ्चार, सीप, प्रयास र भाइबहिनी",
+        "hi": "साहस, संचार, कौशल, प्रयास और भाई-बहन",
+        "en": "Courage, communication, skills, effort and siblings",
+    },
+    4: {
+        "ne": "घर, माता, शिक्षा, वाहन र मानसिक सुख",
+        "hi": "घर, माता, शिक्षा, वाहन और मानसिक सुख",
+        "en": "Home, mother, education, vehicles and emotional comfort",
+    },
+    5: {
+        "ne": "शिक्षा, बुद्धि, सन्तान, सिर्जना र पूर्वपुण्य",
+        "hi": "शिक्षा, बुद्धि, संतान, रचनात्मकता और पूर्व पुण्य",
+        "en": "Education, intelligence, children, creativity and merit",
+    },
+    6: {
+        "ne": "ऋण, रोग, प्रतिस्पर्धा, सेवा र शत्रु",
+        "hi": "ऋण, रोग, प्रतिस्पर्धा, सेवा और शत्रु",
+        "en": "Debts, illness, competition, service and adversaries",
+    },
+    7: {
+        "ne": "विवाह, जीवनसाथी, साझेदारी र सार्वजनिक सम्बन्ध",
+        "hi": "विवाह, जीवनसाथी, साझेदारी और सार्वजनिक संबंध",
+        "en": "Marriage, spouse, partnerships and public relationships",
+    },
+    8: {
+        "ne": "आयु, अनुसन्धान, गोपनीय विषय, परिवर्तन र आकस्मिक घटना",
+        "hi": "आयु, अनुसंधान, गोपनीय विषय, परिवर्तन और आकस्मिक घटनाएँ",
+        "en": "Longevity, research, hidden matters, transformation and sudden events",
+    },
+    9: {
+        "ne": "भाग्य, धर्म, गुरु, उच्च शिक्षा र लामो यात्रा",
+        "hi": "भाग्य, धर्म, गुरु, उच्च शिक्षा और लंबी यात्राएँ",
+        "en": "Fortune, dharma, teachers, higher education and long journeys",
+    },
+    10: {
+        "ne": "कर्म, पेशा, प्रतिष्ठा, पद र सामाजिक जिम्मेवारी",
+        "hi": "कर्म, पेशा, प्रतिष्ठा, पद और सामाजिक जिम्मेदारी",
+        "en": "Career, profession, reputation, status and public responsibility",
+    },
+    11: {
+        "ne": "आय, लाभ, इच्छा, उपलब्धि र मित्रवर्ग",
+        "hi": "आय, लाभ, इच्छाएँ, उपलब्धि और मित्र",
+        "en": "Income, gains, ambitions, achievements and networks",
+    },
+    12: {
+        "ne": "खर्च, विदेश, निद्रा, एकान्त, दान र मोक्ष",
+        "hi": "खर्च, विदेश, निद्रा, एकांत, दान और मोक्ष",
+        "en": "Expenses, foreign lands, sleep, solitude, charity and liberation",
+    },
+}
+
+
+# --------------------------------------------------
+# 4. SAFE DATA HELPERS
+# --------------------------------------------------
+
+def _valid_house(value):
+    try:
+        house = int(value)
+        return house if 1 <= house <= 12 else None
+    except (TypeError, ValueError):
+        return None
+
+
+def _get_planet(positions, planet):
+    if not isinstance(positions, dict):
+        return {}
+
+    value = positions.get(planet, {})
+
+    return value if isinstance(value, dict) else {}
+
+
+def _get_language(language):
+    language = str(language or "ne").lower()
+
+    if language not in ("ne", "hi", "en", "sa"):
+        return "ne"
+
+    return language
+
+
+def _get_planet_condition(position, labels):
+    conditions = []
+
+    retrograde = position.get("retrograde", False)
+    combust = position.get("combust", False)
+
+    if retrograde is True:
+        conditions.append(labels["retrograde"])
+
+    if combust is True:
+        conditions.append(labels["combust"])
+
+    dignity = str(position.get("dignity", "")).lower()
+
+    if dignity in ("exalted", "own", "moolatrikona"):
+        conditions.append(labels["strong"])
+
+    elif dignity in ("debilitated",):
+        conditions.append(labels["weak"])
+
+    elif not dignity:
+        conditions.append(labels["dignity_unknown"])
+
+    else:
+        conditions.append(labels["neutral"])
+
+    return conditions
+
+
+# --------------------------------------------------
+# 5. MAIN DASHА PHALA FUNCTION
+# --------------------------------------------------
+
+def get_dasha_phala(
+    positions: Dict[str, Any],
+    mahadasha_lord: str,
+    antardasha_lord: Optional[str] = None,
+    pratyantardasha_lord: Optional[str] = None,
+    language: str = "ne",
+) -> Dict[str, Any]:
+    """
+    Generate multilingual Dasha interpretation.
+
+    positions:
+        Existing chart planet-position dictionary.
+
+    mahadasha_lord:
+        Main Vimshottari Dasha planet.
+
+    antardasha_lord:
+        Optional sub-period planet.
+
+    pratyantardasha_lord:
+        Optional sub-sub-period planet.
+
+    language:
+        ne, hi, en or sa
+    """
+
+    language = _get_language(language)
+    labels = LABELS[language]
+
+    if not isinstance(positions, dict):
+        return {
+            "success": False,
+            "error": labels["not_available"],
+        }
+
+    if mahadasha_lord not in SUPPORTED_PLANETS:
+        return {
+            "success": False,
+            "error": "Invalid Mahadasha lord",
+        }
+
+    if antardasha_lord and antardasha_lord not in SUPPORTED_PLANETS:
+        return {
+            "success": False,
+            "error": "Invalid Antardasha lord",
+        }
+
+    if pratyantardasha_lord and pratyantardasha_lord not in SUPPORTED_PLANETS:
+        return {
+            "success": False,
+            "error": "Invalid Pratyantardasha lord",
+        }
+
+    planet = mahadasha_lord
+    position = _get_planet(positions, planet)
+
+    if not position:
+        return {
+            "success": False,
+            "error": labels["not_available"],
+        }
+
+    content = PLANET_DATA[planet]
+    translated = content[language]
+
+    house = _valid_house(position.get("house"))
+
+    favorable = list(translated["positive"])
+    challenges = list(translated["negative"])
+
+    house_theme = None
+
+    if house:
+        house_theme = HOUSE_THEMES[house].get(language)
+
+        if language == "ne":
+            favorable.append(
+                f"दशानाथ {house} भावमा भएकाले "
+                f"{house_theme} सम्बन्धी विषय सक्रिय हुन सक्छन्।"
+            )
+        elif language == "hi":
+            favorable.append(
+                f"दशानाथ {house}वें भाव में होने से "
+                f"{house_theme} से जुड़े विषय सक्रिय हो सकते हैं।"
+            )
+        elif language == "en":
+            favorable.append(
+                f"With the Dasha lord in house {house}, "
+                f"matters related to {house_theme} may become more prominent."
+            )
+        else:
+            favorable.append(
+                f"{house}मे भावे स्थितः दशानाथः "
+                f"{house_theme} विषयान् सक्रियान् कर्तुमर्हति।"
+            )
+
+    conditions = _get_planet_condition(position, labels)
+
+    if position.get("combust") is True:
+        if language == "ne":
+            challenges.append("अस्त अवस्थाले ग्रहसम्बन्धी विषयमा दबाब वा अवरोध देखाउन सक्छ।")
+        elif language == "hi":
+            challenges.append("अस्त अवस्था ग्रह से जुड़े विषयों में दबाव या बाधा दिखा सकती है।")
+        elif language == "en":
+            challenges.append("Combustion may indicate pressure or complications in the planet's themes.")
+        else:
+            challenges.append("अस्तत्वेन ग्रहसम्बद्धविषयेषु बाधा सम्भवति।")
+
+    if position.get("retrograde") is True:
+        if language == "ne":
+            challenges.append("वक्री अवस्थालाई परम्परामा पुनर्विचार, ढिलाइ वा असामान्य अनुभवसँग जोडिन्छ।")
+        elif language == "hi":
+            challenges.append("वक्री अवस्था परंपरा में पुनर्विचार, विलंब या असामान्य अनुभव से जोड़ी जाती है।")
+        elif language == "en":
+            challenges.append("Retrogression is traditionally associated with review, delay or unusual experiences.")
+        else:
+            challenges.append("वक्रत्वं पुनर्विचारस्य विलम्बस्य च सूचकं मन्यते।")
+
+    mantra = content["mantra"]
+
+    method = translated["method"]
+    meaning = translated["meaning"]
+
+    result = {
+        "success": True,
+
+        "language": language,
+
+        "title": labels["title"],
+
+        "period": {
+            "mahadasha": mahadasha_lord,
+            "antardasha": antardasha_lord,
+            "pratyantardasha": pratyantardasha_lord,
+        },
+
+        "planet": {
+            "key": planet,
+            "name": translated["name"],
+            "house": house,
+            "sign_index": position.get("sign_index"),
+            "longitude": position.get("longitude"),
+            "retrograde": position.get("retrograde", False),
+            "combust": position.get("combust", False),
+            "dignity": position.get("dignity"),
+        },
+
+        "house_theme": house_theme,
+
+        "conditions": conditions,
+
+        "favorable": favorable,
+
+        "challenges": challenges,
+
+        "remedy": {
+            "mantra_sanskrit": mantra,
+            "meaning": meaning,
+            "method": method,
+            "weekday": {
+                "Sun": "Sunday",
+                "Moon": "Monday",
+                "Mars": "Tuesday",
+                "Mercury": "Wednesday",
+                "Jupiter": "Thursday",
+                "Venus": "Friday",
+                "Saturn": "Saturday",
+                "Rahu": "Saturday (traditional association)",
+                "Ketu": "Tuesday (traditional association)",
+            }[planet],
+        },
+
+        "caution": labels["caution_text"],
+    }
+
+    # Include other period lords as context.
+    # Their detailed combined interpretation will be added
+    # after the actual frontend/API data contract is verified.
+
+    if antardasha_lord:
+        result["antardasha_context"] = {
+            "planet": antardasha_lord,
+            "name": PLANET_DATA[antardasha_lord][language]["name"],
+        }
+
+    if pratyantardasha_lord:
+        result["pratyantardasha_context"] = {
+            "planet": pratyantardasha_lord,
+            "name": PLANET_DATA[pratyantardasha_lord][language]["name"],
+        }
+
+    return result
