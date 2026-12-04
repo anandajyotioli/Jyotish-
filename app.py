@@ -1,6 +1,7 @@
 import os
 import requests
 import swisseph as swe
+import math
 
 from matching import calculate_matching
 from nepal_locations import nepal_locations_bp
@@ -184,98 +185,241 @@ def planet_dignity(name, sign_index):
 # ==================================================
 
 def varga_sign(longitude, division):
+    """
+    Calculate divisional sign D1-D60.
 
-    if isinstance(division, bool) or not isinstance(division, int) or not 1 <= division <= 60:
-        raise ValueError("वर्ग संख्या 1 देखि 60 सम्मको पूर्णाङ्क हुनुपर्छ।")
+    Sign index:
+    0 = Aries, 1 = Taurus, ... 11 = Pisces.
 
-    longitude = float(longitude)
-    if not __import__("math").isfinite(longitude):
-        raise ValueError("ग्रहको longitude सीमित संख्यात्मक मान हुनुपर्छ।")
+    Established Parashari mappings are used for
+    the implemented principal divisions.
+    """
+
+    if (
+        isinstance(division, bool)
+        or not isinstance(division, int)
+        or not 1 <= division <= 60
+    ):
+        raise ValueError("वर्ग संख्या 1 देखि 60 सम्म हुनुपर्छ।")
+
+    try:
+        longitude = float(longitude)
+    except (TypeError, ValueError):
+        raise ValueError("Longitude संख्यात्मक हुनुपर्छ।")
+
+    if not math.isfinite(longitude):
+        raise ValueError("Longitude मान गलत छ।")
+
     longitude = normalize(longitude)
 
     rashi = int(longitude // 30)
-    degree = longitude % 30
+    degree = longitude % 30.0
 
+    # D1 - Rashi
     if division == 1:
         return rashi
 
+    # D2 - Hora
     if division == 2:
-        first = int(degree // 15)
+        first = degree < 15.0
 
         if rashi % 2 == 0:
-            return 4 if first == 0 else 3
+            return 4 if first else 3
 
-        return 3 if first == 0 else 4
+        return 3 if first else 4
 
     part = min(
         division - 1,
-        int((degree / 30) * division)
+        int((degree / 30.0) * division)
     )
 
+    # D3 - Drekkana
     if division == 3:
         return (rashi + part * 4) % 12
 
+    # D4 - Chaturthamsa
     if division == 4:
         return (rashi + part * 3) % 12
 
+    # D7 - Saptamsa
     if division == 7:
-        start = rashi if rashi % 2 == 0 else (rashi + 6) % 12
+        start = (
+            rashi
+            if rashi % 2 == 0
+            else (rashi + 6) % 12
+        )
         return (start + part) % 12
 
+    # D9 - Navamsa
     if division == 9:
         modality = rashi % 3
-        start = (rashi, (rashi + 8) % 12, (rashi + 4) % 12)[modality]
+
+        if modality == 0:
+            start = rashi
+        elif modality == 1:
+            start = (rashi + 8) % 12
+        else:
+            start = (rashi + 4) % 12
+
         return (start + part) % 12
 
+    # D10 - Dasamsa
     if division == 10:
-        start = rashi if rashi % 2 == 0 else (rashi + 8) % 12
+        start = (
+            rashi
+            if rashi % 2 == 0
+            else (rashi + 8) % 12
+        )
         return (start + part) % 12
 
+    # D12 - Dwadasamsa
     if division == 12:
         return (rashi + part) % 12
 
+    # D16 - Shodasamsa
     if division == 16:
-        start = (rashi, (rashi + 4) % 12, (rashi + 8) % 12)[rashi % 3]
-        return (start + part) % 12
+        starts = {
+            0: 0,   # Movable: Aries
+            1: 4,   # Fixed: Leo
+            2: 8    # Dual: Sagittarius
+        }
 
+        return (starts[rashi % 3] + part) % 12
+
+    # D20 - Vimsamsa
     if division == 20:
-        start = (rashi, (rashi + 8) % 12, (rashi + 4) % 12)[rashi % 3]
-        return (start + part) % 12
+        starts = {
+            0: 0,   # Movable: Aries
+            1: 8,   # Fixed: Sagittarius
+            2: 4    # Dual: Leo
+        }
 
+        return (starts[rashi % 3] + part) % 12
+
+    # D24 - Chaturvimsamsa
     if division == 24:
         start = 4 if rashi % 2 == 0 else 3
         return (start + part) % 12
 
+    # D27 - Bhamsa
     if division == 27:
-        start = (0, 3, 6, 9)[rashi % 4]
-        return (start + part) % 12
+        starts = {
+            0: 0,   # Fire
+            1: 3,   # Earth
+            2: 6,   # Air
+            3: 9    # Water
+        }
 
+        return (starts[rashi % 4] + part) % 12
+
+    # D30 - Trimsamsa
     if division == 30:
+
         if rashi % 2 == 0:
-            sections = ((5, 0), (10, 10), (18, 8), (25, 2), (30, 6))
+            sections = (
+                (5, 0),
+                (10, 10),
+                (18, 8),
+                (25, 2),
+                (30, 6)
+            )
         else:
-            sections = ((5, 1), (12, 5), (20, 11), (25, 9), (30, 7))
+            sections = (
+                (5, 1),
+                (12, 5),
+                (20, 11),
+                (25, 9),
+                (30, 7)
+            )
+
         for limit, target in sections:
             if degree < limit:
                 return target
-        return rashi
 
+        return sections[-1][1]
+
+    # D40 - Khavedamsa
     if division == 40:
         start = 0 if rashi % 2 == 0 else 6
         return (start + part) % 12
 
+    # D45 - Akshavedamsa
     if division == 45:
-        start = (0, 4, 8)[rashi % 3]
-        return (start + part) % 12
+        starts = {
+            0: 0,   # Movable
+            1: 4,   # Fixed
+            2: 8    # Dual
+        }
 
+        return (starts[rashi % 3] + part) % 12
+
+    # D60 - Shashtiamsa
     if division == 60:
-        start = rashi if rashi % 2 == 0 else (rashi + 6) % 12
+        start = 0 if rashi % 2 == 0 else 6
         return (start + part) % 12
 
-    # For divisions without a dedicated classical mapping in this engine,
-    # retain the documented odd/even sign-counting convention.
-    start = rashi if rashi % 2 == 0 else (rashi + 6) % 12
+    # Other divisions:
+    # Retain the existing documented cyclic convention.
+    # These are not claimed as universally accepted
+    # classical Parashari mappings.
+    start = (
+        rashi
+        if rashi % 2 == 0
+        else (rashi + 6) % 12
+    )
+
     return (start + part) % 12
+
+
+def build_vargas(positions, ascendant_longitude=None):
+    """
+    Build D1-D60 divisional charts.
+
+    Preserves the existing response structure:
+    sign, sign_en, sign_index.
+
+    Includes Ascendant when supplied.
+    Does not modify original planetary positions.
+    """
+
+    if not isinstance(positions, dict):
+        raise ValueError("Planet positions गलत छन्।")
+
+    chart_positions = dict(positions)
+
+    if ascendant_longitude is not None:
+        chart_positions["Ascendant"] = {
+            "longitude": ascendant_longitude
+        }
+
+    result = {}
+
+    for division in range(1, 61):
+
+        chart = {}
+
+        for name, planet in chart_positions.items():
+
+            if not isinstance(planet, dict):
+                continue
+
+            if "longitude" not in planet:
+                continue
+
+            target_sign = varga_sign(
+                planet["longitude"],
+                division
+            )
+
+            chart[name] = {
+                "sign": SIGNS[target_sign],
+                "sign_en": ENGLISH_SIGNS[target_sign],
+                "sign_index": target_sign
+            }
+
+        result[f"D{division}"] = chart
+
+    return result
 
 
 def build_vargas(positions, ascendant_longitude=None):
