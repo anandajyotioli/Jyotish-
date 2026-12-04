@@ -3,6 +3,7 @@ import requests
 import swisseph as swe
 import math
 
+from aspect_interpretation import build_aspect_analysis
 from matching import calculate_matching
 from nepal_locations import nepal_locations_bp
 from location_time import parse_birth_datetime, LocationTimeError
