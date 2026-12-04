@@ -1,0 +1,16 @@
+
+/* Personalized aspect interpretation */
+.aspect-planet-card { margin: 12px 0; padding: 12px; border: 1px solid #e3dced; border-radius: 12px; background: #fff; }
+.aspect-planet-card h4 { margin: 0 0 10px; }
+.aspect-detail-card { margin: 9px 0; border: 1px solid #e8e1ef; border-radius: 9px; background: #fbf9fd; overflow: hidden; }
+.aspect-detail-card summary { padding: 12px; cursor: pointer; font-weight: 700; line-height: 1.5; }
+.aspect-detail-card[open] summary { border-bottom: 1px solid #e8e1ef; }
+.aspect-detail-content { padding: 12px; line-height: 1.7; overflow-wrap: anywhere; }
+.aspect-detail-content h5 { margin: 14px 0 7px; }
+.aspect-detail-content p { margin: 7px 0; }
+.aspect-facts { margin: 0; }
+.aspect-facts > div { display: grid; grid-template-columns: minmax(125px, 42%) 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px solid #eee9f2; }
+.aspect-facts dt { font-weight: 600; }
+.aspect-facts dd { margin: 0; }
+.aspect-analysis-note { margin-top: 12px; padding: 10px; border-left: 3px solid #8b69ad; background: #f7f3fa; font-size: .92rem; }
+@media (max-width: 480px) { .aspect-facts > div { grid-template-columns: 1fr; gap: 2px; } }
