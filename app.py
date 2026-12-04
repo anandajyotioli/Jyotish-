@@ -799,8 +799,8 @@ def chart():
         vargas = build_vargas(positions, ascendant_longitude=asc)
         aspects = get_aspects(positions, asc_details["sign_index"])
         aspect_analysis = build_aspect_analysis(
-    positions,
-    asc_details["sign_index"]
+          positions,
+          asc_details["sign_index"]
 )
         panchang = calculate_panchang(jd, positions)
         
