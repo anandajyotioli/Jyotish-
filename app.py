@@ -798,8 +798,12 @@ def chart():
         for name in positions:
             positions[name]["combust"] = combustion_status(name, positions)
         moon_nak = nakshatra_details(positions["Moon"]["longitude"])
-        vargas = build_vargas(positions, ascendant_longitude=asc)
-                aspects = get_aspects(
+                vargas = build_vargas(
+            positions,
+            ascendant_longitude=asc
+        )
+
+        aspects = get_aspects(
             positions,
             asc_details["sign_index"]
         )
@@ -819,7 +823,6 @@ def chart():
             display_orb=10.0
         )
 
-        panchang = calculate_panchang(jd, positions)
         panchang = calculate_panchang(jd, positions)
         
         # योग र दोष गणना (यदि यसमा एरर आयो भने पनि कुण्डली रोकिन्न)
