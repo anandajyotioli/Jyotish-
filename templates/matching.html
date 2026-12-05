@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>विवाह मिलान | नेपाली ज्योतिष</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .location-field {
+            position: relative;
+        }
+
+        .location-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            max-height: 240px;
+            overflow-y: auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .location-suggestions:empty {
+            display: none;
+        }
+
+        .location-option {
+            display: block;
+            width: 100%;
+            padding: 11px 12px;
+            border: 0;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            color: #222;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .location-option:hover,
+        .location-option:focus {
+            background: #f1f5ff;
+        }
+
+        .location-status {
+            display: block;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        .location-status.success {
+            color: #16803c;
+        }
+
+        .location-status.error {
+            color: #c62828;
+        }
+
+        .location-status.info {
+            color: #555;
+        }
+
+        .location-help {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="brand">
+        <div class="brand-icon">ॐ</div>
+        <div>
+            <h1>नेपाली ज्योतिष</h1>
+            <p>विवाह मिलान (३६ गुण)</p>
+        </div>
+    </div>
+
+    <nav class="page-navigation">
+        <a href="/">नेपाली पात्रो</a>
+        <a href="/jyotish">जन्मकुण्डली</a>
+        <a href="/matching" class="active">विवाह मिलान</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="welcome-section">
+        <h2>विवाह मिलान (३६ गुण)</h2>
+        <p>
+            वर र वधूको सही जन्ममिति, जन्मसमय र जन्मस्थान राखेर
+            अष्टकूट गुण मिलान गर्नुहोस्।
+        </p>
+    </section>
+
+    <form id="matchForm">
+
+        <div class="result-grid">
+
+            <!-- वरको विवरण -->
+            <div class="form-card">
+
+                <h2>वरको विवरण (Boy)</h2>
+
+                <div class="form-group">
+                    <label for="boyDate">जन्म मिति</label>
+                    <input
+                        type="date"
+                        id="boyDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="boyTime">जन्म समय</label>
+                    <input
+                        type="time"
+                        id="boyTime"
+                        required
+                    >
+                </div>
+
+                <div class="form-group location-field">
+                    <label for="boyPlace">जन्मस्थान</label>
+
+                    <input
+                        type="text"
+                        id="boyPlace"
+                        placeholder="जस्तै: Kathmandu, Delhi, Kuala Lumpur"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <div
+                        id="boySuggestions"
+                        class="location-suggestions"
+                        role="listbox"
+                    ></div>
+
+                    <small
+                        id="boyLocationStatus"
+                        class="location-status info"
+                        aria-live="polite"
+                    >
+                        जन्मस्थान खोजेर सूचीबाट चयन गर्नुहोस्।
+                    </small>
+
+                    <div class="location-help">
+                        सही जन्मस्थान चयन गरेपछि Coordinates र टाइमजोन स्वतः भरिनेछन्।
+                    </div>
+                </div>
+
+                <input type="hidden" id="boyLat">
+                <input type="hidden" id="boyLon">
+                <input type="hidden" id="boyTz">
+
+            </div>
+
+
+            <!-- वधूको विवरण -->
+            <div class="form-card">
+
+                <h2>वधूको विवरण (Girl)</h2>
+
+                <div class="form-group">
+                    <label for="girlDate">जन्म मिति</label>
+                    <input
+                        type="date"
+                        id="girlDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="girlTime">जन्म समय</label>
+                    <input
+                        type="time"
+                        id="girlTime"
+                        required
+                    >
+                </div>
+
+                <div class="form-group location-field">
+                    <label for="girlPlace">जन्मस्थान</label>
+
+                    <input
+                        type="text"
+                        id="girlPlace"
+                        placeholder="जस्तै: Pokhara, Mumbai, London"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <div
+                        id="girlSuggestions"
+                        class="location-suggestions"
+                        role="listbox"
+                    ></div>
+
+                    <small
+                        id="girlLocationStatus"
+                        class="location-status info"
+                        aria-live="polite"
+                    >
+                        जन्मस्थान खोजेर सूचीबाट चयन गर्नुहोस्।
+                    </small>
+
+                    <div class="location-help">
+                        सही जन्मस्थान चयन गरेपछि Coordinates र टाइमजोन स्वतः भरिनेछन्।
+                    </div>
+                </div>
+
+                <input type="hidden" id="girlLat">
+                <input type="hidden" id="girlLon">
+                <input type="hidden" id="girlTz">
+
+            </div>
+
+        </div>
+
+        <button
+            type="submit"
+            id="matchBtn"
+            class="primary-button"
+            style="margin-top: 15px;"
+        >
+            गुण मिलान गर्नुहोस्
+        </button>
+
+    </form>
+
+
+    <section
+        id="matchResult"
+        class="result-card"
+        style="margin-top: 20px; display: none;"
+    >
+        <h2>मिलानको नतिजा</h2>
+        <div id="matchContent"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>नेपाली ज्योतिष © 2026</p>
+</footer>
+
+<script src="{{ url_for('static', filename='matching.js') }}"></script>
+
+</body>
+</html>
