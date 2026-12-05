@@ -798,7 +798,7 @@ def chart():
         for name in positions:
             positions[name]["combust"] = combustion_status(name, positions)
         moon_nak = nakshatra_details(positions["Moon"]["longitude"])
-                vargas = build_vargas(
+        vargas = build_vargas(
             positions,
             ascendant_longitude=asc
         )
