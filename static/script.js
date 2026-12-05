@@ -1346,6 +1346,126 @@ function initializeLanguageObserver() {
   });
   languageObserver.observe(document.body, { childList: true, subtree: true });
 }
+/* ----------------------- MARRIAGE MATCHING DISPLAY ----------------------- */
+
+function displayMarriageMatching(data) {
+  const box = $("matchingResult");
+  if (!box) {
+    console.error("matchingResult element not found.");
+    return;
+  }
+
+  if (!data || typeof data !== "object") {
+    box.textContent = "विवाह मिलानको नतिजा उपलब्ध छैन।";
+    return;
+  }
+
+  const details = data.details || {};
+
+  const names = {
+    varna: "वर्ण",
+    vashya: "वश्य",
+    tara: "तारा",
+    yoni: "योनि",
+    graha_maitri: "ग्रह मैत्री",
+    gana: "गण",
+    bhakoot: "भकूट",
+    nadi: "नाडी"
+  };
+
+  let rows = "";
+  let calculatedTotal = 0;
+
+  Object.entries(names).forEach(([key, label]) => {
+    const item = details[key];
+
+    if (!item) return;
+
+    const score = Number(
+      typeof item === "object" ? item.score : item
+    );
+
+    const maxScore = Number(
+      typeof item === "object"
+        ? item.max_score
+        : ({
+            varna: 1,
+            vashya: 2,
+            tara: 3,
+            yoni: 4,
+            graha_maitri: 5,
+            gana: 6,
+            bhakoot: 7,
+            nadi: 8
+          })[key]
+    );
+
+    if (!Number.isFinite(score) || !Number.isFinite(maxScore)) {
+      return;
+    }
+
+    calculatedTotal += score;
+
+    rows += `
+      <tr>
+        <td>${escapeHTML(label)}</td>
+        <td>${score}</td>
+        <td>${maxScore}</td>
+      </tr>
+    `;
+  });
+
+  const total = Number.isFinite(Number(data.total_score))
+    ? Number(data.total_score)
+    : calculatedTotal;
+
+  const suggestion = data.suggestion || "मिलान विवरण उपलब्ध छैन।";
+
+  box.innerHTML = `
+    <div class="matching-summary">
+      <h3>विवाह गुण मिलान</h3>
+
+      <div class="panchang-item">
+        <span>कुल गुण</span>
+        <strong>${total} / 36</strong>
+      </div>
+
+      <h4>${escapeHTML(suggestion)}</h4>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>कूट</th>
+            <th>प्राप्त गुण</th>
+            <th>पूर्णाङ्क</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          ${rows}
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <th>जम्मा</th>
+            <th>${calculatedTotal}</th>
+            <th>36</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    ${
+      Array.isArray(data.notes)
+        ? `<ul>${data.notes.map(note =>
+            `<li>${escapeHTML(note)}</li>`
+          ).join("")}</ul>`
+        : ""
+    }
+  `;
+   }
 
 /* ----------------------- INITIALIZATION ----------------------- */
 
