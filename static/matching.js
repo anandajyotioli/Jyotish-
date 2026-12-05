@@ -1,0 +1,629 @@
+"use strict";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const form = document.getElementById("matchForm");
+    const button = document.getElementById("matchBtn");
+    const resultSection = document.getElementById("matchResult");
+    const resultContent = document.getElementById("matchContent");
+
+    if (!form || !button || !resultSection || !resultContent) {
+        console.error("Marriage matching HTML elements not found.");
+        return;
+    }
+
+    const API_URL = "/api/match";
+    const GEOCODE_URL = "/api/geocode";
+
+    const KUTA_NAMES = {
+        varna: "वर्ण",
+        vashya: "वश्य",
+        tara: "तारा",
+        yoni: "योनि",
+        graha_maitri: "ग्रह मैत्री",
+        gana: "गण",
+        bhakoot: "भकूट",
+        nadi: "नाडी"
+    };
+
+
+    // HTML सुरक्षित बनाउने
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+
+    function getValue(id) {
+        const element = document.getElementById(id);
+        return element ? element.value.trim() : "";
+    }
+
+
+    function setStatus(prefix, message, type = "info") {
+        const status = document.getElementById(
+            prefix + "LocationStatus"
+        );
+
+        if (!status) return;
+
+        status.textContent = message;
+        status.className = "location-status " + type;
+    }
+
+
+    // वर र वधूको Location Autocomplete
+    function setupLocationSearch(prefix) {
+
+        const input = document.getElementById(prefix + "Place");
+        const suggestions = document.getElementById(
+            prefix + "Suggestions"
+        );
+
+        const latInput = document.getElementById(prefix + "Lat");
+        const lonInput = document.getElementById(prefix + "Lon");
+        const tzInput = document.getElementById(prefix + "Tz");
+
+        let debounceTimer = null;
+        let activeController = null;
+        let selectedLocation = null;
+        let searchNumber = 0;
+
+
+        function clearSelectedLocation() {
+            selectedLocation = null;
+
+            latInput.value = "";
+            lonInput.value = "";
+            tzInput.value = "";
+        }
+
+
+        function closeSuggestions() {
+            suggestions.innerHTML = "";
+        }
+
+
+        function locationLabel(item) {
+            return [
+                item.name,
+                item.admin1,
+                item.admin2,
+                item.country
+            ].filter(Boolean).join(", ");
+        }
+
+
+        function selectLocation(item) {
+
+            const lat = Number(item.lat);
+            const lon = Number(item.lon);
+            const timezone = String(item.timezone || "").trim();
+
+            if (
+                !Number.isFinite(lat) ||
+                !Number.isFinite(lon) ||
+                lat < -90 ||
+                lat > 90 ||
+                lon < -180 ||
+                lon > 180 ||
+                !timezone
+            ) {
+                clearSelectedLocation();
+
+                setStatus(
+                    prefix,
+                    "यस स्थानको Coordinates वा टाइमजोन उपलब्ध छैन। अर्को परिणाम चयन गर्नुहोस्।",
+                    "error"
+                );
+
+                return;
+            }
+
+            selectedLocation = {
+                name: locationLabel(item),
+                lat: lat,
+                lon: lon,
+                timezone: timezone
+            };
+
+            input.value = selectedLocation.name;
+
+            latInput.value = String(lat);
+            lonInput.value = String(lon);
+            tzInput.value = timezone;
+
+            closeSuggestions();
+
+            setStatus(
+                prefix,
+                "स्थान चयन भयो: " + selectedLocation.name +
+                " | टाइमजोन: " + timezone,
+                "success"
+            );
+        }
+
+
+        function renderSuggestions(items) {
+
+            closeSuggestions();
+
+            if (!Array.isArray(items) || items.length === 0) {
+                suggestions.innerHTML = `
+                    <div class="location-option">
+                        कुनै स्थान भेटिएन। अर्को नाम प्रयोग गर्नुहोस्।
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(item => {
+
+                const label = locationLabel(item);
+
+                if (!label) return;
+
+                const option = document.createElement("button");
+
+                option.type = "button";
+                option.className = "location-option";
+                option.setAttribute("role", "option");
+                option.textContent = label;
+
+                option.addEventListener("click", () => {
+                    selectLocation(item);
+                });
+
+                suggestions.appendChild(option);
+            });
+        }
+
+
+        input.addEventListener("input", () => {
+
+            clearSelectedLocation();
+            closeSuggestions();
+
+            const query = input.value.trim();
+
+            if (query.length < 2) {
+                setStatus(
+                    prefix,
+                    "कम्तीमा २ अक्षर लेखेर जन्मस्थान खोज्नुहोस्।",
+                    "info"
+                );
+                return;
+            }
+
+            setStatus(
+                prefix,
+                "स्थान खोजिँदैछ...",
+                "info"
+            );
+
+            clearTimeout(debounceTimer);
+
+            if (activeController) {
+                activeController.abort();
+            }
+
+            debounceTimer = setTimeout(async () => {
+
+                const currentSearch = ++searchNumber;
+
+                activeController = new AbortController();
+
+                try {
+
+                    const response = await fetch(
+                        GEOCODE_URL + "?q=" + encodeURIComponent(query),
+                        {
+                            method: "GET",
+                            signal: activeController.signal
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (currentSearch !== searchNumber) {
+                        return;
+                    }
+
+                    if (!response.ok || data.success === false) {
+                        throw new Error(
+                            data.error ||
+                            data.detail ||
+                            "स्थान खोज्न सकिएन।"
+                        );
+                    }
+
+                    const results = Array.isArray(data.results)
+                        ? data.results
+                        : [];
+
+                    renderSuggestions(results);
+
+                    if (results.length > 0) {
+                        setStatus(
+                            prefix,
+                            "सूचीबाट आफ्नो सही जन्मस्थान चयन गर्नुहोस्।",
+                            "info"
+                        );
+                    } else {
+                        setStatus(
+                            prefix,
+                            "स्थान भेटिएन। नाम फेरि जाँच गर्नुहोस्।",
+                            "error"
+                        );
+                    }
+
+                } catch (error) {
+
+                    if (error.name === "AbortError") {
+                        return;
+                    }
+
+                    console.error(
+                        prefix + " location search error:",
+                        error
+                    );
+
+                    setStatus(
+                        prefix,
+                        error.message || "स्थान खोज्न समस्या भयो।",
+                        "error"
+                    );
+
+                }
+
+            }, 400);
+
+        });
+
+
+        // पुरानो चयन हटाउने गरी इनपुट परिवर्तन भएमा
+        input.addEventListener("change", () => {
+
+            if (
+                selectedLocation &&
+                input.value.trim() !== selectedLocation.name
+            ) {
+                clearSelectedLocation();
+            }
+
+        });
+
+
+        // बाहिर क्लिक गर्दा सुझाव बन्द गर्ने
+        document.addEventListener("click", event => {
+
+            if (
+                !suggestions.contains(event.target) &&
+                event.target !== input
+            ) {
+                closeSuggestions();
+            }
+
+        });
+
+
+        return function getSelectedLocation() {
+            return selectedLocation;
+        };
+
+    }
+
+
+    const getBoyLocation = setupLocationSearch("boy");
+    const getGirlLocation = setupLocationSearch("girl");
+
+
+    // जन्म विवरण तयार गर्ने
+    function makePerson(prefix, getSelectedLocation) {
+
+        const date = getValue(prefix + "Date");
+        const time = getValue(prefix + "Time");
+        const place = getValue(prefix + "Place");
+
+        const selected = getSelectedLocation();
+
+        if (!date || !time || !place) {
+            throw new Error(
+                "जन्म मिति, जन्म समय र जन्मस्थान सबै भर्नुहोस्।"
+            );
+        }
+
+        if (!selected) {
+            throw new Error(
+                (prefix === "boy" ? "वर" : "वधू") +
+                " को जन्मस्थान सूचीबाट चयन गर्नुहोस्।"
+            );
+        }
+
+        const lat = Number(getValue(prefix + "Lat"));
+        const lon = Number(getValue(prefix + "Lon"));
+        const timezone = getValue(prefix + "Tz");
+
+        if (
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lon) ||
+            lat < -90 ||
+            lat > 90 ||
+            lon < -180 ||
+            lon > 180
+        ) {
+            throw new Error(
+                "जन्मस्थानको अक्षांश वा देशान्तर सही छैन।"
+            );
+        }
+
+        if (!timezone) {
+            throw new Error(
+                "जन्मस्थानको टाइमजोन उपलब्ध छैन।"
+            );
+        }
+
+        return {
+            date: date,
+            time: time,
+            place: selected.name,
+            lat: lat,
+            lon: lon,
+            timezone: timezone
+        };
+    }
+
+
+    // मिलानको नतिजा देखाउने
+    function displayResult(result) {
+
+        const matching = result.matching || result;
+
+        if (!matching || typeof matching !== "object") {
+            throw new Error("मिलानको नतिजा प्राप्त भएन।");
+        }
+
+        const details = matching.details || {};
+
+        const total = Number(
+            matching.total_score ??
+            matching.total ??
+            matching.score ??
+            0
+        );
+
+        const maximum = Number(
+            matching.max_score ??
+            matching.maximum_score ??
+            36
+        );
+
+        let rows = "";
+
+        for (const [key, label] of Object.entries(KUTA_NAMES)) {
+
+            const item = details[key];
+
+            if (item === undefined || item === null) {
+                continue;
+            }
+
+            let score;
+            let maxScore;
+            let description = "";
+
+            if (typeof item === "object") {
+
+                score = item.score ?? item.points ?? 0;
+
+                maxScore =
+                    item.max_score ??
+                    item.maximum ??
+                    "";
+
+                description =
+                    item.description ??
+                    item.result ??
+                    item.note ??
+                    "";
+
+            } else {
+
+                score = item;
+                maxScore = "";
+
+            }
+
+            rows += `
+                <tr>
+                    <td>${escapeHTML(label)}</td>
+                    <td>${escapeHTML(score)}</td>
+                    <td>${escapeHTML(maxScore)}</td>
+                    <td>${escapeHTML(description)}</td>
+                </tr>
+            `;
+        }
+
+
+        const suggestion =
+            matching.suggestion ||
+            matching.interpretation ||
+            matching.analysis ||
+            "";
+
+        const notes = Array.isArray(matching.notes)
+            ? matching.notes
+            : [];
+
+
+        resultContent.innerHTML = `
+
+            <div class="matching-summary">
+
+                <h3>कुल गुण</h3>
+
+                <div class="matching-score">
+                    ${escapeHTML(total)} / ${escapeHTML(maximum)}
+                </div>
+
+                <p>${escapeHTML(suggestion)}</p>
+
+            </div>
+
+
+            <h3>अष्टकूट गुण मिलान</h3>
+
+            <div class="table-responsive">
+
+                <table class="matching-table">
+
+                    <thead>
+                        <tr>
+                            <th>कूट</th>
+                            <th>प्राप्त गुण</th>
+                            <th>पूर्णाङ्क</th>
+                            <th>विवरण</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${rows || `
+                            <tr>
+                                <td colspan="4">
+                                    कूट विवरण उपलब्ध भएन।
+                                </td>
+                            </tr>
+                        `}
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            ${
+                notes.length
+                    ? `
+                        <h3>महत्त्वपूर्ण टिप्पणी</h3>
+
+                        <ul>
+                            ${notes.map(note =>
+                                `<li>${escapeHTML(note)}</li>`
+                            ).join("")}
+                        </ul>
+                    `
+                    : ""
+            }
+
+        `;
+
+
+        resultSection.style.display = "block";
+
+        resultSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+
+    // विवाह मिलान Submit
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        try {
+
+            const payload = {
+
+                boy: makePerson("boy", getBoyLocation),
+
+                girl: makePerson("girl", getGirlLocation)
+
+            };
+
+
+            button.disabled = true;
+            button.textContent = "गणना हुँदैछ...";
+
+            resultSection.style.display = "block";
+
+            resultContent.innerHTML = `
+                <p role="status">
+                    वर र वधूको जन्म विवरणअनुसार गुण मिलान गणना हुँदैछ...
+                </p>
+            `;
+
+
+            const response = await fetch(API_URL, {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify(payload)
+
+            });
+
+
+            const data = await response.json();
+
+
+            if (
+                !response.ok ||
+                data.error ||
+                data.success === false
+            ) {
+
+                throw new Error(
+                    data.error ||
+                    "विवाह मिलान गणना गर्न सकिएन।"
+                );
+
+            }
+
+
+            displayResult(data);
+
+
+        } catch (error) {
+
+            console.error(
+                "Marriage matching error:",
+                error
+            );
+
+            resultContent.innerHTML = `
+
+                <div class="error-message" role="alert">
+
+                    <h3>गणना गर्न समस्या भयो</h3>
+
+                    <p>${escapeHTML(error.message)}</p>
+
+                </div>
+
+            `;
+
+            resultSection.style.display = "block";
+
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent = "गुण मिलान गर्नुहोस्";
+
+        }
+
+    });
+
+});
