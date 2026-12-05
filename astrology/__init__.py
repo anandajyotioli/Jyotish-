@@ -1,1 +1,1 @@
-
+"""Nepali Jyotish calculation modules."""
