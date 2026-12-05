@@ -3,6 +3,8 @@ import requests
 import swisseph as swe
 import math
 
+from astrology.aspect_calculation import calculate_parashari_aspects
+from astrology.conjunction_analysis import calculate_conjunctions
 from aspect_interpretation import build_aspect_analysis
 from matching import calculate_matching
 from nepal_locations import nepal_locations_bp
@@ -801,6 +803,15 @@ def chart():
         aspect_analysis = build_aspect_analysis(
           positions,
           asc_details["sign_index"]
+            parashari_aspect_data = calculate_parashari_aspects(
+    positions,
+    asc_details["sign_index"]
+)
+
+conjunction_data = calculate_conjunctions(
+    positions,
+    display_orb=10.0
+)
 )
         panchang = calculate_panchang(jd, positions)
         
@@ -823,6 +834,8 @@ def chart():
             "houses": houses,
             "aspects": aspects,
             "aspect_analysis": aspect_analysis,
+            "parashari_aspect_data": parashari_aspect_data,
+            "conjunction_data": conjunction_data,
             "vargas": vargas,
             "panchang": panchang,
             "yogas_doshas": yogas_doshas,
