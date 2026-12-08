@@ -41,7 +41,10 @@ class AshtakavargaTests(unittest.TestCase):
     def test_trikona_does_not_change_triad_containing_zero(self):
         bav = {planet: {"bindus": [0] + [4] * 11} for planet in PLANETS}
         result = calculate_trikona_shodhana(bav)
-        self.assertEqual(result["Sun"]["bindus"][:3], [0, 4, 4])
+        self.assertEqual(
+            [result["Sun"]["bindus"][index] for index in (0, 4, 8)],
+            [0, 4, 4],
+        )
 
     def test_api_response_contract_and_shodhya_components(self):
         result = calculate_ashtakavarga(self.positions, 0)

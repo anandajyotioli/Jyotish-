@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from flask import jsonify
+import swisseph as swe
 
 from server import add_security_headers, app
 
@@ -20,6 +21,16 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(live.status_code, 200)
         self.assertEqual(ready.status_code, 200)
         self.assertEqual(ready.get_json()["status"], "ready")
+
+    @patch("server.swe.calc_ut")
+    def test_readiness_rejects_non_swiss_ephemeris_fallback(self, calc):
+        calc.return_value = (
+            (280.0, 0.0, 1.0, 1.0, 0.0, 0.0),
+            swe.FLG_MOSEPH,
+        )
+        response = self.client.get("/health/ready")
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(response.get_json()["status"], "not_ready")
 
     def test_api_index_lists_integrated_services(self):
         response = self.client.get("/api")

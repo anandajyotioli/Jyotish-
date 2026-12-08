@@ -12,6 +12,7 @@ from timezonefinder import TimezoneFinder
 from astrology.aspect_calculation import calculate_parashari_aspects
 from astrology.conjunction_analysis import calculate_conjunctions
 from aspect_interpretation import build_aspect_analysis
+from bhava_analysis import build_bhava_analysis
 from matching import calculate_matching
 from nepal_locations import nepal_locations_bp
 from location_time import parse_birth_datetime, LocationTimeError
@@ -911,7 +912,7 @@ def health():
     return jsonify({
         "status": "ok",
         "service": "Nepali Jyotish",
-        "version": "2.4",
+        "version": "2.5",
         "ephemeris": "Swiss Ephemeris",
         "ephemeris_setup": EPHEMERIS_SETUP,
     })
@@ -1045,7 +1046,7 @@ def geocode():
                 "lang": "en",
             },
             headers={
-                "User-Agent": "NepaliJyotish/2.4 location-search"
+                "User-Agent": "NepaliJyotish/2.5 location-search"
             },
             timeout=8,
         )
@@ -1211,6 +1212,13 @@ def chart():
             display_orb=10.0
         )
 
+        bhava_analysis = build_bhava_analysis(
+            positions,
+            asc_details["sign_index"],
+            conjunction_data=conjunction_data,
+            vargas=vargas,
+        )
+
         panchang = calculate_panchang(
             jd,
             positions
@@ -1281,6 +1289,8 @@ def chart():
             "parashari_aspect_data": parashari_aspect_data,
 
             "conjunction_data": conjunction_data,
+
+            "bhava_analysis": bhava_analysis,
 
             "vargas": vargas,
 

@@ -5,7 +5,7 @@ Flask server for the Nepali Bikram Sambat calendar and Vedic astrology tools. Th
 ## Features
 
 - Bikram Sambat today, month calendar, and AD-to-BS conversion (verified data through BS 2083).
-- Birth chart: planetary positions, ascendant, houses, D1-D60 divisional charts, aspects, and point-in-time Panchanga.
+- Birth chart: planetary positions, ascendant, houses, D1-D60 divisional chart output, all-12-bhava fact analysis, aspects, conjunctions, and point-in-time Panchanga.
 - Vimshottari Dasha and Ashtakavarga APIs, including Shodhana and Shodhya Pinda.
 - Geocoding and Nepal province/district/local-level lookup APIs.
 - Daily sunrise Panchanga (weekday, tithi, nakshatra, yoga, karana, sunrise/sunset and limb end-times).
@@ -98,3 +98,7 @@ Invalid user input returns HTTP 400; unavailable location data returns 503; unex
 - `PORT`: listening port (Render sets this automatically).
 - `LOG_LEVEL`: Python logging level; defaults to `INFO` in `server.py`.
 - `MAX_CONTENT_LENGTH`: maximum request body in bytes; defaults to 1 MiB.
+
+## Calculation validation status
+
+See [AUDIT_STATUS.md](AUDIT_STATUS.md) for the verified checks and features that are still incomplete. In particular, some D divisions currently use a generic cyclic convention; they must not be treated as fully validated classical vargas. Shadbala and complete 12-bhava interpretation are not yet implemented.

@@ -275,6 +275,7 @@ function displayChart(data) {
 
   displayPlanets(data.planets || {});
   displayHouses(data.houses || []);
+  displayBhavaAnalysis(data.bhava_analysis || null);
   displayPanchang(data.panchang || {});
   displayAspects(data.aspects || {}, data.aspect_analysis || null);
   displayParashariAspects(data.parashari_aspect_data || null);
@@ -323,6 +324,91 @@ function displayHouses(houses) {
     `;
     body.appendChild(row);
   });
+}
+
+
+function displayBhavaAnalysis(data) {
+  const resultRoot = $("resultSection");
+  if (!resultRoot) return;
+
+  let section = $("bhavaAnalysisSection");
+  if (!section) {
+    section = document.createElement("section");
+    section.id = "bhavaAnalysisSection";
+    section.className = "result-card";
+    const heading = document.createElement("h3");
+    heading.textContent = "१२ भावको विस्तृत तथ्य विश्लेषण";
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "सबै भाव समावेश छन्। ग्रहविहीन भावलाई निष्फल मानिएको छैन; भावेश, दृष्टि र कारकसमेत देखाइएका छन्।";
+    section.append(heading, note);
+    resultRoot.appendChild(section);
+  }
+
+  section.querySelectorAll(".bhava-house-list").forEach((node) => node.remove());
+  const houses = Array.isArray(data?.houses) ? data.houses : [];
+  const list = document.createElement("div");
+  list.className = "bhava-house-list";
+
+  const makeLine = (label, value) => {
+    const p = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = `${label}: `;
+    p.appendChild(strong);
+    p.appendChild(document.createTextNode(value || "यो विवरण गणना गरिएको छैन"));
+    return p;
+  };
+
+  houses.forEach((house) => {
+    const details = document.createElement("details");
+    details.className = "bhava-detail-card";
+    const summary = document.createElement("summary");
+    summary.textContent = `${house.house}औँ भाव — ${house.sign || "राशि अज्ञात"} | भावेश: ${house.lord_np || house.lord || "अज्ञात"} | ${house.is_empty ? "ग्रहविहीन" : `${(house.occupants || []).length} ग्रहस्थित`}`;
+    details.appendChild(summary);
+
+    const body = document.createElement("div");
+    body.className = "bhava-detail-content";
+    body.appendChild(makeLine("भावको विषय", house.theme));
+    const lord = house.lord_state || {};
+    const lordText = lord.available === false
+      ? (lord.message || "भावेशको स्थिति उपलब्ध छैन।")
+      : `${lord.sign || "राशि अज्ञात"} राशि, ${lord.house || "भाव गणना गरिएको छैन"} भाव, अवस्था ${lord.dignity || "गणना गरिएको छैन"}${lord.retrograde ? ", वक्री" : ""}${lord.combust ? ", अस्त" : ""}`;
+    body.appendChild(makeLine("भावेशको स्थिति", lordText));
+
+    const occupants = Array.isArray(house.occupants) ? house.occupants : [];
+    const occupantText = occupants.length
+      ? occupants.map((p) => `${p.planet_np || p.planet} (${p.sign || "राशि अज्ञात"}, ${p.dignity || "अवस्था गणना गरिएको छैन"}${p.retrograde ? ", वक्री" : ""}${p.combust ? ", अस्त" : ""})`).join(" • ")
+      : "यस भावमा ग्रह छैनन्; यसको अर्थ भाव निष्फल भन्ने होइन।";
+    body.appendChild(makeLine("भावस्थित ग्रह", occupantText));
+
+    const aspects = Array.isArray(house.aspects) ? house.aspects : [];
+    const aspectText = aspects.length
+      ? aspects.map((item) => `${item.planet_np} को ${item.aspect_number}औँ दृष्टि (${item.source_sign || "राशि अज्ञात"})`).join(" • ")
+      : "दिइएको पराशरी दृष्टि नियमअनुसार दृष्टि भेटिएन।";
+    body.appendChild(makeLine("भावमाथिका दृष्टि", aspectText));
+
+    const conjunctions = Array.isArray(house.conjunctions) ? house.conjunctions : [];
+    const conjunctionText = conjunctions.length
+      ? conjunctions.map((item) => `${item.planet_a_np || item.planet_a}–${item.planet_b_np || item.planet_b}, orb ${Number(item.orb).toFixed(3)}°`).join(" • ")
+      : "यस भावका ग्रहहरूबीच सूचीबद्ध युति छैन।";
+    body.appendChild(makeLine("भावभित्रका युति", conjunctionText));
+
+    const karakas = Array.isArray(house.natural_karakas) ? house.natural_karakas : [];
+    body.appendChild(makeLine("प्राकृतिक कारक", karakas.map((item) => item.planet_np).join(" • ")));
+
+    const vargas = Array.isArray(house.related_vargas) ? house.related_vargas : [];
+    const vargaText = vargas.length
+      ? vargas.map((item) => `${item.division}: ${item.description}; भावेश ${item.lord_sign || "उपलब्ध छैन"} राशिमा (${item.status})`).join(" • ")
+      : "यस भावका लागि छुट्टै सम्बन्धित वर्गीय विवरण जोडिएको छैन।";
+    body.appendChild(makeLine("सम्बन्धित वर्ग", vargaText));
+    body.appendChild(makeLine("परम्परागत सन्दर्भ", house.interpretation));
+    body.appendChild(makeLine("सीमा", "षड्बल र दशा-आधारित समयफल गणना गरिएको छैन; यो निश्चित भविष्यवाणी होइन।"));
+
+    details.appendChild(body);
+    list.appendChild(details);
+  });
+
+  section.appendChild(list);
 }
 
 function displayPanchang(panchang) {

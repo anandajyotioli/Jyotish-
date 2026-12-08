@@ -25,10 +25,23 @@ def readiness():
     """Report readiness only after a minimal Swiss Ephemeris calculation."""
     try:
         jd = swe.julday(2000, 1, 1, 12.0, swe.GREG_CAL)
-        values, _ = swe.calc_ut(jd, swe.SUN, swe.FLG_SWIEPH)
+        values, returned_flags = swe.calc_ut(
+            jd,
+            swe.SUN,
+            swe.FLG_SWIEPH | swe.FLG_SIDEREAL,
+        )
         if not math.isfinite(values[0]):
             raise RuntimeError("Ephemeris returned a non-finite value")
-        return jsonify({"status": "ready", "service": "Nepali Jyotish"}), 200
+        if not (returned_flags & swe.FLG_SWIEPH):
+            raise RuntimeError("Swiss Ephemeris data files were not used")
+        if not (returned_flags & swe.FLG_SIDEREAL):
+            raise RuntimeError("Sidereal calculation was not confirmed")
+        return jsonify({
+            "status": "ready",
+            "service": "Nepali Jyotish",
+            "ephemeris": "Swiss Ephemeris",
+            "sidereal": True,
+        }), 200
     except Exception:
         app.logger.exception("Readiness check failed")
         return jsonify({"status": "not_ready", "service": "Nepali Jyotish"}), 503

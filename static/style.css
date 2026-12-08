@@ -1046,3 +1046,30 @@ select:focus-visible {
         min-width: 550px;
     }
 }in 
+
+
+/* Twelve-bhava analysis */
+#bhavaAnalysisSection .bhava-house-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+#bhavaAnalysisSection .bhava-detail-card {
+  border: 1px solid var(--border-color, #d8dce3);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--card-background, transparent);
+}
+#bhavaAnalysisSection .bhava-detail-card > summary {
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.6;
+}
+#bhavaAnalysisSection .bhava-detail-content {
+  padding-top: 10px;
+  line-height: 1.7;
+}
+#bhavaAnalysisSection .bhava-detail-content p {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
