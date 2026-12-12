@@ -1,6 +1,7 @@
 """HTTP regression tests for the sunrise Panchanga API and page."""
 
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from nepali_calendar import calendar_bp
@@ -10,7 +11,11 @@ from flask import Flask
 class DailyPanchangaEndpointTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.app = Flask(__name__, template_folder="templates")
+        project_root = Path(__file__).resolve().parents[1]
+        cls.app = Flask(
+            __name__,
+            template_folder=str(project_root / "templates")
+        )
         cls.app.register_blueprint(calendar_bp)
         cls.client = cls.app.test_client()
 

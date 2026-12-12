@@ -18,6 +18,7 @@ from flask import Blueprint, jsonify, render_template, request
 from sambat import date as BSDate
 
 from panchanga import calculate_daily_panchanga
+from location_time import LocationTimeError
 
 
 calendar_bp = Blueprint(
@@ -271,7 +272,7 @@ def daily_panchanga():
             date_text, latitude, longitude, timezone_name
         )
         return jsonify({"success": True, "panchanga": result})
-    except ValueError as error:
+    except (ValueError, LocationTimeError) as error:
         return jsonify({"success": False, "error": str(error)}), 400
     except Exception:
         return jsonify({
