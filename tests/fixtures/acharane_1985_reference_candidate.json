@@ -1,0 +1,143 @@
+{
+  "fixture_id": "acharane_2026_reference_chart_1985-10-22",
+  "status": "external_published_engine_candidate_not_yet_accepted_as_independent_reference",
+  "source_url": "https://acharane.com/en/shadbala/",
+  "source_page_title": "Shadbala Calculator by Date of Birth | Acharane",
+  "reference_birth": {
+    "date": "1985-10-22",
+    "local_time": "21:41:00",
+    "timezone": "Asia/Kolkata",
+    "place": "Bengaluru, India",
+    "latitude": 12.9716,
+    "longitude": 77.5946,
+    "ayanamsa": "Lahiri"
+  },
+  "units": "Virupas for six components; 60 Virupas = 1 Rupa",
+  "planet_order": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn"
+  ],
+  "planets": {
+    "Sun": {
+      "components_6_virupas": {
+        "sthana_virupas": 181.5,
+        "dig_virupas": 10.6,
+        "kala_virupas": 140.9,
+        "cheshta_virupas": 0.0,
+        "naisargika_virupas": 60.0,
+        "drik_virupas": 15.9
+      },
+      "component_sum_virupas": 408.9,
+      "published_reference_total_rupas": 6.81,
+      "published_reference_total_virupas": 408.6,
+      "component_sum_minus_published_total_virupas": 0.3,
+      "site_reported_bp_hs_alternate_total_rupas": 7.34
+    },
+    "Moon": {
+      "components_6_virupas": {
+        "sthana_virupas": 208.2,
+        "dig_virupas": 12.0,
+        "kala_virupas": 231.3,
+        "cheshta_virupas": 0.0,
+        "naisargika_virupas": 51.4,
+        "drik_virupas": -28.6
+      },
+      "component_sum_virupas": 474.3,
+      "published_reference_total_rupas": 7.91,
+      "published_reference_total_virupas": 474.6,
+      "component_sum_minus_published_total_virupas": -0.3,
+      "site_reported_bp_hs_alternate_total_rupas": 9.15
+    },
+    "Mars": {
+      "components_6_virupas": {
+        "sthana_virupas": 139.2,
+        "dig_virupas": 0.2,
+        "kala_virupas": 147.3,
+        "cheshta_virupas": 14.4,
+        "naisargika_virupas": 17.1,
+        "drik_virupas": 24.1
+      },
+      "component_sum_virupas": 342.3,
+      "published_reference_total_rupas": 5.71,
+      "published_reference_total_virupas": 342.6,
+      "component_sum_minus_published_total_virupas": -0.3
+    },
+    "Mercury": {
+      "components_6_virupas": {
+        "sthana_virupas": 227.0,
+        "dig_virupas": 13.2,
+        "kala_virupas": 134.5,
+        "cheshta_virupas": 19.6,
+        "naisargika_virupas": 25.7,
+        "drik_virupas": 5.4
+      },
+      "component_sum_virupas": 425.4,
+      "published_reference_total_rupas": 7.09,
+      "published_reference_total_virupas": 425.4,
+      "component_sum_minus_published_total_virupas": 0.0
+    },
+    "Jupiter": {
+      "components_6_virupas": {
+        "sthana_virupas": 98.7,
+        "dig_virupas": 13.5,
+        "kala_virupas": 145.8,
+        "cheshta_virupas": 34.8,
+        "naisargika_virupas": 34.3,
+        "drik_virupas": -29.9
+      },
+      "component_sum_virupas": 297.2,
+      "published_reference_total_rupas": 4.95,
+      "published_reference_total_virupas": 297.0,
+      "component_sum_minus_published_total_virupas": 0.2
+    },
+    "Venus": {
+      "components_6_virupas": {
+        "sthana_virupas": 220.0,
+        "dig_virupas": 56.6,
+        "kala_virupas": 75.5,
+        "cheshta_virupas": 14.2,
+        "naisargika_virupas": 42.9,
+        "drik_virupas": 24.2
+      },
+      "component_sum_virupas": 433.4,
+      "published_reference_total_rupas": 7.22,
+      "published_reference_total_virupas": 433.2,
+      "component_sum_minus_published_total_virupas": 0.2
+    },
+    "Saturn": {
+      "components_6_virupas": {
+        "sthana_virupas": 175.5,
+        "dig_virupas": 49.9,
+        "kala_virupas": 125.6,
+        "cheshta_virupas": 8.6,
+        "naisargika_virupas": 8.6,
+        "drik_virupas": 3.0
+      },
+      "component_sum_virupas": 371.2,
+      "published_reference_total_rupas": 6.19,
+      "published_reference_total_virupas": 371.4,
+      "component_sum_minus_published_total_virupas": -0.2
+    }
+  },
+  "method_caveats": [
+    "The source says its reference implementation is cross-validated against Jagannatha Hora; this is the publisher’s claim, not independently audited by this project.",
+    "The source uses zero additional Cheshta for Sun and Moon because Ayana/Paksha are already included in Kala, and shows alternate BPHS totals for Sun and Moon when those are added. This convention must be resolved against the exact BPHS edition before a strict BPHS 42/42 pass.",
+    "The page provides birth details and 42 component values but not the complete planetary longitude/cusp input set needed to reproduce every intermediate value independently.",
+    "Displayed component values are rounded to 0.1 Virupa; several published totals do not reconcile exactly to displayed component sums, with displayed component-sum differences up to 0.3 Virupa. Preserve the raw published figures and investigate before acceptance."
+  ],
+  "source_total_rupas": {
+    "Sun": 6.81,
+    "Moon": 7.91,
+    "Mars": 5.71,
+    "Mercury": 7.09,
+    "Jupiter": 4.95,
+    "Venus": 7.22,
+    "Saturn": 6.19
+  },
+  "note": "Candidate external BPHS-style benchmark only. Do not label as a passed comparison until methodology is reconciled and the same chart is independently recomputed."
+}

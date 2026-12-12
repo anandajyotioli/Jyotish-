@@ -1,0 +1,216 @@
+{
+  "fixture_id": "sripati_1937_baladhyaya_sample_horoscope",
+  "status": "source_transcribed_reference_not_independent_software_validation",
+  "edition": "Sripatipaddhati, V. Subrahmanya Sastri, revised and enlarged edition, V. B. Soobbiah and Sons, Bangalore, 1937",
+  "chapter": "III Baladhyaya",
+  "printed_pages": "22-56; Shadbala summary table printed page 52",
+  "pdf_url": "https://www.ebharatisampat.in/pdfs/ebharati-pdf-1621321809Sripatipadhati.pdf",
+  "source_notes": [
+    "PDF text extraction confirms title/edition, contents, Baladhyaya rules, worked example and Shadbala table. Original raster page-image verification has not been completed.",
+    "The six-component mapping groups the separately tabulated Ayanabala with Cheshtabala, following the prose which describes Cheshtabala as including Ayanabala. The original printed table displays Ayanabala and Cheshtabala as separate rows.",
+    "Values are transcribed to 3 decimal places; source rounding causes a 0.001 Rupa residual for Jupiter when recomputing the final sum.",
+    "This is the Sripati book’s own worked example, not an external independent calculator output. It cannot serve as the BPHS 42-value independent benchmark."
+  ],
+  "sample_birth": {
+    "date": "1853-04-30",
+    "latitude": "10°38′ N",
+    "birth_time": "30 Vighatikas before sunrise",
+    "day_length": "30 Ghatikas 55 Vighatikas",
+    "ayanamsa": "21°47′38″"
+  },
+  "planetary_longitudes_sign_degree_minute_second": {
+    "Sun": "0-17-43-30",
+    "Moon": "9-14-29-39",
+    "Mars": "11-27-53-09",
+    "Mercury": "11-24-13-44",
+    "Jupiter": "8-01-25-01",
+    "Venus": "0-14-02-56",
+    "Saturn": "0-27-55-41"
+  },
+  "planet_order": [
+    "Sun",
+    "Moon",
+    "Mars",
+    "Mercury",
+    "Jupiter",
+    "Venus",
+    "Saturn"
+  ],
+  "planets": {
+    "Sun": {
+      "components_6": {
+        "sthana": 4.707,
+        "dig": 0.444,
+        "kala": 0.949,
+        "cheshta_including_ayana": 1.62,
+        "naisargika": 1.0,
+        "drik": 0.295
+      },
+      "source_rows": {
+        "sthana": 4.707,
+        "dig": 0.444,
+        "kala": 0.949,
+        "ayana": 0.81,
+        "cheshta": 0.81,
+        "naisargika": 1.0,
+        "subha_drishti_quarter": 0.295,
+        "papa_drishti_quarter": 0.0,
+        "printed_pre_drik_total": 8.72,
+        "printed_final_shadbala": 9.015
+      },
+      "derived_component_sum": 9.015,
+      "printed_final_shadbala": 9.015,
+      "printed_total_minus_derived": 0.0
+    },
+    "Moon": {
+      "components_6": {
+        "sthana": 4.022,
+        "dig": 0.037,
+        "kala": 2.05,
+        "cheshta_including_ayana": 1.413,
+        "naisargika": 0.857,
+        "drik": -0.182
+      },
+      "source_rows": {
+        "sthana": 4.022,
+        "dig": 0.037,
+        "kala": 2.05,
+        "ayana": 0.895,
+        "cheshta": 0.518,
+        "naisargika": 0.857,
+        "subha_drishti_quarter": 0.109,
+        "papa_drishti_quarter": 0.291,
+        "printed_pre_drik_total": 8.379,
+        "printed_final_shadbala": 8.197
+      },
+      "derived_component_sum": 8.197,
+      "printed_final_shadbala": 8.197,
+      "printed_total_minus_derived": -0.0
+    },
+    "Mars": {
+      "components_6": {
+        "sthana": 3.667,
+        "dig": 0.554,
+        "kala": 2.013,
+        "cheshta_including_ayana": 0.851,
+        "naisargika": 0.285,
+        "drik": 0.361
+      },
+      "source_rows": {
+        "sthana": 3.667,
+        "dig": 0.554,
+        "kala": 2.013,
+        "ayana": 0.662,
+        "cheshta": 0.189,
+        "naisargika": 0.285,
+        "subha_drishti_quarter": 0.361,
+        "papa_drishti_quarter": 0.0,
+        "printed_pre_drik_total": 7.37,
+        "printed_final_shadbala": 7.731
+      },
+      "derived_component_sum": 7.731,
+      "printed_final_shadbala": 7.731,
+      "printed_total_minus_derived": 0.0
+    },
+    "Mercury": {
+      "components_6": {
+        "sthana": 2.238,
+        "dig": 0.26,
+        "kala": 1.518,
+        "cheshta_including_ayana": 1.427,
+        "naisargika": 0.428,
+        "drik": 0.338
+      },
+      "source_rows": {
+        "sthana": 2.238,
+        "dig": 0.26,
+        "kala": 1.518,
+        "ayana": 0.633,
+        "cheshta": 0.794,
+        "naisargika": 0.428,
+        "subha_drishti_quarter": 0.338,
+        "papa_drishti_quarter": 0.0,
+        "printed_pre_drik_total": 5.871,
+        "printed_final_shadbala": 6.209
+      },
+      "derived_component_sum": 6.209,
+      "printed_final_shadbala": 6.209,
+      "printed_total_minus_derived": 0.0
+    },
+    "Jupiter": {
+      "components_6": {
+        "sthana": 4.311,
+        "dig": 0.887,
+        "kala": 2.235,
+        "cheshta_including_ayana": 0.803,
+        "naisargika": 0.571,
+        "drik": -0.195
+      },
+      "source_rows": {
+        "sthana": 4.311,
+        "dig": 0.887,
+        "kala": 2.235,
+        "ayana": 0.008,
+        "cheshta": 0.795,
+        "naisargika": 0.571,
+        "subha_drishti_quarter": 0.261,
+        "papa_drishti_quarter": 0.456,
+        "printed_pre_drik_total": 8.808,
+        "printed_final_shadbala": 8.613
+      },
+      "derived_component_sum": 8.612,
+      "printed_final_shadbala": 8.613,
+      "printed_total_minus_derived": 0.001
+    },
+    "Venus": {
+      "components_6": {
+        "sthana": 2.811,
+        "dig": 0.535,
+        "kala": 2.236,
+        "cheshta_including_ayana": 0.833,
+        "naisargika": 0.714,
+        "drik": 0.33
+      },
+      "source_rows": {
+        "sthana": 2.811,
+        "dig": 0.535,
+        "kala": 2.236,
+        "ayana": 0.784,
+        "cheshta": 0.049,
+        "naisargika": 0.714,
+        "subha_drishti_quarter": 0.33,
+        "papa_drishti_quarter": 0.0,
+        "printed_pre_drik_total": 7.129,
+        "printed_final_shadbala": 7.459
+      },
+      "derived_component_sum": 7.459,
+      "printed_final_shadbala": 7.459,
+      "printed_total_minus_derived": -0.0
+    },
+    "Saturn": {
+      "components_6": {
+        "sthana": 2.231,
+        "dig": 0.074,
+        "kala": 1.013,
+        "cheshta_including_ayana": 0.188,
+        "naisargika": 0.142,
+        "drik": 0.196
+      },
+      "source_rows": {
+        "sthana": 2.231,
+        "dig": 0.074,
+        "kala": 1.013,
+        "ayana": 0.126,
+        "cheshta": 0.062,
+        "naisargika": 0.142,
+        "subha_drishti_quarter": 0.196,
+        "papa_drishti_quarter": 0.0,
+        "printed_pre_drik_total": 3.648,
+        "printed_final_shadbala": 3.844
+      },
+      "derived_component_sum": 3.844,
+      "printed_final_shadbala": 3.844,
+      "printed_total_minus_derived": 0.0
+    }
+  }
+}
