@@ -23,7 +23,7 @@ from strength import calculate_ashtakavarga
 
 # Swiss Ephemeris setup and validation
 from ephemeris_setup import configure_ephemeris
-from ephemeris_validation import run_j2000_test
+from ephemeris_validation import run_j2000_test, run_custom_test
 
 
 # ==================================================
@@ -944,6 +944,73 @@ def ephemeris_test():
             "success": False,
             "error": str(error),
         }), 500
+
+
+@app.route("/api/ephemeris-test/custom", methods=["GET"])
+def ephemeris_custom_test():
+    """Diagnose the known birth-date UTC epoch against both calculation paths."""
+
+    reference_time = datetime(1994, 5, 14, 13, 45, 0)
+    jd = swe.julday(
+        reference_time.year,
+        reference_time.month,
+        reference_time.day,
+        13.75,
+        swe.GREG_CAL
+    )
+
+    try:
+        validation_result = run_custom_test(
+            1994, 5, 14, hour=13, minute=45
+        )
+    except Exception as error:
+        validation_result = {
+            "passed": False,
+            "error": str(error),
+        }
+
+    app_calculation = {}
+    for name, planet_id in PLANETS.items():
+        try:
+            values, returned_flags = swe.calc_ut(
+                jd, planet_id, FLAGS
+            )
+            app_calculation[name] = {
+                "longitude": round(normalize(values[0]), 10),
+                "calculation_flags": int(returned_flags),
+                "swiss_ephemeris_used": bool(
+                    returned_flags & swe.FLG_SWIEPH
+                ),
+                "error": None,
+            }
+        except Exception as error:
+            app_calculation[name] = {
+                "calculation_flags": None,
+                "swiss_ephemeris_used": False,
+                "error": str(error),
+            }
+
+    try:
+        calculate_planets(jd)
+        production_calculation = {
+            "passed": True,
+            "error": None,
+        }
+    except Exception as error:
+        production_calculation = {
+            "passed": False,
+            "error": str(error),
+        }
+
+    return jsonify({
+        "success": True,
+        "test_name": "1994-05-14 13:45 UTC Ephemeris Diagnostic",
+        "reference_utc": "1994-05-14T13:45:00+00:00",
+        "julian_day": jd,
+        "validation_engine": validation_result,
+        "app_calculation_flags": app_calculation,
+        "production_calculation": production_calculation,
+    }), 200
 
 
 # ==================================================
