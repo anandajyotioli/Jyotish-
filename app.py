@@ -550,19 +550,37 @@ def get_birth_julian(
 # ==================================================
 
 def calculate_planets(jd):
-
     positions = {}
 
     for name, planet_id in PLANETS.items():
+        try:
+            values, retflag = swe.calc_ut(jd, planet_id, FLAGS)
 
-        values, retflag = swe.calc_ut(
-            jd,
-            planet_id,
-            FLAGS
-        )
+        except Exception:
+            app.logger.exception(
+                "Swiss Ephemeris calculation exception: "
+                "planet=%s jd=%.12f pid=%s flags=%s ephe=%s",
+                name,
+                jd,
+                os.getpid(),
+                FLAGS,
+                EPHEMERIS_SETUP.get("data_directory"),
+            )
+            raise
 
         # Reject Moshier or any non-Swiss-Ephemeris result.
         if not (retflag & swe.FLG_SWIEPH):
+            app.logger.error(
+                "Swiss Ephemeris fallback detected: "
+                "planet=%s jd=%.12f pid=%s requested_flags=%s "
+                "returned_flags=%s ephe=%s",
+                name,
+                jd,
+                os.getpid(),
+                FLAGS,
+                retflag,
+                EPHEMERIS_SETUP.get("data_directory"),
+            )
 
             raise RuntimeError(
                 f"{name}: Swiss Ephemeris data प्रयोग भएन। "
@@ -572,11 +590,9 @@ def calculate_planets(jd):
             )
 
         longitude = normalize(values[0])
-
         speed = values[3]
 
         details = sign_details(longitude)
-
         nak = nakshatra_details(longitude)
 
         positions[name] = {
@@ -595,9 +611,11 @@ def calculate_planets(jd):
             "sign_index": details["sign_index"],
             "degree_in_sign": details["degree_in_sign"],
             "degree_text": details["degree_text"],
+
             "nakshatra": nak["name"],
             "nakshatra_number": nak["index"],
             "pada": nak["pada"],
+
             "dignity": planet_dignity(
                 name,
                 details["sign_index"]
@@ -611,9 +629,7 @@ def calculate_planets(jd):
     )
 
     ketu_details = sign_details(ketu_longitude)
-
     ketu_nak = nakshatra_details(ketu_longitude)
-
     ketu_speed = rahu["speed"]
 
     positions["Ketu"] = {
@@ -632,9 +648,11 @@ def calculate_planets(jd):
         "sign_index": ketu_details["sign_index"],
         "degree_in_sign": ketu_details["degree_in_sign"],
         "degree_text": ketu_details["degree_text"],
+
         "nakshatra": ketu_nak["name"],
         "nakshatra_number": ketu_nak["index"],
         "pada": ketu_nak["pada"],
+
         "dignity": "तटस्थ",
     }
 
