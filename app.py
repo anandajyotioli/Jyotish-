@@ -1237,15 +1237,19 @@ def geocode():
 def chart():
 
     try:
+        chart_stage = "request_received"
 
         data = request.get_json(silent=True) or {}
 
+        chart_stage = "birth_data"
         jd, lat, lon, timezone_name, local_time, utc_time = (
             get_birth_data(data)
         )
 
+        chart_stage = "planet_calculation"
         positions = calculate_planets(jd)
 
+        chart_stage = "house_calculation"
         asc, mc, houses = calculate_houses(
             jd,
             lat,
@@ -1272,6 +1276,7 @@ def chart():
             positions["Moon"]["longitude"]
         )
 
+        chart_stage = "varga_calculation"
         vargas = build_vargas(
             positions,
             ascendant_longitude=asc
@@ -1304,6 +1309,7 @@ def chart():
             vargas=vargas,
         )
 
+        chart_stage = "panchanga_calculation"
         panchang = calculate_panchang(
             jd,
             positions
@@ -1419,8 +1425,24 @@ def chart():
 
     except Exception as error:
 
-        app.logger.exception(
-            "Chart calculation failed"
+        ephe_file = "unavailable"
+
+        try:
+            file_info = swe.get_current_file_data(0)
+            ephe_file = repr(file_info)
+        except Exception as diagnostic_error:
+            ephe_file = f"diagnostic_failed: {diagnostic_error}"
+
+        app.logger.error(
+            "CHART DIAGNOSTIC | stage=%s | pid=%s | instance=%s | "
+            "jd=%s | ephemeris_file=%s | error=%s",
+            chart_stage,
+            os.getpid(),
+            os.environ.get("RENDER_INSTANCE_ID", "unknown"),
+            locals().get("jd", "unknown"),
+            ephe_file,
+            str(error),
+            exc_info=True,
         )
 
         return jsonify({
