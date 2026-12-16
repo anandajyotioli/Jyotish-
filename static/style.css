@@ -1073,3 +1073,18 @@ select:focus-visible {
   margin: 8px 0;
   overflow-wrap: anywhere;
 }
+
+/* FIX: Show all 7 calendar weekdays on mobile */
+@media (max-width: 600px) {
+    .table-responsive .bs-calendar-table {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        table-layout: fixed;
+    }
+
+    .table-responsive .bs-calendar-table th,
+    .table-responsive .bs-calendar-table td {
+        width: 14.2857%;
+    }
+}
