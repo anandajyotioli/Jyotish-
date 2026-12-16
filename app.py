@@ -940,6 +940,74 @@ def health():
 # EPHEMERIS VALIDATION API
 # ==================================================
 
+@app.route("/api/ephemeris-files", methods=["GET"])
+def ephemeris_files_diagnostic():
+    """Read-only comparison of ZIP and extracted ephemeris files."""
+
+    import hashlib
+    import zipfile
+    from pathlib import Path
+    from ephemeris_setup import ZIP_PATH, EPHE_DIR, REQUIRED_FILES
+
+    try:
+        if not ZIP_PATH.is_file():
+            raise FileNotFoundError("Ephemeris ZIP file is missing.")
+
+        results = []
+
+        with zipfile.ZipFile(ZIP_PATH, "r") as archive:
+            for member in REQUIRED_FILES:
+                info = archive.getinfo(member)
+                zip_data = archive.read(member)
+                filename = Path(member).name
+                extracted_path = EPHE_DIR / filename
+
+                zip_hash = hashlib.sha256(zip_data).hexdigest()
+
+                item = {
+                    "file": filename,
+                    "zip_size": info.file_size,
+                    "zip_sha256": zip_hash,
+                    "extracted_exists": extracted_path.is_file(),
+                }
+
+                if extracted_path.is_file():
+                    extracted_data = extracted_path.read_bytes()
+                    extracted_hash = hashlib.sha256(extracted_data).hexdigest()
+
+                    item.update({
+                        "extracted_size": len(extracted_data),
+                        "extracted_sha256": extracted_hash,
+                        "size_match": len(extracted_data) == info.file_size,
+                        "hash_match": extracted_hash == zip_hash,
+                        "match": (
+                            len(extracted_data) == info.file_size
+                            and extracted_hash == zip_hash
+                        ),
+                    })
+                else:
+                    item["match"] = False
+
+                results.append(item)
+
+        return jsonify({
+            "success": True,
+            "read_only": True,
+            "zip_exists": True,
+            "files": results,
+            "all_files_match": all(
+                item["match"] for item in results
+            ),
+        }), 200
+
+    except Exception as error:
+        app.logger.exception("Ephemeris file diagnostic failed")
+        return jsonify({
+            "success": False,
+            "error": str(error),
+        }), 500
+
+
 @app.route("/api/ephemeris-test", methods=["GET"])
 def ephemeris_test():
 
