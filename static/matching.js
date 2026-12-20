@@ -44,6 +44,46 @@ document.addEventListener("DOMContentLoaded", () => {
         return element ? element.value.trim() : "";
     }
 
+    // मिति फिल्डमा नेपाली अंक देखाउने र API का लागि अंग्रेजी अंक बनाउने
+    const NEPALI_DIGITS = "०१२३४५६७८९";
+
+    function toNepaliDigits(value) {
+        return String(value ?? "").replace(/[0-9]/g, digit =>
+            NEPALI_DIGITS[Number(digit)]
+        );
+    }
+
+    function toEnglishDigits(value) {
+        return String(value ?? "").replace(/[०-९]/g, digit =>
+            String(NEPALI_DIGITS.indexOf(digit))
+        );
+    }
+
+    function setupNepaliDateInput(id) {
+        const input = document.getElementById(id);
+        if (!input) return;
+
+        input.addEventListener("input", () => {
+            const start = input.selectionStart;
+            const end = input.selectionEnd;
+            const converted = toNepaliDigits(input.value);
+
+            if (converted !== input.value) {
+                input.value = converted;
+
+                if (start !== null && end !== null) {
+                    input.setSelectionRange(start, end);
+                }
+            }
+        });
+
+        // Autofill बाट आएको अंग्रेजी अंक पनि नेपालीमा देखाउने
+        input.value = toNepaliDigits(input.value);
+    }
+
+    setupNepaliDateInput("boyDate");
+    setupNepaliDateInput("girlDate");
+
 
     function setStatus(prefix, message, type = "info") {
         const status = document.getElementById(
@@ -326,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // जन्म विवरण तयार गर्ने
     function makePerson(prefix, getSelectedLocation) {
 
-        const date = getValue(prefix + "Date");
+        const date = toEnglishDigits(getValue(prefix + "Date"));
         const time = getValue(prefix + "Time");
         const place = getValue(prefix + "Place");
 
