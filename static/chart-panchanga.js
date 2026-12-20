@@ -22,31 +22,18 @@
         if (!value) return "—";
 
         const instant = new Date(value);
-        if (Number.isNaN(instant.getTime())) return String(value);
-
-        const language = document.documentElement.lang || "ne";
-        const locale = {
-            ne: "ne-NP-u-ca-gregory",
-            hi: "hi-IN-u-ca-gregory",
-            en: "en-GB-u-ca-gregory",
-            sa: "sa-IN-u-ca-gregory"
-        }[language] || "ne-NP-u-ca-gregory";
+        if (Number.isNaN(instant.getTime())) return "—";
 
         try {
-            return new Intl.DateTimeFormat(locale, {
+            return new Intl.DateTimeFormat("ne-NP", {
                 timeZone: timezoneName || undefined,
-                year: "numeric",
-                month: "short",
-                day: "numeric",
                 hour: "2-digit",
                 minute: "2-digit",
                 second: "2-digit",
                 hourCycle: "h23"
             }).format(instant);
         } catch (_error) {
-            // Preserve the server's timezone-bearing ISO value if the browser
-            // does not recognize the supplied IANA timezone or locale.
-            return String(value).replace("T", " ").replace(/([+-]\d{2}:\d{2})$/, " (UTC$1)");
+            return "—";
         }
     }
 
@@ -54,13 +41,13 @@
         // chartData is a top-level lexical binding from static/script.js.
         if (typeof chartData === "undefined" || !chartData?.birth) return;
         const birth = chartData.birth;
-        const key = `${birth.date}|${birth.latitude}|${birth.longitude}|${birth.timezone}`;
+        const key = `${birth.bs_date}|${birth.latitude}|${birth.longitude}|${birth.timezone}`;
         if (key === lastBirthKey) return;
         lastBirthKey = key;
         output.textContent = "जन्मदिनको सूर्योदय पञ्चाङ्ग निकालिँदैछ...";
 
         const query = new URLSearchParams({
-            date: birth.date,
+            bs_date: birth.bs_date,
             lat: String(birth.latitude),
             lon: String(birth.longitude),
             timezone: birth.timezone || ""

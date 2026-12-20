@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 from flask import Blueprint, jsonify, render_template, request
 from sambat import date as BSDate
+from bs_date_utils import parse_bs_date
 
 from panchanga import calculate_daily_panchanga
 from location_time import LocationTimeError
@@ -114,7 +115,10 @@ def calendar_today():
             "calendar": "Bikram Sambat",
             "timezone": "Asia/Kathmandu",
             "ad_date": ad_today.isoformat(),
-            "bs_date": result
+            "bs_date": result,
+            "bs_date_iso": (
+                f"{bs_today.year:04d}-{bs_today.month:02d}-{bs_today.day:02d}"
+            )
         })
 
     except Exception:
@@ -214,6 +218,9 @@ def calendar_month():
                 "weekday_ne": WEEKDAYS_NE[weekday_index],
                 "weekday_en": WEEKDAYS_EN[weekday_index],
                 "ad_date": ad_day.isoformat(),
+                "bs_date": (
+                    f"{bs_day.year:04d}-{bs_day.month:02d}-{bs_day.day:02d}"
+                ),
                 "is_saturday": weekday_index == 6
             }
 
@@ -256,22 +263,31 @@ def calendar_month():
 @calendar_bp.get("/panchanga")
 def daily_panchanga():
     """Return the sunrise-based daily Panchanga for a date and coordinates."""
+    bs_date_text = request.args.get("bs_date", "").strip()
     date_text = request.args.get("date", "").strip()
     latitude = request.args.get("lat", type=float)
     longitude = request.args.get("lon", type=float)
     timezone_name = request.args.get("timezone", default=None, type=str)
 
-    if not date_text or latitude is None or longitude is None:
+    if (not bs_date_text and not date_text) or latitude is None or longitude is None:
         return jsonify({
             "success": False,
-            "error": "date, lat र lon आवश्यक छन्।"
+            "error": "विक्रम संवत् मिति, lat र lon आवश्यक छन्।"
         }), 400
 
     try:
+        normalized_bs = None
+        if bs_date_text:
+            normalized_bs, gregorian_date = parse_bs_date(bs_date_text)
+            date_text = gregorian_date.isoformat()
+
         result = calculate_daily_panchanga(
             date_text, latitude, longitude, timezone_name
         )
-        return jsonify({"success": True, "panchanga": result})
+        response = {"success": True, "panchanga": result}
+        if normalized_bs:
+            response["bs_date"] = normalized_bs
+        return jsonify(response)
     except (ValueError, LocationTimeError) as error:
         return jsonify({"success": False, "error": str(error)}), 400
     except Exception:

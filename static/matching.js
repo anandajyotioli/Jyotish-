@@ -369,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         return {
-            date: date,
+            bs_date: date,
             time: time,
             place: selected.name,
             lat: lat,

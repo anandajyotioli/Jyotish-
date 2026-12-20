@@ -26,7 +26,7 @@
     <section class="form-card">
         <h2>जन्म विवरण</h2><p>सही जन्म मिति, समय र स्थान राख्नुहोस्।</p>
         <form id="birthForm">
-            <div class="form-group"><label for="birthDate">जन्म मिति</label><input type="date" id="birthDate" required></div>
+            <div class="form-group"><label for="birthDate">जन्म मिति</label><input type="text" inputmode="numeric" placeholder="२०८३-०९-०६" maxlength="10" pattern="[0-9०-९]{4}-[0-9०-९]{2}-[0-9०-९]{2}" autocomplete="off" id="birthDate" required></div>
             <div class="form-group"><label for="birthTime">जन्म समय</label><input type="time" id="birthTime" required></div>
             <div class="form-group location-group"><label for="birthPlace">जन्मस्थान खोज्नुहोस्</label><input type="text" id="birthPlace" placeholder="जस्तै: Kathmandu, Nepal" autocomplete="off" required><div id="locationResults"></div></div>
             <h3>नेपालको प्रशासनिक स्थान</h3>

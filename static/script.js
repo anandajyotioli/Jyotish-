@@ -217,7 +217,7 @@ function buildBirthPayload() {
   }
 
   return {
-    date,
+    bs_date: date,
     time,
     place: $("birthPlace")?.value || "",
     lat: Number(lat),

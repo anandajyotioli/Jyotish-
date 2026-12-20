@@ -7,11 +7,23 @@
     const meta = document.getElementById("panchangaMeta");
     const dateInput = document.getElementById("panchangaDate");
 
-    const localDate = new Intl.DateTimeFormat("en-CA", {
-        timeZone: document.getElementById("panchangaTimezone").value || undefined,
-        year: "numeric", month: "2-digit", day: "2-digit"
-    }).format(new Date());
-    dateInput.value = localDate;
+    const toNepali = (value) =>
+        String(value).replace(/[0-9]/g, d => "०१२३४५६७८९"[Number(d)]);
+
+    function formatTime(value) {
+        if (!value) return "—";
+        const instant = new Date(value);
+        if (Number.isNaN(instant.getTime())) return value;
+        try {
+            return new Intl.DateTimeFormat("ne-NP", {
+                timeZone: document.getElementById("panchangaTimezone").value || undefined,
+                hour: "2-digit", minute: "2-digit", second: "2-digit",
+                hourCycle: "h23"
+            }).format(instant);
+        } catch (_) {
+            return "—";
+        }
+    }
 
     function addText(parent, tag, text, className) {
         const node = document.createElement(tag);
@@ -40,12 +52,12 @@
                 : title === "नक्षत्र" ? data.nakshatra
                 : title === "योग" ? data.yoga
                 : title === "करण" ? data.karana : null;
-            if (limb?.ends_at) addText(card, "p", `समाप्ति: ${limb.ends_at}`);
+            if (limb?.ends_at) addText(card, "p", `समाप्ति: ${formatTime(limb.ends_at)}`);
             result.appendChild(card);
         }
-        addText(result, "article", `सूर्योदय: ${data.sunrise}`, "panchanga-limb");
-        if (data.sunset) addText(result, "article", `सूर्यास्त: ${data.sunset}`, "panchanga-limb");
-        meta.textContent = `मिति ${data.date} · समय क्षेत्र ${data.timezone} · गणना ${data.calculation.ephemeris}, ${data.calculation.ayanamsa} अयनांश`;
+        addText(result, "article", `सूर्योदय: ${formatTime(data.sunrise)}`, "panchanga-limb");
+        if (data.sunset) addText(result, "article", `सूर्यास्त: ${formatTime(data.sunset)}`, "panchanga-limb");
+        meta.textContent = `मिति ${toNepali(dateInput.value)} · समय क्षेत्र ${data.timezone} · गणना ${data.calculation.ephemeris}, ${data.calculation.ayanamsa} अयनांश`;
     }
 
     form.addEventListener("submit", async (event) => {
@@ -54,7 +66,7 @@
         result.replaceChildren();
         meta.textContent = "";
         const params = new URLSearchParams({
-            date: dateInput.value,
+            bs_date: dateInput.value,
             lat: document.getElementById("panchangaLatitude").value,
             lon: document.getElementById("panchangaLongitude").value
         });
@@ -92,5 +104,16 @@
         }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
     });
 
-    form.requestSubmit();
+    fetch("/api/calendar/today", { cache: "no-store" })
+        .then(response => response.json())
+        .then(payload => {
+            if (!payload.success || !payload.bs_date_iso) {
+                throw new Error("आजको विक्रम संवत् मिति प्राप्त भएन।");
+            }
+            dateInput.value = toNepali(payload.bs_date_iso);
+            form.requestSubmit();
+        })
+        .catch(error => {
+            status.textContent = error.message || "आजको नेपाली मिति प्राप्त भएन।";
+        });
 })();

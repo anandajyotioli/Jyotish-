@@ -16,6 +16,7 @@ from bhava_analysis import build_bhava_analysis
 from matching import calculate_matching
 from nepal_locations import nepal_locations_bp
 from location_time import parse_birth_datetime, LocationTimeError
+from bs_date_utils import parse_bs_date
 from nepali_calendar import calendar_bp
 from calendar_events import calendar_events_bp
 from dasha import calculate_vimshottari
@@ -861,6 +862,8 @@ def calculate_panchang(jd, positions):
 # ==================================================
 # COMMON BIRTH INPUT
 # ==================================================
+# COMMON BIRTH INPUT
+# ==================================================
 
 def get_birth_data(data):
 
@@ -868,6 +871,12 @@ def get_birth_data(data):
         raise ValueError("जन्म विवरणको ढाँचा गलत छ।")
 
     date_value = data.get("date")
+    bs_date_value = data.get("bs_date")
+    if bs_date_value:
+        normalized_bs, converted_ad = parse_bs_date(bs_date_value)
+        data["bs_date"] = normalized_bs
+        data["date"] = converted_ad.isoformat()
+        date_value = data["date"]
 
     time_value = data.get("time")
 
@@ -913,6 +922,7 @@ def get_birth_data(data):
 # ==================================================
 # HOME AND HEALTH
 # ==================================================
+
 
 @app.route("/")
 def home():
@@ -1412,6 +1422,7 @@ def chart():
 
             "birth": {
                 "date": data.get("date"),
+                "bs_date": data.get("bs_date", ""),
                 "time": data.get("time"),
                 "place": data.get("place", ""),
                 "latitude": lat,
@@ -1633,6 +1644,7 @@ def strength_api():
 
             "birth": {
                 "date": data.get("date"),
+                "bs_date": data.get("bs_date", ""),
                 "time": data.get("time"),
                 "place": data.get("place", ""),
                 "timezone": timezone_name,
@@ -1709,6 +1721,7 @@ def dasha_api():
 
             "birth": {
                 "date": data.get("date"),
+                "bs_date": data.get("bs_date", ""),
                 "time": data.get("time"),
                 "place": data.get("place", ""),
                 "timezone": timezone_name,

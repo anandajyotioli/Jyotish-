@@ -37,7 +37,7 @@
     <section class="form-card">
         <h2>मिति र स्थान</h2>
         <form id="dailyPanchangaForm" class="panchanga-form">
-            <div><label for="panchangaDate">मिति</label><input id="panchangaDate" type="date" required></div>
+            <div><label for="panchangaDate">मिति</label><input id="panchangaDate" type="text" inputmode="numeric" placeholder="२०८३-०९-०६" maxlength="10" pattern="[0-9०-९]{4}-[0-9०-९]{2}-[0-9०-९]{2}" autocomplete="off" required></div>
             <div><label for="panchangaLatitude">अक्षांश</label><input id="panchangaLatitude" type="number" min="-90" max="90" step="any" value="27.7172" required></div>
             <div><label for="panchangaLongitude">देशान्तर</label><input id="panchangaLongitude" type="number" min="-180" max="180" step="any" value="85.3240" required></div>
             <div><label for="panchangaTimezone">समय क्षेत्र (वैकल्पिक)</label><input id="panchangaTimezone" type="text" placeholder="Asia/Kathmandu" value="Asia/Kathmandu"></div>

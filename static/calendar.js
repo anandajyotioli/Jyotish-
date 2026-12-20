@@ -546,11 +546,6 @@
                 getDateText(todayBS);
         }
 
-        if (el("calendarTodayAD")) {
-            el("calendarTodayAD").textContent =
-                TEXT[currentLanguage].adPrefix +
-                todayAD;
-        }
 
     }
 
@@ -579,8 +574,9 @@
             await loadMonth(currentYear, currentMonth);
 
         // आजको पञ्चाङ्ग स्वतः देखाउने
-        if (todayAD) {
-            await showCalendarPanchanga(todayAD, true);
+        if (todayBS) {
+            const bsISO = `${todayBS.year}-${String(todayBS.month).padStart(2, "0")}-${String(todayBS.day).padStart(2, "0")}`;
+            await showCalendarPanchanga(bsISO, true);
         }
 
         } catch (error) {
@@ -797,7 +793,7 @@ async function showCalendarPanchanga(date, autoLoad = false) {
         panel.hidden = false;
         currentPanchangaDate = date;
     syncCalendarSelectedDate(date);
-        title.textContent = "दैनिक पञ्चाङ्ग: " + date;
+        title.textContent = "दैनिक पञ्चाङ्ग: " + translateDigits(date);
         status.textContent = "पञ्चाङ्ग गणना हुँदैछ...";
         result.textContent = "";
 
@@ -830,7 +826,7 @@ async function showCalendarPanchanga(date, autoLoad = false) {
             }
 
             const params = new URLSearchParams({
-                date: date,
+                bs_date: date,
                 lat: String(place.lat),
                 lon: String(place.lon),
                 timezone: place.timezone || "Asia/Kathmandu"
@@ -1046,7 +1042,7 @@ async function showCalendarPanchanga(date, autoLoad = false) {
                 dayButton.type = "button";
                 dayButton.className = "calendar-day-button";
                 dayButton.textContent = translateDigits(number);
-                dayButton.dataset.calendarDate = day.ad_date || "";
+                dayButton.dataset.calendarDate = day.bs_date || "";
                 dayButton.dataset.bsYear = String(year);
                 dayButton.dataset.bsMonth = String(month);
                 dayButton.dataset.bsDay = String(number);
