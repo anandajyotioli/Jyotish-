@@ -640,7 +640,17 @@
         const district = el("calendarDistrict");
         const local = el("calendarLocalLevel");
         const status = el("calendarLocationStatus");
-        if (!province || !district || !local) return;
+
+    function refreshCalendarLocationView() {
+        if (currentYear && currentMonth) {
+            loadMonth(currentYear, currentMonth);
+        }
+        if (currentPanchangaDate) {
+            showCalendarPanchanga(currentPanchangaDate, true);
+        }
+    }
+
+    if (!province || !district || !local) return;
 
         function fill(select, placeholder, items) {
             select.innerHTML = "";
@@ -663,6 +673,7 @@
 
             province.addEventListener("change", async function () {
                 calendarPlace = null;
+            refreshCalendarLocationView();
                 district.disabled = true;
                 local.disabled = true;
                 fill(district, "जिल्ला छान्नुहोस्", []);
@@ -682,6 +693,7 @@
 
             district.addEventListener("change", async function () {
                 calendarPlace = null;
+            refreshCalendarLocationView();
                 local.disabled = true;
                 fill(local, "स्थानीय तह छान्नुहोस्", []);
                 if (!this.value) return;
@@ -710,6 +722,7 @@
                         option.dataset.available = item.coordinates_available ? "yes" : "no";
                         option.dataset.name = item.name_ne || item.name_en || "";
                         option.dataset.district = item.district_name_ne || item.district_name_en || "";
+                        option.dataset.districtCode = item.district_code || "";
                         option.dataset.province = item.province_ne || "";
                         local.appendChild(option);
                     });
@@ -723,6 +736,7 @@
                 const option = this.options[this.selectedIndex];
                 if (!option || !option.value) {
                     calendarPlace = null;
+                refreshCalendarLocationView();
                     return;
                 }
 
@@ -734,6 +748,7 @@
                 calendarPlace = {
                     name: option.dataset.name,
                     district: option.dataset.district,
+                    districtCode: option.dataset.districtCode,
                     province: option.dataset.province,
                     lat: lat,
                     lon: lon,
@@ -746,9 +761,7 @@
                       " — स्थानीय तहको प्रतिनिधि निर्देशाङ्क प्रयोग हुनेछ।"
                     : "यस स्थानीय तहको निर्देशाङ्क उपलब्ध छैन; पञ्चाङ्ग गणना गर्न सकिँदैन।";
 
-                if (currentPanchangaDate) {
-                    showCalendarPanchanga(currentPanchangaDate, true);
-                }
+                refreshCalendarLocationView();
             });
         } catch (error) {
             status.textContent = "स्थान सूची लोड भएन: " + error.message;
@@ -848,7 +861,10 @@
                 const eventData = await fetchAPI(
                     "/api/calendar-events/?year=" +
                     encodeURIComponent(year) +
-                    "&month=" + encodeURIComponent(month)
+                    "&month=" + encodeURIComponent(month) +
+                    (calendarPlace && calendarPlace.districtCode
+                        ? "&district_code=" + encodeURIComponent(calendarPlace.districtCode)
+                        : "")
                 );
 
                 const events = (eventData.events || []).filter(function (event) {
@@ -863,7 +879,7 @@
                 });
 
                 const heading = document.createElement("h4");
-                heading.textContent = "आजका पर्व तथा विशेष दिन";
+                heading.textContent = "यस दिनका पर्व तथा विशेष दिन";
                 result.appendChild(heading);
 
                 if (events.length) {
@@ -900,7 +916,11 @@
                         }
 
                         line.className = "calendar-event-item " + colorClass;
-                        line.textContent = label + ": " + name;
+                        const scope = Array.isArray(event.scope)
+                ? event.scope.join(" / ")
+                : (typeof event.scope === "string" ? event.scope.trim() : "");
+            line.textContent = label + ": " + name +
+                (scope ? " — लागू हुने क्षेत्र: " + scope : "");
                         result.appendChild(line);
                     });
                 } else {
@@ -948,7 +968,10 @@
             "/api/calendar-events/?year=" +
             encodeURIComponent(year) +
             "&month=" +
-            encodeURIComponent(month)
+            encodeURIComponent(month) +
+            (calendarPlace && calendarPlace.districtCode
+                ? "&district_code=" + encodeURIComponent(calendarPlace.districtCode)
+                : "")
         );
 
         const events = eventResponse.success
@@ -1046,6 +1069,38 @@
                         cell.classList.add("vrat");
                     }
                 });
+
+                // Display every event category on the same date.
+                const eventTypes = new Set();
+
+                dayEvents.forEach(function (event) {
+                    const type = event.type || "";
+                    if (type === "public_holiday") eventTypes.add("holiday");
+                    else if (type === "festival") eventTypes.add("festival");
+                    else if (type === "regional_holiday") eventTypes.add("regional");
+                    else if (type === "employee_only" || type === "education_only") {
+                        eventTypes.add("special");
+                    } else if (type === "national_observance") {
+                        eventTypes.add("observance");
+                    }
+
+                    const name = event.name_ne || event.name_en || "";
+                    if (name.includes("व्रत")) eventTypes.add("vrat");
+                });
+
+                if (eventTypes.size) {
+                    const markers = document.createElement("div");
+                    markers.className = "calendar-event-markers";
+                    markers.setAttribute("aria-hidden", "true");
+
+                    eventTypes.forEach(function (type) {
+                        const dot = document.createElement("span");
+                        dot.className = "calendar-event-dot " + type;
+                        markers.appendChild(dot);
+                    });
+
+                    cell.appendChild(markers);
+                }
 
                 const weekday = getWeekday(day.weekday_en);
                 const eventNames = dayEvents.map(function (event) {

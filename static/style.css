@@ -1311,3 +1311,86 @@ select:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* CALENDAR LEGEND */
+.calendar-legend {
+    margin: 12px 0 18px;
+    padding: 12px;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.calendar-legend h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+}
+
+.calendar-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 16px;
+}
+
+.calendar-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.legend-swatch {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+}
+
+.legend-swatch.holiday { background: #fde2e2; color: #d62828; }
+.legend-swatch.festival { background: #fff0dc; color: #e99a38; }
+.legend-swatch.regional { background: #e8f1ff; color: #6595d6; }
+.legend-swatch.vrat { background: #fff9d9; color: #e4c94e; }
+.legend-swatch.special { background: #f0e8fa; color: #a88acb; }
+.legend-swatch.observance { background: #e8f5ef; color: #75b99a; }
+
+@media (max-width: 600px) {
+    .calendar-legend {
+        padding: 10px;
+    }
+
+    .calendar-legend-items {
+        gap: 8px 12px;
+    }
+
+    .calendar-legend-item {
+        font-size: 12px;
+    }
+}
+
+
+/* Multiple event-category markers inside calendar dates */
+.bs-calendar-table .calendar-event-markers {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin: 3px auto 1px;
+    min-height: 7px;
+}
+
+.bs-calendar-table .calendar-event-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.calendar-event-dot.holiday { background: #d62828; }
+.calendar-event-dot.festival { background: #e99a38; }
+.calendar-event-dot.regional { background: #6595d6; }
+.calendar-event-dot.vrat { background: #e4c94e; }
+.calendar-event-dot.special { background: #a88acb; }
+.calendar-event-dot.observance { background: #75b99a; }
