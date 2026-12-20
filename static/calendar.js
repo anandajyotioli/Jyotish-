@@ -26,6 +26,8 @@
     let currentMonth = 0;
     let currentLanguage = "ne";
     let todayAD = "";
+    let calendarPlace = null;
+    let currentPanchangaDate = "";
 
     const STORAGE_KEY =
         "nepaliJyotish_calendar_language";
@@ -576,6 +578,11 @@
 
             await loadMonth(currentYear, currentMonth);
 
+        // आजको पञ्चाङ्ग स्वतः देखाउने
+        if (todayAD) {
+            await showCalendarPanchanga(todayAD, true);
+        }
+
         } catch (error) {
 
             console.error("Today API error:", error);
@@ -617,112 +624,468 @@
        LOAD MONTH
     ====================================== */
 
+
+
+    async function calendarLocationJSON(url) {
+        const response = await fetch(url);
+        const payload = await response.json();
+        if (!response.ok || !payload.success || !Array.isArray(payload.results)) {
+            throw new Error(payload.error || "स्थानको सूची प्राप्त भएन।");
+        }
+        return payload.results;
+    }
+
+    async function initCalendarLocation() {
+        const province = el("calendarProvince");
+        const district = el("calendarDistrict");
+        const local = el("calendarLocalLevel");
+        const status = el("calendarLocationStatus");
+        if (!province || !district || !local) return;
+
+        function fill(select, placeholder, items) {
+            select.innerHTML = "";
+            const first = document.createElement("option");
+            first.value = "";
+            first.textContent = placeholder;
+            select.appendChild(first);
+            items.forEach(item => {
+                const option = document.createElement("option");
+                option.value = item.code;
+                option.textContent = item.name_ne || item.name_en || item.code;
+                select.appendChild(option);
+            });
+            select.disabled = items.length === 0;
+        }
+
+        try {
+            fill(province, "प्रदेश छान्नुहोस्",
+                await calendarLocationJSON("/api/nepal/provinces"));
+
+            province.addEventListener("change", async function () {
+                calendarPlace = null;
+                district.disabled = true;
+                local.disabled = true;
+                fill(district, "जिल्ला छान्नुहोस्", []);
+                fill(local, "पहिले जिल्ला छान्नुहोस्", []);
+                if (!this.value) return;
+
+                try {
+                    const rows = await calendarLocationJSON(
+                        "/api/nepal/districts?province_code=" +
+                        encodeURIComponent(this.value)
+                    );
+                    fill(district, "जिल्ला छान्नुहोस्", rows);
+                } catch (error) {
+                    status.textContent = error.message;
+                }
+            });
+
+            district.addEventListener("change", async function () {
+                calendarPlace = null;
+                local.disabled = true;
+                fill(local, "स्थानीय तह छान्नुहोस्", []);
+                if (!this.value) return;
+
+                try {
+                    const rows = await calendarLocationJSON(
+                        "/api/nepal/local-levels?province_code=" +
+                        encodeURIComponent(province.value) +
+                        "&district_code=" + encodeURIComponent(this.value)
+                    );
+
+                    local.innerHTML = "";
+                    const first = document.createElement("option");
+                    first.value = "";
+                    first.textContent = "स्थानीय तह छान्नुहोस्";
+                    local.appendChild(first);
+
+                    rows.forEach(item => {
+                        const option = document.createElement("option");
+                        option.value = item.code;
+                        option.textContent =
+                            (item.name_ne || item.name_en || item.code) +
+                            (item.type_ne ? " (" + item.type_ne + ")" : "");
+                        option.dataset.lat = item.latitude == null ? "" : item.latitude;
+                        option.dataset.lon = item.longitude == null ? "" : item.longitude;
+                        option.dataset.available = item.coordinates_available ? "yes" : "no";
+                        option.dataset.name = item.name_ne || item.name_en || "";
+                        option.dataset.district = item.district_name_ne || item.district_name_en || "";
+                        option.dataset.province = item.province_ne || "";
+                        local.appendChild(option);
+                    });
+                    local.disabled = rows.length === 0;
+                } catch (error) {
+                    status.textContent = error.message;
+                }
+            });
+
+            local.addEventListener("change", function () {
+                const option = this.options[this.selectedIndex];
+                if (!option || !option.value) {
+                    calendarPlace = null;
+                    return;
+                }
+
+                const lat = Number(option.dataset.lat);
+                const lon = Number(option.dataset.lon);
+                const available = option.dataset.available === "yes" &&
+                    Number.isFinite(lat) && Number.isFinite(lon);
+
+                calendarPlace = {
+                    name: option.dataset.name,
+                    district: option.dataset.district,
+                    province: option.dataset.province,
+                    lat: lat,
+                    lon: lon,
+                    timezone: "Asia/Kathmandu",
+                    coordinatesAvailable: available
+                };
+
+                status.textContent = available
+                    ? "स्थान चयन भयो: " + calendarPlace.name +
+                      " — स्थानीय तहको प्रतिनिधि निर्देशाङ्क प्रयोग हुनेछ।"
+                    : "यस स्थानीय तहको निर्देशाङ्क उपलब्ध छैन; पञ्चाङ्ग गणना गर्न सकिँदैन।";
+
+                if (currentPanchangaDate) {
+                    showCalendarPanchanga(currentPanchangaDate, true);
+                }
+            });
+        } catch (error) {
+            status.textContent = "स्थान सूची लोड भएन: " + error.message;
+        }
+    }
+
+    async function showCalendarPanchanga(date, autoLoad = false) {
+        const panel = el("calendarPanchangaPanel");
+        const title = el("calendarPanchangaTitle");
+        const status = el("calendarPanchangaStatus");
+        const result = el("calendarPanchangaResult");
+
+        if (!panel || !status || !result) return;
+
+        panel.hidden = false;
+        currentPanchangaDate = date;
+        title.textContent = "दैनिक पञ्चाङ्ग: " + date;
+        status.textContent = "पञ्चाङ्ग गणना हुँदैछ...";
+        result.textContent = "";
+
+        if (!autoLoad) {
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        try {
+            const place = calendarPlace || {
+                name: "काठमाडौं",
+                lat: 27.7172,
+                lon: 85.3240,
+                timezone: "Asia/Kathmandu",
+                coordinatesAvailable: true
+            };
+
+            if (!place.coordinatesAvailable ||
+                !Number.isFinite(place.lat) ||
+                !Number.isFinite(place.lon)) {
+                throw new Error("चयन गरिएको स्थानीय तहको निर्देशाङ्क उपलब्ध छैन।");
+            }
+
+            const locationLabel = el("calendarPanchangaLocation");
+            if (locationLabel) {
+                locationLabel.textContent = calendarPlace
+                    ? "स्थान: " + [place.name, place.district, place.province]
+                        .filter(Boolean).join(", ") +
+                      " (स्थानीय तहको प्रतिनिधि निर्देशाङ्क)"
+                    : "स्थान: काठमाडौं (प्रतिनिधि निर्देशाङ्क)";
+            }
+
+            const params = new URLSearchParams({
+                date: date,
+                lat: String(place.lat),
+                lon: String(place.lon),
+                timezone: place.timezone || "Asia/Kathmandu"
+            });
+
+            const response = await fetch(
+                "/api/calendar/panchanga?" + params.toString()
+            );
+            const payload = await response.json();
+
+            if (!response.ok || !payload.success || !payload.panchanga) {
+                throw new Error(payload.error || "पञ्चाङ्ग उपलब्ध भएन");
+            }
+
+            const data = payload.panchanga;
+            const rows = [
+                ["बार", data.weekday],
+                ["तिथि", data.tithi && data.tithi.name],
+                ["पक्ष", data.tithi && data.tithi.paksha],
+                ["नक्षत्र", data.nakshatra && data.nakshatra.name],
+                ["पाद", data.nakshatra && data.nakshatra.pada],
+                ["योग", data.yoga && data.yoga.name],
+                ["करण", data.karana && data.karana.name],
+                ["सूर्योदय", data.sunrise],
+                ["सूर्यास्त", data.sunset]
+            ];
+
+            rows.forEach(function (item) {
+                if (item[1] === undefined || item[1] === null) return;
+                const p = document.createElement("p");
+                p.textContent = item[0] + ": " + item[1];
+                result.appendChild(p);
+            });
+
+            // सोही दिनका पर्व तथा बिदा पञ्चाङ्गमै देखाउने
+            const dateButton = Array.from(
+                document.querySelectorAll(".calendar-day-button")
+            ).find(function (button) {
+                return button.dataset.calendarDate === date;
+            });
+
+            if (dateButton) {
+                const year = dateButton.dataset.bsYear;
+                const month = dateButton.dataset.bsMonth;
+                const day = Number(dateButton.dataset.bsDay);
+
+                const eventData = await fetchAPI(
+                    "/api/calendar-events/?year=" +
+                    encodeURIComponent(year) +
+                    "&month=" + encodeURIComponent(month)
+                );
+
+                const events = (eventData.events || []).filter(function (event) {
+                    const sm = Number(event.month);
+                    const sd = Number(event.day);
+                    const em = Number(event.end_month || event.month);
+                    const ed = Number(event.end_day || event.day);
+                    const cm = Number(month);
+
+                    return (cm > sm || (cm === sm && day >= sd)) &&
+                           (cm < em || (cm === em && day <= ed));
+                });
+
+                const heading = document.createElement("h4");
+                heading.textContent = "आजका पर्व तथा विशेष दिन";
+                result.appendChild(heading);
+
+                if (events.length) {
+                    events.forEach(function (event) {
+                        const line = document.createElement("p");
+                        const name = event.name_ne || event.name_en || "कार्यक्रम";
+                        let type = event.type || "";
+                        let label = "विशेष दिवस";
+                        let colorClass = "observance";
+
+                        if (type === "public_holiday") {
+                            label = "सार्वजनिक बिदा";
+                            colorClass = "holiday";
+                        } else if (type === "festival") {
+                            label = "मुख्य पर्व";
+                            colorClass = "festival";
+                        } else if (type === "regional_holiday") {
+                            label = "क्षेत्रीय बिदा";
+                            colorClass = "regional";
+                        } else if (type === "employee_only") {
+                            label = "कर्मचारी विशेष";
+                            colorClass = "special";
+                        } else if (type === "education_only") {
+                            label = "शैक्षिक संस्था विशेष";
+                            colorClass = "special";
+                        } else if (type === "national_observance") {
+                            label = "राष्ट्रिय दिवस (कार्यालय खुला)";
+                            colorClass = "observance";
+                        }
+
+                        if (name.includes("व्रत")) {
+                            label = "व्रत";
+                            colorClass = "vrat";
+                        }
+
+                        line.className = "calendar-event-item " + colorClass;
+                        line.textContent = label + ": " + name;
+                        result.appendChild(line);
+                    });
+                } else {
+                    const empty = document.createElement("p");
+                    empty.textContent = "आजका लागि सूचीकृत पर्व वा सार्वजनिक बिदा छैन।";
+                    result.appendChild(empty);
+                }
+            }
+
+            status.textContent = "गणना सफल भयो।";
+        } catch (error) {
+            status.textContent = error.message || "पञ्चाङ्ग निकाल्न सकिएन।";
+        }
+    }
+
     async function loadMonth(year, month) {
+    const body = el("bsCalendarBody");
+    const title = el("calendarMonthTitle");
+    const status = el("calendarStatus");
 
-        const body = el("bsCalendarBody");
-        const title = el("calendarMonthTitle");
-        const status = el("calendarStatus");
+    if (!body || !title) return;
 
-        if (!body || !title) return;
+    body.innerHTML = "";
+
+    if (status) {
+        status.textContent = TEXT[currentLanguage].monthLoading;
+    }
+
+    title.textContent = TEXT[currentLanguage].monthLoading;
+
+    try {
+        const url =
+            API + "/month?year=" +
+            encodeURIComponent(year) +
+            "&month=" +
+            encodeURIComponent(month);
+
+        const data = await fetchAPI(url);
+
+        if (!Array.isArray(data.weeks)) {
+            throw new Error("Invalid calendar weeks");
+        }
+
+        const eventResponse = await fetchAPI(
+            "/api/calendar-events/?year=" +
+            encodeURIComponent(year) +
+            "&month=" +
+            encodeURIComponent(month)
+        );
+
+        const events = eventResponse.success
+            ? eventResponse.events || []
+            : [];
+
+        function isEventOnDay(event, currentMonth, currentDay) {
+            const start = [
+                Number(event.month),
+                Number(event.day)
+            ];
+
+            const end = [
+                Number(event.end_month || event.month),
+                Number(event.end_day || event.day)
+            ];
+
+            const current = [
+                Number(currentMonth),
+                Number(currentDay)
+            ];
+
+            const afterStart =
+                current[0] > start[0] ||
+                (current[0] === start[0] && current[1] >= start[1]);
+
+            const beforeEnd =
+                current[0] < end[0] ||
+                (current[0] === end[0] && current[1] <= end[1]);
+
+            return afterStart && beforeEnd;
+        }
+
+        title.textContent =
+            getMonthName(data.month) + " " +
+            translateDigits(data.year);
+
+        data.weeks.forEach(function (week) {
+            const row = document.createElement("tr");
+
+            week.forEach(function (day) {
+                const cell = document.createElement("td");
+
+                if (!day) {
+                    cell.className = "empty-day";
+                    row.appendChild(cell);
+                    return;
+                }
+
+                const number = Number(day.day);
+                const dayButton = document.createElement("button");
+
+                dayButton.type = "button";
+                dayButton.className = "calendar-day-button";
+                dayButton.textContent = translateDigits(number);
+                dayButton.dataset.calendarDate = day.ad_date || "";
+                dayButton.dataset.bsYear = String(year);
+                dayButton.dataset.bsMonth = String(month);
+                dayButton.dataset.bsDay = String(number);
+
+                cell.appendChild(dayButton);
+
+                if (day.is_saturday) {
+                    cell.classList.add("saturday");
+                }
+
+                if (day.ad_date && day.ad_date === todayAD) {
+                    cell.classList.add("today");
+                }
+
+                const dayEvents = events.filter(function (event) {
+                    return isEventOnDay(event, month, number);
+                });
+
+                dayEvents.forEach(function (event) {
+                    const name = event.name_ne || event.name_en || "";
+                    const type = event.type || "";
+
+                    if (type === "public_holiday") {
+                        cell.classList.add("holiday");
+                    } else if (type === "festival") {
+                        cell.classList.add("festival");
+                    } else if (type === "regional_holiday") {
+                        cell.classList.add("regional");
+                    } else if (
+                        type === "employee_only" ||
+                        type === "education_only"
+                    ) {
+                        cell.classList.add("special");
+                    } else if (type === "national_observance") {
+                        cell.classList.add("observance");
+                    }
+
+                    if (name.includes("व्रत")) {
+                        cell.classList.add("vrat");
+                    }
+                });
+
+                const weekday = getWeekday(day.weekday_en);
+                const eventNames = dayEvents.map(function (event) {
+                    return (event.name_ne || event.name_en) +
+                        (event.scope ? " (" + event.scope + ")" : "");
+                });
+
+                cell.title =
+                    weekday + " | " + day.ad_date +
+                    (eventNames.length ? "\n" + eventNames.join("\n") : "");
+
+                row.appendChild(cell);
+            });
+
+            body.appendChild(row);
+        });
+
+        if (status) {
+            status.textContent = "";
+        }
+
+        updateNavigation();
+
+    } catch (error) {
+        console.error("Month API error:", error);
 
         body.innerHTML = "";
 
         if (status) {
-            status.textContent = TEXT[currentLanguage].monthLoading;
+            status.textContent =
+                error.message && error.message.includes("२०८४")
+                    ? TEXT[currentLanguage].futureLimit
+                    : TEXT[currentLanguage].calendarError;
         }
 
-        title.textContent = TEXT[currentLanguage].monthLoading;
-
-        try {
-
-            const url =
-                API + "/month?year=" +
-                encodeURIComponent(year) +
-                "&month=" +
-                encodeURIComponent(month);
-
-            const data = await fetchAPI(url);
-
-            if (!Array.isArray(data.weeks)) {
-                throw new Error("Invalid calendar weeks");
-            }
-
-            title.textContent =
-                getMonthName(data.month) + " " +
-                translateDigits(data.year);
-
-
-            data.weeks.forEach(function (week) {
-
-                const row = document.createElement("tr");
-
-                week.forEach(function (day) {
-
-                    const cell = document.createElement("td");
-
-                    if (!day) {
-                        cell.className = "empty-day";
-                        row.appendChild(cell);
-                        return;
-                    }
-
-                    const number = Number(day.day);
-
-                    cell.textContent =
-                        translateDigits(number);
-
-                    if (day.is_saturday) {
-                        cell.classList.add("saturday");
-                    }
-
-                    if (
-                        day.ad_date &&
-                        day.ad_date === todayAD
-                    ) {
-                        cell.classList.add("today");
-                    }
-
-                    const weekday = getWeekday(day.weekday_en);
-
-                    cell.title =
-                        weekday + " | " + day.ad_date;
-
-                    row.appendChild(cell);
-
-                });
-
-                body.appendChild(row);
-
-            });
-
-
-            if (status) {
-                status.textContent = "";
-            }
-
-            updateNavigation();
-
-        } catch (error) {
-
-            console.error("Month API error:", error);
-
-            body.innerHTML = "";
-
-            if (status) {
-                status.textContent =
-                    error.message && error.message.includes("२०८४")
-                        ? TEXT[currentLanguage].futureLimit
-                        : TEXT[currentLanguage].calendarError;
-            }
-
-            title.textContent = "";
-
-        }
-
+        title.textContent = "";
     }
+}
 
-
-    /* ======================================
+/* ======================================
        PREVIOUS / NEXT MONTH
     ====================================== */
 
@@ -890,6 +1253,17 @@
         }
 
 
+
+        const calendarBody = el("bsCalendarBody");
+        if (calendarBody) {
+            calendarBody.addEventListener("click", function (event) {
+                const button = event.target.closest("[data-calendar-date]");
+                if (!button || !button.dataset.calendarDate) return;
+                showCalendarPanchanga(button.dataset.calendarDate);
+            });
+        }
+
+        initCalendarLocation();
         translatePage();
 
         loadToday();

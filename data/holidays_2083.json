@@ -1,0 +1,341 @@
+{
+  "year": 2083,
+  "source": {
+    "title": "नेपाल सरकार, गृह मन्त्रालय — २०८३ सालको सार्वजनिक बिदासम्बन्धी सूचना",
+    "gazette": "नेपाल राजपत्र, खण्ड ७५, संख्या ६७, भाग ५",
+    "gazette_date": "2082-11-18",
+    "verification": "OCR बाट संकलित; आधिकारिक राजपत्रको सूचना"
+  },
+  "events": [
+    {
+      "month": 1,
+      "day": 1,
+      "name_ne": "नववर्ष",
+      "name_en": "New Year",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 1,
+      "day": 18,
+      "name_ne": "बुद्ध जयन्ती तथा किराँत उभौली",
+      "name_en": "Buddha Jayanti and Ubhauli",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 1,
+      "day": 18,
+      "name_ne": "विश्व मजदुर दिवस",
+      "name_en": "International Workers' Day",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 2,
+      "day": 15,
+      "name_ne": "गणतन्त्र दिवस",
+      "name_en": "Republic Day",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 2,
+      "day": 21,
+      "name_ne": "जातीय भेदभाव तथा छुवाछुत उन्मूलन राष्ट्रिय दिवस",
+      "name_en": "National Day against Caste Discrimination",
+      "type": "national_observance",
+      "scope": "office_open"
+    },
+    {
+      "month": 5,
+      "day": 12,
+      "name_ne": "रक्षाबन्धन",
+      "name_en": "Raksha Bandhan",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 5,
+      "day": 13,
+      "name_ne": "गाईजात्रा",
+      "name_en": "Gai Jatra",
+      "type": "regional_holiday",
+      "scope": "Newar community nationwide; Kathmandu Valley"
+    },
+    {
+      "month": 5,
+      "day": 19,
+      "name_ne": "श्रीकृष्ण जन्माष्टमी तथा गौरा पर्व",
+      "name_en": "Krishna Janmashtami and Gaura Festival",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 5,
+      "day": 22,
+      "name_ne": "निजामती सेवा दिवस",
+      "name_en": "Civil Service Day",
+      "type": "national_observance",
+      "scope": "office_open"
+    },
+    {
+      "month": 5,
+      "day": 23,
+      "name_ne": "जेनजी सहिद दिवस",
+      "name_en": "Gen Z Martyrs Day",
+      "type": "national_observance",
+      "scope": "office_open"
+    },
+    {
+      "month": 5,
+      "day": 29,
+      "name_ne": "हरितालिका तीज व्रत",
+      "name_en": "Teej",
+      "type": "employee_only",
+      "scope": "women employees"
+    },
+    {
+      "month": 8,
+      "day": 17,
+      "name_ne": "अपाङ्गता भएका व्यक्तिहरूको अन्तर्राष्ट्रिय दिवस",
+      "name_en": "International Day of Persons with Disabilities",
+      "type": "employee_only",
+      "scope": "employees with disabilities"
+    },
+    {
+      "month": 6,
+      "day": 3,
+      "name_ne": "संविधान दिवस",
+      "name_en": "Constitution Day",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 6,
+      "day": 9,
+      "name_ne": "इन्द्रजात्रा",
+      "name_en": "Indra Jatra",
+      "type": "regional_holiday",
+      "scope": "Kathmandu Valley"
+    },
+    {
+      "month": 6,
+      "day": 18,
+      "name_ne": "जितिया पर्व",
+      "name_en": "Jitiya",
+      "type": "employee_only",
+      "scope": "women employees observing Jitiya"
+    },
+    {
+      "month": 6,
+      "day": 25,
+      "name_ne": "घटस्थापना",
+      "name_en": "Ghatasthapana",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 6,
+      "day": 31,
+      "end_month": 7,
+      "end_day": 6,
+      "name_ne": "दशैँ बिदा",
+      "name_en": "Dashain Holiday",
+      "type": "festival",
+      "scope": "national",
+      "note_ne": "फूलपातीदेखि द्वादशीसम्म"
+    },
+    {
+      "month": 7,
+      "day": 25,
+      "name_ne": "फाल्गुनन्द जयन्ती",
+      "name_en": "Falgunanda Jayanti",
+      "type": "regional_holiday",
+      "scope": "Kirat community"
+    },
+    {
+      "month": 7,
+      "day": 22,
+      "end_month": 7,
+      "end_day": 26,
+      "name_ne": "तिहार बिदा",
+      "name_en": "Tihar Holiday",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 7,
+      "day": 29,
+      "name_ne": "छठ पर्व",
+      "name_en": "Chhath",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 9,
+      "day": 9,
+      "name_ne": "धान्य पूर्णिमा, उधौली तथा योमरी पुन्हि",
+      "name_en": "Dhanya Purnima, Udhauli and Yomari Punhi",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 9,
+      "day": 10,
+      "name_ne": "क्रिसमस डे",
+      "name_en": "Christmas Day",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 9,
+      "day": 15,
+      "name_ne": "तमू ल्होछार",
+      "name_en": "Tamu Lhosar",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 9,
+      "day": 15,
+      "name_ne": "दुरा म्हेपु नकुमा",
+      "name_en": "Dura Mhepu Nakuma",
+      "type": "regional_holiday",
+      "scope": "Dura community"
+    },
+    {
+      "month": 9,
+      "day": 27,
+      "name_ne": "पृथ्वी जयन्ती तथा राष्ट्रिय एकता दिवस",
+      "name_en": "Prithvi Jayanti",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 10,
+      "day": 1,
+      "name_ne": "माघी तथा माघे सङ्क्रान्ति",
+      "name_en": "Maghi and Maghe Sankranti",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 10,
+      "day": 16,
+      "name_ne": "सहिद दिवस",
+      "name_en": "Martyrs Day",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 10,
+      "day": 24,
+      "name_ne": "सोनम ल्होछार",
+      "name_en": "Sonam Lhosar",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 10,
+      "day": 28,
+      "name_ne": "वसन्त पञ्चमी",
+      "name_en": "Basant Panchami",
+      "type": "education_only",
+      "scope": "educational institutions"
+    },
+    {
+      "month": 11,
+      "day": 7,
+      "name_ne": "राष्ट्रिय प्रजातन्त्र दिवस",
+      "name_en": "National Democracy Day",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 11,
+      "day": 22,
+      "name_ne": "महाशिवरात्रि",
+      "name_en": "Maha Shivaratri",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 11,
+      "day": 24,
+      "name_ne": "अन्तर्राष्ट्रिय महिला दिवस",
+      "name_en": "International Women's Day",
+      "type": "public_holiday",
+      "scope": "national"
+    },
+    {
+      "month": 11,
+      "day": 25,
+      "name_ne": "ग्याल्पो ल्होसार",
+      "name_en": "Gyalpo Lhosar",
+      "type": "festival",
+      "scope": "national"
+    },
+    {
+      "month": 12,
+      "day": 7,
+      "name_ne": "फागुपूर्णिमा",
+      "name_en": "Holi",
+      "type": "regional_holiday",
+      "scope": "Himalayan and hill districts"
+    },
+    {
+      "month": 12,
+      "day": 8,
+      "name_ne": "फागुपूर्णिमा",
+      "name_en": "Holi",
+      "type": "regional_holiday",
+      "scope": "specified Terai districts"
+    },
+    {
+      "month": 12,
+      "day": 23,
+      "name_ne": "घोडेजात्रा",
+      "name_en": "Ghode Jatra",
+      "type": "regional_holiday",
+      "scope": "Kathmandu Valley"
+    }
+  ],
+  "undated_events": [
+    {
+      "name_ne": "ईद उल फित्र",
+      "name_en": "Eid al-Fitr",
+      "type": "festival",
+      "note_ne": "सरकारी सूचनाअनुसार चन्द्रदर्शन/घोषणापछि मिति निर्धारण हुने"
+    },
+    {
+      "name_ne": "बकर ईद",
+      "name_en": "Eid al-Adha",
+      "type": "festival",
+      "note_ne": "मिति घोषणा हुन बाँकी"
+    },
+    {
+      "name_ne": "मोहम्मद जयन्ती",
+      "name_en": "Muhammad's Birthday",
+      "type": "religious_observance",
+      "note_ne": "सम्बन्धित दिन"
+    },
+    {
+      "name_ne": "गुरु नानक जयन्ती",
+      "name_en": "Guru Nanak Jayanti",
+      "type": "religious_observance",
+      "note_ne": "सम्बन्धित दिन"
+    },
+    {
+      "name_ne": "मत्स्येन्द्रनाथको भोटो देखाउने जात्रा",
+      "name_en": "Rato Machhindranath Bhoto Jatra",
+      "type": "regional_holiday",
+      "note_ne": "जात्रा हुने दिन"
+    }
+  ],
+  "not_included": [
+    "प्रदेश सरकारले छुट्टै घोषणा गर्ने प्रदेशस्तरीय बिदा",
+    "स्थानीय तहले घोषणा गर्ने स्थानीय बिदा",
+    "साप्ताहिक शनिबार — पात्रोले छुट्टै गणना गर्ने"
+  ]
+}

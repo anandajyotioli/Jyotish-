@@ -17,6 +17,7 @@ from matching import calculate_matching
 from nepal_locations import nepal_locations_bp
 from location_time import parse_birth_datetime, LocationTimeError
 from nepali_calendar import calendar_bp
+from calendar_events import calendar_events_bp
 from dasha import calculate_vimshottari
 from yoga_dosha import calculate_yogas_doshas
 from strength import calculate_ashtakavarga
@@ -46,6 +47,7 @@ tf = TimezoneFinder()
 
 app.register_blueprint(calendar_bp)
 app.register_blueprint(nepal_locations_bp)
+app.register_blueprint(calendar_events_bp)
 
 
 # ==================================================

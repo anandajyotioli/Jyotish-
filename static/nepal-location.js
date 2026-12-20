@@ -74,12 +74,18 @@
     function addOptions(select, items) {
         items.forEach(item => {
             const option = document.createElement("option");
-
             option.value = item.code;
             option.textContent = getName(item);
 
             option.dataset.nameNe = item.name_ne || "";
             option.dataset.nameEn = item.name_en || "";
+            option.dataset.latitude = item.latitude ?? "";
+            option.dataset.longitude = item.longitude ?? "";
+            option.dataset.coordinatesAvailable =
+                String(Boolean(item.coordinates_available));
+            option.dataset.coordinateType = item.coordinate_type || "";
+            option.dataset.fhirCode = item.fhir_code || "";
+            option.dataset.fhirMatchStatus = item.fhir_match_status || "";
 
             select.appendChild(option);
         });
@@ -174,10 +180,8 @@
     function updateBirthPlace() {
         const provinceOption =
             provinceSelect.options[provinceSelect.selectedIndex];
-
         const districtOption =
             districtSelect.options[districtSelect.selectedIndex];
-
         const localOption =
             localSelect.options[localSelect.selectedIndex];
 
@@ -190,16 +194,28 @@
         }
 
         const provinceName =
-            provinceOption.dataset.nameEn ||
-            provinceOption.textContent;
-
+            provinceOption.dataset.nameEn || provinceOption.textContent;
         const districtName =
-            districtOption.dataset.nameEn ||
-            districtOption.textContent;
-
+            districtOption.dataset.nameEn || districtOption.textContent;
         const localName =
-            localOption.dataset.nameEn ||
-            localOption.textContent;
+            localOption.dataset.nameEn || localOption.textContent;
+
+        const latitudeText = localOption.dataset.latitude;
+        const longitudeText = localOption.dataset.longitude;
+        const latitude = Number(latitudeText);
+        const longitude = Number(longitudeText);
+
+        if (
+            !localOption.dataset.coordinatesAvailable ||
+            localOption.dataset.coordinatesAvailable !== "true" ||
+            latitudeText === "" ||
+            longitudeText === "" ||
+            !Number.isFinite(latitude) ||
+            !Number.isFinite(longitude)
+        ) {
+            setStatus("यस स्थानीय तहको निर्देशांक उपलब्ध छैन।", true);
+            return;
+        }
 
         const place = [
             localName,
@@ -210,14 +226,29 @@
 
         if (birthPlace) {
             birthPlace.value = place;
-
-            // Existing geocoding systemलाई location खोज्न अनुरोध
-            birthPlace.dispatchEvent(
-                new Event("input", { bubbles: true })
-            );
         }
 
-        setStatus("स्थान चयन भयो। स्थानको निर्देशांक जाँच हुँदैछ।");
+        document.dispatchEvent(new CustomEvent(
+            "nepal-location-selected",
+            {
+                detail: {
+                    name: localName,
+                    admin1: districtName + ", " + provinceName,
+                    country: "Nepal",
+                    lat: latitude,
+                    lon: longitude,
+                    timezone: "Asia/Kathmandu",
+                    code: localOption.value,
+                    fhir_code: localOption.dataset.fhirCode || null,
+                    fhir_match_status:
+                        localOption.dataset.fhirMatchStatus || null,
+                    coordinate_type:
+                        localOption.dataset.coordinateType || null
+                }
+            }
+        ));
+
+        setStatus("स्थान र निर्देशांक सफलतापूर्वक चयन भयो।");
     }
 
     provinceSelect.addEventListener("change", async function () {

@@ -135,6 +135,46 @@ async function searchLocation(query) {
   }
 }
 
+document.addEventListener("nepal-location-selected", (event) => {
+    const item = event.detail;
+    if (!item) return;
+
+    const lat = Number(item.lat);
+    const lon = Number(item.lon);
+
+    if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+        showStatus("चयन गरिएको स्थानको निर्देशांक अमान्य छ।", "error");
+        return;
+    }
+
+    clearTimeout(searchTimer);
+
+    selectedPlace = item;
+
+    if ($("birthPlace")) {
+        $("birthPlace").value = [
+            item.name,
+            item.admin1,
+            item.country
+        ].filter(Boolean).join(", ");
+    }
+
+    if ($("latitude")) $("latitude").value = String(lat);
+    if ($("longitude")) $("longitude").value = String(lon);
+    if ($("timezone")) {
+        $("timezone").value = item.timezone || "Asia/Kathmandu";
+    }
+
+    setText(
+        "selectedLocation",
+        `चयन गरिएको स्थान: ${$("birthPlace")?.value || item.name} | ` +
+        `समय क्षेत्र: ${item.timezone || "Asia/Kathmandu"}`
+    );
+
+    clearLocationResults();
+    showStatus("नेपालको स्थानीय तह र निर्देशांक चयन भयो।");
+});
+
 function initializeLocationSearch() {
   const input = $("birthPlace");
   if (!input) return;

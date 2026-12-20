@@ -155,7 +155,39 @@
 
         <!-- AD TO BS CONVERTER -->
 
-        <section class="ad-converter">
+
+<section id="calendarLocationSelector" class="calendar-location-selector">
+  <h3>पञ्चाङ्ग गणनाको स्थान</h3>
+  <div class="calendar-location-fields">
+    <label>प्रदेश
+      <select id="calendarProvince">
+        <option value="">प्रदेश छान्नुहोस्</option>
+      </select>
+    </label>
+    <label>जिल्ला
+      <select id="calendarDistrict" disabled>
+        <option value="">पहिले प्रदेश छान्नुहोस्</option>
+      </select>
+    </label>
+    <label>स्थानीय तह
+      <select id="calendarLocalLevel" disabled>
+        <option value="">पहिले जिल्ला छान्नुहोस्</option>
+      </select>
+    </label>
+  </div>
+  <p id="calendarLocationStatus" role="status">
+    स्थान नछानेसम्म काठमाडौंको प्रतिनिधि निर्देशाङ्क प्रयोग हुनेछ।
+  </p>
+</section>
+
+<section id="calendarPanchangaPanel" class="result-card" hidden>
+  <h3 id="calendarPanchangaTitle">दैनिक पञ्चाङ्ग</h3>
+  <p id="calendarPanchangaStatus" role="status"></p>
+  <div id="calendarPanchangaResult"></div>
+  <p id="calendarPanchangaLocation">स्थान: काठमाडौं (प्रतिनिधि निर्देशाङ्क)</p>
+</section>
+
+<section class="ad-converter">
 
             <h3 data-i18n="converterTitle">
                 अङ्ग्रेजी मितिलाई नेपाली मितिमा बदल्नुहोस्
