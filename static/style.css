@@ -1394,3 +1394,18 @@ select:focus-visible {
 .calendar-event-dot.vrat { background: #e4c94e; }
 .calendar-event-dot.special { background: #a88acb; }
 .calendar-event-dot.observance { background: #75b99a; }
+
+
+/* पञ्चाङ्गसँग मिलेको पात्रोको चयनित मिति */
+.bs-calendar-table td.selected {
+    outline: 2px solid var(--primary-color, #2563eb);
+    outline-offset: -2px;
+    border-radius: 8px;
+}
+
+.bs-calendar-table td.selected .calendar-day-button {
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}

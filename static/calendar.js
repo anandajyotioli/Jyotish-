@@ -641,12 +641,12 @@
         const local = el("calendarLocalLevel");
         const status = el("calendarLocationStatus");
 
-    function refreshCalendarLocationView() {
+    async function refreshCalendarLocationView() {
         if (currentYear && currentMonth) {
-            loadMonth(currentYear, currentMonth);
+            await loadMonth(currentYear, currentMonth);
         }
         if (currentPanchangaDate) {
-            showCalendarPanchanga(currentPanchangaDate, true);
+            await showCalendarPanchanga(currentPanchangaDate, true);
         }
     }
 
@@ -768,7 +768,25 @@
         }
     }
 
-    async function showCalendarPanchanga(date, autoLoad = false) {
+    function syncCalendarSelectedDate(date) {
+    document.querySelectorAll(
+        "#bsCalendarBody .calendar-day-button.selected, #bsCalendarBody td.selected"
+    ).forEach(function (node) {
+        node.classList.remove("selected");
+    });
+
+    document.querySelectorAll(
+        "#bsCalendarBody .calendar-day-button[data-calendar-date]"
+    ).forEach(function (button) {
+        if (button.dataset.calendarDate === date) {
+            button.classList.add("selected");
+            const cell = button.closest("td");
+            if (cell) cell.classList.add("selected");
+        }
+    });
+}
+
+async function showCalendarPanchanga(date, autoLoad = false) {
         const panel = el("calendarPanchangaPanel");
         const title = el("calendarPanchangaTitle");
         const status = el("calendarPanchangaStatus");
@@ -778,6 +796,7 @@
 
         panel.hidden = false;
         currentPanchangaDate = date;
+    syncCalendarSelectedDate(date);
         title.textContent = "दैनिक पञ्चाङ्ग: " + date;
         status.textContent = "पञ्चाङ्ग गणना हुँदैछ...";
         result.textContent = "";
@@ -1144,47 +1163,104 @@
        PREVIOUS / NEXT MONTH
     ====================================== */
 
-    function changeMonth(amount) {
+    async function changeMonth(amount) {
+    if (!currentYear || !currentMonth) return;
 
-        if (!currentYear || !currentMonth) return;
+    let selectedDay = 1;
 
-        let newMonth = currentMonth + amount;
-        let newYear = currentYear;
+    if (currentPanchangaDate) {
+        const selectedButton = Array.from(
+            document.querySelectorAll(
+                "#bsCalendarBody .calendar-day-button[data-calendar-date]"
+            )
+        ).find(function (button) {
+            return button.dataset.calendarDate === currentPanchangaDate;
+        });
 
-        if (newMonth > 12) {
-            newMonth = 1;
-            newYear++;
+        if (selectedButton && Number(selectedButton.dataset.bsDay) > 0) {
+            selectedDay = Number(selectedButton.dataset.bsDay);
         }
-
-        if (newMonth < 1) {
-            newMonth = 12;
-            newYear--;
-        }
-
-        if (newYear > MAX_YEAR) {
-            if (el("calendarStatus")) {
-                el("calendarStatus").textContent =
-                    TEXT[currentLanguage].futureLimit;
-            }
-            return;
-        }
-
-        if (newYear < 1) {
-            if (el("calendarStatus")) {
-                el("calendarStatus").textContent =
-                    TEXT[currentLanguage].previousLimit;
-            }
-            return;
-        }
-
-        currentYear = newYear;
-        currentMonth = newMonth;
-
-        loadMonth(currentYear, currentMonth);
-
-        updateNavigation();
-
+    } else if (
+        todayBS &&
+        Number(todayBS.year) === currentYear &&
+        Number(todayBS.month) === currentMonth
+    ) {
+        selectedDay = Number(todayBS.day) || 1;
     }
+
+    let newMonth = currentMonth + amount;
+    let newYear = currentYear;
+
+    if (newMonth > 12) {
+        newMonth = 1;
+        newYear++;
+    }
+    if (newMonth < 1) {
+        newMonth = 12;
+        newYear--;
+    }
+
+    if (newYear > MAX_YEAR) {
+        if (el("calendarStatus")) {
+            el("calendarStatus").textContent = TEXT[currentLanguage].futureLimit;
+        }
+        return;
+    }
+
+    if (newYear < 1) {
+        if (el("calendarStatus")) {
+            el("calendarStatus").textContent = TEXT[currentLanguage].previousLimit;
+        }
+        return;
+    }
+
+    currentYear = newYear;
+    currentMonth = newMonth;
+    updateNavigation();
+
+    const panel = el("calendarPanchangaPanel");
+    if (panel) panel.hidden = true;
+    currentPanchangaDate = "";
+
+    await loadMonth(currentYear, currentMonth);
+
+    const buttons = Array.from(
+        document.querySelectorAll(
+            "#bsCalendarBody .calendar-day-button[data-calendar-date]"
+        )
+    );
+
+    const datedButtons = buttons
+        .map(function (button) {
+            return {
+                button: button,
+                day: Number(button.dataset.bsDay)
+            };
+        })
+        .filter(function (item) {
+            return Number.isFinite(item.day) && item.day > 0;
+        })
+        .sort(function (a, b) {
+            return a.day - b.day;
+        });
+
+    if (!datedButtons.length) return;
+
+    const exact = datedButtons.find(function (item) {
+        return item.day === selectedDay;
+    });
+
+    const previous = datedButtons.filter(function (item) {
+        return item.day <= selectedDay;
+    }).pop();
+
+    const target = exact || previous || datedButtons[0];
+    const targetDate = target.button.dataset.calendarDate;
+
+    if (targetDate) {
+        await showCalendarPanchanga(targetDate, true);
+    }
+}
 
 
     /* ======================================
