@@ -14,7 +14,7 @@ from astrology.conjunction_analysis import calculate_conjunctions
 from aspect_interpretation import build_aspect_analysis
 from bhava_analysis import build_bhava_analysis
 from matching import calculate_matching
-from nepal_locations import nepal_locations_bp
+from nepal_locations import nepal_locations_bp, get_local_levels
 from location_time import parse_birth_datetime, LocationTimeError
 from bs_date_utils import parse_bs_date
 from nepali_calendar import calendar_bp
@@ -1199,108 +1199,162 @@ def geocode():
 
             return
 
-    # Photon geocoding
-
+    # नेपालका स्थानीय तह: विद्यमान verified coordinate matching पुनः प्रयोग
     try:
+        with app.test_request_context(
+            "/api/nepal/local-levels",
+            query_string={"q": query}
+        ):
+            local_response = get_local_levels()
 
-        photon_response = requests.get(
-            "https://photon.komoot.io/api/",
-            params={
-                "q": query,
-                "limit": 15,
-                "lang": "en",
-            },
-            headers={
-                "User-Agent": "NepaliJyotish/2.5 location-search"
-            },
-            timeout=8,
-        )
+        if isinstance(local_response, tuple):
+            local_response = local_response[0]
 
-        if photon_response.ok:
+        local_payload = local_response.get_json() or {}
 
-            for feature in photon_response.json().get("features", []):
-
-                properties = feature.get("properties") or {}
-
-                coordinates = (
-                    feature.get("geometry") or {}
-                ).get("coordinates") or []
-
-                if (
-                    not isinstance(coordinates, (list, tuple))
-                    or len(coordinates) < 2
-                ):
+        if local_payload.get("success"):
+            for item in local_payload.get("results", []):
+                if not item.get("coordinates_available"):
                     continue
 
-                lon, lat = coordinates[0], coordinates[1]
+                lat = item.get("latitude")
+                lon = item.get("longitude")
+
+                if lat is None or lon is None:
+                    continue
+
+                add_name = (
+                    item.get("name_ne")
+                    or item.get("name_en")
+                    or ""
+                ).strip().rstrip(" ।.,")
 
                 add_result(
-                    properties.get("name", ""),
-                    properties.get("state")
-                    or properties.get("county")
+                    add_name,
+                    item.get("province_ne")
+                    or item.get("province_name_en")
                     or "",
-                    properties.get("country", ""),
+                    "Nepal",
                     lat,
                     lon,
+                    timezone_name="Asia/Kathmandu",
                     admin2=(
-                        properties.get("district")
-                        or properties.get("county")
+                        item.get("district_name_ne")
+                        or item.get("district_name_en")
+                        or item.get("district")
                         or ""
                     ),
                 )
 
-    except (
-        requests.RequestException,
-        ValueError,
-        TypeError
-    ):
-
+    except Exception:
         app.logger.warning(
-            "Photon geocoding request failed",
+            "Nepal local-level geocoding failed",
             exc_info=True
         )
 
-    # Open-Meteo geocoding fallback
+    if not results:
+        # Photon geocoding
 
-    try:
+        try:
 
-        openmeteo_response = requests.get(
-            "https://geocoding-api.open-meteo.com/v1/search",
-            params={
-                "name": query,
-                "count": 15,
-                "language": "en",
-                "format": "json",
-            },
-            timeout=8,
-        )
+            photon_response = requests.get(
+                "https://photon.komoot.io/api/",
+                params={
+                    "q": query,
+                    "limit": 15,
+                    "lang": "en",
+                },
+                headers={
+                    "User-Agent": "NepaliJyotish/2.5 location-search"
+                },
+                timeout=8,
+            )
 
-        if openmeteo_response.ok:
+            if photon_response.ok:
 
-            for item in (
-                openmeteo_response.json().get("results") or []
-            ):
+                for feature in photon_response.json().get("features", []):
 
-                add_result(
-                    item.get("name", ""),
-                    item.get("admin1", ""),
-                    item.get("country", ""),
-                    item.get("latitude"),
-                    item.get("longitude"),
-                    timezone_name=item.get("timezone"),
-                    admin2=item.get("admin2", ""),
-                )
+                    properties = feature.get("properties") or {}
 
-    except (
-        requests.RequestException,
-        ValueError,
-        TypeError
-    ):
+                    coordinates = (
+                        feature.get("geometry") or {}
+                    ).get("coordinates") or []
 
-        app.logger.warning(
-            "Open-Meteo geocoding request failed",
-            exc_info=True
-        )
+                    if (
+                        not isinstance(coordinates, (list, tuple))
+                        or len(coordinates) < 2
+                    ):
+                        continue
+
+                    lon, lat = coordinates[0], coordinates[1]
+
+                    add_result(
+                        properties.get("name", ""),
+                        properties.get("state")
+                        or properties.get("county")
+                        or "",
+                        properties.get("country", ""),
+                        lat,
+                        lon,
+                        admin2=(
+                            properties.get("district")
+                            or properties.get("county")
+                            or ""
+                        ),
+                    )
+
+        except (
+            requests.RequestException,
+            ValueError,
+            TypeError
+        ):
+
+            app.logger.warning(
+                "Photon geocoding request failed",
+                exc_info=True
+            )
+
+        # Open-Meteo geocoding fallback
+
+        try:
+
+            openmeteo_response = requests.get(
+                "https://geocoding-api.open-meteo.com/v1/search",
+                params={
+                    "name": query,
+                    "count": 15,
+                    "language": "en",
+                    "format": "json",
+                },
+                timeout=8,
+            )
+
+            if openmeteo_response.ok:
+
+                for item in (
+                    openmeteo_response.json().get("results") or []
+                ):
+
+                    add_result(
+                        item.get("name", ""),
+                        item.get("admin1", ""),
+                        item.get("country", ""),
+                        item.get("latitude"),
+                        item.get("longitude"),
+                        timezone_name=item.get("timezone"),
+                        admin2=item.get("admin2", ""),
+                    )
+
+        except (
+            requests.RequestException,
+            ValueError,
+            TypeError
+        ):
+
+            app.logger.warning(
+                "Open-Meteo geocoding request failed",
+                exc_info=True
+            )
 
     return jsonify({
         "success": True,

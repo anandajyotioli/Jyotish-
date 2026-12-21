@@ -1,85 +1,139 @@
 (() => {
-    "use strict";
+  "use strict";
 
-    const resultSection = document.getElementById("resultSection");
-    const output = document.getElementById("birthDailyPanchanga");
-    if (!resultSection || !output) return;
+  const resultSection = document.getElementById("resultSection");
+  const output = document.getElementById("birthDailyPanchanga");
+  if (!resultSection || !output) return;
 
-    let lastBirthKey = "";
+  let lastBirthKey = "";
+  let lastData = null;
+  let loading = false;
 
-    function addLine(parent, label, value) {
-        const item = document.createElement("div");
-        item.className = "panchang-item";
-        const heading = document.createElement("span");
-        heading.textContent = label;
-        const content = document.createElement("strong");
-        content.textContent = value || "—";
-        item.append(heading, content);
-        parent.appendChild(item);
-    }
+  const lang = () => window.JyotishLanguage?.get() || "ne";
+  const tr = value => window.JyotishLanguage?.translate(value, lang()) || value;
 
-    function formatLocalTimestamp(value, timezoneName) {
-        if (!value) return "—";
+  function formatTime(value, timezoneName) {
+    if (!value) return "—";
+    const instant = new Date(value);
+    if (Number.isNaN(instant.getTime())) return value;
 
-        const instant = new Date(value);
-        if (Number.isNaN(instant.getTime())) return "—";
-
-        try {
-            return new Intl.DateTimeFormat("ne-NP", {
-                timeZone: timezoneName || undefined,
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit",
-                hourCycle: "h23"
-            }).format(instant);
-        } catch (_error) {
-            return "—";
+    try {
+      return new Intl.DateTimeFormat(
+        window.JyotishLanguage?.locale() || "ne-NP",
+        {
+          timeZone: timezoneName || undefined,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
         }
+      ).format(instant);
+    } catch (_) {
+      return "—";
+    }
+  }
+
+  function addLine(parent, label, value) {
+    const row = document.createElement("div");
+    row.className = "panchanga-detail-row";
+
+    const title = document.createElement("strong");
+    title.textContent = tr(label);
+
+    const content = document.createElement("span");
+    content.textContent = value ?? "—";
+
+    row.append(title, content);
+    parent.appendChild(row);
+  }
+
+  function render(data) {
+    if (!data) return;
+
+    const birth = window.chartData?.birth || {};
+    const timezone = birth.timezone || "";
+
+    const grid = document.createElement("div");
+    grid.className = "birth-panchanga-grid";
+
+    addLine(grid, "वार", tr(data.weekday));
+    addLine(grid, "सूर्योदय", formatTime(data.sunrise, timezone));
+    addLine(grid, "सूर्यास्त", formatTime(data.sunset, timezone));
+
+    addLine(
+      grid,
+      "तिथि",
+      `${tr(data.tithi.name)} · ${tr(data.tithi.paksha)}`
+    );
+
+    addLine(
+      grid,
+      "नक्षत्र",
+      `${tr(data.nakshatra.name)} · ${tr("पाद")} ${data.nakshatra.pada}`
+    );
+
+    addLine(grid, "योग", tr(data.yoga.name));
+    addLine(grid, "करण", tr(data.karana.name));
+
+    output.replaceChildren(grid);
+  }
+
+  async function loadBirthPanchanga() {
+    if (typeof chartData === "undefined" || !chartData?.birth || loading) return;
+
+    const birth = chartData.birth;
+    const key =
+      `${birth.bs_date}|${birth.latitude}|${birth.longitude}|${birth.timezone}`;
+
+    if (key === lastBirthKey && lastData) {
+      render(lastData);
+      return;
     }
 
-    async function loadBirthPanchanga() {
-        // chartData is a top-level lexical binding from static/script.js.
-        if (typeof chartData === "undefined" || !chartData?.birth) return;
-        const birth = chartData.birth;
-        const key = `${birth.bs_date}|${birth.latitude}|${birth.longitude}|${birth.timezone}`;
-        if (key === lastBirthKey) return;
-        lastBirthKey = key;
-        output.textContent = "जन्मदिनको सूर्योदय पञ्चाङ्ग निकालिँदैछ...";
+    loading = true;
+    lastBirthKey = key;
+    output.textContent = tr("जन्मदिनको सूर्योदय पञ्चाङ्ग निकालिँदैछ...");
 
-        const query = new URLSearchParams({
-            bs_date: birth.bs_date,
-            lat: String(birth.latitude),
-            lon: String(birth.longitude),
-            timezone: birth.timezone || ""
-        });
-        try {
-            const response = await fetch(`/api/calendar/panchanga?${query}`, {
-                headers: { Accept: "application/json" }, cache: "no-store"
-            });
-            const payload = await response.json();
-            if (!response.ok || !payload.success) {
-                throw new Error(payload.error || "पञ्चाङ्ग उपलब्ध भएन।");
-            }
-            const data = payload.panchanga;
-            const formatTime = value => formatLocalTimestamp(value, data.timezone);
-            const grid = document.createElement("div");
-            grid.className = "panchang-grid";
-            addLine(grid, "वार", data.weekday);
-            addLine(grid, "सूर्योदय", formatTime(data.sunrise));
-            addLine(grid, "सूर्यास्त", formatTime(data.sunset));
-            addLine(grid, "तिथि", `${data.tithi.name} · ${data.tithi.paksha}${data.tithi.ends_at ? ` · समाप्ति ${formatTime(data.tithi.ends_at)}` : ""}`);
-            addLine(grid, "नक्षत्र", `${data.nakshatra.name} · पाद ${data.nakshatra.pada}${data.nakshatra.ends_at ? ` · समाप्ति ${formatTime(data.nakshatra.ends_at)}` : ""}`);
-            addLine(grid, "योग", `${data.yoga.name}${data.yoga.ends_at ? ` · समाप्ति ${formatTime(data.yoga.ends_at)}` : ""}`);
-            addLine(grid, "करण", `${data.karana.name}${data.karana.ends_at ? ` · समाप्ति ${formatTime(data.karana.ends_at)}` : ""}`);
-            output.replaceChildren(grid);
-        } catch (error) {
-            output.textContent = `सूर्योदय पञ्चाङ्ग निकाल्न सकिएन: ${error.message}`;
-            lastBirthKey = "";
-        }
+    try {
+      const query = new URLSearchParams({
+        bs_date: String(birth.bs_date).replace(/[०-९]/g,
+          d => String("०१२३४५६७८९".indexOf(d))),
+        lat: birth.latitude,
+        lon: birth.longitude,
+        timezone: birth.timezone || ""
+      });
+
+      const response = await fetch(`/api/calendar/panchanga?${query}`);
+      const payload = await response.json();
+
+      if (!response.ok || !payload.success || !payload.panchanga) {
+        throw new Error(payload.error || "पञ्चाङ्ग उपलब्ध भएन।");
+      }
+
+      lastData = payload.panchanga;
+      render(lastData);
+    } catch (error) {
+      output.textContent =
+        `${tr("सूर्योदय पञ्चाङ्ग निकाल्न सकिएन")}: ${error.message}`;
+      lastBirthKey = "";
+      lastData = null;
+    } finally {
+      loading = false;
     }
+  }
 
-    const observer = new MutationObserver(() => {
-        if (!resultSection.hidden) loadBirthPanchanga();
-    });
-    observer.observe(resultSection, { attributes: true, attributeFilter: ["hidden"] });
+  const observer = new MutationObserver(() => {
+    if (!resultSection.hidden) loadBirthPanchanga();
+  });
+
+  observer.observe(resultSection, {
+    attributes: true,
+    attributeFilter: ["hidden"]
+  });
+
+  document.addEventListener("jyotishLanguageChanged", () => {
+    if (lastData) render(lastData);
+  });
+
+  if (!resultSection.hidden) loadBirthPanchanga();
 })();

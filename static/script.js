@@ -1414,42 +1414,32 @@ function applyKundaliLanguage() {
   document.querySelectorAll(".main-navigation a").forEach((item, index) => {
     if (menuKeys[index]) item.textContent = menuTranslations[language][index];
   });
-
-  document.dispatchEvent(new CustomEvent("jyotishLanguageChanged", {
-    detail: { type: "kundali", language }
-  }));
 }
 
 function initializeLanguages() {
   const calendarSelector = $("calendarLanguage");
   const kundaliSelector = $("kundaliLanguage");
+  const language = window.JyotishLanguage?.get() || "ne";
 
-  const savedCalendar = localStorage.getItem("nepaliJyotish_calendar_language") || "ne";
-  const savedKundali = localStorage.getItem("nepaliJyotish_kundali_language") || "ne";
+  [calendarSelector, kundaliSelector].forEach((selector) => {
+    if (!selector) return;
 
-  if (calendarSelector) {
-    calendarSelector.value = supportedLanguages.includes(savedCalendar) ? savedCalendar : "ne";
-    calendarSelector.addEventListener("change", () => {
-      const language = calendarSelector.value;
-      localStorage.setItem("nepaliJyotish_calendar_language", language);
-      document.documentElement.dataset.calendarLanguage = language;
-      const labels = {
-        ne: "पात्रोको भाषा", hi: "पंचांग की भाषा",
-        en: "Calendar Language", sa: "पञ्चाङ्गस्य भाषा"
-      };
-      const label = document.querySelector('label[for="calendarLanguage"]');
-      if (label) label.textContent = labels[language] || labels.ne;
-      document.dispatchEvent(new CustomEvent("jyotishLanguageChanged", {
-        detail: { type: "calendar", language }
-      }));
+    selector.value = language;
+    selector.addEventListener("change", () => {
+      if (window.JyotishLanguage) {
+        window.JyotishLanguage.set(selector.value);
+      }
     });
-    document.documentElement.dataset.calendarLanguage = calendarSelector.value;
-  }
+  });
 
   if (kundaliSelector) {
-    kundaliSelector.value = supportedLanguages.includes(savedKundali) ? savedKundali : "ne";
-    kundaliSelector.addEventListener("change", applyKundaliLanguage);
     applyKundaliLanguage();
+
+    document.addEventListener("jyotishLanguageChanged", (event) => {
+      if (event.detail?.language) {
+        applyKundaliLanguage();
+      }
+    });
   }
 }
 

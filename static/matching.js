@@ -15,16 +15,38 @@ document.addEventListener("DOMContentLoaded", () => {
     const API_URL = "/api/match";
     const GEOCODE_URL = "/api/geocode";
 
+
     const KUTA_NAMES = {
-        varna: "वर्ण",
-        vashya: "वश्य",
-        tara: "तारा",
-        yoni: "योनि",
-        graha_maitri: "ग्रह मैत्री",
-        gana: "गण",
-        bhakoot: "भकूट",
-        nadi: "नाडी"
+        varna: ["वर्ण", "वर्ण", "Varna", "वर्णः"],
+        vashya: ["वश्य", "वश्य", "Vashya", "वश्यः"],
+        tara: ["तारा", "तारा", "Tara", "तारा"],
+        yoni: ["योनि", "योनि", "Yoni", "योनिः"],
+        graha_maitri: ["ग्रह मैत्री", "ग्रह मैत्री", "Planetary Friendship", "ग्रहमैत्री"],
+        gana: ["गण", "गण", "Gana", "गणः"],
+        bhakoot: ["भकूट", "भकूट", "Bhakoot", "भकूटः"],
+        nadi: ["नाडी", "नाड़ी", "Nadi", "नाडी"]
     };
+
+    function currentLanguage() {
+        return window.JyotishLanguage?.get?.()
+            || localStorage.getItem("nepaliJyotish_language")
+            || "ne";
+    }
+
+    function ui(ne, hi, en, sa) {
+        const index = ({ne: 0, hi: 1, en: 2, sa: 3})[currentLanguage()] ?? 0;
+        return [ne, hi, en, sa][index];
+    }
+
+    function translateOutput(value) {
+        if (value === null || value === undefined) return "";
+        const text = String(value);
+        return window.JyotishLanguage?.translate
+            ? window.JyotishLanguage.translate(text)
+            : text;
+    }
+
+    let lastMatchingResult = null;
 
 
     // HTML सुरक्षित बनाउने
@@ -420,64 +442,53 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // मिलानको नतिजा देखाउने
+
+    // नतिजा भाषा अनुसार देखाउने; मूल API नतिजा अपरिवर्तित राखिन्छ।
     function displayResult(result) {
+        lastMatchingResult = result;
 
         const matching = result.matching || result;
-
         if (!matching || typeof matching !== "object") {
-            throw new Error("मिलानको नतिजा प्राप्त भएन।");
+            throw new Error(ui(
+                "मिलानको नतिजा प्राप्त भएन।",
+                "मिलान का परिणाम प्राप्त नहीं हुआ।",
+                "Matching result was not received.",
+                "मेलनस्य परिणामः न प्राप्तः।"
+            ));
         }
 
         const details = matching.details || {};
-
         const total = Number(
-            matching.total_score ??
-            matching.total ??
-            matching.score ??
-            0
+            matching.total_score ?? matching.total ?? matching.score ?? 0
         );
-
         const maximum = Number(
-            matching.max_score ??
-            matching.maximum_score ??
-            36
+            matching.max_score ?? matching.maximum_score ?? 36
         );
 
         let rows = "";
 
-        for (const [key, label] of Object.entries(KUTA_NAMES)) {
-
+        for (const [key, labels] of Object.entries(KUTA_NAMES)) {
             const item = details[key];
-
-            if (item === undefined || item === null) {
-                continue;
-            }
+            if (item === undefined || item === null) continue;
 
             let score;
             let maxScore;
             let description = "";
 
             if (typeof item === "object") {
-
                 score = item.score ?? item.points ?? 0;
-
-                maxScore =
-                    item.max_score ??
-                    item.maximum ??
-                    "";
-
-                description =
-                    item.description ??
-                    item.result ??
-                    item.note ??
-                    "";
-
+                maxScore = item.max_score ?? item.maximum ?? "";
+                description = translateOutput(
+                    item.description ?? item.result ?? item.note ?? ""
+                );
             } else {
-
                 score = item;
                 maxScore = "";
-
             }
+
+            const label = labels[
+                ({ne: 0, hi: 1, en: 2, sa: 3})[currentLanguage()] ?? 0
+            ];
 
             rows += `
                 <tr>
@@ -489,88 +500,79 @@ document.addEventListener("DOMContentLoaded", () => {
             `;
         }
 
-
-        const suggestion =
+        const suggestion = translateOutput(
             matching.suggestion ||
             matching.interpretation ||
             matching.analysis ||
-            "";
+            ""
+        );
 
         const notes = Array.isArray(matching.notes)
-            ? matching.notes
+            ? matching.notes.map(translateOutput)
             : [];
 
-
         resultContent.innerHTML = `
-
             <div class="matching-summary">
-
-                <h3>कुल गुण</h3>
-
+                <h3>${ui("कुल गुण", "कुल गुण", "Total Score", "कुलगुणाः")}</h3>
                 <div class="matching-score">
                     ${escapeHTML(total)} / ${escapeHTML(maximum)}
                 </div>
-
                 <p>${escapeHTML(suggestion)}</p>
-
             </div>
 
-
-            <h3>अष्टकूट गुण मिलान</h3>
+            <h3>${ui(
+                "अष्टकूट गुण मिलान",
+                "अष्टकूट गुण मिलान",
+                "Ashtakoota Compatibility",
+                "अष्टकूटगुणमेलनम्"
+            )}</h3>
 
             <div class="table-responsive">
-
                 <table class="matching-table">
-
                     <thead>
                         <tr>
-                            <th>कूट</th>
-                            <th>प्राप्त गुण</th>
-                            <th>पूर्णाङ्क</th>
-                            <th>विवरण</th>
+                            <th>${ui("कूट", "कूट", "Kuta", "कूटम्")}</th>
+                            <th>${ui("प्राप्त गुण", "प्राप्त गुण", "Score", "लब्धाङ्काः")}</th>
+                            <th>${ui("पूर्णाङ्क", "पूर्णांक", "Maximum", "पूर्णाङ्काः")}</th>
+                            <th>${ui("विवरण", "विवरण", "Details", "विवरणम्")}</th>
                         </tr>
                     </thead>
-
                     <tbody>
                         ${rows || `
                             <tr>
-                                <td colspan="4">
-                                    कूट विवरण उपलब्ध भएन।
-                                </td>
+                                <td colspan="4">${ui(
+                                    "कूट विवरण उपलब्ध भएन।",
+                                    "कूट का विवरण उपलब्ध नहीं है।",
+                                    "Kuta details are unavailable.",
+                                    "कूटविवरणं नोपलभ्यते।"
+                                )}</td>
                             </tr>
                         `}
                     </tbody>
-
                 </table>
-
             </div>
 
-
-            ${
-                notes.length
-                    ? `
-                        <h3>महत्त्वपूर्ण टिप्पणी</h3>
-
-                        <ul>
-                            ${notes.map(note =>
-                                `<li>${escapeHTML(note)}</li>`
-                            ).join("")}
-                        </ul>
-                    `
-                    : ""
-            }
-
+            ${notes.length ? `
+                <h3>${ui(
+                    "महत्त्वपूर्ण टिप्पणी",
+                    "महत्त्वपूर्ण टिप्पणी",
+                    "Important Notes",
+                    "महत्त्वपूर्णाः टिप्पण्यः"
+                )}</h3>
+                <ul>${notes.map(note => `<li>${escapeHTML(note)}</li>`).join("")}</ul>
+            ` : ""}
         `;
 
-
         resultSection.style.display = "block";
-
-        resultSection.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
+        resultSection.scrollIntoView({behavior: "smooth", block: "start"});
     }
+
+    // भाषा बदलिएपछि पहिले प्राप्त नतिजा फेरि प्रस्तुत गर्ने।
+    document.addEventListener("jyotishLanguageChanged", () => {
+        if (lastMatchingResult) {
+            displayResult(lastMatchingResult);
+        }
+    });
 
 
     // विवाह मिलान Submit
@@ -590,14 +592,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
             button.disabled = true;
-            button.textContent = "गणना हुँदैछ...";
+            button.textContent = ui("गणना हुँदैछ...", "गणना हो रही है...", "Calculating...", "गणना प्रचलति...");
 
             resultSection.style.display = "block";
 
             resultContent.innerHTML = `
-                <p role="status">
-                    वर र वधूको जन्म विवरणअनुसार गुण मिलान गणना हुँदैछ...
-                </p>
+                <p role="status">${ui("वर र वधूको जन्म विवरणअनुसार गुण मिलान गणना हुँदैछ...", "वर और वधू के जन्म विवरण के अनुसार गुण मिलान हो रहा है...", "Calculating compatibility from both birth details...", "वरवध्वोः जन्मविवरणानुसारं गुणमेलनं प्रचलति...")}</p>
             `;
 
 
@@ -645,9 +645,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="error-message" role="alert">
 
-                    <h3>गणना गर्न समस्या भयो</h3>
+                    <h3>${ui("गणना गर्न समस्या भयो", "गणना में समस्या हुई", "Calculation Error", "गणनायां समस्या जाता")}</h3>
 
-                    <p>${escapeHTML(error.message)}</p>
+                    <p>${escapeHTML(translateOutput(error.message))}</p>
 
                 </div>
 
@@ -660,7 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             button.disabled = false;
 
-            button.textContent = "गुण मिलान गर्नुहोस्";
+            button.textContent = ui("गुण मिलान गर्नुहोस्", "गुण मिलान करें", "Calculate Compatibility", "गुणमेलनं कुरुत");
 
         }
 

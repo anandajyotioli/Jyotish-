@@ -518,15 +518,6 @@
             el("convertedBSDate").textContent = "";
         }
 
-        document.dispatchEvent(
-            new CustomEvent("jyotishLanguageChanged", {
-                detail: {
-                    type: "calendar",
-                    language: language
-                }
-            })
-        );
-
     }
 
 
@@ -1324,8 +1315,7 @@ async function showCalendarPanchanga(date, autoLoad = false) {
 
         const selector = el("calendarLanguage");
 
-        let savedLanguage =
-            localStorage.getItem(STORAGE_KEY) || "ne";
+        let savedLanguage = window.JyotishLanguage?.get() || localStorage.getItem("nepaliJyotish_language") || "ne";
 
         if (!TEXT[savedLanguage]) {
             savedLanguage = "ne";
@@ -1337,14 +1327,15 @@ async function showCalendarPanchanga(date, autoLoad = false) {
 
             selector.value = savedLanguage;
 
-            selector.addEventListener("change", function () {
-
-                changeLanguage(selector.value);
-
-            });
-
         }
 
+
+        document.addEventListener("jyotishLanguageChanged", function (event) {
+            const language = event.detail?.language;
+            if (language && TEXT[language] && language !== currentLanguage) {
+                changeLanguage(language);
+            }
+        });
 
         if (el("previousBSMonth")) {
 

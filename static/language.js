@@ -1,0 +1,256 @@
+/* Nepali Jyotish — Shared multilingual language engine */
+(() => {
+  "use strict";
+
+  const KEY = "nepaliJyotish_language";
+  const OLD_KEYS = [
+    "nepaliJyotish_calendar_language",
+    "nepaliJyotish_kundali_language"
+  ];
+
+  const LANGUAGES = [
+    ["ne", "नेपाली"],
+    ["hi", "हिन्दी"],
+    ["en", "English"],
+    ["sa", "संस्कृतम्"]
+  ];
+
+  const SELECTORS = [
+    "#calendarLanguage",
+    "#kundaliLanguage",
+    "#matchingLanguage",
+    "#dailyLanguage",
+    "#sharedLanguage"
+  ].join(",");
+
+  const WORDS = {
+    "भाषा": ["भाषा", "Language", "भाषा"],
+    "नेपाली ज्योतिष": ["नेपाली ज्योतिष", "Nepali Jyotish", "नेपाली ज्योतिषम्"],
+    "नेपाली पात्रो": ["नेपाली पंचांग", "Nepali Calendar", "नेपाली पञ्चाङ्गम्"],
+    "जन्मकुण्डली": ["जन्मकुंडली", "Birth Chart", "जन्मकुण्डली"],
+    "विवाह मिलान": ["विवाह मिलान", "Marriage Matching", "विवाहमेलनम्"],
+    "दैनिक पञ्चाङ्ग": ["दैनिक पंचांग", "Daily Panchanga", "दैनिकपञ्चाङ्गम्"],
+    "जन्म मिति": ["जन्म तिथि", "Birth Date", "जन्मतिथिः"],
+    "जन्म समय": ["जन्म समय", "Birth Time", "जन्मसमयः"],
+    "जन्मस्थान": ["जन्मस्थान", "Birth Place", "जन्मस्थानम्"],
+    "अक्षांश": ["अक्षांश", "Latitude", "अक्षांशः"],
+    "देशान्तर": ["देशांतर", "Longitude", "देशान्तरम्"],
+    "समय क्षेत्र": ["समय क्षेत्र", "Time Zone", "कालक्षेत्रम्"],
+    "पञ्चाङ्ग निकाल्नुहोस्": ["पंचांग निकालें", "Calculate Panchanga", "पञ्चाङ्गं गणयतु"],
+    "मेरो स्थान प्रयोग गर्नुहोस्": ["मेरी लोकेशन उपयोग करें", "Use My Location", "मम स्थानं उपयुज्यताम्"],
+    "पञ्चाङ्ग गणना हुँदैछ…": ["पंचांग की गणना हो रही है…", "Calculating Panchanga…", "पञ्चाङ्गगणना प्रचलति…"],
+    "पञ्चाङ्ग तयार भयो।": ["पंचांग तैयार है।", "Panchanga is ready.", "पञ्चाङ्गं सिद्धम्।"],
+    "सूर्योदय": ["सूर्योदय", "Sunrise", "सूर्योदयः"],
+    "सूर्यास्त": ["सूर्यास्त", "Sunset", "सूर्यास्तः"],
+    "वार": ["वार", "Weekday", "वासरः"],
+    "तिथि": ["तिथि", "Tithi", "तिथिः"],
+    "नक्षत्र": ["नक्षत्र", "Nakshatra", "नक्षत्रम्"],
+    "योग": ["योग", "Yoga", "योगः"],
+    "करण": ["करण", "Karana", "करणम्"],
+    "समाप्ति": ["समाप्ति", "Ends", "समाप्तिः"],
+    "स्थानीय सूर्योदयको वार": ["स्थानीय सूर्योदय का वार", "Weekday at local sunrise", "स्थानीयसूर्योदयस्य वासरः"],
+    "पाद": ["चरण", "Pada", "पादः"],
+    "शुक्ल पक्ष": ["शुक्ल पक्ष", "Shukla Paksha", "शुक्लपक्षः"],
+    "कृष्ण पक्ष": ["कृष्ण पक्ष", "Krishna Paksha", "कृष्णपक्षः"],
+    "मिति": ["तिथि", "Date", "तिथिः"],
+    "गणना": ["गणना", "Calculation", "गणना"],
+    "अयनांश": ["अयनांश", "Ayanamsa", "अयनांशः"],
+    "स्थान भरियो। अब पञ्चाङ्ग निकाल्नुहोस्।": ["स्थान भर गया। अब पंचांग निकालें।", "Location filled. Calculate Panchanga now.", "स्थानं पूरितम्। अधुना पञ्चाङ्गं गणयतु।"],
+    "स्थान अनुमति दिइएन; अक्षांश र देशान्तर आफैं भर्नुहोस्।": ["स्थान की अनुमति नहीं मिली; अक्षांश और देशांतर स्वयं भरें।", "Location permission denied; enter latitude and longitude manually.", "स्थानानुमतिः न प्राप्ता; अक्षांशं देशान्तरं च स्वयम् पूरयतु।"],
+    "स्थान पत्ता लगाउन सकिएन; अक्षांश र देशान्तर आफैं भर्नुहोस्।": ["स्थान नहीं मिला; अक्षांश और देशांतर स्वयं भरें।", "Could not determine location; enter latitude and longitude manually.", "स्थानं ज्ञातुं न शक्यते; अक्षांशं देशान्तरं च स्वयम् पूरयतु।"],
+    "यो ब्राउजरले स्थान सेवा समर्थन गर्दैन।": ["यह ब्राउज़र स्थान सेवा का समर्थन नहीं करता।", "This browser does not support geolocation.", "अयं ब्राउजरः स्थानसेवां न समर्थयति।"],
+    "तपाईंको स्थान अनुमति पर्खँदैछ…": ["आपकी स्थान अनुमति की प्रतीक्षा है…", "Waiting for location permission…", "स्थानानुमतिं प्रतीक्षते…"],
+    "स्थान खोज्दै...": ["स्थान खोजा जा रहा है...", "Searching location...", "स्थानम् अन्विष्यते..."],
+    "स्थान भेटिएन। अर्को नाम प्रयास गर्नुहोस्।": ["स्थान नहीं मिला। दूसरा नाम आज़माएँ।", "Location not found. Try another name.", "स्थानं न प्राप्तम्। अन्यं नाम प्रयतन्ताम्।"]
+  };
+
+  const TITHI = {
+    "प्रतिपदा": ["प्रतिपदा", "Pratipada", "प्रतिपदा"],
+    "द्वितीया": ["द्वितीया", "Dvitiya", "द्वितीया"],
+    "तृतीया": ["तृतीया", "Tritiya", "तृतीया"],
+    "चतुर्थी": ["चतुर्थी", "Chaturthi", "चतुर्थी"],
+    "पञ्चमी": ["पंचमी", "Panchami", "पञ्चमी"],
+    "षष्ठी": ["षष्ठी", "Shashthi", "षष्ठी"],
+    "सप्तमी": ["सप्तमी", "Saptami", "सप्तमी"],
+    "अष्टमी": ["अष्टमी", "Ashtami", "अष्टमी"],
+    "नवमी": ["नवमी", "Navami", "नवमी"],
+    "दशमी": ["दशमी", "Dashami", "दशमी"],
+    "एकादशी": ["एकादशी", "Ekadashi", "एकादशी"],
+    "द्वादशी": ["द्वादशी", "Dwadashi", "द्वादशी"],
+    "त्रयोदशी": ["त्रयोदशी", "Trayodashi", "त्रयोदशी"],
+    "चतुर्दशी": ["चतुर्दशी", "Chaturdashi", "चतुर्दशी"],
+    "पूर्णिमा": ["पूर्णिमा", "Purnima", "पूर्णिमा"],
+    "औंसी": ["अमावस्या", "Amavasya", "अमावस्या"],
+    "अमावस्या": ["अमावस्या", "Amavasya", "अमावस्या"]
+  };
+
+  const NAKSHATRA = {
+    "अश्विनी": ["अश्विनी", "Ashwini", "अश्विनी"],
+    "भरणी": ["भरणी", "Bharani", "भरणी"],
+    "कृत्तिका": ["कृत्तिका", "Krittika", "कृत्तिका"],
+    "रोहिणी": ["रोहिणी", "Rohini", "रोहिणी"],
+    "मृगशिरा": ["मृगशिरा", "Mrigashira", "मृगशिरा"],
+    "आर्द्रा": ["आर्द्रा", "Ardra", "आर्द्रा"],
+    "पुनर्वसु": ["पुनर्वसु", "Punarvasu", "पुनर्वसुः"],
+    "पुष्य": ["पुष्य", "Pushya", "पुष्यः"],
+    "आश्लेषा": ["आश्लेषा", "Ashlesha", "आश्लेषा"],
+    "मघा": ["मघा", "Magha", "मघा"],
+    "पूर्वाफाल्गुनी": ["पूर्वाफाल्गुनी", "Purva Phalguni", "पूर्वाफाल्गुनी"],
+    "उत्तराफाल्गुनी": ["उत्तराफाल्गुनी", "Uttara Phalguni", "उत्तराफाल्गुनी"],
+    "हस्त": ["हस्त", "Hasta", "हस्तः"],
+    "चित्रा": ["चित्रा", "Chitra", "चित्रा"],
+    "स्वाती": ["स्वाती", "Swati", "स्वाती"],
+    "विशाखा": ["विशाखा", "Vishakha", "विशाखा"],
+    "अनुराधा": ["अनुराधा", "Anuradha", "अनुराधा"],
+    "ज्येष्ठा": ["ज्येष्ठा", "Jyeshtha", "ज्येष्ठा"],
+    "मूल": ["मूल", "Mula", "मूलम्"],
+    "पूर्वाषाढा": ["पूर्वाषाढ़ा", "Purva Ashadha", "पूर्वाषाढा"],
+    "उत्तराषाढा": ["उत्तराषाढ़ा", "Uttara Ashadha", "उत्तराषाढा"],
+    "श्रवण": ["श्रवण", "Shravana", "श्रवणम्"],
+    "धनिष्ठा": ["धनिष्ठा", "Dhanishta", "धनिष्ठा"],
+    "शतभिषा": ["शतभिषा", "Shatabhisha", "शतभिषा"],
+    "पूर्वाभाद्रपदा": ["पूर्वाभाद्रपदा", "Purva Bhadrapada", "पूर्वाभाद्रपदा"],
+    "उत्तराभाद्रपदा": ["उत्तराभाद्रपदा", "Uttara Bhadrapada", "उत्तराभाद्रपदा"],
+    "रेवती": ["रेवती", "Revati", "रेवती"]
+  };
+
+  const WEEKDAYS = {
+    "आइतबार": ["रविवार", "Sunday", "रविवासरः"],
+    "सोमबार": ["सोमवार", "Monday", "सोमवासरः"],
+    "मङ्गलबार": ["मंगलवार", "Tuesday", "मङ्गलवासरः"],
+    "मंगलबार": ["मंगलवार", "Tuesday", "मङ्गलवासरः"],
+    "बुधबार": ["बुधवार", "Wednesday", "बुधवासरः"],
+    "बिहीबार": ["गुरुवार", "Thursday", "गुरुवासरः"],
+    "शुक्रबार": ["शुक्रवार", "Friday", "शुक्रवासरः"],
+    "शनिबार": ["शनिवार", "Saturday", "शनिवासरः"]
+  };
+
+  function valid(code) {
+    return LANGUAGES.some(([id]) => id === code);
+  }
+
+  function get() {
+    try {
+      const saved = localStorage.getItem(KEY);
+      if (valid(saved)) return saved;
+      const old = localStorage.getItem(OLD_KEYS[1])
+        || localStorage.getItem(OLD_KEYS[0]);
+      return valid(old) ? old : "ne";
+    } catch (_) {
+      return "ne";
+    }
+  }
+
+  let current = get();
+  let busy = false;
+
+  function translate(value, language = current) {
+    let text = String(value ?? "");
+    if (language === "ne") return text;
+
+    const index = { hi: 0, en: 1, sa: 2 }[language];
+    if (index === undefined) return text;
+
+    const dictionaries = [WORDS, TITHI, NAKSHATRA, WEEKDAYS];
+    const entries = [];
+
+    dictionaries.forEach(dict => {
+      Object.entries(dict).forEach(([source, translations]) => {
+        entries.push([source, translations[index]]);
+      });
+    });
+
+    entries.sort((a, b) => b[0].length - a[0].length);
+    for (const [source, replacement] of entries) {
+      text = text.split(source).join(replacement);
+    }
+    return text;
+  }
+
+  function set(language) {
+    if (!valid(language) || busy) return;
+    busy = true;
+    current = language;
+
+    try {
+      localStorage.setItem(KEY, language);
+      OLD_KEYS.forEach(key => localStorage.setItem(key, language));
+    } catch (_) {}
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll(SELECTORS).forEach(select => {
+      if (select.value !== language) {
+        select.value = language;
+      }
+    });
+
+    document.dispatchEvent(new CustomEvent("jyotishLanguageChanged", {
+      detail: { language, type: "shared" }
+    }));
+
+    busy = false;
+  }
+
+  function createSelector() {
+    if (document.querySelector(SELECTORS)) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "shared-language-settings";
+    wrapper.style.cssText =
+      "display:flex;justify-content:flex-end;align-items:center;gap:8px;padding:8px 12px";
+
+    const label = document.createElement("label");
+    label.htmlFor = "sharedLanguage";
+    label.textContent = "भाषा";
+
+    const select = document.createElement("select");
+    select.id = "sharedLanguage";
+    select.setAttribute("aria-label", "भाषा चयन");
+
+    LANGUAGES.forEach(([code, name]) => {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = name;
+      select.appendChild(option);
+    });
+
+    wrapper.append(label, select);
+    const header = document.querySelector("header");
+    if (header) header.appendChild(wrapper);
+    else document.body.insertBefore(wrapper, document.body.firstChild);
+  }
+
+  function initialize() {
+    createSelector();
+
+    document.querySelectorAll(SELECTORS).forEach(select => {
+      select.value = current;
+      select.addEventListener("change", () => set(select.value));
+    });
+
+    document.documentElement.lang = current;
+    try {
+      localStorage.setItem(KEY, current);
+      OLD_KEYS.forEach(key => localStorage.setItem(key, current));
+    } catch (_) {}
+  }
+
+  window.JyotishLanguage = {
+    get,
+    set,
+    translate,
+    languages: LANGUAGES,
+    locale: () => ({ ne: "ne-NP", hi: "hi-IN", en: "en-GB", sa: "sa-IN" }[current] || "ne-NP")
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
+
+  window.addEventListener("storage", event => {
+    if (event.key === KEY && valid(event.newValue)) set(event.newValue);
+  });
+})();
