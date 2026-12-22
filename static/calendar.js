@@ -28,6 +28,7 @@
     let todayAD = "";
     let calendarPlace = null;
     let currentPanchangaDate = "";
+    let panchangaRequestId = 0;
 
     const STORAGE_KEY =
         "nepaliJyotish_calendar_language";
@@ -172,7 +173,39 @@
             converting: "मिति रूपान्तरण हुँदैछ...",
             adPrefix: "अङ्ग्रेजी मिति: ",
             futureLimit: "२०८४ साल वा त्यसपछिको प्रमाणित पात्रो उपलब्ध छैन।",
-            previousLimit: "यसअघि देखाउन उपलब्ध पात्रो छैन।"
+            previousLimit: "यसअघि देखाउन उपलब्ध पात्रो छैन।",
+
+            navMatching: 'विवाह मिलान',
+            legendTitle: 'पात्रोका रङहरूको अर्थ',
+            legendPublicHoliday: 'सार्वजनिक बिदा',
+            legendFestival: 'मुख्य पर्व',
+            legendRegionalHoliday: 'क्षेत्रीय बिदा',
+            legendVrat: 'व्रत',
+            legendSpecial: 'कर्मचारी/शैक्षिक विशेष',
+            legendObservance: 'राष्ट्रिय दिवस (कार्यालय खुला)',
+            locationTitle: 'पञ्चाङ्ग गणनाको स्थान',
+            provinceLabel: 'प्रदेश',
+            districtLabel: 'जिल्ला',
+            localLevelLabel: 'स्थानीय तह',
+            provincePlaceholder: 'प्रदेश छान्नुहोस्',
+            districtPlaceholder: 'जिल्ला छान्नुहोस्',
+            provinceFirstPlaceholder: 'पहिले प्रदेश छान्नुहोस्',
+            districtFirstPlaceholder: 'पहिले जिल्ला छान्नुहोस्',
+            localLevelPlaceholder: 'स्थानीय तह छान्नुहोस्',
+            defaultLocationStatus: 'स्थान नछानेसम्म काठमाडौंको प्रतिनिधि निर्देशाङ्क प्रयोग हुनेछ।',
+            panchangaLoading: 'नयाँ स्थानको पञ्चाङ्ग लोड हुँदैछ...',
+            selectLocation: 'स्थान चयन गर्नुहोस्।',
+            selectLocalLevel: 'पञ्चाङ्ग गणनाका लागि स्थानीय तह चयन गर्नुहोस्।',
+            panchangaTitle: 'दैनिक पञ्चाङ्ग',
+            locationLabel: "स्थान: ",
+            defaultLocation: "काठमाडौं",
+            representativeCoordinates: "स्थानीय तहको प्रतिनिधि निर्देशाङ्क",
+            representativeCoordinatesShort: "प्रतिनिधि निर्देशाङ्क",
+            locationSelectedPrefix: "स्थान चयन भयो: ",
+            representativeCoordinatesSentence: " — स्थानीय तहको प्रतिनिधि निर्देशाङ्क प्रयोग हुनेछ।",
+            locationCoordinatesUnavailable: "यस स्थानीय तहको निर्देशाङ्क उपलब्ध छैन; पञ्चाङ्ग गणना गर्न सकिँदैन।",
+            selectedLocalLevelCoordinatesUnavailable: "चयन गरिएको स्थानीय तहको निर्देशाङ्क उपलब्ध छैन।",
+            locationListLoadErrorPrefix: "स्थान सूची लोड भएन: "
         },
 
 
@@ -219,7 +252,39 @@
             converting: "तिथि परिवर्तित हो रही है...",
             adPrefix: "अंग्रेजी तिथि: ",
             futureLimit: "विक्रम संवत 2084 या उसके बाद का प्रमाणित पंचांग उपलब्ध नहीं है।",
-            previousLimit: "इससे पहले का पंचांग उपलब्ध नहीं है।"
+            previousLimit: "इससे पहले का पंचांग उपलब्ध नहीं है।",
+
+            navMatching: 'विवाह मिलान',
+            legendTitle: 'पंचांग के रंगों का अर्थ',
+            legendPublicHoliday: 'सार्वजनिक अवकाश',
+            legendFestival: 'मुख्य त्योहार',
+            legendRegionalHoliday: 'क्षेत्रीय अवकाश',
+            legendVrat: 'व्रत',
+            legendSpecial: 'कर्मचारी/शैक्षिक विशेष',
+            legendObservance: 'राष्ट्रीय दिवस (कार्यालय खुला)',
+            locationTitle: 'पंचांग गणना का स्थान',
+            provinceLabel: 'प्रदेश',
+            districtLabel: 'जिला',
+            localLevelLabel: 'स्थानीय निकाय',
+            provincePlaceholder: 'प्रदेश चुनें',
+            districtPlaceholder: 'जिला चुनें',
+            provinceFirstPlaceholder: 'पहले प्रदेश चुनें',
+            districtFirstPlaceholder: 'पहले जिला चुनें',
+            localLevelPlaceholder: 'स्थानीय निकाय चुनें',
+            defaultLocationStatus: 'स्थान न चुनने तक काठमांडू के प्रतिनिधि निर्देशांक उपयोग होंगे।',
+            panchangaLoading: 'नए स्थान का पंचांग लोड हो रहा है...',
+            selectLocation: 'स्थान चुनें।',
+            selectLocalLevel: 'पंचांग गणना के लिए स्थानीय निकाय चुनें।',
+            panchangaTitle: 'दैनिक पंचांग',
+            locationLabel: "स्थान: ",
+            defaultLocation: "काठमांडू",
+            representativeCoordinates: "स्थानीय निकाय के प्रतिनिधि निर्देशांक",
+            representativeCoordinatesShort: "प्रतिनिधि निर्देशांक",
+            locationSelectedPrefix: "स्थान चुना गया: ",
+            representativeCoordinatesSentence: " — स्थानीय निकाय के प्रतिनिधि निर्देशांक उपयोग होंगे।",
+            locationCoordinatesUnavailable: "इस स्थानीय निकाय के निर्देशांक उपलब्ध नहीं हैं; पंचांग की गणना नहीं की जा सकती।",
+            selectedLocalLevelCoordinatesUnavailable: "चयनित स्थानीय निकाय के निर्देशांक उपलब्ध नहीं हैं।",
+            locationListLoadErrorPrefix: "स्थान सूची लोड नहीं हुई: "
         },
 
 
@@ -266,7 +331,39 @@
             converting: "Converting date...",
             adPrefix: "AD Date: ",
             futureLimit: "Verified calendar data for BS 2084 and later is not available.",
-            previousLimit: "No earlier calendar data is available."
+            previousLimit: "No earlier calendar data is available.",
+
+            navMatching: 'Marriage Matching',
+            legendTitle: 'Calendar Legend',
+            legendPublicHoliday: 'Public Holiday',
+            legendFestival: 'Major Festival',
+            legendRegionalHoliday: 'Regional Holiday',
+            legendVrat: 'Vrat / Fasting Day',
+            legendSpecial: 'Employee / Educational Observance',
+            legendObservance: 'National Observance (Office Open)',
+            locationTitle: 'Panchanga Calculation Location',
+            provinceLabel: 'Province',
+            districtLabel: 'District',
+            localLevelLabel: 'Local Level',
+            provincePlaceholder: 'Select Province',
+            districtPlaceholder: 'Select District',
+            provinceFirstPlaceholder: 'Select Province First',
+            districtFirstPlaceholder: 'Select District First',
+            localLevelPlaceholder: 'Select Local Level',
+            defaultLocationStatus: 'Kathmandu representative coordinates will be used until a location is selected.',
+            panchangaLoading: 'Loading Panchanga for the new location...',
+            selectLocation: 'Select a location.',
+            selectLocalLevel: 'Select a local level to calculate Panchanga.',
+            panchangaTitle: 'Daily Panchanga',
+            locationLabel: "Location: ",
+            defaultLocation: "Kathmandu",
+            representativeCoordinates: "local-level representative coordinates",
+            representativeCoordinatesShort: "representative coordinates",
+            locationSelectedPrefix: "Location selected: ",
+            representativeCoordinatesSentence: " — local-level representative coordinates will be used.",
+            locationCoordinatesUnavailable: "Coordinates are unavailable for this local level; Panchanga cannot be calculated.",
+            selectedLocalLevelCoordinatesUnavailable: "Coordinates are unavailable for the selected local level.",
+            locationListLoadErrorPrefix: "Unable to load location list: "
         },
 
 
@@ -313,7 +410,39 @@
             converting: "तिथिपरिवर्तनं क्रियते...",
             adPrefix: "आङ्ग्लतिथिः: ",
             futureLimit: "विक्रमसंवत् २०८४ ततः परस्य प्रमाणितं पञ्चाङ्गं उपलब्धं नास्ति।",
-            previousLimit: "पूर्वतनं पञ्चाङ्गं उपलब्धं नास्ति।"
+            previousLimit: "पूर्वतनं पञ्चाङ्गं उपलब्धं नास्ति।",
+
+            navMatching: 'विवाहमेलनम्',
+            legendTitle: 'पञ्चाङ्गवर्णानाम् अर्थः',
+            legendPublicHoliday: 'सार्वजनिकावकाशः',
+            legendFestival: 'मुख्योत्सवः',
+            legendRegionalHoliday: 'प्रादेशिकावकाशः',
+            legendVrat: 'व्रतम्',
+            legendSpecial: 'कर्मचारी/शैक्षणिकविशेषः',
+            legendObservance: 'राष्ट्रियदिवसः (कार्यालयम् उद्घाटितम्)',
+            locationTitle: 'पञ्चाङ्गगणनायाः स्थानम्',
+            provinceLabel: 'प्रदेशः',
+            districtLabel: 'जिल्ला',
+            localLevelLabel: 'स्थानीयस्तरः',
+            provincePlaceholder: 'प्रदेशं चिनुत',
+            districtPlaceholder: 'जिल्लां चिनुत',
+            provinceFirstPlaceholder: 'प्रथमं प्रदेशं चिनुत',
+            districtFirstPlaceholder: 'प्रथमं जिल्लां चिनुत',
+            localLevelPlaceholder: 'स्थानीयस्तरं चिनुत',
+            defaultLocationStatus: 'स्थानस्य चयनपर्यन्तं काठमाण्डोः प्रतिनिधिनिर्देशाङ्काः उपयुज्यन्ते।',
+            panchangaLoading: 'नूतनस्थानस्य पञ्चाङ्गं लोड् भवति...',
+            selectLocation: 'स्थानं चिनुत।',
+            selectLocalLevel: 'पञ्चाङ्गगणनायै स्थानीयस्तरं चिनुत।',
+            panchangaTitle: 'दैनिकपञ्चाङ्गम्',
+            locationLabel: "स्थानम्: ",
+            defaultLocation: "काठमाण्डूनगरम्",
+            representativeCoordinates: "स्थानीयस्तरस्य प्रतिनिधिनिर्देशाङ्काः",
+            representativeCoordinatesShort: "प्रतिनिधिनिर्देशाङ्काः",
+            locationSelectedPrefix: "स्थानं चयनितम्: ",
+            representativeCoordinatesSentence: " — स्थानीयस्तरस्य प्रतिनिधिनिर्देशाङ्काः उपयुज्यन्ते।",
+            locationCoordinatesUnavailable: "अस्य स्थानीयस्तरस्य निर्देशाङ्काः नोपलभ्यन्ते; पञ्चाङ्गगणना कर्तुं न शक्यते।",
+            selectedLocalLevelCoordinatesUnavailable: "चयनितस्य स्थानीयस्तरस्य निर्देशाङ्काः नोपलभ्यन्ते।",
+            locationListLoadErrorPrefix: "स्थानसूची लोड् कर्तुं न शक्यते: "
         }
 
     };
@@ -350,6 +479,70 @@
         return text.replace(/[०-९]/g, function (digit) {
             return EN_DIGITS[NE_DIGITS.indexOf(digit)];
         });
+    }
+
+
+
+    function calendarLocationName(item) {
+        if (!item) return "";
+        if (currentLanguage === "ne") {
+            return item.name_ne || item.name_en || item.code || "";
+        }
+        return item["name_" + currentLanguage] ||
+            item.name_en || item.name_ne || item.code || "";
+    }
+
+    function refreshCalendarLocationLabels() {
+        ["calendarProvince", "calendarDistrict", "calendarLocalLevel"].forEach(id => {
+            const select = el(id);
+            if (!select) return;
+
+            Array.from(select.options).forEach(option => {
+                if (option.dataset.placeholderKey) {
+                    option.textContent = calendarText(option.dataset.placeholderKey);
+                    return;
+                }
+                const name = currentLanguage === "ne"
+                    ? (option.dataset.nameNe || option.dataset.nameEn)
+                    : (option.dataset["name" + currentLanguage.toUpperCase()] ||
+                       option.dataset.nameEn || option.dataset.nameNe);
+                const type = currentLanguage === "ne"
+                    ? option.dataset.typeNe
+                    : option.dataset.typeEn;
+                if (name) option.textContent = name + (type ? " (" + type + ")" : "");
+            });
+        });
+
+        const status = el("calendarLocationStatus");
+        if (status && !calendarPlace) {
+            status.textContent = calendarText("defaultLocationStatus");
+        }
+
+        if (calendarPlace) {
+            calendarPlace.name = currentLanguage === "ne"
+                ? (calendarPlace.nameNe || calendarPlace.nameEn)
+                : (calendarPlace["name" + currentLanguage.toUpperCase()] ||
+                   calendarPlace.nameEn || calendarPlace.nameNe);
+            calendarPlace.district = currentLanguage === "ne"
+                ? (calendarPlace.districtNe || calendarPlace.districtEn)
+                : (calendarPlace["district" + currentLanguage.toUpperCase()] ||
+                   calendarPlace.districtEn || calendarPlace.districtNe);
+            if (status) {
+                status.textContent = calendarPlace.coordinatesAvailable
+                    ? calendarText("locationSelectedPrefix") + calendarPlace.name +
+                      calendarText("representativeCoordinatesSentence")
+                    : calendarText("locationCoordinatesUnavailable");
+            }
+        }
+    }
+
+    function calendarText(key) {
+        const value =
+            TEXT[currentLanguage]?.[key] ??
+            TEXT.ne?.[key] ??
+            key;
+
+        return translateDigits(value);
     }
 
 
@@ -404,7 +597,18 @@
     }
 
 
+    const calendarApiCache = new Map();
+    const calendarPanchangaCache = new Map();
+
     async function fetchAPI(url) {
+        const cacheKey = String(url);
+        const cacheable =
+            cacheKey.includes("/month?") ||
+            cacheKey.includes("/api/calendar-events/");
+
+        if (cacheable && calendarApiCache.has(cacheKey)) {
+            return calendarApiCache.get(cacheKey);
+        }
 
         const response = await fetch(url, {
             headers: {
@@ -421,9 +625,16 @@
             );
         }
 
+        if (cacheable) {
+            if (calendarApiCache.size >= 40) {
+                const firstKey = calendarApiCache.keys().next().value;
+                calendarApiCache.delete(firstKey);
+            }
+            calendarApiCache.set(cacheKey, data);
+        }
+
         return data;
     }
-
 
     /* ======================================
        TRANSLATE ALL STATIC HTML
@@ -436,6 +647,7 @@
         document.documentElement.lang = currentLanguage;
 
         document.title = t.pageTitle;
+        refreshCalendarLocationLabels();
 
         document.querySelectorAll("[data-i18n]").forEach(function (node) {
 
@@ -493,21 +705,24 @@
        LANGUAGE CHANGE
     ====================================== */
 
-    function changeLanguage(language) {
+    async function changeLanguage(language) {
 
         if (!TEXT[language]) {
             language = "ne";
         }
 
         currentLanguage = language;
-
         localStorage.setItem(STORAGE_KEY, language);
 
         translatePage();
 
-        // Re-render dynamic API content in selected language
+        // Reload the month first, then refresh the selected Panchanga.
         if (currentYear && currentMonth) {
-            loadMonth(currentYear, currentMonth);
+            await loadMonth(currentYear, currentMonth);
+        }
+
+        if (currentPanchangaDate) {
+            await showCalendarPanchanga(currentPanchangaDate, true);
         }
 
         if (todayAD && currentYear) {
@@ -517,7 +732,6 @@
         if (el("convertedBSDate")) {
             el("convertedBSDate").textContent = "";
         }
-
     }
 
 
@@ -629,101 +843,147 @@
         const status = el("calendarLocationStatus");
 
     async function refreshCalendarLocationView() {
+        const requestId = ++panchangaRequestId;
+        const panel = el("calendarPanchangaPanel");
+        const status = el("calendarPanchangaStatus");
+        const result = el("calendarPanchangaResult");
+
+        if (result) result.textContent = "";
+
+        if (panel && currentPanchangaDate) {
+            panel.hidden = false;
+        }
+
+        if (status && currentPanchangaDate) {
+            status.textContent = calendarPlace
+                ? calendarText("panchangaLoading")
+                : calendarText("selectLocation");
+        }
+
         if (currentYear && currentMonth) {
             await loadMonth(currentYear, currentMonth);
         }
-        if (currentPanchangaDate) {
+
+        if (requestId !== panchangaRequestId) return;
+
+        if (currentPanchangaDate && calendarPlace) {
             await showCalendarPanchanga(currentPanchangaDate, true);
+        } else if (currentPanchangaDate && status) {
+            status.textContent = calendarText("selectLocalLevel");
         }
     }
 
     if (!province || !district || !local) return;
 
-        function fill(select, placeholder, items) {
+        function fill(select, placeholderKey, items) {
             select.innerHTML = "";
             const first = document.createElement("option");
             first.value = "";
-            first.textContent = placeholder;
+            first.dataset.placeholderKey = placeholderKey;
+            first.textContent = calendarText(placeholderKey);
             select.appendChild(first);
             items.forEach(item => {
                 const option = document.createElement("option");
                 option.value = item.code;
-                option.textContent = item.name_ne || item.name_en || item.code;
+                option.dataset.nameNe = item.name_ne || "";
+                option.dataset.nameEn = item.name_en || "";
+                option.dataset.nameHi = item.name_hi || "";
+                option.dataset.nameSa = item.name_sa || "";
+                option.textContent = calendarLocationName(item);
                 select.appendChild(option);
             });
             select.disabled = items.length === 0;
         }
 
         try {
-            fill(province, "प्रदेश छान्नुहोस्",
+            fill(province, "provincePlaceholder",
                 await calendarLocationJSON("/api/nepal/provinces"));
 
             province.addEventListener("change", async function () {
+                const selectedProvince = this.value;
                 calendarPlace = null;
-            refreshCalendarLocationView();
+                await refreshCalendarLocationView();
                 district.disabled = true;
                 local.disabled = true;
-                fill(district, "जिल्ला छान्नुहोस्", []);
-                fill(local, "पहिले जिल्ला छान्नुहोस्", []);
-                if (!this.value) return;
+                fill(district, "districtPlaceholder", []);
+                fill(local, "districtFirstPlaceholder", []);
+                if (!selectedProvince) return;
 
                 try {
                     const rows = await calendarLocationJSON(
                         "/api/nepal/districts?province_code=" +
-                        encodeURIComponent(this.value)
+                        encodeURIComponent(selectedProvince)
                     );
-                    fill(district, "जिल्ला छान्नुहोस्", rows);
+                    if (province.value !== selectedProvince) return;
+                    fill(district, "districtPlaceholder", rows);
                 } catch (error) {
                     status.textContent = error.message;
                 }
             });
 
             district.addEventListener("change", async function () {
+                const selectedDistrict = this.value;
+                const selectedProvince = province.value;
                 calendarPlace = null;
-            refreshCalendarLocationView();
+                await refreshCalendarLocationView();
                 local.disabled = true;
-                fill(local, "स्थानीय तह छान्नुहोस्", []);
-                if (!this.value) return;
+                fill(local, "localLevelPlaceholder", []);
+                if (!selectedDistrict) return;
 
                 try {
                     const rows = await calendarLocationJSON(
                         "/api/nepal/local-levels?province_code=" +
-                        encodeURIComponent(province.value) +
-                        "&district_code=" + encodeURIComponent(this.value)
+                        encodeURIComponent(selectedProvince) +
+                        "&district_code=" + encodeURIComponent(selectedDistrict)
                     );
 
                     local.innerHTML = "";
                     const first = document.createElement("option");
                     first.value = "";
-                    first.textContent = "स्थानीय तह छान्नुहोस्";
+                    first.dataset.placeholderKey = "localLevelPlaceholder";
+                    first.textContent = calendarText("localLevelPlaceholder");
                     local.appendChild(first);
 
                     rows.forEach(item => {
                         const option = document.createElement("option");
                         option.value = item.code;
-                        option.textContent =
-                            (item.name_ne || item.name_en || item.code) +
-                            (item.type_ne ? " (" + item.type_ne + ")" : "");
+                        option.dataset.nameNe = item.name_ne || "";
+                        option.dataset.nameEn = item.name_en || "";
+                        option.dataset.nameHi = item.name_hi || "";
+                        option.dataset.nameSa = item.name_sa || "";
+                        option.dataset.typeNe = item.type_ne || "";
+                        option.dataset.typeEn = item.type_en || "";
+                        option.textContent = calendarLocationName(item) +
+                            ((currentLanguage === "ne" ? item.type_ne : item.type_en)
+                                ? " (" + (currentLanguage === "ne" ? item.type_ne : item.type_en) + ")"
+                                : "");
                         option.dataset.lat = item.latitude == null ? "" : item.latitude;
                         option.dataset.lon = item.longitude == null ? "" : item.longitude;
                         option.dataset.available = item.coordinates_available ? "yes" : "no";
-                        option.dataset.name = item.name_ne || item.name_en || "";
-                        option.dataset.district = item.district_name_ne || item.district_name_en || "";
+                        option.dataset.districtNe = item.district_name_ne || "";
+                        option.dataset.districtEn = item.district_name_en || "";
+                        option.dataset.districtHi = item.district_name_hi || "";
+                        option.dataset.districtSa = item.district_name_sa || "";
                         option.dataset.districtCode = item.district_code || "";
-                        option.dataset.province = item.province_ne || "";
+                        option.dataset.provinceNe = item.province_ne || "";
+                        option.dataset.provinceEn = item.province_en || "";
                         local.appendChild(option);
                     });
+                    if (
+                        province.value !== selectedProvince ||
+                        district.value !== selectedDistrict
+                    ) return;
                     local.disabled = rows.length === 0;
                 } catch (error) {
                     status.textContent = error.message;
                 }
             });
 
-            local.addEventListener("change", function () {
+            local.addEventListener("change", async function () {
                 const option = this.options[this.selectedIndex];
                 if (!option || !option.value) {
                     calendarPlace = null;
-                refreshCalendarLocationView();
+                await refreshCalendarLocationView();
                     return;
                 }
 
@@ -733,10 +993,25 @@
                     Number.isFinite(lat) && Number.isFinite(lon);
 
                 calendarPlace = {
-                    name: option.dataset.name,
-                    district: option.dataset.district,
+                    nameNe: option.dataset.nameNe,
+                    nameEn: option.dataset.nameEn,
+                    nameHi: option.dataset.nameHi,
+                    nameSa: option.dataset.nameSa,
+                    districtNe: option.dataset.districtNe,
+                    districtEn: option.dataset.districtEn,
+                    districtHi: option.dataset.districtHi,
+                    districtSa: option.dataset.districtSa,
+                    name: currentLanguage === "ne"
+                        ? (option.dataset.nameNe || option.dataset.nameEn)
+                        : (option.dataset["name" + currentLanguage.toUpperCase()] ||
+                           option.dataset.nameEn || option.dataset.nameNe),
+                    district: currentLanguage === "ne"
+                        ? (option.dataset.districtNe || option.dataset.districtEn)
+                        : (option.dataset["district" + currentLanguage.toUpperCase()] ||
+                           option.dataset.districtEn || option.dataset.districtNe),
                     districtCode: option.dataset.districtCode,
-                    province: option.dataset.province,
+                    province: currentLanguage === "ne"
+                        ? option.dataset.provinceNe : option.dataset.provinceEn,
                     lat: lat,
                     lon: lon,
                     timezone: "Asia/Kathmandu",
@@ -744,14 +1019,15 @@
                 };
 
                 status.textContent = available
-                    ? "स्थान चयन भयो: " + calendarPlace.name +
-                      " — स्थानीय तहको प्रतिनिधि निर्देशाङ्क प्रयोग हुनेछ।"
-                    : "यस स्थानीय तहको निर्देशाङ्क उपलब्ध छैन; पञ्चाङ्ग गणना गर्न सकिँदैन।";
+                    ? calendarText("locationSelectedPrefix") +
+                      calendarPlace.name +
+                      calendarText("representativeCoordinatesSentence")
+                    : calendarText("locationCoordinatesUnavailable");
 
-                refreshCalendarLocationView();
+                await refreshCalendarLocationView();
             });
         } catch (error) {
-            status.textContent = "स्थान सूची लोड भएन: " + error.message;
+            status.textContent = calendarText("locationListLoadErrorPrefix") + error.message;
         }
     }
 
@@ -773,7 +1049,107 @@
     });
 }
 
+const PANCHANGA_UI = {
+    ne: {
+        weekday: "बार",
+        tithi: "तिथि",
+        paksha: "पक्ष",
+        nakshatra: "नक्षत्र",
+        pada: "पाद",
+        yoga: "योग",
+        karana: "करण",
+        sunrise: "सूर्योदय",
+        sunset: "सूर्यास्त",
+        title: "दैनिक पञ्चाङ्ग", loading: "पञ्चाङ्ग गणना हुँदैछ..." },
+    hi: {
+        weekday: "वार",
+        tithi: "तिथि",
+        paksha: "पक्ष",
+        nakshatra: "नक्षत्र",
+        pada: "चरण",
+        yoga: "योग",
+        karana: "करण",
+        sunrise: "सूर्योदय",
+        sunset: "सूर्यास्त",
+        title: "दैनिक पंचांग", loading: "पंचांग की गणना हो रही है..." },
+    en: {
+        weekday: "Weekday",
+        tithi: "Tithi",
+        paksha: "Paksha",
+        nakshatra: "Nakshatra",
+        pada: "Pada",
+        yoga: "Yoga",
+        karana: "Karana",
+        sunrise: "Sunrise",
+        sunset: "Sunset",
+        title: "Daily Panchanga", loading: "Calculating Panchanga..." },
+    sa: {
+        weekday: "वासरः",
+        tithi: "तिथिः",
+        paksha: "पक्षः",
+        nakshatra: "नक्षत्रम्",
+        pada: "पादः",
+        yoga: "योगः",
+        karana: "करणम्",
+        sunrise: "सूर्योदयः",
+        sunset: "सूर्यास्तः",
+        title: "दैनिकपञ्चाङ्गम्", loading: "पञ्चाङ्गगणना क्रियते..." },
+
+    eventHeading: {ne:"यस दिनका पर्व तथा विशेष दिन",hi:"इस दिन के पर्व एवं विशेष दिन",en:"Festivals and special days",sa:"अस्मिन् दिने पर्वाणि विशेषदिनानि च"},
+    eventDefault: {ne:"विशेष दिवस",hi:"विशेष दिवस",en:"Special observance",sa:"विशेषदिवसः"},
+    publicHoliday: {ne:"सार्वजनिक बिदा",hi:"सार्वजनिक अवकाश",en:"Public holiday",sa:"सार्वजनिकावकाशः"},
+    festival: {ne:"मुख्य पर्व",hi:"मुख्य पर्व",en:"Festival",sa:"मुख्यपर्व"},
+    regionalHoliday: {ne:"क्षेत्रीय बिदा",hi:"क्षेत्रीय अवकाश",en:"Regional holiday",sa:"क्षेत्रीयावकाशः"},
+    employeeOnly: {ne:"कर्मचारी विशेष",hi:"कर्मचारी विशेष",en:"Employee-specific",sa:"कर्मचारिविशेषः"},
+    educationOnly: {ne:"शैक्षिक संस्था विशेष",hi:"शैक्षिक संस्थान विशेष",en:"Educational institution",sa:"शैक्षणिकसंस्थाविशेषः"},
+    nationalObservance: {ne:"राष्ट्रिय दिवस (कार्यालय खुला)",hi:"राष्ट्रीय दिवस (कार्यालय खुले)",en:"National observance (offices open)",sa:"राष्ट्रियदिवसः (कार्यालयाः उद्घाटिताः)"},
+    vrat: {ne:"व्रत",hi:"व्रत",en:"Vrat",sa:"व्रतम्"},
+    scope: {ne:"लागू हुने क्षेत्र",hi:"लागू क्षेत्र",en:"Applicable area",sa:"प्रयोज्यक्षेत्रम्"},
+    emptyEvents: {ne:"आजका लागि सूचीकृत पर्व वा सार्वजनिक बिदा छैन।",hi:"आज के लिए कोई पर्व या सार्वजनिक अवकाश सूचीबद्ध नहीं है।",en:"No festivals or public holidays are listed for this day.",sa:"अद्य किमपि पर्व सार्वजनिकावकाशो वा सूचितः नास्ति।"},
+    success: {ne:"गणना सफल भयो।",hi:"गणना सफल हुई।",en:"Calculation completed successfully.",sa:"गणना सफलतया सम्पन्ना।"},
+    error: {ne:"पञ्चाङ्ग निकाल्न सकिएन।",hi:"पंचांग की गणना नहीं हो सकी।",en:"Could not calculate Panchanga.",sa:"पञ्चाङ्गं गणयितुं न शक्यते।"}
+
+};
+
+function panchangaUI(key) {
+    const lang = ["ne", "hi", "en", "sa"].includes(currentLanguage)
+        ? currentLanguage : "ne";
+    const value = PANCHANGA_UI[key];
+    if (value && typeof value === "object") {
+        return value[lang] || value.ne || "";
+    }
+    return (PANCHANGA_UI[lang] && PANCHANGA_UI[lang][key])
+        || PANCHANGA_UI.ne[key] || "";
+}
+
+function panchangaValue(value) {
+    if (value === null || value === undefined || value === "") return "";
+
+    const lang = ["ne", "hi", "en", "sa"].includes(currentLanguage)
+        ? currentLanguage : "ne";
+
+    const translated = window.JyotishLanguage?.translate
+        ? window.JyotishLanguage.translate(String(value), lang)
+        : String(value);
+
+    return translateDigits(translated);
+}
+
+function localizedEventName(event) {
+    if (!event) return "";
+
+    const lang = ["ne", "hi", "en", "sa"].includes(currentLanguage)
+        ? currentLanguage : "ne";
+
+    if (lang === "en") {
+        return event.name_en || event.name_ne || "Event";
+    }
+
+    return panchangaValue(event.name_ne || event.name_en || "कार्यक्रम");
+}
+
 async function showCalendarPanchanga(date, autoLoad = false) {
+        const requestId = ++panchangaRequestId;
         const panel = el("calendarPanchangaPanel");
         const title = el("calendarPanchangaTitle");
         const status = el("calendarPanchangaStatus");
@@ -784,8 +1160,8 @@ async function showCalendarPanchanga(date, autoLoad = false) {
         panel.hidden = false;
         currentPanchangaDate = date;
     syncCalendarSelectedDate(date);
-        title.textContent = "दैनिक पञ्चाङ्ग: " + translateDigits(date);
-        status.textContent = "पञ्चाङ्ग गणना हुँदैछ...";
+        title.textContent = panchangaUI("title") + ": " + translateDigits(date);
+        status.textContent = panchangaUI("loading");
         result.textContent = "";
 
         if (!autoLoad) {
@@ -804,16 +1180,19 @@ async function showCalendarPanchanga(date, autoLoad = false) {
             if (!place.coordinatesAvailable ||
                 !Number.isFinite(place.lat) ||
                 !Number.isFinite(place.lon)) {
-                throw new Error("चयन गरिएको स्थानीय तहको निर्देशाङ्क उपलब्ध छैन।");
+                throw new Error(calendarText("selectedLocalLevelCoordinatesUnavailable"));
             }
 
             const locationLabel = el("calendarPanchangaLocation");
             if (locationLabel) {
                 locationLabel.textContent = calendarPlace
-                    ? "स्थान: " + [place.name, place.district, place.province]
+                    ? calendarText("locationLabel") +
+                      [place.name, place.district, place.province]
                         .filter(Boolean).join(", ") +
-                      " (स्थानीय तहको प्रतिनिधि निर्देशाङ्क)"
-                    : "स्थान: काठमाडौं (प्रतिनिधि निर्देशाङ्क)";
+                      " (" + calendarText("representativeCoordinates") + ")"
+                    : calendarText("locationLabel") +
+                      calendarText("defaultLocation") +
+                      " (" + calendarText("representativeCoordinatesShort") + ")";
             }
 
             const params = new URLSearchParams({
@@ -823,26 +1202,47 @@ async function showCalendarPanchanga(date, autoLoad = false) {
                 timezone: place.timezone || "Asia/Kathmandu"
             });
 
-            const response = await fetch(
-                "/api/calendar/panchanga?" + params.toString()
-            );
-            const payload = await response.json();
+            const panchangaCacheKey = [
+                date,
+                place.lat,
+                place.lon,
+                place.timezone || "Asia/Kathmandu"
+            ].join("|");
 
-            if (!response.ok || !payload.success || !payload.panchanga) {
-                throw new Error(payload.error || "पञ्चाङ्ग उपलब्ध भएन");
+            let data = calendarPanchangaCache.get(panchangaCacheKey);
+
+            if (!data) {
+                const response = await fetch(
+                    "/api/calendar/panchanga?" + params.toString()
+                );
+                const payload = await response.json();
+
+                if (!response.ok || !payload.success || !payload.panchanga) {
+                    throw new Error(payload.error || "पञ्चाङ्ग उपलब्ध भएन");
+                }
+
+                data = payload.panchanga;
+
+                if (calendarPanchangaCache.size >= 40) {
+                    const firstKey = calendarPanchangaCache.keys().next().value;
+                    calendarPanchangaCache.delete(firstKey);
+                }
+
+                calendarPanchangaCache.set(panchangaCacheKey, data);
             }
 
-            const data = payload.panchanga;
+            if (requestId !== panchangaRequestId) return;
+
             const rows = [
-                ["बार", data.weekday],
-                ["तिथि", data.tithi && data.tithi.name],
-                ["पक्ष", data.tithi && data.tithi.paksha],
-                ["नक्षत्र", data.nakshatra && data.nakshatra.name],
-                ["पाद", data.nakshatra && data.nakshatra.pada],
-                ["योग", data.yoga && data.yoga.name],
-                ["करण", data.karana && data.karana.name],
-                ["सूर्योदय", data.sunrise],
-                ["सूर्यास्त", data.sunset]
+                [panchangaUI("weekday"), panchangaValue(data.weekday)],
+                [panchangaUI("tithi"), panchangaValue(data.tithi && data.tithi.name)],
+                [panchangaUI("paksha"), panchangaValue(data.tithi && data.tithi.paksha)],
+                [panchangaUI("nakshatra"), panchangaValue(data.nakshatra && data.nakshatra.name)],
+                [panchangaUI("pada"), panchangaValue(data.nakshatra && data.nakshatra.pada)],
+                [panchangaUI("yoga"), panchangaValue(data.yoga && data.yoga.name)],
+                [panchangaUI("karana"), panchangaValue(data.karana && data.karana.name)],
+                [panchangaUI("sunrise"), panchangaValue(data.sunrise)],
+                [panchangaUI("sunset"), panchangaValue(data.sunset)]
             ];
 
             rows.forEach(function (item) {
@@ -873,6 +1273,8 @@ async function showCalendarPanchanga(date, autoLoad = false) {
                         : "")
                 );
 
+                if (requestId !== panchangaRequestId) return;
+
                 const events = (eventData.events || []).filter(function (event) {
                     const sm = Number(event.month);
                     const sd = Number(event.day);
@@ -885,39 +1287,39 @@ async function showCalendarPanchanga(date, autoLoad = false) {
                 });
 
                 const heading = document.createElement("h4");
-                heading.textContent = "यस दिनका पर्व तथा विशेष दिन";
+                heading.textContent = panchangaUI("eventHeading");
                 result.appendChild(heading);
 
                 if (events.length) {
                     events.forEach(function (event) {
                         const line = document.createElement("p");
-                        const name = event.name_ne || event.name_en || "कार्यक्रम";
+                        const name = localizedEventName(event);
                         let type = event.type || "";
-                        let label = "विशेष दिवस";
+                        let label = panchangaUI("eventDefault");
                         let colorClass = "observance";
 
                         if (type === "public_holiday") {
-                            label = "सार्वजनिक बिदा";
+                            label = panchangaUI("publicHoliday");
                             colorClass = "holiday";
                         } else if (type === "festival") {
-                            label = "मुख्य पर्व";
+                            label = panchangaUI("festival");
                             colorClass = "festival";
                         } else if (type === "regional_holiday") {
-                            label = "क्षेत्रीय बिदा";
+                            label = panchangaUI("regionalHoliday");
                             colorClass = "regional";
                         } else if (type === "employee_only") {
-                            label = "कर्मचारी विशेष";
+                            label = panchangaUI("employeeOnly");
                             colorClass = "special";
                         } else if (type === "education_only") {
-                            label = "शैक्षिक संस्था विशेष";
+                            label = panchangaUI("educationOnly");
                             colorClass = "special";
                         } else if (type === "national_observance") {
-                            label = "राष्ट्रिय दिवस (कार्यालय खुला)";
+                            label = panchangaUI("nationalObservance");
                             colorClass = "observance";
                         }
 
                         if (name.includes("व्रत")) {
-                            label = "व्रत";
+                            label = panchangaUI("vrat");
                             colorClass = "vrat";
                         }
 
@@ -926,19 +1328,21 @@ async function showCalendarPanchanga(date, autoLoad = false) {
                 ? event.scope.join(" / ")
                 : (typeof event.scope === "string" ? event.scope.trim() : "");
             line.textContent = label + ": " + name +
-                (scope ? " — लागू हुने क्षेत्र: " + scope : "");
+                (scope ? " — " + panchangaUI("scope") + ": " + scope : "");
                         result.appendChild(line);
                     });
                 } else {
                     const empty = document.createElement("p");
-                    empty.textContent = "आजका लागि सूचीकृत पर्व वा सार्वजनिक बिदा छैन।";
+                    empty.textContent = panchangaUI("emptyEvents");
                     result.appendChild(empty);
                 }
             }
 
-            status.textContent = "गणना सफल भयो।";
+            if (requestId !== panchangaRequestId) return;
+            status.textContent = panchangaUI("success");
         } catch (error) {
-            status.textContent = error.message || "पञ्चाङ्ग निकाल्न सकिएन।";
+            if (requestId !== panchangaRequestId) return;
+            status.textContent = error.message || panchangaUI("error");
         }
     }
 
@@ -1110,8 +1514,8 @@ async function showCalendarPanchanga(date, autoLoad = false) {
 
                 const weekday = getWeekday(day.weekday_en);
                 const eventNames = dayEvents.map(function (event) {
-                    return (event.name_ne || event.name_en) +
-                        (event.scope ? " (" + event.scope + ")" : "");
+                    return localizedEventName(event) +
+                        (event.scope ? " (" + panchangaValue(event.scope) + ")" : "");
                 });
 
                 cell.title =

@@ -31,7 +31,7 @@
         <a href="/" class="active" data-i18n="navCalendar">
             नेपाली पात्रो
         </a>
-        <a href="/matching">विवाह मिलान</a>
+        <a href="/matching" data-i18n="navMatching">विवाह मिलान</a>
 
         <a href="/jyotish" data-i18n="navJyotish">
             ज्योतिष / जन्मकुण्डली
@@ -149,15 +149,15 @@
 
 
         <section id="calendarLegend" class="calendar-legend"
-                 aria-label="पात्रोका रङहरूको अर्थ">
-            <h4>पात्रोका रङहरूको अर्थ</h4>
+                 aria-label="पात्रोका रङहरूको अर्थ" data-i18n-aria="legendTitle">
+            <h4 data-i18n="legendTitle">पात्रोका रङहरूको अर्थ</h4>
             <div class="calendar-legend-items">
-                <span class="calendar-legend-item"><i class="legend-swatch holiday"></i> सार्वजनिक बिदा</span>
-                <span class="calendar-legend-item"><i class="legend-swatch festival"></i> मुख्य पर्व</span>
-                <span class="calendar-legend-item"><i class="legend-swatch regional"></i> क्षेत्रीय बिदा</span>
-                <span class="calendar-legend-item"><i class="legend-swatch vrat"></i> व्रत</span>
-                <span class="calendar-legend-item"><i class="legend-swatch special"></i> कर्मचारी/शैक्षिक विशेष</span>
-                <span class="calendar-legend-item"><i class="legend-swatch observance"></i> राष्ट्रिय दिवस (कार्यालय खुला)</span>
+                <span class="calendar-legend-item"><i class="legend-swatch holiday"></i> <span data-i18n="legendPublicHoliday">सार्वजनिक बिदा</span></span>
+                <span class="calendar-legend-item"><i class="legend-swatch festival"></i> <span data-i18n="legendFestival">मुख्य पर्व</span></span>
+                <span class="calendar-legend-item"><i class="legend-swatch regional"></i> <span data-i18n="legendRegionalHoliday">क्षेत्रीय बिदा</span></span>
+                <span class="calendar-legend-item"><i class="legend-swatch vrat"></i> <span data-i18n="legendVrat">व्रत</span></span>
+                <span class="calendar-legend-item"><i class="legend-swatch special"></i> <span data-i18n="legendSpecial">कर्मचारी/शैक्षिक विशेष</span></span>
+                <span class="calendar-legend-item"><i class="legend-swatch observance"></i> <span data-i18n="legendObservance">राष्ट्रिय दिवस (कार्यालय खुला)</span></span>
             </div>
         </section>
 
@@ -170,31 +170,31 @@
 
 
 <section id="calendarLocationSelector" class="calendar-location-selector">
-  <h3>पञ्चाङ्ग गणनाको स्थान</h3>
+  <h3 data-i18n="locationTitle">पञ्चाङ्ग गणनाको स्थान</h3>
   <div class="calendar-location-fields">
-    <label>प्रदेश
+    <label><span data-i18n="provinceLabel">प्रदेश</span>
       <select id="calendarProvince">
-        <option value="">प्रदेश छान्नुहोस्</option>
+        <option value="" data-i18n="provincePlaceholder">प्रदेश छान्नुहोस्</option>
       </select>
     </label>
-    <label>जिल्ला
+    <label><span data-i18n="districtLabel">जिल्ला</span>
       <select id="calendarDistrict" disabled>
-        <option value="">पहिले प्रदेश छान्नुहोस्</option>
+        <option value="" data-i18n="provinceFirstPlaceholder">पहिले प्रदेश छान्नुहोस्</option>
       </select>
     </label>
-    <label>स्थानीय तह
+    <label><span data-i18n="localLevelLabel">स्थानीय तह</span>
       <select id="calendarLocalLevel" disabled>
-        <option value="">पहिले जिल्ला छान्नुहोस्</option>
+        <option value="" data-i18n="districtFirstPlaceholder">पहिले जिल्ला छान्नुहोस्</option>
       </select>
     </label>
   </div>
-  <p id="calendarLocationStatus" role="status">
+  <p id="calendarLocationStatus" role="status" data-i18n="defaultLocationStatus">
     स्थान नछानेसम्म काठमाडौंको प्रतिनिधि निर्देशाङ्क प्रयोग हुनेछ।
   </p>
 </section>
 
 <section id="calendarPanchangaPanel" class="result-card" hidden>
-  <h3 id="calendarPanchangaTitle">दैनिक पञ्चाङ्ग</h3>
+  <h3 id="calendarPanchangaTitle" data-i18n="panchangaTitle">दैनिक पञ्चाङ्ग</h3>
   <p id="calendarPanchangaStatus" role="status"></p>
   <div id="calendarPanchangaResult"></div>
   <p id="calendarPanchangaLocation">स्थान: काठमाडौं (प्रतिनिधि निर्देशाङ्क)</p>
