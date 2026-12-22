@@ -11,6 +11,13 @@
   const timezoneInput = document.getElementById("panchangaTimezone");
   let lastData = null;
 
+  let statusMessage = "";
+
+  function setStatus(message) {
+    statusMessage = String(message ?? "");
+    status.textContent = statusMessage ? tr(statusMessage) : "";
+  }
+
   const language = () => window.JyotishLanguage?.get() || "ne";
   const tr = value => window.JyotishLanguage?.translate(value, language()) || value;
   const digits = value => {
@@ -67,7 +74,7 @@
       card.className = "panchanga-limb";
       addText(card, "h3", tr(title));
       addText(card, "p", tr(value));
-      addText(card, "small", tr(detail));
+      addText(card, "small", digits(tr(detail)));
       if (limb?.ends_at) {
         addText(card, "p", `${tr("समाप्ति")}: ${formatTime(limb.ends_at)}`);
       }
@@ -97,7 +104,7 @@
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    status.textContent = tr("पञ्चाङ्ग गणना हुँदैछ…");
+    setStatus("पञ्चाङ्ग गणना हुँदैछ…");
     result.replaceChildren();
     meta.textContent = "";
 
@@ -123,19 +130,19 @@
 
       lastData = payload.panchanga;
       render(lastData);
-      status.textContent = tr("पञ्चाङ्ग तयार भयो।");
+      setStatus("पञ्चाङ्ग तयार भयो।");
     } catch (error) {
-      status.textContent = tr(error.message || "सर्भरमा समस्या आयो।");
+      setStatus(error.message || "सर्भरमा समस्या आयो।");
     }
   });
 
   document.getElementById("useMyLocation")?.addEventListener("click", () => {
     if (!navigator.geolocation) {
-      status.textContent = tr("यो ब्राउजरले स्थान सेवा समर्थन गर्दैन।");
+      setStatus("यो ब्राउजरले स्थान सेवा समर्थन गर्दैन।");
       return;
     }
 
-    status.textContent = tr("तपाईंको स्थान अनुमति पर्खँदैछ…");
+    setStatus("तपाईंको स्थान अनुमति पर्खँदैछ…");
     navigator.geolocation.getCurrentPosition(position => {
       document.getElementById("panchangaLatitude").value =
         position.coords.latitude.toFixed(6);
@@ -143,11 +150,11 @@
         position.coords.longitude.toFixed(6);
       timezoneInput.value =
         Intl.DateTimeFormat().resolvedOptions().timeZone || "";
-      status.textContent = tr("स्थान भरियो। अब पञ्चाङ्ग निकाल्नुहोस्।");
+      setStatus("स्थान भरियो। अब पञ्चाङ्ग निकाल्नुहोस्।");
     }, error => {
-      status.textContent = error.code === error.PERMISSION_DENIED
-        ? tr("स्थान अनुमति दिइएन; अक्षांश र देशान्तर आफैं भर्नुहोस्।")
-        : tr("स्थान पत्ता लगाउन सकिएन; अक्षांश र देशान्तर आफैं भर्नुहोस्।");
+      setStatus(error.code === error.PERMISSION_DENIED
+        ? "स्थान अनुमति दिइएन; अक्षांश र देशान्तर आफैं भर्नुहोस्।"
+        : "स्थान पत्ता लगाउन सकिएन; अक्षांश र देशान्तर आफैं भर्नुहोस्।");
     }, {
       enableHighAccuracy: false,
       timeout: 10000,
@@ -157,7 +164,7 @@
 
   document.addEventListener("jyotishLanguageChanged", () => {
     if (lastData) render(lastData);
-    if (status.textContent) status.textContent = tr(status.textContent);
+    if (statusMessage) setStatus(statusMessage);
   });
 
   fetch("/api/calendar/today", { cache: "no-store" })
@@ -170,6 +177,6 @@
       form.requestSubmit();
     })
     .catch(error => {
-      status.textContent = tr(error.message || "आजको नेपाली मिति प्राप्त भएन।");
+      setStatus(error.message || "आजको नेपाली मिति प्राप्त भएन।");
     });
 })();
