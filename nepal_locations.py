@@ -583,167 +583,367 @@ def get_local_levels():
 
 @nepal_locations_bp.route("/search", methods=["GET"])
 def search_locations():
-    query = request.args.get(
-        "q", ""
-    ).strip().casefold()
+    from difflib import SequenceMatcher
+
+    query = request.args.get("q", "").strip()
 
     if len(query) < 2:
-        return jsonify({
-            "success": True,
-            "results": []
-        })
+        return jsonify({"success": True, "count": 0, "results": []})
+
+    folded = query.casefold()
+    normalized = normalize_location_name(query)
+
+    def score_name(values):
+        best = 0
+        for value in values:
+            if value is None:
+                continue
+
+            value = str(value).strip()
+            if not value:
+                continue
+
+            candidate = value.casefold()
+            norm = normalize_location_name(value)
+
+            if candidate == folded or (
+                normalized and norm == normalized
+            ):
+                best = max(best, 100)
+            elif candidate.startswith(folded) or (
+                normalized and norm.startswith(normalized)
+            ):
+                best = max(best, 80)
+            elif folded in candidate or (
+                normalized and normalized in norm
+            ):
+                best = max(best, 50)
+
+        return best
+
+    def identity(item):
+        level = item.get("level")
+        province = str(item.get("province_code") or "")
+
+        if level == "local_levels":
+            district = str(item.get("district_code") or "")
+            name = (
+                item.get("name_en")
+                or item.get("local_level_name_geojson")
+                or item.get("local_level_name")
+                or item.get("name")
+                or ""
+            )
+            return (
+                "local_levels",
+                province,
+                district,
+                normalize_location_name(name)
+            )
+
+        return (
+            level,
+            province,
+            str(item.get("code") or item.get("name_en") or "")
+        )
 
     try:
         data = load_location_data()
-        results = []
+        merged = {}
 
+        # Upstream administrative data
         for level, items in data.items():
-            for item in items:
-                if query in search_text(item):
-                    results.append({
-                        "level": level,
-                        **item
-                    })
+            if not isinstance(items, list):
+                continue
 
-        # Crosswalk का आधिकारिक नाम र प्रमाणित alias पनि खोज्ने
+            for item in items:
+                score = score_name([
+                    item.get("name_en"),
+                    item.get("name_ne"),
+                    item.get("name"),
+                    *(
+                        item.get("aliases", [])
+                        if isinstance(item.get("aliases"), (list, tuple, set))
+                        else []
+                    ),
+                ])
+
+                if score == 0:
+                    continue
+
+                result = {"level": level, **item}
+                result["_score"] = score
+                result["_exact"] = (
+                    level == "local_levels" and score == 100
+                )
+                merged[identity(result)] = result
+
+        # Crosswalk data
         crosswalk_path = os.path.join(
             os.path.dirname(os.path.abspath(__file__)),
             CROSSWALK_FILE
         )
 
         with open(crosswalk_path, encoding="utf-8") as file:
-            crosswalk_data = json.load(file)
+            raw = json.load(file)
 
-        crosswalk_records = (
-            crosswalk_data
-            if isinstance(crosswalk_data, list)
-            else crosswalk_data.get("records", [])
+        records = raw if isinstance(raw, list) else raw.get("records", [])
+
+        local_signature = tuple(
+            (
+                str(item.get("province_code") or ""),
+                str(item.get("district_code") or ""),
+                str(item.get("name_en") or ""),
+            )
+            for item in data.get("local_levels", [])
+        )
+        cache_key = (
+            os.stat(crosswalk_path).st_mtime_ns,
+            local_signature,
+        )
+        cache_state = globals().get("_NEPAL_LOCAL_MATCH_CACHE")
+        if not isinstance(cache_state, dict) or cache_state.get("key") != cache_key:
+            cache_state = {"key": cache_key, "matches": {}}
+            globals()["_NEPAL_LOCAL_MATCH_CACHE"] = cache_state
+
+        local_matches = cache_state["matches"]
+
+        for record in records:
+            aliases = record.get("verified_alias", [])
+            if not isinstance(aliases, (list, tuple, set)):
+                aliases = [aliases] if aliases else []
+
+            fields = [
+                record.get("local_level_name"),
+                record.get("local_level_name_geojson"),
+                record.get("fhir_local_level_name"),
+                record.get("fhir_name"),
+                record.get("fhir_official_name"),
+                record.get("name"),
+                *aliases,
+            ]
+
+            score = score_name(fields)
+
+            province = str(record.get("province_code") or "")
+            district_name = normalize_location_name(
+                record.get("district_geojson", "")
+            )
+
+            district = next(
+                (
+                    d for d in data.get("districts", [])
+                    if str(d.get("province_code")) == province
+                    and normalize_location_name(d.get("name_en", ""))
+                    == district_name
+                ),
+                None
+            )
+
+            district_code = (
+                str(district.get("code")) if district else None
+            )
+
+            official = (
+                record.get("fhir_official_name")
+                or record.get("fhir_name")
+                or record.get("fhir_local_level_name")
+                or record.get("local_level_name")
+                or ""
+            )
+
+            for suffix in (
+                " Rural Municipality",
+                " Municipality",
+                " Metropolitan City",
+                " Sub-Metropolitan City",
+            ):
+                if official.casefold().endswith(suffix.casefold()):
+                    official = official[:-len(suffix)].strip()
+                    break
+
+            official_norm = normalize_location_name(official)
+            geojson_norm = normalize_location_name(
+                record.get("local_level_name_geojson", "")
+            )
+
+            match_key = (
+                province,
+                district_code,
+                official_norm,
+                geojson_norm,
+            )
+            cached_match = local_matches.get(match_key)
+
+            if cached_match is not None:
+                best_local, best_score = cached_match
+            else:
+                candidates = []
+
+                for local in data.get("local_levels", []):
+                    if str(local.get("province_code")) != province:
+                        continue
+
+                    if (
+                        district_code is not None
+                        and str(local.get("district_code")) != district_code
+                    ):
+                        continue
+
+                    local_norm = normalize_location_name(
+                        local.get("name_en", "")
+                    )
+
+                    if geojson_norm and local_norm == geojson_norm:
+                        candidate_score = 1.0
+                    elif (
+                        official_norm and local_norm
+                        and (
+                            official_norm.startswith(local_norm)
+                            or local_norm.startswith(official_norm)
+                        )
+                    ):
+                        candidate_score = 0.90
+                    else:
+                        candidate_score = SequenceMatcher(
+                            None, official_norm, local_norm
+                        ).ratio()
+
+                    candidates.append((candidate_score, local))
+
+                candidates.sort(key=lambda x: x[0], reverse=True)
+
+                best_local = None
+                best_score = 0.0
+
+                if candidates:
+                    best_score, candidate = candidates[0]
+                    second_score = (
+                        candidates[1][0] if len(candidates) > 1 else 0.0
+                    )
+
+                    if best_score >= 0.85 and (
+                        best_score == 1.0
+                        or best_score - second_score >= 0.10
+                    ):
+                        best_local = candidate
+
+                local_matches[match_key] = (best_local, best_score)
+
+            if best_local:
+                score = max(score, score_name([
+                    best_local.get("name_en"),
+                    best_local.get("name_ne"),
+                ]))
+
+            if score == 0:
+                continue
+
+            result = dict(record)
+            result["level"] = "local_levels"
+
+            if not best_local:
+                result["name_en"] = (
+                    record.get("local_level_name_geojson")
+                    or record.get("local_level_name")
+                )
+
+            if record.get("fhir_match_status") != "matched_unique_verified":
+                result["fhir_code"] = None
+
+            if district:
+                result.update({
+                    "district": district.get("name_en"),
+                    "district_name_en": district.get("name_en"),
+                    "district_name_ne": district.get("name_ne"),
+                    "district_code": district.get("code"),
+                })
+
+            if best_local:
+                result.update({
+                    "name_en": best_local.get("name_en"),
+                    "name_ne": best_local.get("name_ne"),
+                    "type_en": best_local.get("type_en"),
+                    "type_ne": best_local.get("type_ne"),
+                    "district_code": best_local.get("district_code"),
+                    "search_name_match_score": round(best_score, 4),
+                })
+
+            result["coordinates_available"] = (
+                result.get("latitude") is not None
+                and result.get("longitude") is not None
+            )
+            result.setdefault(
+                "coordinate_type", "polygon_representative_point"
+            )
+
+            result["_score"] = score
+            result["_exact"] = score == 100
+
+            key = identity(result)
+
+            if key in merged:
+                existing = merged[key]
+
+                # Upstream नाम र code जोगाउँदै Crosswalk metadata जोड्ने।
+                for field, value in result.items():
+                    if field.startswith("_") or field == "level":
+                        continue
+                    if value is not None:
+                        existing[field] = value
+
+                existing["_score"] = max(
+                    existing.get("_score", 0), score
+                )
+                existing["_exact"] = (
+                    existing.get("_exact", False) or score == 100
+                )
+            else:
+                merged[key] = result
+
+        results = list(merged.values())
+
+        # Exact local-level match हुँदा partial local-level हटाउने।
+        exact_local = any(
+            r.get("level") == "local_levels" and r.get("_exact")
+            for r in results
         )
 
-        existing_codes = {
-            str(item.get("fhir_code"))
-            for item in results
-            if item.get("fhir_code")
+        if exact_local:
+            results = [
+                r for r in results
+                if r.get("level") != "local_levels" or r.get("_exact")
+            ]
+
+        priority = {
+            "local_levels": 0,
+            "districts": 1,
+            "provinces": 2,
         }
 
-        search_fields = (
-            "local_level_name",
-            "local_level_name_geojson",
-            "fhir_local_level_name",
-            "fhir_name",
-            "fhir_official_name",
-            "verified_alias",
+        results.sort(
+            key=lambda r: (
+                priority.get(r.get("level"), 9),
+                -r.get("_score", 0),
+                str(r.get("name_en") or r.get("name") or ""),
+            )
         )
 
-        for record in crosswalk_records:
-            searchable = " ".join(
-                str(record.get(field) or "")
-                for field in search_fields
-            ).casefold()
-
-            code = str(record.get("fhir_code") or "")
-
-            if query in searchable and code and code not in existing_codes:
-                search_result = dict(record)
-
-                if search_result.get("fhir_match_status") != "matched_unique_verified":
-                    search_result["fhir_code"] = None
-
-                from difflib import SequenceMatcher
-
-                province_code = str(search_result.get("province_code") or "")
-                district_geojson = str(
-                    search_result.get("district_geojson") or ""
-                ).casefold()
-
-                district_record = next((
-                    d for d in data.get("districts", [])
-                    if str(d.get("province_code")) == province_code
-                    and str(d.get("name_en", "")).casefold() == district_geojson
-                ), None)
-
-                if district_record:
-                    district_code = str(district_record.get("code"))
-                    official_name = str(
-                        search_result.get("fhir_official_name") or ""
-                    )
-                    for suffix in (
-                        " Rural Municipality",
-                        " Municipality",
-                        " Metropolitan City",
-                        " Sub-Metropolitan City",
-                    ):
-                        if official_name.casefold().endswith(suffix.casefold()):
-                            official_name = official_name[:-len(suffix)].strip()
-                            break
-
-                    official_normalized = normalize_location_name(official_name)
-                    scored_matches = []
-
-                    for item in data.get("local_levels", []):
-                        if (
-                            str(item.get("province_code")) != province_code
-                            or str(item.get("district_code")) != district_code
-                        ):
-                            continue
-
-                        source_name = normalize_location_name(
-                            item.get("name_en", "")
-                        )
-                        score = SequenceMatcher(
-                            None, official_normalized, source_name
-                        ).ratio()
-                        scored_matches.append((score, item))
-
-                    scored_matches.sort(key=lambda row: row[0], reverse=True)
-
-                    if scored_matches:
-                        best_score, best_item = scored_matches[0]
-                        second_score = (
-                            scored_matches[1][0]
-                            if len(scored_matches) > 1 else 0.0
-                        )
-
-                        if best_score >= 0.85 and (
-                            best_score - second_score >= 0.10
-                        ):
-                            search_result.update({
-                                "name_en": best_item.get("name_en"),
-                                "name_ne": best_item.get("name_ne"),
-                                "type_en": best_item.get("type_en"),
-                                "type_ne": best_item.get("type_ne"),
-                                "local_level_code": best_item.get("code"),
-                                "district_code": district_code,
-                                "district": district_record.get("name_en"),
-                                "district_name_en": district_record.get("name_en"),
-                                "district_name_ne": district_record.get("name_ne"),
-                                "coordinates_available": (
-                                    search_result.get("latitude") is not None
-                                    and search_result.get("longitude") is not None
-                                ),
-                                "coordinate_type": search_result.get(
-                                    "coordinate_type",
-                                    "polygon_representative_point"
-                                ),
-                                "search_name_match_score": round(best_score, 4),
-                            })
-
-                results.append({
-                    "level": "local_levels",
-                    **search_result
-                })
-                existing_codes.add(code)
+        clean = [
+            {k: v for k, v in r.items() if not k.startswith("_")}
+            for r in results[:50]
+        ]
 
         return jsonify({
             "success": True,
             "count": len(results),
-            "results": results[:50]
+            "results": clean,
         })
 
     except Exception as exc:
         return jsonify({
             "success": False,
-            "error": str(exc)
+            "error": str(exc),
         }), 503
 
 
