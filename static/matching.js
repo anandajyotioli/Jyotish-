@@ -581,6 +581,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // भाषा बदलिएपछि पहिले प्राप्त नतिजा फेरि प्रस्तुत गर्ने।
     document.addEventListener("jyotishLanguageChanged", () => {
+        ["boyDate", "girlDate"].forEach(id => {
+            const input = document.getElementById(id);
+            if (input) input.value = toNepaliDigits(input.value);
+        });
         for (const prefix of locationStatuses.keys()) {
             renderLocationStatus(prefix);
         }

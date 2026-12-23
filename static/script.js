@@ -1396,6 +1396,7 @@ const languageDictionary = {
 };
 
 const originalTextNodes = new WeakMap();
+const originalKundaliTitle = document.title;
 // Kundali शब्दकोश साझा भाषा engine मा दर्ता।
 window.JyotishLanguage?.registerDictionary("kundali", languageDictionary);
 
@@ -1478,6 +1479,11 @@ function applyKundaliLanguage() {
 
   document.documentElement.lang = language;
   document.documentElement.dataset.kundaliLanguage = language;
+  document.title = translateText(originalKundaliTitle, language);
+  const birthDateInput = $("birthDate");
+  if (birthDateInput && window.JyotishLanguage?.digits) {
+    birthDateInput.value = window.JyotishLanguage.digits(birthDateInput.value, language);
+  }
   localStorage.setItem("nepaliJyotish_kundali_language", language);
   translateSubtree(document.body, language);
 
