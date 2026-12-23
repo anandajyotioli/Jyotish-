@@ -553,6 +553,11 @@ def get_birth_julian(
 # ==================================================
 
 def calculate_planets(jd):
+    # pyswisseph ephemeris configuration is thread-local.
+    # Reconfigure it inside every request worker before calculation.
+    swe.set_ephe_path(EPHEMERIS_SETUP["data_directory"])
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+
     positions = {}
 
     for name, planet_id in PLANETS.items():
