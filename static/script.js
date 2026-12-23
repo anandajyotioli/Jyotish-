@@ -875,65 +875,92 @@ function createDashaSection() {
   return section;
 }
 
-function formatDashaDate(value) {
-  if (!value) return "—";
-  return String(value).replace("T", " ").replace(/\+00:00$/, " UTC").slice(0, 19);
-}
-
-function dashaLordName(lord) {
-  return dashaNames[lord] || lord || "—";
-}
-
-function dashaPeriodTable(periods, level) {
-  if (!Array.isArray(periods) || !periods.length) {
-    return "<p>अवधि उपलब्ध छैन।</p>";
+const dashaUiLabels = {
+  ne: {
+    unavailable: "अवधि उपलब्ध छैन।", planet: "ग्रह", start: "सुरु",
+    end: "समाप्त", days: "दिन", viewPratyantara: "को प्रत्यन्तरदशा हेर्नुहोस्",
+    birthNakshatra: "जन्म नक्षत्र", nakshatraLord: "नक्षत्र स्वामी",
+    nakshatraNumber: "नक्षत्र नम्बर", maha: "महादशा",
+    antara: "अन्तर्दशा", pratyantara: "प्रत्यन्तर्दशा",
+    balanceYears: "बाँकी वर्ष", balanceDays: "बाँकी दिन",
+    elapsedYears: "बितिसकेको वर्ष", from: "देखि", duration: "अवधि",
+    mahaDetailsUnavailable: "महादशा विवरण उपलब्ध भएन।",
+    interpretationUnavailable: "दशा फलादेश उपलब्ध छैन।",
+    calculationFailed: "दशा गणना असफल भयो।",
+    calculating: "विम्शोत्तरी दशा गणना हुँदैछ।",
+    heading: "दशा फलादेश", conditions: "विशेष अवस्था",
+    favorable: "अनुकूल पक्ष", challenges: "चुनौती तथा सावधानी",
+    remedy: "परम्परागत उपाय", mantra: "मन्त्र", meaning: "अर्थ",
+    method: "विधि", weekday: "सम्बन्धित बार", caution: "सावधानी"
+  },
+  hi: {
+    unavailable: "अवधि उपलब्ध नहीं है।", planet: "ग्रह", start: "आरंभ",
+    end: "समाप्ति", days: "दिन", viewPratyantara: "की प्रत्यंतरदशा देखें",
+    birthNakshatra: "जन्म नक्षत्र", nakshatraLord: "नक्षत्र स्वामी",
+    nakshatraNumber: "नक्षत्र संख्या", maha: "महादशा",
+    antara: "अंतर्दशा", pratyantara: "प्रत्यंतरदशा",
+    balanceYears: "शेष वर्ष", balanceDays: "शेष दिन",
+    elapsedYears: "बीते हुए वर्ष", from: "से", duration: "अवधि",
+    mahaDetailsUnavailable: "महादशा का विवरण उपलब्ध नहीं है।",
+    interpretationUnavailable: "दशा फलादेश उपलब्ध नहीं है।",
+    calculationFailed: "दशा गणना असफल हुई।",
+    calculating: "विंशोत्तरी दशा की गणना हो रही है।",
+    heading: "दशा फलादेश", conditions: "विशेष स्थिति",
+    favorable: "अनुकूल पक्ष", challenges: "चुनौतियाँ और सावधानियाँ",
+    remedy: "पारंपरिक उपाय", mantra: "मंत्र", meaning: "अर्थ",
+    method: "विधि", weekday: "संबंधित वार", caution: "सावधानी"
+  },
+  en: {
+    unavailable: "No period data is available.", planet: "Planet",
+    start: "Start", end: "End", days: "Days",
+    viewPratyantara: "View Pratyantardasha",
+    birthNakshatra: "Birth Nakshatra", nakshatraLord: "Nakshatra Lord",
+    nakshatraNumber: "Nakshatra Number", maha: "Mahadasha",
+    antara: "Antardasha", pratyantara: "Pratyantardasha",
+    balanceYears: "Balance (years)", balanceDays: "Balance (days)",
+    elapsedYears: "Elapsed years", from: "to", duration: "Duration",
+    mahaDetailsUnavailable: "Mahadasha details are unavailable.",
+    interpretationUnavailable: "Dasha interpretation is unavailable.",
+    calculationFailed: "Dasha calculation failed.",
+    calculating: "Calculating Vimshottari Dasha...",
+    heading: "Dasha Interpretation", conditions: "Special Conditions",
+    favorable: "Favorable Indications", challenges: "Challenges and Cautions",
+    remedy: "Traditional Remedies", mantra: "Mantra", meaning: "Meaning",
+    method: "Method", weekday: "Associated Weekday", caution: "Caution"
+  },
+  sa: {
+    unavailable: "कालावधिविवरणम् उपलब्धं नास्ति।", planet: "ग्रहः",
+    start: "आरम्भः", end: "समाप्तिः", days: "दिनानि",
+    viewPratyantara: "प्रत्यन्तरदशां पश्यतु",
+    birthNakshatra: "जन्मनक्षत्रम्", nakshatraLord: "नक्षत्रस्वामी",
+    nakshatraNumber: "नक्षत्रसङ्ख्या", maha: "महादशा",
+    antara: "अन्तर्दशा", pratyantara: "प्रत्यन्तर्दशा",
+    balanceYears: "अवशिष्टवर्षाणि", balanceDays: "अवशिष्टदिनानि",
+    elapsedYears: "व्यतीतवर्षाणि", from: "आरभ्य", duration: "अवधिः",
+    mahaDetailsUnavailable: "महादशाविवरणम् उपलब्धं नास्ति।",
+    interpretationUnavailable: "दशाफलविचारः उपलब्धः नास्ति।",
+    calculationFailed: "दशागणना विफला अभवत्।",
+    calculating: "विंशोत्तरीदशायाः गणना प्रचलति...",
+    heading: "दशाफलविचारः", conditions: "विशेषस्थितयः",
+    favorable: "अनुकूलफलानि", challenges: "आव्हानानि सावधानताश्च",
+    remedy: "पारम्परिकोपायाः", mantra: "मन्त्रः", meaning: "अर्थः",
+    method: "विधिः", weekday: "सम्बद्धवासरः", caution: "सावधानी"
   }
-
-  return `
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>ग्रह</th><th>सुरु</th><th>समाप्त</th><th>दिन</th></tr></thead>
-        <tbody>
-          ${periods.map((period) => `
-            <tr>
-              <td>${escapeHTML(dashaLordName(period.lord))}</td>
-              <td>${escapeHTML(formatDashaDate(period.start))}</td>
-              <td>${escapeHTML(formatDashaDate(period.end))}</td>
-              <td>${Number(period.duration_days || 0).toFixed(2)}</td>
-            </tr>
-            ${level === "antardasha" && Array.isArray(period.pratyantardasha) ? `
-              <tr>
-                <td colspan="4" style="white-space:normal;text-align:left;">
-                  <details>
-                    <summary>${escapeHTML(dashaLordName(period.lord))} को प्रत्यन्तरदशा हेर्नुहोस्</summary>
-                    ${dashaPeriodTable(period.pratyantardasha, "pratyantardasha")}
-                  </details>
-                </td>
-              </tr>
-            ` : ""}
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
-}
-
+};
 
 const dashaPhalaLabels = {
   ne: {
-    heading:"दशा फलादेश", planet:"दशा स्वामी",
-    conditions:"विशेष अवस्था", favorable:"अनुकूल पक्ष",
-    challenges:"चुनौती तथा सावधानी", remedy:"परम्परागत उपाय",
-    mantra:"मन्त्र", meaning:"अर्थ", method:"विधि",
-    weekday:"सम्बन्धित बार", caution:"सावधानी",
+    heading:"दशा फलादेश", planet:"दशा स्वामी", conditions:"विशेष अवस्था",
+    favorable:"अनुकूल पक्ष", challenges:"चुनौती तथा सावधानी",
+    remedy:"परम्परागत उपाय", mantra:"मन्त्र", meaning:"अर्थ",
+    method:"विधि", weekday:"सम्बन्धित बार", caution:"सावधानी",
     unavailable:"दशा फलादेश उपलब्ध छैन।"
   },
   hi: {
-    heading:"दशा फलादेश", planet:"दशा स्वामी",
-    conditions:"विशेष स्थिति", favorable:"अनुकूल पक्ष",
-    challenges:"चुनौतियाँ और सावधानियाँ", remedy:"पारंपरिक उपाय",
-    mantra:"मंत्र", meaning:"अर्थ", method:"विधि",
-    weekday:"संबंधित वार", caution:"सावधानी",
+    heading:"दशा फलादेश", planet:"दशा स्वामी", conditions:"विशेष स्थिति",
+    favorable:"अनुकूल पक्ष", challenges:"चुनौतियाँ और सावधानियाँ",
+    remedy:"पारंपरिक उपाय", mantra:"मंत्र", meaning:"अर्थ",
+    method:"विधि", weekday:"संबंधित वार", caution:"सावधानी",
     unavailable:"दशा फलादेश उपलब्ध नहीं है।"
   },
   en: {
@@ -947,14 +974,86 @@ const dashaPhalaLabels = {
   sa: {
     heading:"दशाफलविचारः", planet:"दशेशः",
     conditions:"विशेषस्थितयः", favorable:"अनुकूलफलानि",
-    challenges:"सावधानताः", remedy:"पारम्परिकोपायाः",
+    challenges:"आव्हानानि सावधानताश्च", remedy:"पारम्परिकोपायाः",
     mantra:"मन्त्रः", meaning:"अर्थः", method:"विधिः",
-    weekday:"सम्बद्धवासरः", caution:"सावधानी"
+    weekday:"सम्बद्धवासरः", caution:"सावधानी",
+    unavailable:"दशाफलविचारः उपलब्धः नास्ति।"
   }
 };
 
-function renderDashaPhala(data) {
+function dashaLanguage() {
   const lang = currentKundaliLanguage();
+  return dashaUiLabels[lang] ? lang : "ne";
+}
+
+function dashaText(key) {
+  return dashaUiLabels[dashaLanguage()][key] || dashaUiLabels.ne[key] || key;
+}
+
+function dashaDigits(value) {
+  const text = String(value ?? "");
+  return window.JyotishLanguage?.digits
+    ? window.JyotishLanguage.digits(text, dashaLanguage())
+    : text;
+}
+
+function formatDashaDate(value) {
+  if (!value) return "—";
+  const text = String(value).replace("T", " ").replace(/\+00:00$/, " UTC").slice(0, 19);
+  return dashaDigits(text);
+}
+
+function formatDashaNumber(value, decimals = 2) {
+  const number = Number(value);
+  return dashaDigits(Number.isFinite(number) ? number.toFixed(decimals) : "—");
+}
+
+function dashaLordName(lord) {
+  const raw = dashaNames[lord] || lord || "—";
+  return translateText(raw, dashaLanguage());
+}
+
+function dashaPeriodTable(periods, level) {
+  if (!Array.isArray(periods) || !periods.length) {
+    return `<p>${escapeHTML(dashaText("unavailable"))}</p>`;
+  }
+
+  return `
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>${escapeHTML(dashaText("planet"))}</th>
+          <th>${escapeHTML(dashaText("start"))}</th>
+          <th>${escapeHTML(dashaText("end"))}</th>
+          <th>${escapeHTML(dashaText("days"))}</th>
+        </tr></thead>
+        <tbody>
+          ${periods.map((period) => `
+            <tr>
+              <td>${escapeHTML(dashaLordName(period.lord))}</td>
+              <td>${escapeHTML(formatDashaDate(period.start))}</td>
+              <td>${escapeHTML(formatDashaDate(period.end))}</td>
+              <td>${escapeHTML(formatDashaNumber(period.duration_days))}</td>
+            </tr>
+            ${level === "antardasha" && Array.isArray(period.pratyantardasha) ? `
+              <tr>
+                <td colspan="4" style="white-space:normal;text-align:left;">
+                  <details>
+                    <summary>${escapeHTML(dashaLordName(period.lord))} ${escapeHTML(dashaText("viewPratyantara"))}</summary>
+                    ${dashaPeriodTable(period.pratyantardasha, "pratyantardasha")}
+                  </details>
+                </td>
+              </tr>
+            ` : ""}
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderDashaPhala(data) {
+  const lang = dashaLanguage();
   const L = dashaPhalaLabels[lang] || dashaPhalaLabels.ne;
   const f = data?.phala_i18n?.[lang];
 
@@ -972,7 +1071,6 @@ function renderDashaPhala(data) {
       return `<li>${esc(x)}</li>`;
     }).join("");
   };
-
   const p = f.planet || {};
   const r = f.remedy || {};
   const section = (title, value) => {
@@ -983,8 +1081,7 @@ function renderDashaPhala(data) {
   return `
     <section class="result-card" style="margin-top:18px;">
       <h4>${esc(f.title || L.heading)}</h4>
-      <p><strong>${esc(L.planet)}:</strong>
-        ${esc(p.name || p.key || "—")}</p>
+      <p><strong>${esc(L.planet)}:</strong> ${esc(p.name || p.key || "—")}</p>
       ${p.dignity ? `<p>${esc(p.dignity)}</p>` : ""}
       ${section(L.conditions, f.conditions)}
       ${section(L.favorable, f.favorable)}
@@ -1001,7 +1098,7 @@ function renderDashaPhala(data) {
 
 function displayDasha(data) {
   if (!data || data.error) {
-    throw new Error(data?.error || "दशाको नतिजा उपलब्ध भएन।");
+    throw new Error(data?.error || dashaText("calculationFailed"));
   }
 
   const loading = $("dashaLoading");
@@ -1011,44 +1108,46 @@ function displayDasha(data) {
 
   setHTML("dashaBirthSummary", `
     <div class="panchang-grid">
-      <div class="panchang-item"><span>जन्म नक्षत्र</span><strong>${escapeHTML(data.nakshatra || "—")}</strong></div>
-      <div class="panchang-item"><span>नक्षत्र स्वामी</span><strong>${escapeHTML(dashaLordName(data.birth_dasha_lord))}</strong></div>
-      <div class="panchang-item"><span>नक्षत्र नम्बर</span><strong>${escapeHTML(data.nakshatra_number ?? "—")}</strong></div>
+      <div class="panchang-item"><span>${escapeHTML(dashaText("birthNakshatra"))}</span><strong>${escapeHTML(data.nakshatra || "—")}</strong></div>
+      <div class="panchang-item"><span>${escapeHTML(dashaText("nakshatraLord"))}</span><strong>${escapeHTML(dashaLordName(data.birth_dasha_lord))}</strong></div>
+      <div class="panchang-item"><span>${escapeHTML(dashaText("nakshatraNumber"))}</span><strong>${escapeHTML(dashaDigits(data.nakshatra_number ?? "—"))}</strong></div>
     </div>
   `);
 
   const current = data.current_at_birth || {};
   const currentItems = [
-    ["महादशा", current.mahadasha],
-    ["अन्तर्दशा", current.antardasha],
-    ["प्रत्यन्तर्दशा", current.pratyantardasha]
+    [dashaText("maha"), current.mahadasha],
+    [dashaText("antara"), current.antardasha],
+    [dashaText("pratyantara"), current.pratyantardasha]
   ];
+
   setHTML("currentDashaResult", `
     <div class="panchang-grid">
       ${currentItems.map(([label, item]) => `
         <div class="panchang-item">
-          <span>${label}</span>
+          <span>${escapeHTML(label)}</span>
           <strong>${escapeHTML(dashaLordName(item?.lord))}</strong>
           <small>${escapeHTML(formatDashaDate(item?.start))}</small>
-          <small>देखि ${escapeHTML(formatDashaDate(item?.end))}</small>
+          <small>${escapeHTML(dashaText("from"))} ${escapeHTML(formatDashaDate(item?.end))}</small>
         </div>
       `).join("")}
     </div>
   `);
 
   const balance = [
-    ["बाँकी वर्ष", data.mahadasha_balance_at_birth_years],
-    ["बाँकी दिन", data.mahadasha_balance_at_birth_days],
-    ["बितिसकेको वर्ष", data.mahadasha_elapsed_at_birth_years]
+    [dashaText("balanceYears"), data.mahadasha_balance_at_birth_years, 4],
+    [dashaText("balanceDays"), data.mahadasha_balance_at_birth_days, 2],
+    [dashaText("elapsedYears"), data.mahadasha_elapsed_at_birth_years, 4]
   ];
+
   setHTML("dashaBalanceResult", `
     <div class="panchang-grid">
-      ${balance.map(([label, value], index) => {
-        const number = Number(value);
-        const formatted = Number.isFinite(number)
-          ? number.toFixed(index === 1 ? 2 : 4) : "—";
-        return `<div class="panchang-item"><span>${label}</span><strong>${formatted}</strong></div>`;
-      }).join("")}
+      ${balance.map(([label, value, decimals]) => `
+        <div class="panchang-item">
+          <span>${escapeHTML(label)}</span>
+          <strong>${escapeHTML(formatDashaNumber(value, decimals))}</strong>
+        </div>
+      `).join("")}
     </div>
   `);
 
@@ -1056,28 +1155,30 @@ function displayDasha(data) {
   setHTML("mahadashaResult", mahadashas.map((md) => `
     <details>
       <summary>
-        ${escapeHTML(dashaLordName(md.lord))} महादशा |
-        ${escapeHTML(formatDashaDate(md.start))} देखि
+        ${escapeHTML(dashaLordName(md.lord))} ${escapeHTML(dashaText("maha"))} |
+        ${escapeHTML(formatDashaDate(md.start))} ${escapeHTML(dashaText("from"))}
         ${escapeHTML(formatDashaDate(md.end))}
       </summary>
       <p style="font-size:12px;margin:10px 0;">
-        अवधि: ${Number(md.duration_days || 0).toFixed(2)} दिन
+        ${escapeHTML(dashaText("duration"))}: ${escapeHTML(formatDashaNumber(md.duration_days))} ${escapeHTML(dashaText("days"))}
       </p>
       ${dashaPeriodTable(md.antardasha || [], "antardasha")}
     </details>
-  `).join("") || "महादशा विवरण उपलब्ध भएन।");
+  `).join("") || escapeHTML(dashaText("mahaDetailsUnavailable")));
 
   setHTML("dashaPhalaResult", renderDashaPhala(data));
 }
 
 async function loadAndDisplayDasha(payload) {
   createDashaSection();
+
   const loading = $("dashaLoading");
   const content = $("dashaContent");
+
   if (loading) {
     loading.hidden = false;
     loading.className = "status-message info";
-    loading.textContent = "विम्शोत्तरी दशा गणना हुँदैछ...";
+    loading.textContent = dashaText("calculating");
   }
   if (content) content.hidden = true;
 
@@ -1087,24 +1188,31 @@ async function loadAndDisplayDasha(payload) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
+
     const result = await response.json();
+
     if (!response.ok || !result.success) {
       throw new Error(
         result.detail || result.error || result.dasha?.error ||
-        "दशा गणना असफल भयो।"
+        dashaText("calculationFailed")
       );
     }
+
     dashaData = result.dasha || result;
     displayDasha(dashaData);
+
     // Some backends may return yoga/dosha with the dasha response.
     if (result.yogas_doshas) renderYogaDosha(result.yogas_doshas);
+
   } catch (error) {
     console.error("Dasha error:", error);
+
     if (loading) {
       loading.hidden = false;
       loading.className = "status-message error";
-      loading.textContent = `दशा गणना गर्न समस्या भयो: ${error.message}`;
+      loading.textContent = dashaText("calculationFailed");
     }
+
     if (content) content.hidden = true;
   }
 }
