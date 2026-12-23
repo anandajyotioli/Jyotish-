@@ -48,6 +48,7 @@
   "स्थान खोज्न समस्या भयो।": ["स्थान खोजने में समस्या हुई।", "There was a problem searching for the location.", "स्थानान्वेषणे समस्या जाता।"],
   "यस स्थानको Coordinates वा टाइमजोन उपलब्ध छैन। अर्को परिणाम चयन गर्नुहोस्।": ["इस स्थान के निर्देशांक या समय क्षेत्र उपलब्ध नहीं हैं। कोई दूसरा परिणाम चुनें।", "Coordinates or time zone are unavailable for this location. Select another result.", "अस्य स्थानस्य निर्देशाङ्काः कालक्षेत्रं वा अनुपलब्धम्। अन्यं परिणामं चिनुत।"],
   "स्थान चयन भयो: ": ["स्थान चुना गया: ", "Location selected: ", "स्थानं चयनितम्: "],
+  " | टाइमजोन: ": [" | समय क्षेत्र: ", " | Time zone: ", " | कालक्षेत्रम्: "],
   "जन्म मिति, जन्म समय र जन्मस्थान सबै भर्नुहोस्।": ["जन्मतिथि, जन्मसमय और जन्मस्थान सभी भरें।", "Enter the birth date, birth time and birthplace.", "जन्मतिथिं जन्मसमयं जन्मस्थानं च सर्वाणि पूरयन्तु।"],
   " को जन्मस्थान सूचीबाट चयन गर्नुहोस्।": [" का जन्मस्थान सूची से चुनें।", "'s birthplace must be selected from the list.", "स्य जन्मस्थानं सूचीतः चिनुत।"],
   "जन्मस्थानको अक्षांश वा देशान्तर सही छैन।": ["जन्मस्थान का अक्षांश या देशांतर सही नहीं है।", "The birthplace latitude or longitude is invalid.", "जन्मस्थानस्य अक्षांशः देशान्तरं वा अशुद्धम्।"],
@@ -216,27 +217,72 @@
   let current = get();
   let busy = false;
 
+  // सबै मोड्युलका अतिरिक्त शब्दकोश।
+  const registeredDictionaries = new Map();
+
+  function registerDictionary(name, dictionary) {
+    if (!name || !dictionary || typeof dictionary !== "object") return;
+    registeredDictionaries.set(name, dictionary);
+  }
+
+  function digits(value, language = current) {
+    const devanagari = "०१२३४५६७८९";
+    const english = "0123456789";
+    const useDevanagari = language !== "en";
+
+    return String(value ?? "").replace(/[0-9०-९]/g, digit => {
+      const number = digit >= "०" && digit <= "९"
+        ? devanagari.indexOf(digit)
+        : english.indexOf(digit);
+
+      return useDevanagari ? devanagari[number] : english[number];
+    });
+  }
+
+  function pick(ne, hi, en, sa, language = current) {
+    return ({ ne, hi, en, sa })[language] ?? ne;
+  }
+
   function translate(value, language = current) {
-    let text = String(value ?? "");
+    const text = String(value ?? "");
+
     if (language === "ne") return text;
 
     const index = { hi: 0, en: 1, sa: 2 }[language];
     if (index === undefined) return text;
 
-    const dictionaries = [WORDS, TITHI, NAKSHATRA, YOGA, KARANA, WEEKDAYS];
-    const entries = [];
+    const dictionaries = [
+      WORDS, TITHI, NAKSHATRA, YOGA, KARANA, WEEKDAYS,
+      ...registeredDictionaries.values()
+    ];
+
+    const translations = new Map();
 
     dictionaries.forEach(dict => {
-      Object.entries(dict).forEach(([source, translations]) => {
-        entries.push([source, translations[index]]);
+      Object.entries(dict).forEach(([source, values]) => {
+        const replacement = values[index];
+        if (source && replacement !== undefined) {
+          translations.set(source, replacement);
+        }
       });
     });
 
-    entries.sort((a, b) => b[0].length - a[0].length);
-    for (const [source, replacement] of entries) {
-      text = text.split(source).join(replacement);
-    }
-    return text;
+    const sources = [...translations.keys()]
+      .sort((a, b) => b.length - a.length);
+
+    if (!sources.length) return text;
+
+    const escapeRegex = value =>
+      value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const pattern = new RegExp(
+      sources.map(escapeRegex).join("|"),
+      "gu"
+    );
+
+    // मूल पाठमा एकपटक मात्र प्रतिस्थापन हुन्छ।
+    // अनुवाद भइसकेको शब्द फेरि अनुवाद हुँदैन।
+    return text.replace(pattern, match => translations.get(match));
   }
 
   function set(language) {
@@ -385,6 +431,9 @@
     get,
     set,
     translate,
+    digits,
+    pick,
+    registerDictionary,
     languages: LANGUAGES,
     locale: () => ({ ne: "ne-NP", hi: "hi-IN", en: "en-GB", sa: "sa-IN" }[current] || "ne-NP")
   };

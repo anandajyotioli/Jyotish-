@@ -596,6 +596,83 @@ def calculate_nadi(boy_nak, girl_nak):
     }
 
 
+
+# Four-language text for marriage matching. Score calculations are unchanged.
+MATCHING_LANGUAGE_TEXT = {
+    "excellent": [
+        "उत्कृष्ट मिलान", "उत्कृष्ट मिलान", "Excellent compatibility", "उत्तमं गुणमेलनम्"
+    ],
+    "good": [
+        "राम्रो मिलान", "अच्छा मिलान", "Good compatibility", "उत्तमं मेलनम्"
+    ],
+    "average": [
+        "सामान्य मिलान", "सामान्य मिलान", "Average compatibility", "मध्यमं मेलनम्"
+    ],
+    "low": [
+        "कम गुण मिलान", "कम गुण मिलान", "Low compatibility score", "न्यूनं गुणमेलनम्"
+    ],
+    "note1": [
+        "गणना चन्द्र राशी र जन्म नक्षत्रमा आधारित छ।",
+        "गणना चंद्र राशि और जन्म नक्षत्र पर आधारित है।",
+        "The calculation is based on the Moon sign and birth Nakshatra.",
+        "गणना चन्द्रराशिं जन्मनक्षत्रं च आधारीकरोति।"
+    ],
+    "note2": [
+        "वर र वधूको क्रमले केही गुणको स्कोर फरक पार्न सक्छ।",
+        "वर और वधू के क्रम से कुछ गुणों का स्कोर बदल सकता है।",
+        "The order of the groom and bride may affect the score of some Kutas.",
+        "वरवध्वोः क्रमपरिवर्तनेन केषाञ्चित् कूटानां गुणाः भिन्नाः भवितुमर्हन्ति।"
+    ],
+    "note3": [
+        "योनि मिलानमा प्राकृतिक शत्रु जोडीलाई शून्य र समान योनिलाई चार गुण दिइएको छ; अन्य जोडीलाई तटस्थ दुई गुण दिइएको छ।",
+        "योनि मिलान में प्राकृतिक शत्रु जोड़ी को शून्य और समान योनि को चार गुण दिए गए हैं; अन्य जोड़ियों को तटस्थ दो गुण दिए गए हैं।",
+        "In Yoni matching, natural enemy pairs receive zero points and identical Yonis receive four; all other pairs receive a neutral two points.",
+        "योनिमेलने स्वाभाविकशत्रुयुग्माय शून्याङ्काः, समानयोनियुग्माय चत्वारोऽङ्काः दीयन्ते; अन्येभ्यः युग्मेभ्यः तटस्थरूपेण द्वौ अङ्कौ दीयन्ते।"
+    ],
+    "note4": [
+        "ग्रह मैत्रीमा प्रयोग गरिएको स्कोर तालिका एक प्रचलित अष्टकूट पद्धतिमा आधारित छ।",
+        "ग्रह मैत्री में प्रयुक्त स्कोर तालिका एक प्रचलित अष्टकूट पद्धति पर आधारित है।",
+        "The scoring table used for planetary friendship follows a commonly used Ashtakoota method.",
+        "ग्रहमैत्र्यां प्रयुक्ता गुणतालिका प्रचलिताम् अष्टकूटपद्धतिम् अनुसरति।"
+    ],
+    "note5": [
+        "भकूट दोषभङ्गका नियम स्वतः लागू गरिएको छैन।",
+        "भकूट दोषभंग के नियम स्वतः लागू नहीं किए गए हैं।",
+        "Bhakoot dosha-cancellation rules have not been applied automatically.",
+        "भकूटदोषभङ्गनियमाः स्वयमेव न प्रयुक्ताः।"
+    ],
+    "note6": [
+        "वश्यमा धनु र मकरको अंशगत विभाजनका लागि चन्द्रमाको राशिभित्रको अंश आवश्यक हुन्छ।",
+        "वश्य में धनु और मकर के अंशगत विभाजन के लिए राशि में चंद्रमा की सटीक अंशस्थिति आवश्यक है।",
+        "The degree of the Moon within its sign is required to apply the Sagittarius and Capricorn subdivisions in Vashya.",
+        "वश्ये धनुःमकरयोः अंशविभागं कर्तुं राशौ चन्द्रस्य सटीका अंशस्थितिः आवश्यकी।"
+    ],
+    "note7": [
+        "यो प्रारम्भिक गुण मिलान हो; पूर्ण विवाह निर्णय होइन।",
+        "यह प्रारंभिक गुण मिलान है; विवाह का संपूर्ण निर्णय नहीं।",
+        "This is a preliminary compatibility assessment, not a complete marriage decision.",
+        "इदं प्रारम्भिकं गुणमेलनम्; विवाहविषये पूर्णनिर्णयः नास्ति।"
+    ],
+    "note8": [
+        "क्षेत्रीय परम्पराअनुसार केही तालिका तथा नियम फरक हुन सक्छन्।",
+        "क्षेत्रीय परंपराओं के अनुसार कुछ तालिकाएँ और नियम अलग हो सकते हैं।",
+        "Some tables and rules may vary according to regional traditions.",
+        "प्रादेशिकपरम्परानुसारं काश्चन तालिकाः नियमाश्च भिन्नाः भवितुमर्हन्ति।"
+    ],
+    "note9": [
+        "हालको API बाट चन्द्रमाको अंश प्राप्त नभएकाले वश्यको धनु र मकर विभाजन पूर्ण रूपमा लागू भएको छैन।",
+        "वर्तमान API से चंद्रमा की अंशस्थिति प्राप्त न होने के कारण वश्य में धनु और मकर का विभाजन पूरी तरह लागू नहीं किया गया है।",
+        "Because the current API did not provide the Moon's degree, the Sagittarius and Capricorn subdivisions in Vashya have not been fully applied.",
+        "वर्तमान API द्वारा चन्द्रस्य अंशस्थितिः न प्राप्ता; अतः वश्ये धनुःमकरयोः विभागः पूर्णतया न प्रयुक्तः।"
+    ],
+}
+
+
+def _matching_language_text(key, language):
+    index = {"ne": 0, "hi": 1, "en": 2, "sa": 3}.get(language, 0)
+    return MATCHING_LANGUAGE_TEXT[key][index]
+
+
 # =========================================================
 # MAIN MATCHING FUNCTION
 # =========================================================
@@ -606,7 +683,8 @@ def calculate_matching(
     girl_moon_nak,
     girl_moon_sign,
     boy_moon_degree=None,
-    girl_moon_degree=None
+    girl_moon_degree=None,
+    language="ne"
 ):
 
     # Validate all required inputs.
@@ -698,45 +776,26 @@ def calculate_matching(
     # Score interpretation.
 
     if total_score >= 32:
-        suggestion = "उत्कृष्ट मिलान"
+        suggestion = _matching_language_text("excellent", language)
 
     elif total_score >= 24:
-        suggestion = "राम्रो मिलान"
+        suggestion = _matching_language_text("good", language)
 
     elif total_score >= 18:
-        suggestion = "सामान्य मिलान"
+        suggestion = _matching_language_text("average", language)
 
     else:
-        suggestion = "कम गुण मिलान"
+        suggestion = _matching_language_text("low", language)
 
 
-    # Notes.
-
+    # Notes are localized independently of the scoring calculations.
     notes = [
-        "गणना चन्द्र राशी र जन्म नक्षत्रमा आधारित छ।",
-
-        "वर र वधूको क्रमले केही गुणको स्कोर फरक पार्न सक्छ।",
-
-        "योनि मिलानमा प्राकृतिक शत्रु जोडीलाई शून्य र समान योनिलाई चार गुण दिइएको छ; अन्य जोडीलाई तटस्थ दुई गुण दिइएको छ।",
-
-        "ग्रह मैत्रीमा प्रयोग गरिएको स्कोर तालिका एक प्रचलित अष्टकूट पद्धतिमा आधारित छ।",
-
-        "भकूट दोषभङ्गका नियम स्वतः लागू गरिएको छैन।",
-
-        "वश्यमा धनु र मकरको अंशगत विभाजनका लागि चन्द्रमाको राशिभित्रको अंश आवश्यक हुन्छ।",
-
-        "यो प्रारम्भिक गुण मिलान हो; पूर्ण विवाह निर्णय होइन।",
-
-        "क्षेत्रीय परम्पराअनुसार केही तालिका तथा नियम फरक हुन सक्छन्।"
+        _matching_language_text(f"note{i}", language)
+        for i in range(1, 9)
     ]
 
-
     if boy_moon_degree is None or girl_moon_degree is None:
-
-        notes.append(
-            "हालको API बाट चन्द्रमाको अंश प्राप्त नभएकाले "
-            "वश्यको धनु र मकर विभाजन पूर्ण रूपमा लागू भएको छैन।"
-        )
+        notes.append(_matching_language_text("note9", language))
 
 
     return {

@@ -34,8 +34,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function ui(ne, hi, en, sa) {
-        const index = ({ne: 0, hi: 1, en: 2, sa: 3})[currentLanguage()] ?? 0;
-        return [ne, hi, en, sa][index];
+        return window.JyotishLanguage?.pick
+            ? window.JyotishLanguage.pick(ne, hi, en, sa, currentLanguage())
+            : ne;
     }
 
     function translateOutput(value) {
@@ -70,9 +71,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const NEPALI_DIGITS = "०१२३४५६७८९";
 
     function toNepaliDigits(value) {
-        return String(value ?? "").replace(/[0-9]/g, digit =>
-            NEPALI_DIGITS[Number(digit)]
-        );
+        return window.JyotishLanguage?.digits
+            ? window.JyotishLanguage.digits(value, currentLanguage())
+            : String(value ?? "");
     }
 
     function toEnglishDigits(value) {
@@ -114,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!status) return;
 
-        status.textContent = message;
+        status.textContent = window.JyotishLanguage?.translate(message) || message;
         status.className = "location-status " + type;
     }
 
@@ -583,11 +584,9 @@ document.addEventListener("DOMContentLoaded", () => {
         try {
 
             const payload = {
-
                 boy: makePerson("boy", getBoyLocation),
-
-                girl: makePerson("girl", getGirlLocation)
-
+                girl: makePerson("girl", getGirlLocation),
+                language: currentLanguage()
             };
 
 
