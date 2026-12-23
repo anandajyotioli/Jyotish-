@@ -807,6 +807,105 @@ def _get_language(language):
     return language
 
 
+
+# --------------------------------------------------
+# MULTILINGUAL WEEKDAY AND PLANETARY DIGNITY
+# --------------------------------------------------
+
+WEEKDAY_TRANSLATIONS = {
+    "ne": {
+        "Sun": "आइतबार", "Moon": "सोमबार", "Mars": "मङ्गलबार",
+        "Mercury": "बुधबार", "Jupiter": "बिहीबार",
+        "Venus": "शुक्रबार", "Saturn": "शनिबार",
+        "Rahu": "शनिबार (परम्परागत सम्बन्ध)",
+        "Ketu": "मङ्गलबार (परम्परागत सम्बन्ध)",
+    },
+    "hi": {
+        "Sun": "रविवार", "Moon": "सोमवार", "Mars": "मंगलवार",
+        "Mercury": "बुधवार", "Jupiter": "गुरुवार",
+        "Venus": "शुक्रवार", "Saturn": "शनिवार",
+        "Rahu": "शनिवार (पारंपरिक संबंध)",
+        "Ketu": "मंगलवार (पारंपरिक संबंध)",
+    },
+    "en": {
+        "Sun": "Sunday", "Moon": "Monday", "Mars": "Tuesday",
+        "Mercury": "Wednesday", "Jupiter": "Thursday",
+        "Venus": "Friday", "Saturn": "Saturday",
+        "Rahu": "Saturday (traditional association)",
+        "Ketu": "Tuesday (traditional association)",
+    },
+    "sa": {
+        "Sun": "रविवासरः", "Moon": "सोमवासरः",
+        "Mars": "मङ्गलवासरः", "Mercury": "बुधवासरः",
+        "Jupiter": "गुरुवासरः", "Venus": "शुक्रवासरः",
+        "Saturn": "शनिवासरः",
+        "Rahu": "शनिवासरः (पारम्परिकसम्बन्धः)",
+        "Ketu": "मङ्गलवासरः (पारम्परिकसम्बन्धः)",
+    },
+}
+
+DIGNITY_ALIASES = {
+    "exalted": "exalted", "उच्च": "exalted", "उच्चस्थ": "exalted",
+    "own": "own", "स्वगृही": "own", "स्वक्षेत्री": "own",
+    "स्वराशि": "own",
+    "moolatrikona": "moolatrikona", "मूलत्रिकोण": "moolatrikona",
+    "debilitated": "debilitated", "नीच": "debilitated",
+    "नीचस्थ": "debilitated",
+    "extreme_friend": "extreme_friend", "अतिमित्र": "extreme_friend",
+    "friend": "friend", "मित्र": "friend",
+    "neutral": "neutral", "तटस्थ": "neutral", "सम": "neutral",
+    "enemy": "enemy", "शत्रु": "enemy",
+    "extreme_enemy": "extreme_enemy", "अतिशत्रु": "extreme_enemy",
+}
+
+DIGNITY_TRANSLATIONS = {
+    "ne": {
+        "exalted": "उच्च", "own": "स्वगृही",
+        "moolatrikona": "मूलत्रिकोण", "debilitated": "नीच",
+        "extreme_friend": "अतिमित्र", "friend": "मित्र",
+        "neutral": "तटस्थ", "enemy": "शत्रु",
+        "extreme_enemy": "अतिशत्रु",
+    },
+    "hi": {
+        "exalted": "उच्च", "own": "स्वगृही",
+        "moolatrikona": "मूलत्रिकोण", "debilitated": "नीच",
+        "extreme_friend": "परम मित्र", "friend": "मित्र",
+        "neutral": "तटस्थ", "enemy": "शत्रु",
+        "extreme_enemy": "परम शत्रु",
+    },
+    "en": {
+        "exalted": "Exalted", "own": "Own sign",
+        "moolatrikona": "Moolatrikona", "debilitated": "Debilitated",
+        "extreme_friend": "Great friend", "friend": "Friend",
+        "neutral": "Neutral", "enemy": "Enemy",
+        "extreme_enemy": "Great enemy",
+    },
+    "sa": {
+        "exalted": "उच्चः", "own": "स्वक्षेत्री",
+        "moolatrikona": "मूलत्रिकोणस्थः", "debilitated": "नीचः",
+        "extreme_friend": "परममित्रः", "friend": "मित्रः",
+        "neutral": "समः", "enemy": "शत्रुः",
+        "extreme_enemy": "परमशत्रुः",
+    },
+}
+
+
+def _dignity_key(value):
+    if value is None:
+        return None
+    raw = str(value).strip().lower()
+    return DIGNITY_ALIASES.get(raw, DIGNITY_ALIASES.get(raw.replace(" ", "_")))
+
+
+def _localized_dignity(value, language):
+    key = _dignity_key(value)
+    if key is None:
+        return value
+    return DIGNITY_TRANSLATIONS.get(language, DIGNITY_TRANSLATIONS["ne"]).get(
+        key, value
+    )
+
+
 def _get_planet_condition(position, labels):
     conditions = []
 
@@ -819,15 +918,15 @@ def _get_planet_condition(position, labels):
     if combust is True:
         conditions.append(labels["combust"])
 
-    dignity = str(position.get("dignity", "")).lower()
+    dignity = _dignity_key(position.get("dignity"))
 
     if dignity in ("exalted", "own", "moolatrikona"):
         conditions.append(labels["strong"])
 
-    elif dignity in ("debilitated",):
+    elif dignity == "debilitated":
         conditions.append(labels["weak"])
 
-    elif not dignity:
+    elif dignity is None:
         conditions.append(labels["dignity_unknown"])
 
     else:
@@ -984,7 +1083,7 @@ def get_dasha_phala(
             "longitude": position.get("longitude"),
             "retrograde": position.get("retrograde", False),
             "combust": position.get("combust", False),
-            "dignity": position.get("dignity"),
+            "dignity": _localized_dignity(position.get("dignity"), language),
         },
 
         "house_theme": house_theme,
@@ -999,17 +1098,7 @@ def get_dasha_phala(
             "mantra_sanskrit": mantra,
             "meaning": meaning,
             "method": method,
-            "weekday": {
-                "Sun": "Sunday",
-                "Moon": "Monday",
-                "Mars": "Tuesday",
-                "Mercury": "Wednesday",
-                "Jupiter": "Thursday",
-                "Venus": "Friday",
-                "Saturn": "Saturday",
-                "Rahu": "Saturday (traditional association)",
-                "Ketu": "Tuesday (traditional association)",
-            }[planet],
+            "weekday": WEEKDAY_TRANSLATIONS[language][planet],
         },
 
         "caution": labels["caution_text"],
