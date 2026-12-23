@@ -1439,9 +1439,9 @@ function translateSubtree(root, language) {
   while (walker.nextNode()) nodes.push(walker.currentNode);
 
   nodes.forEach((node) => {
-    // Keep canonical location names and select options unchanged.
+    // Preserve canonical location selectors and language selectors; translate other dropdown options.
     if (node.parentElement?.closest(
-      '#locationResults, #selectedLocation, #nepalProvince, #nepalDistrict, #nepalLocalLevel, [data-no-translate], select'
+      '#locationResults, #selectedLocation, #nepalProvince, #nepalDistrict, #nepalLocalLevel, #kundaliLanguage, #calendarLanguage, [data-no-translate]'
     )) return;
     if (!originalTextNodes.has(node)) {
       originalTextNodes.set(node, node.nodeValue);
