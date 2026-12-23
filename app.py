@@ -20,6 +20,7 @@ from bs_date_utils import parse_bs_date
 from nepali_calendar import calendar_bp
 from calendar_events import calendar_events_bp
 from dasha import calculate_vimshottari
+from dasha_phal import get_dasha_phala
 from yoga_dosha import calculate_yogas_doshas
 from strength import calculate_ashtakavarga
 
@@ -1773,6 +1774,29 @@ def dasha_api():
             return jsonify({
                 "error": result["error"]
             }), 400
+
+        # Generate interpretation in all supported languages.
+        current_periods = result.get("current_at_birth") or {}
+        maha = current_periods.get("mahadasha") or {}
+        antara = current_periods.get("antardasha") or {}
+        pratyantara = current_periods.get("pratyantardasha") or {}
+
+        maha_lord = maha.get("lord")
+        antara_lord = antara.get("lord")
+        pratyantara_lord = pratyantara.get("lord")
+
+        result["phala_i18n"] = {}
+        if maha_lord:
+            for lang in ("ne", "hi", "en", "sa"):
+                phala = get_dasha_phala(
+                    positions,
+                    maha_lord,
+                    antardasha_lord=antara_lord,
+                    pratyantardasha_lord=pratyantara_lord,
+                    language=lang,
+                )
+                if phala.get("success"):
+                    result["phala_i18n"][lang] = phala
 
         return jsonify({
 

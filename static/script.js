@@ -860,6 +860,7 @@ function createDashaSection() {
       <div id="dashaBirthSummary"></div>
       <h4 style="margin-top:18px;color:#54258a;">जन्म समयमा चलिरहेको दशा</h4>
       <div id="currentDashaResult"></div>
+      <div id="dashaPhalaResult"></div>
       <h4 style="margin-top:20px;color:#54258a;">जन्म महादशाको बाँकी अवधि</h4>
       <div id="dashaBalanceResult"></div>
       <h4 style="margin-top:20px;color:#54258a;">महादशा तालिका</h4>
@@ -914,6 +915,87 @@ function dashaPeriodTable(periods, level) {
         </tbody>
       </table>
     </div>
+  `;
+}
+
+
+const dashaPhalaLabels = {
+  ne: {
+    heading:"दशा फलादेश", planet:"दशा स्वामी",
+    conditions:"विशेष अवस्था", favorable:"अनुकूल पक्ष",
+    challenges:"चुनौती तथा सावधानी", remedy:"परम्परागत उपाय",
+    mantra:"मन्त्र", meaning:"अर्थ", method:"विधि",
+    weekday:"सम्बन्धित बार", caution:"सावधानी",
+    unavailable:"दशा फलादेश उपलब्ध छैन।"
+  },
+  hi: {
+    heading:"दशा फलादेश", planet:"दशा स्वामी",
+    conditions:"विशेष स्थिति", favorable:"अनुकूल पक्ष",
+    challenges:"चुनौतियाँ और सावधानियाँ", remedy:"पारंपरिक उपाय",
+    mantra:"मंत्र", meaning:"अर्थ", method:"विधि",
+    weekday:"संबंधित वार", caution:"सावधानी",
+    unavailable:"दशा फलादेश उपलब्ध नहीं है।"
+  },
+  en: {
+    heading:"Dasha Interpretation", planet:"Dasha Lord",
+    conditions:"Special Conditions", favorable:"Favorable Indications",
+    challenges:"Challenges and Cautions", remedy:"Traditional Remedies",
+    mantra:"Mantra", meaning:"Meaning", method:"Method",
+    weekday:"Associated Weekday", caution:"Caution",
+    unavailable:"Dasha interpretation is unavailable."
+  },
+  sa: {
+    heading:"दशाफलविचारः", planet:"दशेशः",
+    conditions:"विशेषस्थितयः", favorable:"अनुकूलफलानि",
+    challenges:"सावधानताः", remedy:"पारम्परिकोपायाः",
+    mantra:"मन्त्रः", meaning:"अर्थः", method:"विधिः",
+    weekday:"सम्बद्धवासरः", caution:"सावधानी"
+  }
+};
+
+function renderDashaPhala(data) {
+  const lang = currentKundaliLanguage();
+  const L = dashaPhalaLabels[lang] || dashaPhalaLabels.ne;
+  const f = data?.phala_i18n?.[lang];
+
+  if (!f || !f.success) {
+    return `<p>${escapeHTML(L.unavailable)}</p>`;
+  }
+
+  const esc = v => escapeHTML(String(v ?? ""));
+  const list = v => {
+    if (!Array.isArray(v)) v = v ? [v] : [];
+    return v.map(x => {
+      if (x && typeof x === "object") {
+        x = x.text || x.description || x.name || x.meaning || "";
+      }
+      return `<li>${esc(x)}</li>`;
+    }).join("");
+  };
+
+  const p = f.planet || {};
+  const r = f.remedy || {};
+  const section = (title, value) => {
+    const items = list(value);
+    return items ? `<h4>${esc(title)}</h4><ul>${items}</ul>` : "";
+  };
+
+  return `
+    <section class="result-card" style="margin-top:18px;">
+      <h4>${esc(f.title || L.heading)}</h4>
+      <p><strong>${esc(L.planet)}:</strong>
+        ${esc(p.name || p.key || "—")}</p>
+      ${p.dignity ? `<p>${esc(p.dignity)}</p>` : ""}
+      ${section(L.conditions, f.conditions)}
+      ${section(L.favorable, f.favorable)}
+      ${section(L.challenges, f.challenges)}
+      <h4>${esc(L.remedy)}</h4>
+      ${r.mantra_sanskrit ? `<p><strong>${esc(L.mantra)}:</strong> ${esc(r.mantra_sanskrit)}</p>` : ""}
+      ${r.meaning ? `<p><strong>${esc(L.meaning)}:</strong> ${esc(r.meaning)}</p>` : ""}
+      ${r.method ? `<p><strong>${esc(L.method)}:</strong> ${esc(r.method)}</p>` : ""}
+      ${r.weekday ? `<p><strong>${esc(L.weekday)}:</strong> ${esc(r.weekday)}</p>` : ""}
+      ${f.caution ? `<p class="status-message info"><strong>${esc(L.caution)}:</strong> ${esc(f.caution)}</p>` : ""}
+    </section>
   `;
 }
 
@@ -984,6 +1066,8 @@ function displayDasha(data) {
       ${dashaPeriodTable(md.antardasha || [], "antardasha")}
     </details>
   `).join("") || "महादशा विवरण उपलब्ध भएन।");
+
+  setHTML("dashaPhalaResult", renderDashaPhala(data));
 }
 
 async function loadAndDisplayDasha(payload) {
