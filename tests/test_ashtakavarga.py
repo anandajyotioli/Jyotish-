@@ -48,10 +48,36 @@ class AshtakavargaTests(unittest.TestCase):
 
     def test_api_response_contract_and_shodhya_components(self):
         result = calculate_ashtakavarga(self.positions, 0)
-        self.assertEqual(set(result), {
-            "bhinnashtakavarga", "sarvashtakavarga", "analysis",
-            "trikona_shodhana", "ekadhipatya_shodhana", "shodhya_pinda", "notes",
-        })
+        self.assertEqual(
+            set(result),
+            {
+                "bhinnashtakavarga",
+                "sarvashtakavarga",
+                "analysis",
+                "trikona_shodhana",
+                "ekadhipatya_shodhana",
+                "shodhya_pinda",
+                "notes",
+                "analysis_i18n",
+                "notes_i18n",
+            },
+        )
+        self.assertEqual(set(result["analysis_i18n"]), {"ne", "hi", "en", "sa"})
+        self.assertEqual(set(result["notes_i18n"]), {"ne", "hi", "en", "sa"})
+
+        for language in ("ne", "hi", "en", "sa"):
+            self.assertEqual(
+                set(result["analysis_i18n"][language]),
+                set(result["analysis"]),
+            )
+            self.assertEqual(len(result["notes_i18n"][language]), 7)
+
+        self.assertEqual(
+            result["analysis_i18n"]["en"]["0"]["level"],
+            "High points" if result["analysis"]["0"]["level"] == "उच्च बिन्दु"
+            else result["analysis_i18n"]["en"]["0"]["level"],
+        )
+
         for planet in PLANETS:
             pinda = result["shodhya_pinda"][planet]
             self.assertEqual(pinda["shodhya_pinda"], pinda["rashi_pinda"] + pinda["graha_pinda"])

@@ -1059,24 +1059,135 @@ function createAshtakavargaSection() {
   return section;
 }
 
+
+const ashtakavargaTranslations = {
+  "कुल बिन्दु": ["कुल बिंदु", "Total points", "कुलबिन्दवः"],
+  "बिन्दु": ["बिंदु", "Points", "बिन्दवः"],
+  "राशि": ["राशि", "Sign", "राशिः"],
+  "कुल": ["कुल", "Total", "कुलम्"],
+  "ग्रह": ["ग्रह", "Planet", "ग्रहः"],
+  "राशि पिण्ड": ["राशि पिंड", "Sign Pinda", "राशिपिण्डः"],
+  "ग्रह पिण्ड": ["ग्रह पिंड", "Planet Pinda", "ग्रहपिण्डः"],
+  "शोधन पिण्ड": ["शोधन पिंड", "Shodhya Pinda", "शोध्यपिण्डः"],
+  "कुल सर्वाष्टकवर्ग बिन्दु": ["कुल सर्वाष्टकवर्ग बिंदु", "Total Sarvashtakavarga points", "सर्वाष्टकवर्गस्य कुलबिन्दवः"],
+  "राशिको संख्या": ["राशियों की संख्या", "Number of signs", "राशीनां संख्या"],
+  "योगदान गर्ने ग्रह": ["योगदान देने वाले ग्रह", "Contributing planets", "योगदायकाः ग्रहाः"],
+  "मूल सर्वाष्टकवर्ग": ["मूल सर्वाष्टकवर्ग", "Original Sarvashtakavarga", "मूलसर्वाष्टकवर्गः"],
+  "मूल सर्वाष्टकवर्ग विश्लेषण": ["मूल सर्वाष्टकवर्ग विश्लेषण", "Original Sarvashtakavarga Analysis", "मूलसर्वाष्टकवर्गविश्लेषणम्"],
+  "ग्रहगत मूल भिन्नाष्टकवर्ग": ["ग्रहगत मूल भिन्नाष्टकवर्ग", "Planet-wise Original Bhinnashtakavarga", "ग्रहानुसारं मूलभिन्नाष्टकवर्गः"],
+  "त्रिकोण शोधन": ["त्रिकोण शोधन", "Trikona Shodhana", "त्रिकोणशोधनम्"],
+  "त्रिकोण शोधनपछिको BAV": ["त्रिकोण शोधन के बाद BAV", "BAV after Trikona Shodhana", "त्रिकोणशोधनानन्तरं BAV"],
+  "त्रिकोण शोधनपछिको SAV": ["त्रिकोण शोधन के बाद SAV", "SAV after Trikona Shodhana", "त्रिकोणशोधनानन्तरं SAV"],
+  "एकाधिपत्य शोधनपछिको BAV": ["एकाधिपत्य शोधन के बाद BAV", "BAV after Ekadhipatya Shodhana", "एकाधिपत्यशोधनानन्तरं BAV"],
+  "एकाधिपत्य शोधनपछिको SAV": ["एकाधिपत्य शोधन के बाद SAV", "SAV after Ekadhipatya Shodhana", "एकाधिपत्यशोधनानन्तरं SAV"],
+  "गणना उपलब्ध": ["गणना उपलब्ध", "Calculation available", "गणना उपलब्धा"],
+  "गणना सम्बन्धी जानकारी": ["गणना संबंधी जानकारी", "Calculation notes", "गणनासम्बद्धाः सूचनाः"],
+  "तालिकाको जोड": ["तालिका का योग", "Table sum", "सारण्याः योगः"],
+  "कुल बिन्दुसँग मिल्यो": ["कुल बिंदुओं से मेल खाता है", "Matches total points", "कुलबिन्दुभिः समानम्"],
+  "कुल बिन्दुसँग मिलेन": ["कुल बिंदुओं से मेल नहीं खाता", "Does not match total points", "कुलबिन्दुभिः न समानम्"],
+  "शोधन पिण्ड = राशि पिण्ड + ग्रह पिण्ड।": ["शोधन पिंड = राशि पिंड + ग्रह पिंड।", "Shodhya Pinda = Sign Pinda + Planet Pinda.", "शोध्यपिण्डः = राशिपिण्डः + ग्रहपिण्डः।"],
+  "विवरण उपलब्ध छैन।": ["विवरण उपलब्ध नहीं है।", "Details are unavailable.", "विवरणं उपलब्धं नास्ति।"],
+  "शोधन पिण्डको विवरण उपलब्ध छैन।": ["शोधन पिंड का विवरण उपलब्ध नहीं है।", "Shodhya Pinda details are unavailable.", "शोध्यपिण्डस्य विवरणं उपलब्धं नास्ति।"],
+  "शोधन पिण्डको गणना परिणाम उपलब्ध छैन।": ["शोधन पिंड की गणना का परिणाम उपलब्ध नहीं है।", "Shodhya Pinda calculation result is unavailable.", "शोध्यपिण्डगणनाफलं उपलब्धं नास्ति।"],
+  "त्रिकोण शोधनको विवरण उपलब्ध छैन।": ["त्रिकोण शोधन का विवरण उपलब्ध नहीं है।", "Trikona Shodhana details are unavailable.", "त्रिकोणशोधनस्य विवरणं उपलब्धं नास्ति।"],
+  "एकाधिपत्य शोधनको विवरण उपलब्ध छैन।": ["एकाधिपत्य शोधन का विवरण उपलब्ध नहीं है।", "Ekadhipatya Shodhana details are unavailable.", "एकाधिपत्यशोधनस्य विवरणं उपलब्धं नास्ति।"],
+  "अष्टकवर्ग विवरण उपलब्ध भएन।": ["अष्टकवर्ग का विवरण उपलब्ध नहीं हुआ।", "Ashtakavarga details are unavailable.", "अष्टकवर्गविवरणं उपलब्धं नाभवत्।"],
+  "अष्टकवर्गको नतिजा अपूर्ण छ।": ["अष्टकवर्ग का परिणाम अधूरा है।", "Ashtakavarga result is incomplete.", "अष्टकवर्गस्य फलम् अपूर्णम् अस्ति।"],
+  "बिन्दु": ["बिंदु", "Points", "बिन्दवः"]
+};
+
+const ashtakavargaPlanetNames = {
+  Sun: ["सूर्य", "सूर्य", "Sun", "सूर्यः"],
+  Moon: ["चन्द्र", "चंद्र", "Moon", "चन्द्रः"],
+  Mars: ["मङ्गल", "मंगल", "Mars", "मङ्गलः"],
+  Mercury: ["बुध", "बुध", "Mercury", "बुधः"],
+  Jupiter: ["बृहस्पति", "बृहस्पति", "Jupiter", "बृहस्पतिः"],
+  Venus: ["शुक्र", "शुक्र", "Venus", "शुक्रः"],
+  Saturn: ["शनि", "शनि", "Saturn", "शनिः"]
+};
+
+const ashtakavargaSignNames = [
+  ["मेष", "मेष", "Aries", "मेषः"],
+  ["वृष", "वृषभ", "Taurus", "वृषभः"],
+  ["मिथुन", "मिथुन", "Gemini", "मिथुनम्"],
+  ["कर्कट", "कर्क", "Cancer", "कर्कटः"],
+  ["सिंह", "सिंह", "Leo", "सिंहः"],
+  ["कन्या", "कन्या", "Virgo", "कन्या"],
+  ["तुला", "तुला", "Libra", "तुला"],
+  ["वृश्चिक", "वृश्चिक", "Scorpio", "वृश्चिकः"],
+  ["धनु", "धनु", "Sagittarius", "धनुः"],
+  ["मकर", "मकर", "Capricorn", "मकरः"],
+  ["कुम्भ", "कुंभ", "Aquarius", "कुम्भः"],
+  ["मीन", "मीन", "Pisces", "मीनः"]
+];
+
+function avLanguage() {
+  return currentKundaliLanguage();
+}
+
+function avText(text) {
+  const language = avLanguage();
+  const index = { ne: 0, hi: 0, en: 1, sa: 2 }[language];
+  const explicit = ashtakavargaTranslations[text];
+
+  if (explicit) {
+    return language === "ne" ? text : explicit[
+      language === "hi" ? 0 : language === "en" ? 1 : 2
+    ];
+  }
+  return translateText(text, language);
+}
+
+function avNumber(value) {
+  const language = avLanguage();
+  const text = String(value);
+  return window.JyotishLanguage?.digits
+    ? window.JyotishLanguage.digits(text, language)
+    : text;
+}
+
+function avPlanet(planet) {
+  const language = avLanguage();
+  const index = { ne: 0, hi: 1, en: 2, sa: 3 }[language] ?? 0;
+  return ashtakavargaPlanetNames[planet]?.[index] || planet;
+}
+
+function avSign(index) {
+  const language = avLanguage();
+  const languageIndex = { ne: 0, hi: 1, en: 2, sa: 3 }[language] ?? 0;
+  return ashtakavargaSignNames[index]?.[languageIndex]
+    || `${avText("राशि")} ${avNumber(index + 1)}`;
+}
+
 function renderSavTable(sav, containerId, title) {
   const box = $(containerId);
   if (!box) return;
+
   if (!sav || !Array.isArray(sav.bindus)) {
-    box.innerHTML = "<p>विवरण उपलब्ध छैन।</p>";
+    box.innerHTML = `<p>${escapeHTML(avText("विवरण उपलब्ध छैन।"))}</p>`;
     return;
   }
+
   box.innerHTML = `
-    <h5 style="margin:12px 0;">${escapeHTML(title)}</h5>
+    <h5 style="margin:12px 0;">${escapeHTML(avText(title))}</h5>
     <div class="panchang-grid">
-      <div class="panchang-item"><span>कुल बिन्दु</span><strong>${Number(sav.total)}</strong></div>
+      <div class="panchang-item">
+        <span>${escapeHTML(avText("कुल बिन्दु"))}</span>
+        <strong>${avNumber(Number(sav.total))}</strong>
+      </div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>राशि</th><th>बिन्दु</th></tr></thead>
+        <thead><tr>
+          <th>${escapeHTML(avText("राशि"))}</th>
+          <th>${escapeHTML(avText("बिन्दु"))}</th>
+        </tr></thead>
         <tbody>
           ${sav.bindus.map((value, index) => `
-            <tr><td>${signNamesNepali[index] || `राशि ${index + 1}`}</td><td><strong>${Number(value)}</strong></td></tr>
+            <tr>
+              <td>${escapeHTML(avSign(index))}</td>
+              <td><strong>${avNumber(Number(value))}</strong></td>
+            </tr>
           `).join("")}
         </tbody>
       </table>
@@ -1088,13 +1199,14 @@ function renderBavTables(bav, containerId, title) {
   const box = $(containerId);
   if (!box) return;
   box.innerHTML = "";
+
   if (!bav) {
-    box.innerHTML = "<p>विवरण उपलब्ध छैन।</p>";
+    box.innerHTML = `<p>${escapeHTML(avText("विवरण उपलब्ध छैन।"))}</p>`;
     return;
   }
 
   const heading = document.createElement("h5");
-  heading.textContent = title;
+  heading.textContent = avText(title);
   heading.style.margin = "15px 0";
   box.appendChild(heading);
 
@@ -1102,24 +1214,38 @@ function renderBavTables(bav, containerId, title) {
     const item = bav[planet];
     if (!item || !Array.isArray(item.bindus)) return;
 
-    const total = item.bindus.reduce((sum, value) => sum + Number(value), 0);
+    const total = item.bindus.reduce(
+      (sum, value) => sum + Number(value), 0
+    );
+
     const section = document.createElement("div");
     section.style.marginBottom = "22px";
     section.innerHTML = `
-      <h5 style="margin:12px 0;">${escapeHTML(planetNames[planet] || planet)} — कुल ${Number(item.total)} बिन्दु</h5>
+      <h5 style="margin:12px 0;">
+        ${escapeHTML(avPlanet(planet))} — ${escapeHTML(avText("कुल"))}
+        ${avNumber(Number(item.total))} ${escapeHTML(avText("बिन्दु"))}
+      </h5>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>राशि</th><th>बिन्दु</th></tr></thead>
+          <thead><tr>
+            <th>${escapeHTML(avText("राशि"))}</th>
+            <th>${escapeHTML(avText("बिन्दु"))}</th>
+          </tr></thead>
           <tbody>
             ${item.bindus.map((value, index) => `
-              <tr><td>${signNamesNepali[index] || `राशि ${index + 1}`}</td><td>${Number(value)}</td></tr>
+              <tr>
+                <td>${escapeHTML(avSign(index))}</td>
+                <td>${avNumber(Number(value))}</td>
+              </tr>
             `).join("")}
           </tbody>
         </table>
       </div>
       <p style="font-size:12px;margin-top:6px;">
-        तालिकाको जोड: ${total}
-        ${total === Number(item.total) ? "✓ कुल बिन्दुसँग मिल्यो" : "⚠ कुल बिन्दुसँग मिलेन"}
+        ${escapeHTML(avText("तालिकाको जोड"))}: ${avNumber(total)}
+        ${total === Number(item.total)
+          ? "✓ " + escapeHTML(avText("कुल बिन्दुसँग मिल्यो"))
+          : "⚠ " + escapeHTML(avText("कुल बिन्दुसँग मिलेन"))}
       </p>
     `;
     box.appendChild(section);
@@ -1129,18 +1255,20 @@ function renderBavTables(bav, containerId, title) {
 function renderSavAnalysis(sav, analysis) {
   const box = $("savAnalysis");
   if (!box) return;
+
   if (!sav || !Array.isArray(sav.bindus)) {
     box.innerHTML = "";
     return;
   }
+
   box.innerHTML = `
     <div class="panchang-grid">
       ${sav.bindus.map((value, index) => {
         const item = analysis?.[String(index)] || {};
         return `
           <div class="panchang-item">
-            <span>${signNamesNepali[index] || `राशि ${index + 1}`}</span>
-            <strong>${Number(value)} बिन्दु</strong>
+            <span>${escapeHTML(avSign(index))}</span>
+            <strong>${avNumber(Number(value))} ${escapeHTML(avText("बिन्दु"))}</strong>
             <small>${escapeHTML(item.level || "")}</small>
             <small>${escapeHTML(item.meaning || "")}</small>
           </div>
@@ -1153,50 +1281,65 @@ function renderSavAnalysis(sav, analysis) {
 function renderShodhyaPinda(data) {
   const box = $("shodhyaPindaResult");
   if (!box) return;
+
   if (!data || typeof data !== "object") {
-    box.innerHTML = "<p>शोधन पिण्डको विवरण उपलब्ध छैन।</p>";
+    box.innerHTML = `<p>${escapeHTML(avText("शोधन पिण्डको विवरण उपलब्ध छैन।"))}</p>`;
     return;
   }
 
   const rows = ashtakavargaPlanetOrder.map((planet) => {
     const item = data[planet];
     if (!item) return "";
+
     const rashi = Number(item.rashi_pinda);
     const graha = Number(item.graha_pinda);
     const total = Number(item.shodhya_pinda);
     if (![rashi, graha, total].every(Number.isFinite)) return "";
+
     return `
       <tr>
-        <td>${escapeHTML(planetNames[planet] || planet)}</td>
-        <td>${rashi}</td><td>${graha}</td><td><strong>${total}</strong></td>
+        <td>${escapeHTML(avPlanet(planet))}</td>
+        <td>${avNumber(rashi)}</td>
+        <td>${avNumber(graha)}</td>
+        <td><strong>${avNumber(total)}</strong></td>
       </tr>
     `;
   }).join("");
 
   if (!rows) {
-    box.innerHTML = "<p>शोधन पिण्डको गणना परिणाम उपलब्ध छैन।</p>";
+    box.innerHTML = `<p>${escapeHTML(avText("शोधन पिण्डको गणना परिणाम उपलब्ध छैन।"))}</p>`;
     return;
   }
+
   box.innerHTML = `
     <div class="table-wrap">
       <table>
-        <thead><tr><th>ग्रह</th><th>राशि पिण्ड</th><th>ग्रह पिण्ड</th><th>शोधन पिण्ड</th></tr></thead>
+        <thead><tr>
+          <th>${escapeHTML(avText("ग्रह"))}</th>
+          <th>${escapeHTML(avText("राशि पिण्ड"))}</th>
+          <th>${escapeHTML(avText("ग्रह पिण्ड"))}</th>
+          <th>${escapeHTML(avText("शोधन पिण्ड"))}</th>
+        </tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
-    <p style="font-size:12px;margin-top:10px;">शोधन पिण्ड = राशि पिण्ड + ग्रह पिण्ड।</p>
+    <p style="font-size:12px;margin-top:10px;">
+      ${escapeHTML(avText("शोधन पिण्ड = राशि पिण्ड + ग्रह पिण्ड।"))}
+    </p>
   `;
 }
 
 function displayAshtakavarga(result) {
   if (!result || result.error) {
-    throw new Error(result?.error || "अष्टकवर्ग विवरण उपलब्ध भएन।");
+    throw new Error(result?.error || avText("अष्टकवर्ग विवरण उपलब्ध भएन।"));
   }
 
+  const language = avLanguage();
   const bav = result.bhinnashtakavarga;
   const sav = result.sarvashtakavarga;
+
   if (!bav || !sav || !Array.isArray(sav.bindus)) {
-    throw new Error("अष्टकवर्गको नतिजा अपूर्ण छ।");
+    throw new Error(avText("अष्टकवर्गको नतिजा अपूर्ण छ।"));
   }
 
   if ($("ashtakavargaLoading")) $("ashtakavargaLoading").hidden = true;
@@ -1204,41 +1347,81 @@ function displayAshtakavarga(result) {
 
   setHTML("savSummary", `
     <div class="panchang-grid">
-      <div class="panchang-item"><span>कुल सर्वाष्टकवर्ग बिन्दु</span><strong>${Number(sav.total)}</strong></div>
-      <div class="panchang-item"><span>राशिको संख्या</span><strong>१२</strong></div>
-      <div class="panchang-item"><span>योगदान गर्ने ग्रह</span><strong>७</strong></div>
+      <div class="panchang-item">
+        <span>${escapeHTML(avText("कुल सर्वाष्टकवर्ग बिन्दु"))}</span>
+        <strong>${avNumber(Number(sav.total))}</strong>
+      </div>
+      <div class="panchang-item">
+        <span>${escapeHTML(avText("राशिको संख्या"))}</span>
+        <strong>${avNumber(12)}</strong>
+      </div>
+      <div class="panchang-item">
+        <span>${escapeHTML(avText("योगदान गर्ने ग्रह"))}</span>
+        <strong>${avNumber(7)}</strong>
+      </div>
     </div>
   `);
+
   renderSavTable(sav, "savTable", "मूल सर्वाष्टकवर्ग");
-  renderSavAnalysis(sav, result.analysis);
+
+  const localizedAnalysis =
+    result.analysis_i18n?.[language] || result.analysis || {};
+  renderSavAnalysis(sav, localizedAnalysis);
+
   renderBavTables(bav, "bavResult", "ग्रहगत मूल भिन्नाष्टकवर्ग");
 
   const trikona = result.trikona_shodhana;
   if (trikona) {
     setHTML("trikonaSummary", `
-      <div class="panchang-item"><span>त्रिकोण शोधन</span><strong>गणना उपलब्ध</strong></div>
+      <div class="panchang-item">
+        <span>${escapeHTML(avText("त्रिकोण शोधन"))}</span>
+        <strong>${escapeHTML(avText("गणना उपलब्ध"))}</strong>
+      </div>
     `);
-    renderBavTables(trikona.bhinnashtakavarga, "trikonaBavResult", "त्रिकोण शोधनपछिको BAV");
-    renderSavTable(trikona.sarvashtakavarga, "trikonaSavResult", "त्रिकोण शोधनपछिको SAV");
+    renderBavTables(
+      trikona.bhinnashtakavarga,
+      "trikonaBavResult",
+      "त्रिकोण शोधनपछिको BAV"
+    );
+    renderSavTable(
+      trikona.sarvashtakavarga,
+      "trikonaSavResult",
+      "त्रिकोण शोधनपछिको SAV"
+    );
   } else {
-    setText("trikonaSummary", "त्रिकोण शोधनको विवरण उपलब्ध छैन।");
+    setText("trikonaSummary", avText("त्रिकोण शोधनको विवरण उपलब्ध छैन।"));
     setHTML("trikonaBavResult", "");
     setHTML("trikonaSavResult", "");
   }
 
   const ekadhipatya = result.ekadhipatya_shodhana;
   if (ekadhipatya) {
-    renderBavTables(ekadhipatya.bhinnashtakavarga, "ekadhipatyaBavResult", "एकाधिपत्य शोधनपछिको BAV");
-    renderSavTable(ekadhipatya.sarvashtakavarga, "ekadhipatyaSavResult", "एकाधिपत्य शोधनपछिको SAV");
+    renderBavTables(
+      ekadhipatya.bhinnashtakavarga,
+      "ekadhipatyaBavResult",
+      "एकाधिपत्य शोधनपछिको BAV"
+    );
+    renderSavTable(
+      ekadhipatya.sarvashtakavarga,
+      "ekadhipatyaSavResult",
+      "एकाधिपत्य शोधनपछिको SAV"
+    );
   } else {
-    setText("ekadhipatyaBavResult", "एकाधिपत्य शोधनको विवरण उपलब्ध छैन।");
+    setText(
+      "ekadhipatyaBavResult",
+      avText("एकाधिपत्य शोधनको विवरण उपलब्ध छैन।")
+    );
     setHTML("ekadhipatyaSavResult", "");
   }
 
   renderShodhyaPinda(result.shodhya_pinda);
-  const notes = Array.isArray(result.notes) ? result.notes : [];
+
+  const notes = result.notes_i18n?.[language]
+    || result.notes
+    || [];
+
   setHTML("ashtakavargaNotes", `
-    <h5>गणना सम्बन्धी जानकारी</h5>
+    <h5>${escapeHTML(avText("गणना सम्बन्धी जानकारी"))}</h5>
     <ul style="padding-left:20px;">
       ${notes.map((note) => `<li>${escapeHTML(note)}</li>`).join("")}
     </ul>

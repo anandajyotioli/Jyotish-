@@ -610,6 +610,83 @@ def calculate_shodhya_pinda(
 # COMPLETE ASHTAKAVARGA ENGINE
 # ==================================================
 
+
+def _build_ashtakavarga_i18n(analysis, notes):
+    levels = {
+        "उच्च बिन्दु": {
+            "ne": ("उच्च बिन्दु", "सापेक्ष रूपमा बलियो समर्थन"),
+            "hi": ("उच्च बिंदु", "अपेक्षाकृत मजबूत समर्थन"),
+            "en": ("High points", "Relatively strong support"),
+            "sa": ("उच्चबिन्दवः", "तुलनया दृढं समर्थनम्"),
+        },
+        "मध्यमभन्दा राम्रो": {
+            "ne": ("मध्यमभन्दा राम्रो", "सामान्यतः अनुकूल समर्थन"),
+            "hi": ("औसत से बेहतर", "सामान्यतः अनुकूल समर्थन"),
+            "en": ("Above average", "Generally favorable support"),
+            "sa": ("औसतात् श्रेष्ठम्", "सामान्यतः अनुकूलं समर्थनम्"),
+        },
+        "मध्यम": {
+            "ne": ("मध्यम", "मिश्रित परिणाम"),
+            "hi": ("मध्यम", "मिश्रित परिणाम"),
+            "en": ("Moderate", "Mixed results"),
+            "sa": ("मध्यमम्", "मिश्रितानि फलानि"),
+        },
+        "कम बिन्दु": {
+            "ne": ("कम बिन्दु", "थप सावधानीपूर्वक विश्लेषण आवश्यक"),
+            "hi": ("कम बिंदु", "अधिक सावधानीपूर्वक विश्लेषण आवश्यक"),
+            "en": ("Low points", "Further cautious analysis is needed"),
+            "sa": ("अल्पबिन्दवः", "अधिकं सावधानतया विश्लेषणम् आवश्यकम्"),
+        },
+    }
+
+    notes_by_language = {
+        "ne": list(notes),
+        "hi": [
+            "मूल BAV और SAV सुरक्षित रखे गए हैं; शोधन के प्रत्येक चरण अलग लौटाए जाते हैं।",
+            "राशि सूचकांक ०=मेष से ११=मीन तक हैं; योगदान की दूरी १-आधारित है।",
+            "त्रिकोण शोधन मूल BAV के बाद और एकाधिपत्य शोधन उसके बाद किया जाता है।",
+            "एकाधिपत्य शोधन में केवल सात शास्त्रीय ग्रहों का उपयोग होता है; राहु/केतु शामिल नहीं हैं।",
+            "शोध्य पिण्ड एकाधिपत्य शोधन के बाद के BAV तथा प्रचलित राशि/ग्रह गुणकों से निकाला जाता है।",
+            "SAV के उच्च/मध्यम/कम स्तर व्याख्यात्मक अनुमान हैं, सार्वभौमिक शास्त्रीय सीमाएँ नहीं।",
+            "परंपरागत ग्रंथों और संप्रदायों के अनुसार कुछ गणना नियम भिन्न हो सकते हैं।",
+        ],
+        "en": [
+            "Original BAV and SAV are preserved; each purification stage is returned separately.",
+            "Sign indices run from 0=Aries to 11=Pisces; contribution distances are 1-based.",
+            "Trikona Shodhana is performed after original BAV, followed by Ekadhipatya Shodhana.",
+            "Ekadhipatya Shodhana uses only the seven classical planets for occupancy; Rahu and Ketu are excluded.",
+            "Shodhya Pinda is derived from BAV after Ekadhipatya Shodhana and the traditional sign/planet multipliers.",
+            "High, moderate, and low SAV levels are interpretive heuristics, not universal classical thresholds.",
+            "Some calculation rules may differ across traditional texts and schools.",
+        ],
+        "sa": [
+            "मूलं BAV तथा SAV सुरक्षिते स्तः; शोधनस्य प्रत्येकः चरणः पृथक् प्रदर्श्यते।",
+            "राशिसूचकाङ्काः ०=मेषतः ११=मीनपर्यन्ताः सन्ति; योगदानदूरत्वं प्रथमाधारितम् अस्ति।",
+            "मूल BAV अनन्तरं त्रिकोणशोधनं, ततः एकाधिपत्यशोधनं क्रियते।",
+            "एकाधिपत्यशोधने स्थाननिर्णयाय सप्त शास्त्रीयग्रहाः एव प्रयुज्यन्ते; राहुकेतू न समाविष्टौ।",
+            "शोध्यपिण्डः एकाधिपत्यशोधनानन्तरस्य BAV तथा पारम्परिकराशिग्रहगुणकैः गणितः।",
+            "SAV इत्यस्य उच्चमध्यमनीचस्तराः व्याख्यात्मकाः अनुमानाः सन्ति, न सार्वत्रिकाः शास्त्रीयमर्यादाः।",
+            "पारम्परिकग्रन्थेषु सम्प्रदायेषु च केचन गणनानियमाः भिन्नाः भवितुम् अर्हन्ति।",
+        ],
+    }
+
+    analysis_i18n = {}
+    for language in ("ne", "hi", "en", "sa"):
+        localized = {}
+        for index, item in analysis.items():
+            row = dict(item)
+            translated = levels.get(item.get("level"), {}).get(language)
+            if translated:
+                row["level"], row["meaning"] = translated
+            localized[str(index)] = row
+        analysis_i18n[language] = localized
+
+    return {
+        "analysis_i18n": analysis_i18n,
+        "notes_i18n": notes_by_language,
+    }
+
+
 def calculate_ashtakavarga(
     positions,
     ascendant_sign
@@ -669,7 +746,7 @@ def calculate_ashtakavarga(
         positions,
     )
 
-    return {
+    result = {
 
         "bhinnashtakavarga": bav,
 
@@ -708,3 +785,6 @@ def calculate_ashtakavarga(
         ],
 
     }
+    localized = _build_ashtakavarga_i18n(result['analysis'], result['notes'])
+    result.update(localized)
+    return result
