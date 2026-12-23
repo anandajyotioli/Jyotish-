@@ -21,9 +21,13 @@
   const language = () => window.JyotishLanguage?.get() || "ne";
   const tr = value => window.JyotishLanguage?.translate(value, language()) || value;
   const digits = value => {
+    if (window.JyotishLanguage?.digits) {
+      return window.JyotishLanguage.digits(value, language());
+    }
+
     const code = language();
     if (code === "en") return String(value);
-    const set = code === "hi" ? "०१२३४५६७८९" : "०१२३४५६७८९";
+    const set = "०१२३४५६७८९";
     return String(value).replace(/[0-9]/g, d => set[Number(d)]);
   };
   const asciiDigits = value =>

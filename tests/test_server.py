@@ -1,6 +1,7 @@
 """Production entry point health and API contract tests."""
 
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 
 from flask import jsonify
@@ -177,6 +178,48 @@ class ServerTests(unittest.TestCase):
             response.get_json()["birth"]["daily_panchanga"]["sunrise"],
             "2000-01-01T06:00:00+05:45",
         )
+
+
+
+    def test_chart_detects_timezone_across_countries(self):
+        cases = [
+            ("Kathmandu", 27.7172, 85.3240, "Asia/Kathmandu", 6, 15),
+            ("Delhi", 28.6139, 77.2090, "Asia/Kolkata", 6, 30),
+            ("London", 51.5074, -0.1278, "Europe/London", 12, 0),
+            ("New York", 40.7128, -74.0060, "America/New_York", 17, 0),
+            ("Tokyo", 35.6762, 139.6503, "Asia/Tokyo", 3, 0),
+            ("Sydney", -33.8688, 151.2093, "Australia/Sydney", 1, 0),
+        ]
+
+        for place, lat, lon, zone, hour, minute in cases:
+            with self.subTest(place=place):
+                response = self.client.post(
+                    "/api/chart",
+                    json={
+                        "date": "2024-01-15",
+                        "time": "12:00",
+                        "place": place,
+                        "lat": lat,
+                        "lon": lon,
+                    },
+                )
+
+                self.assertEqual(
+                    response.status_code, 200,
+                    msg=f"{place}: {response.get_json()}",
+                )
+
+                birth = response.get_json()["birth"]
+                self.assertEqual(birth["timezone"], zone)
+
+                local = datetime.fromisoformat(birth["local_datetime"])
+                self.assertEqual((local.hour, local.minute), (12, 0))
+
+                actual_utc = datetime.fromisoformat(birth["utc_datetime"])
+                expected_utc = datetime(
+                    2024, 1, 15, hour, minute, tzinfo=timezone.utc
+                )
+                self.assertEqual(actual_utc, expected_utc)
 
 
 if __name__ == "__main__":

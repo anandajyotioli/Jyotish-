@@ -30,6 +30,33 @@ class DailyPanchangaEndpointTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+    def test_rejects_non_finite_coordinates(self):
+        invalid_queries = [
+            "lat=nan&lon=85.3",
+            "lat=inf&lon=85.3",
+            "lat=-inf&lon=85.3",
+            "lat=27.7&lon=inf",
+        ]
+        for coordinates in invalid_queries:
+            with self.subTest(coordinates=coordinates):
+                response = self.client.get(
+                    "/api/calendar/panchanga?date=2026-06-01&" + coordinates
+                )
+                self.assertEqual(response.status_code, 400)
+
+    def test_rejects_invalid_timezone(self):
+        response = self.client.get(
+            "/api/calendar/panchanga?date=2026-06-01"
+            "&lat=27.7&lon=85.3&timezone=Invalid/NotAZone"
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_rejects_invalid_date(self):
+        response = self.client.get(
+            "/api/calendar/panchanga?date=not-a-date&lat=27.7&lon=85.3"
+        )
+        self.assertEqual(response.status_code, 400)
+
     @patch("nepali_calendar.calculate_daily_panchanga")
     def test_returns_daily_panchanga_payload(self, calculate):
         calculate.return_value = {

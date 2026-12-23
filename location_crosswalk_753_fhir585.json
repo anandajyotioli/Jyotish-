@@ -6029,16 +6029,18 @@
     "longitude": 83.35043307,
     "coordinate_type": "polygon_representative_point",
     "coordinate_source": "nepal_local_levels_753.geojson",
-    "fhir_match_status": "matched_high_confidence_review_required",
+    "fhir_match_status": "matched_unique_verified",
     "fhir_code": "50411",
-    "fhir_match_method": "same_province_district_fuzzy_name_score_0.85_plus",
+    "fhir_match_method": "official_name_alias_verified",
     "fhir_name": "Chhatrakot Rural Municipality",
     "fhir_district": "Gulmi",
     "fhir_local_level_name": "Chhatrakot",
     "district": "Gulmi",
     "local_level_name": "Chhatrakot",
     "fhir_match_score": 0.947,
-    "province_ne": "लुम्बिनी"
+    "province_ne": "लुम्बिनी",
+    "fhir_evidence_source": "MoHFS official FHIR administrative-location CodeSystem; NSO official local-level code list, PDF page 10",
+    "fhir_evidence_note": "GeoJSON name Chatrakot is a spelling variant of official Chhatrakot Rural Municipality. FHIR code 50411, Gulmi district, Lumbini Province and NSO listing independently agree. Coordinates are retained from the Nepal local-level GeoJSON."
   },
   {
     "fhir_code": "50408",

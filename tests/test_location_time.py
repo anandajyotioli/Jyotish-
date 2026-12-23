@@ -71,5 +71,68 @@ class TimezoneConversionTests(unittest.TestCase):
             localize_datetime(datetime(2024, 1, 1), "Asia/Kathmandu", fold=2)
 
 
+
+class GlobalTimezoneDetectionTests(unittest.TestCase):
+    def test_resolves_timezones_across_countries(self):
+        places = (
+            ("Kathmandu", 27.7172, 85.3240, "Asia/Kathmandu"),
+            ("Delhi", 28.6139, 77.2090, "Asia/Kolkata"),
+            ("London", 51.5072, -0.1276, "Europe/London"),
+            ("New York", 40.7128, -74.0060, "America/New_York"),
+            ("Tokyo", 35.6762, 139.6503, "Asia/Tokyo"),
+            ("Sydney", -33.8688, 151.2093, "Australia/Sydney"),
+        )
+        for name, lat, lon, expected in places:
+            with self.subTest(place=name):
+                self.assertEqual(
+                    get_timezone_for_coordinates(lat, lon),
+                    expected,
+                )
+
+
+class GlobalBirthTimeConversionTests(unittest.TestCase):
+    def test_birth_time_uses_detected_timezone_across_countries(self):
+        cases = (
+            ("Kathmandu", 27.7172, 85.3240, "06:15:00"),
+            ("Delhi", 28.6139, 77.2090, "06:30:00"),
+            ("London", 51.5072, -0.1276, "12:00:00"),
+            ("New York", 40.7128, -74.0060, "17:00:00"),
+            ("Tokyo", 35.6762, 139.6503, "03:00:00"),
+            ("Sydney", -33.8688, 151.2093, "01:00:00"),
+        )
+        for name, lat, lon, expected_utc in cases:
+            with self.subTest(place=name):
+                result = parse_birth_datetime(
+                    "2024-01-15", "12:00", lat, lon
+                )
+                self.assertEqual(
+                    result["utc_datetime_object"].strftime("%H:%M:%S"),
+                    expected_utc,
+                )
+
+
+class SeasonalTimezoneTests(unittest.TestCase):
+    def test_seasonal_timezone_offsets_across_countries(self):
+        cases = (
+            ("London winter", "2024-01-15", 51.5072, -0.1276, "12:00:00"),
+            ("London summer", "2024-07-15", 51.5072, -0.1276, "11:00:00"),
+            ("New York winter", "2024-01-15", 40.7128, -74.0060, "17:00:00"),
+            ("New York summer", "2024-07-15", 40.7128, -74.0060, "16:00:00"),
+            ("Sydney summer", "2024-01-15", -33.8688, 151.2093, "01:00:00"),
+            ("Sydney winter", "2024-07-15", -33.8688, 151.2093, "02:00:00"),
+            ("Kathmandu winter", "2024-01-15", 27.7172, 85.3240, "06:15:00"),
+            ("Kathmandu summer", "2024-07-15", 27.7172, 85.3240, "06:15:00"),
+        )
+
+        for name, birth_date, lat, lon, expected_utc in cases:
+            with self.subTest(place=name):
+                result = parse_birth_datetime(
+                    birth_date, "12:00", lat, lon
+                )
+                self.assertEqual(
+                    result["utc_datetime_object"].strftime("%H:%M:%S"),
+                    expected_utc,
+                )
+
 if __name__ == "__main__":
     unittest.main()
