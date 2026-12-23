@@ -136,6 +136,19 @@ OWN_SIGNS = {
 }
 
 
+# BPHS Chapter 3, verses 51-54.
+# (sign_index, start_degree_inclusive, end_degree_exclusive)
+MOOLATRIKONA_RANGES = {
+    "Sun": (4, 0.0, 20.0),
+    "Moon": (1, 4.0, 30.0),
+    "Mars": (0, 0.0, 12.0),
+    "Mercury": (5, 16.0, 20.0),
+    "Jupiter": (8, 0.0, 10.0),
+    "Venus": (6, 0.0, 15.0),
+    "Saturn": (10, 0.0, 20.0),
+}
+
+
 # ==================================================
 # BASIC HELPERS
 # ==================================================
@@ -201,10 +214,48 @@ def nakshatra_details(longitude):
     }
 
 
-def planet_dignity(name, sign_index):
+def planet_dignity(name, sign_index, degree_in_sign=None):
+    """
+    Return classical dignity using BPHS sign and degree ranges.
 
+    degree_in_sign is measured from 0 to less than 30 degrees.
+    When omitted, retain the legacy sign-level behaviour.
+    """
     if name not in EXALTATION:
         return "तटस्थ"
+
+    # Validate the supplied degree instead of silently accepting bad data.
+    degree = None
+    if degree_in_sign is not None:
+        try:
+            degree = float(degree_in_sign)
+        except (TypeError, ValueError):
+            raise ValueError("ग्रहको राशि-अंश संख्यात्मक हुनुपर्छ।")
+
+        if not math.isfinite(degree) or not 0 <= degree < 30:
+            raise ValueError("ग्रहको राशि-अंश ० देखि ३० डिग्रीभन्दा कम हुनुपर्छ।")
+
+    # Moon and Mercury have exaltation and Moolatrikona zones
+    # within the same sign; their degree boundaries must be respected.
+    moola = MOOLATRIKONA_RANGES.get(name)
+
+    if degree is not None and moola is not None:
+        moola_sign, start_degree, end_degree = moola
+        if (
+            sign_index == moola_sign
+            and start_degree <= degree < end_degree
+        ):
+            return "मूलत्रिकोण"
+
+    # Mercury in Virgo: exaltation below 16°, Moolatrikona
+    # from 16° to below 20°, and own-sign dignity from 20° onward.
+    if (
+        degree is not None
+        and name == "Mercury"
+        and sign_index == 5
+        and degree >= 20.0
+    ):
+        return "स्वगृही"
 
     if sign_index == EXALTATION[name]:
         return "उच्च"
@@ -216,7 +267,6 @@ def planet_dignity(name, sign_index):
         return "स्वगृही"
 
     return "अन्य"
-
 
 # ==================================================
 # DIVISIONAL CHARTS D1-D60
@@ -627,7 +677,8 @@ def calculate_planets(jd):
 
             "dignity": planet_dignity(
                 name,
-                details["sign_index"]
+                details["sign_index"],
+                details["degree_in_sign"]
             ),
         }
 
