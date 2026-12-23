@@ -24,7 +24,35 @@
   ].join(",");
 
   const WORDS = {
-    "भाषा": ["भाषा", "Language", "भाषा"],
+    "स्थानअनुसार दैनिक पञ्चाङ्ग": ["स्थान के अनुसार दैनिक पंचांग", "Daily Panchanga by Location", "स्थानानुसारं दैनिकपञ्चाङ्गम्"],
+  "स्थानीय सूर्योदयको समयका आधारमा वार, तिथि, नक्षत्र, योग र करण हेर्नुहोस्।": ["स्थानीय सूर्योदय के समय के आधार पर वार, तिथि, नक्षत्र, योग और करण देखें।", "View weekday, tithi, nakshatra, yoga and karana based on local sunrise.", "स्थानीयसूर्योदयसमयानुसारं वासरं तिथिं नक्षत्रं योगं करणं च पश्यन्तु।"],
+  "मिति र स्थान": ["तिथि और स्थान", "Date and Location", "तिथिः स्थानं च"],
+  "अक्षांश": ["अक्षांश", "Latitude", "अक्षांशः"],
+  "देशान्तर": ["देशांतर", "Longitude", "देशान्तरम्"],
+  "समय क्षेत्र (वैकल्पिक)": ["समय क्षेत्र (वैकल्पिक)", "Time Zone (optional)", "कालक्षेत्रम् (वैकल्पिकम्)"],
+  "गणना Swiss Ephemeris र लाहिरी अयनांशमा आधारित छ। स्थानीय क्षितिज/उचाइका कारण सूर्योदयको समय केही फरक हुन सक्छ।": ["गणना Swiss Ephemeris और लाहिड़ी अयनांश पर आधारित है। स्थानीय क्षितिज/ऊँचाई के कारण सूर्योदय के समय में थोड़ा अंतर हो सकता है।", "Calculations use Swiss Ephemeris and Lahiri ayanamsa. Sunrise may vary slightly due to the local horizon and elevation.", "गणना Swiss Ephemeris तथा लाहिरी अयनांशे आधारिताः। स्थानीयक्षितिजस्य उन्नतेः च कारणात् सूर्योदयसमये किञ्चित् भेदः सम्भवति।"],
+    "जस्तै: Kathmandu, Delhi, Kuala Lumpur": ["जैसे: Kathmandu, Delhi, Kuala Lumpur", "e.g. Kathmandu, Delhi, Kuala Lumpur", "यथा— Kathmandu, Delhi, Kuala Lumpur"],
+  "जस्तै: Pokhara, Mumbai, London": ["जैसे: Pokhara, Mumbai, London", "e.g. Pokhara, Mumbai, London", "यथा— Pokhara, Mumbai, London"],
+"जन्मस्थान खोजेर सूचीबाट चयन गर्नुहोस्।": ["जन्मस्थान खोजकर सूची से चुनें।", "Search for your birthplace and select it from the list.", "जन्मस्थानम् अन्विष्य सूचीतः चिनुत।"],
+  "सही जन्मस्थान चयन गरेपछि अक्षांश, देशान्तर र समय क्षेत्र स्वतः भरिनेछन्।": ["सही जन्मस्थान चुनने के बाद अक्षांश, देशांतर और समय क्षेत्र अपने आप भर जाएँगे।", "Latitude, longitude and time zone will be filled automatically after selecting the correct birthplace.", "सम्यक् जन्मस्थानस्य चयनानन्तरम् अक्षांशः देशान्तरं समयक्षेत्रं च स्वयमेव पूरितानि भविष्यन्ति।"],
+  "वरको विवरण": ["वर का विवरण", "Groom’s Details", "वरस्य विवरणम्"],
+  "वधूको विवरण": ["वधू का विवरण", "Bride’s Details", "वध्वाः विवरणम्"],
+  "वर र वधूको सही जन्ममिति, जन्मसमय र जन्मस्थान राखेर अष्टकूट गुण मिलान गर्नुहोस्।": ["वर और वधू की सही जन्मतिथि, जन्मसमय और जन्मस्थान दर्ज करके अष्टकूट गुण मिलान करें।", "Enter the correct birth date, time and birthplace for both people to calculate Ashtakoota compatibility.", "वरस्य वध्वाश्च जन्मतिथिं जन्मसमयं जन्मस्थानं च प्रविश्य अष्टकूटगुणमेलनं कुर्वन्तु।"],
+  "गुण मिलान गर्नुहोस्": ["गुण मिलान करें", "Calculate Compatibility", "गुणमेलनं कुर्वन्तु।"],
+  "मिलानको नतिजा": ["मिलान का परिणाम", "Matching Results", "मेलनस्य परिणामः"],
+  "कुनै स्थान भेटिएन। अर्को नाम प्रयोग गर्नुहोस्।": ["कोई स्थान नहीं मिला। दूसरा नाम आज़माएँ।", "No location found. Try another name.", "स्थानं न प्राप्तम्। अन्यं नाम प्रयतन्ताम्।"],
+  "कम्तीमा २ अक्षर लेखेर जन्मस्थान खोज्नुहोस्।": ["जन्मस्थान खोजने के लिए कम से कम २ अक्षर लिखें।", "Enter at least 2 characters to search for a birthplace.", "जन्मस्थानान्वेषणाय न्यूनातिन्यूनं २ अक्षराणि लिखन्तु।"],
+  "स्थान खोजिँदैछ...": ["स्थान खोजा जा रहा है...", "Searching for location...", "स्थानम् अन्विष्यते..."],
+  "सूचीबाट आफ्नो सही जन्मस्थान चयन गर्नुहोस्।": ["सूची से अपना सही जन्मस्थान चुनें।", "Select your correct birthplace from the list.", "सूचीतः स्वस्य सम्यक् जन्मस्थानं चिनुत।"],
+  "स्थान भेटिएन। नाम फेरि जाँच गर्नुहोस्।": ["स्थान नहीं मिला। नाम फिर से जाँचें।", "Location not found. Check the name and try again.", "स्थानं न प्राप्तम्। नाम पुनः परीक्ष्यताम्।"],
+  "स्थान खोज्न समस्या भयो।": ["स्थान खोजने में समस्या हुई।", "There was a problem searching for the location.", "स्थानान्वेषणे समस्या जाता।"],
+  "यस स्थानको Coordinates वा टाइमजोन उपलब्ध छैन। अर्को परिणाम चयन गर्नुहोस्।": ["इस स्थान के निर्देशांक या समय क्षेत्र उपलब्ध नहीं हैं। कोई दूसरा परिणाम चुनें।", "Coordinates or time zone are unavailable for this location. Select another result.", "अस्य स्थानस्य निर्देशाङ्काः कालक्षेत्रं वा अनुपलब्धम्। अन्यं परिणामं चिनुत।"],
+  "स्थान चयन भयो: ": ["स्थान चुना गया: ", "Location selected: ", "स्थानं चयनितम्: "],
+  "जन्म मिति, जन्म समय र जन्मस्थान सबै भर्नुहोस्।": ["जन्मतिथि, जन्मसमय और जन्मस्थान सभी भरें।", "Enter the birth date, birth time and birthplace.", "जन्मतिथिं जन्मसमयं जन्मस्थानं च सर्वाणि पूरयन्तु।"],
+  " को जन्मस्थान सूचीबाट चयन गर्नुहोस्।": [" का जन्मस्थान सूची से चुनें।", "'s birthplace must be selected from the list.", "स्य जन्मस्थानं सूचीतः चिनुत।"],
+  "जन्मस्थानको अक्षांश वा देशान्तर सही छैन।": ["जन्मस्थान का अक्षांश या देशांतर सही नहीं है।", "The birthplace latitude or longitude is invalid.", "जन्मस्थानस्य अक्षांशः देशान्तरं वा अशुद्धम्।"],
+  "जन्मस्थानको टाइमजोन उपलब्ध छैन।": ["जन्मस्थान का समय क्षेत्र उपलब्ध नहीं है।", "The birthplace time zone is unavailable.", "जन्मस्थानस्य कालक्षेत्रम् अनुपलब्धम्।"],
+  "भाषा": ["भाषा", "Language", "भाषा"],
     "नेपाली ज्योतिष": ["नेपाली ज्योतिष", "Nepali Jyotish", "नेपाली ज्योतिषम्"],
     "नेपाली पात्रो": ["नेपाली पंचांग", "Nepali Calendar", "नेपाली पञ्चाङ्गम्"],
     "जन्मकुण्डली": ["जन्मकुंडली", "Birth Chart", "जन्मकुण्डली"],
@@ -222,6 +250,7 @@
     } catch (_) {}
 
     document.documentElement.lang = language;
+    translatePageStatic();
 
     document.querySelectorAll(SELECTORS).forEach(select => {
       if (select.value !== language) {
@@ -274,10 +303,82 @@
     });
 
     document.documentElement.lang = current;
+    translatePageStatic();
     try {
       localStorage.setItem(KEY, current);
       OLD_KEYS.forEach(key => localStorage.setItem(key, current));
     } catch (_) {}
+  }
+
+
+  const pageOriginalText = new WeakMap();
+  const pageOriginalAttributes = new WeakMap();
+  let pageOriginalTitle = null;
+
+  function translatePageStatic() {
+    const isDaily = !!document.getElementById("dailyPanchangaForm");
+    const isMatching = !!document.getElementById("matchForm");
+    if (!isDaily && !isMatching) return;
+
+    if (pageOriginalTitle === null) {
+      pageOriginalTitle = document.title;
+    }
+
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (node.parentElement?.closest("script, style, noscript, textarea, code, pre")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      }
+    );
+
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      const original = pageOriginalText.has(node)
+        ? pageOriginalText.get(node)
+        : node.nodeValue;
+
+      if (!pageOriginalText.has(node)) {
+        pageOriginalText.set(node, original);
+      }
+
+      const trimmed = original.trim();
+      if (!trimmed) continue;
+
+      const translated = translate(trimmed, current);
+      const leading = original.match(/^\s*/)?.[0] || "";
+      const trailing = original.match(/\s*$/)?.[0] || "";
+      node.nodeValue = leading + translated + trailing;
+    }
+
+    document.querySelectorAll("[placeholder], [title], [aria-label]").forEach(element => {
+      let originals = pageOriginalAttributes.get(element);
+      if (!originals) {
+        originals = {};
+        pageOriginalAttributes.set(element, originals);
+      }
+
+      ["placeholder", "title", "aria-label"].forEach(attribute => {
+        if (!element.hasAttribute(attribute)) return;
+        if (!(attribute in originals)) {
+          originals[attribute] = element.getAttribute(attribute);
+        }
+        element.setAttribute(
+          attribute,
+          translate(originals[attribute], current)
+        );
+      });
+    });
+
+    document.title = translate(
+      pageOriginalTitle,
+      current
+    );
   }
 
   window.JyotishLanguage = {
