@@ -42,9 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function translateOutput(value) {
         if (value === null || value === undefined) return "";
         const text = String(value);
-        return window.JyotishLanguage?.translate
-            ? window.JyotishLanguage.translate(text)
+        const translated = window.JyotishLanguage?.translate
+            ? window.JyotishLanguage.translate(text, currentLanguage())
             : text;
+        return toNepaliDigits(translated);
     }
 
     let lastMatchingResult = null;
@@ -108,15 +109,26 @@ document.addEventListener("DOMContentLoaded", () => {
     setupNepaliDateInput("girlDate");
 
 
+    const locationStatuses = new Map();
+
+    function renderLocationStatus(prefix) {
+        const saved = locationStatuses.get(prefix);
+        const status = document.getElementById(prefix + "LocationStatus");
+        if (!saved || !status) return;
+
+        const language = currentLanguage();
+        const translated = window.JyotishLanguage?.translate
+            ? window.JyotishLanguage.translate(saved.message, language)
+            : saved.message;
+        status.textContent = window.JyotishLanguage?.digits
+            ? window.JyotishLanguage.digits(translated, language)
+            : translated;
+        status.className = "location-status " + saved.type;
+    }
+
     function setStatus(prefix, message, type = "info") {
-        const status = document.getElementById(
-            prefix + "LocationStatus"
-        );
-
-        if (!status) return;
-
-        status.textContent = window.JyotishLanguage?.translate(message) || message;
-        status.className = "location-status " + type;
+        locationStatuses.set(prefix, { message: String(message ?? ""), type });
+        renderLocationStatus(prefix);
     }
 
 
@@ -181,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 setStatus(
                     prefix,
-                    "यस स्थानको Coordinates वा टाइमजोन उपलब्ध छैन। अर्को परिणाम चयन गर्नुहोस्।",
+                    "यस स्थानको निर्देशाङ्क वा समय क्षेत्र उपलब्ध छैन। अर्को परिणाम चयन गर्नुहोस्।",
                     "error"
                 );
 
@@ -217,11 +229,10 @@ document.addEventListener("DOMContentLoaded", () => {
             closeSuggestions();
 
             if (!Array.isArray(items) || items.length === 0) {
-                suggestions.innerHTML = `
-                    <div class="location-option">
-                        कुनै स्थान भेटिएन। अर्को नाम प्रयोग गर्नुहोस्।
-                    </div>
-                `;
+                const empty = document.createElement("div");
+                empty.className = "location-option";
+                empty.textContent = translateOutput("कुनै स्थान भेटिएन। अर्को नाम प्रयोग गर्नुहोस्।");
+                suggestions.appendChild(empty);
                 return;
             }
 
@@ -494,8 +505,8 @@ document.addEventListener("DOMContentLoaded", () => {
             rows += `
                 <tr>
                     <td>${escapeHTML(label)}</td>
-                    <td>${escapeHTML(score)}</td>
-                    <td>${escapeHTML(maxScore)}</td>
+                    <td>${escapeHTML(toNepaliDigits(score))}</td>
+                    <td>${escapeHTML(toNepaliDigits(maxScore))}</td>
                     <td>${escapeHTML(description)}</td>
                 </tr>
             `;
@@ -516,7 +527,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="matching-summary">
                 <h3>${ui("कुल गुण", "कुल गुण", "Total Score", "कुलगुणाः")}</h3>
                 <div class="matching-score">
-                    ${escapeHTML(total)} / ${escapeHTML(maximum)}
+                    ${escapeHTML(toNepaliDigits(total))} / ${escapeHTML(toNepaliDigits(maximum))}
                 </div>
                 <p>${escapeHTML(suggestion)}</p>
             </div>
@@ -570,6 +581,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // भाषा बदलिएपछि पहिले प्राप्त नतिजा फेरि प्रस्तुत गर्ने।
     document.addEventListener("jyotishLanguageChanged", () => {
+        for (const prefix of locationStatuses.keys()) {
+            renderLocationStatus(prefix);
+        }
         if (lastMatchingResult) {
             displayResult(lastMatchingResult);
         }

@@ -402,9 +402,9 @@
             footerTitle: "नेपाली ज्योतिषम् © 2026",
             footerDescription: "नेपालीपञ्चाङ्गम् तथा ज्योतिषीयज्ञानम्।",
 
-            loading: "लोड् भवति...",
-            monthLoading: "मासः लोड् भवति...",
-            calendarError: "पञ्चाङ्गं लोड् कर्तुं समस्या जाता।",
+            loading: "आनीयते...",
+            monthLoading: "मासः आनीयते...",
+            calendarError: "पञ्चाङ्गम् आनेतुं समस्या जाता।",
             dateError: "तिथिपरिवर्तनं कर्तुं न शक्यते।",
             selectDate: "कृपया तिथिं चिनुत।",
             converting: "तिथिपरिवर्तनं क्रियते...",
@@ -419,18 +419,18 @@
             legendRegionalHoliday: 'प्रादेशिकावकाशः',
             legendVrat: 'व्रतम्',
             legendSpecial: 'कर्मचारी/शैक्षणिकविशेषः',
-            legendObservance: 'राष्ट्रियदिवसः (कार्यालयम् उद्घाटितम्)',
+            legendObservance: 'राष्ट्रदिवसः (कार्यालयानि उद्घाटितानि)',
             locationTitle: 'पञ्चाङ्गगणनायाः स्थानम्',
             provinceLabel: 'प्रदेशः',
-            districtLabel: 'जिल्ला',
+            districtLabel: 'जनपदः',
             localLevelLabel: 'स्थानीयस्तरः',
             provincePlaceholder: 'प्रदेशं चिनुत',
-            districtPlaceholder: 'जिल्लां चिनुत',
+            districtPlaceholder: 'जनपदं चिनुत',
             provinceFirstPlaceholder: 'प्रथमं प्रदेशं चिनुत',
-            districtFirstPlaceholder: 'प्रथमं जिल्लां चिनुत',
+            districtFirstPlaceholder: 'प्रथमं जनपदं चिनुत',
             localLevelPlaceholder: 'स्थानीयस्तरं चिनुत',
             defaultLocationStatus: 'स्थानस्य चयनपर्यन्तं काठमाण्डोः प्रतिनिधिनिर्देशाङ्काः उपयुज्यन्ते।',
-            panchangaLoading: 'नूतनस्थानस्य पञ्चाङ्गं लोड् भवति...',
+            panchangaLoading: 'नूतनस्थानस्य पञ्चाङ्गम् आनीयते...',
             selectLocation: 'स्थानं चिनुत।',
             selectLocalLevel: 'पञ्चाङ्गगणनायै स्थानीयस्तरं चिनुत।',
             panchangaTitle: 'दैनिकपञ्चाङ्गम्',
@@ -442,7 +442,7 @@
             representativeCoordinatesSentence: " — स्थानीयस्तरस्य प्रतिनिधिनिर्देशाङ्काः उपयुज्यन्ते।",
             locationCoordinatesUnavailable: "अस्य स्थानीयस्तरस्य निर्देशाङ्काः नोपलभ्यन्ते; पञ्चाङ्गगणना कर्तुं न शक्यते।",
             selectedLocalLevelCoordinatesUnavailable: "चयनितस्य स्थानीयस्तरस्य निर्देशाङ्काः नोपलभ्यन्ते।",
-            locationListLoadErrorPrefix: "स्थानसूची लोड् कर्तुं न शक्यते: "
+            locationListLoadErrorPrefix: "स्थानसूचीम् आनेतुं न शक्यते: "
         }
 
     };
@@ -452,40 +452,41 @@
        HELPERS
     ====================================== */
 
+    // Calendar का चार भाषाका शब्दकोश साझा भाषा engine मा दर्ता।
+    if (window.JyotishLanguage?.registerDictionary) {
+        const calendarDictionary = {};
+        Object.entries(TEXT.ne).forEach(([key, source]) => {
+            const hi = TEXT.hi?.[key];
+            const en = TEXT.en?.[key];
+            const sa = TEXT.sa?.[key];
+
+            if (source && hi !== undefined && en !== undefined && sa !== undefined) {
+                calendarDictionary[source] = [hi, en, sa];
+            }
+        });
+        window.JyotishLanguage.registerDictionary("calendar", calendarDictionary);
+    }
+
     function el(id) {
         return document.getElementById(id);
     }
 
 
     function translateDigits(value) {
-
-        let text = String(value ?? "");
-
-        if (
-            currentLanguage === "ne" ||
-            currentLanguage === "sa"
-        ) {
-            return text.replace(/[0-9]/g, function (digit) {
-                return NE_DIGITS[Number(digit)];
-            });
-        }
-
-        if (currentLanguage === "hi") {
-            return text.replace(/[0-9]/g, function (digit) {
-                return NE_DIGITS[Number(digit)];
-            });
-        }
-
-        return text.replace(/[०-९]/g, function (digit) {
-            return EN_DIGITS[NE_DIGITS.indexOf(digit)];
-        });
+        return window.JyotishLanguage?.digits
+            ? window.JyotishLanguage.digits(value, currentLanguage)
+            : String(value ?? "");
     }
 
 
 
     function calendarLocalizedName(ne, hi, en, sa) {
         const values = { ne, hi, en, sa };
-        return values[currentLanguage] || ne || en || hi || sa || "";
+        if (values[currentLanguage]) return values[currentLanguage];
+        // Proper place names use their canonical English spelling when no
+        // Hindi/Sanskrit-specific spelling exists in the verified dataset.
+        if (currentLanguage === "ne") return ne || en || hi || sa || "";
+        return en || ne || hi || sa || "";
     }
 
     function calendarLocationName(item) {
@@ -512,9 +513,9 @@
 
         const raw = item.typeNe || item.type_ne || item.typeEn || item.type_en || "";
         const translations = {
-            "गाउँपालिका": { hi: "ग्रामपालिका", sa: "ग्रामपालिका" },
+            "गाउँपालिका": { hi: "ग्रामपालिका", sa: "ग्रामप्रशासनम्" },
             "नगरपालिका": { hi: "नगरपालिका", sa: "नगरपालिका" },
-            "उपमहानगरपालिका": { hi: "उपमहानगरपालिका", sa: "उपमहानगरपालिका" },
+            "उपमहानगरपालिका": { hi: "उपमहानगरपालिका", sa: "उपनगरपालिका" },
             "महानगरपालिका": { hi: "महानगरपालिका", sa: "महानगरपालिका" }
         };
 
@@ -1153,7 +1154,7 @@ const PANCHANGA_UI = {
     regionalHoliday: {ne:"क्षेत्रीय बिदा",hi:"क्षेत्रीय अवकाश",en:"Regional holiday",sa:"क्षेत्रीयावकाशः"},
     employeeOnly: {ne:"कर्मचारी विशेष",hi:"कर्मचारी विशेष",en:"Employee-specific",sa:"कर्मचारिविशेषः"},
     educationOnly: {ne:"शैक्षिक संस्था विशेष",hi:"शैक्षिक संस्थान विशेष",en:"Educational institution",sa:"शैक्षणिकसंस्थाविशेषः"},
-    nationalObservance: {ne:"राष्ट्रिय दिवस (कार्यालय खुला)",hi:"राष्ट्रीय दिवस (कार्यालय खुले)",en:"National observance (offices open)",sa:"राष्ट्रियदिवसः (कार्यालयाः उद्घाटिताः)"},
+    nationalObservance: {ne:"राष्ट्रिय दिवस (कार्यालय खुला)",hi:"राष्ट्रीय दिवस (कार्यालय खुले)",en:"National observance (offices open)",sa:"राष्ट्रदिवसः (कार्यालयाः उद्घाटिताः)"},
     vrat: {ne:"व्रत",hi:"व्रत",en:"Vrat",sa:"व्रतम्"},
     scope: {ne:"लागू हुने क्षेत्र",hi:"लागू क्षेत्र",en:"Applicable area",sa:"प्रयोज्यक्षेत्रम्"},
     emptyEvents: {ne:"आजका लागि सूचीकृत पर्व वा सार्वजनिक बिदा छैन।",hi:"आज के लिए कोई पर्व या सार्वजनिक अवकाश सूचीबद्ध नहीं है।",en:"No festivals or public holidays are listed for this day.",sa:"अद्य किमपि पर्व सार्वजनिकावकाशो वा सूचितः नास्ति।"},
@@ -1229,7 +1230,7 @@ function localizedEventScope(scope) {
             ne: "हिमाली तथा पहाडी जिल्ला",
             hi: "हिमालयी तथा पहाड़ी जिले",
             en: "Himalayan and hill districts",
-            sa: "हिमालयीयाः पर्वतीयाश्च जिल्लाः"
+            sa: "हिमालयीयाः पर्वतीयाश्च जनपदाः"
         },
         "Kathmandu Valley": {
             ne: "काठमाडौं उपत्यका", hi: "काठमांडू घाटी",
@@ -1253,13 +1254,13 @@ function localizedEventScope(scope) {
             ne: "अपाङ्गता भएका कर्मचारी",
             hi: "दिव्यांग कर्मचारी",
             en: "Employees with disabilities",
-            sa: "दिव्याङ्गाः कर्मचारीणः"
+            sa: "दिव्याङ्गाः कर्मचारिणः"
         },
         "specified Terai districts": {
             ne: "तोकिएका तराई जिल्ला",
             hi: "निर्धारित तराई जिले",
             en: "Specified Terai districts",
-            sa: "निर्दिष्टाः तराई-जिल्लाः"
+            sa: "निर्दिष्टाः तराईजनपदाः"
         },
         "women employees": {
             ne: "महिला कर्मचारी", hi: "महिला कर्मचारी",
@@ -1281,12 +1282,19 @@ function localizedEventName(event) {
 
     const lang = ["ne", "hi", "en", "sa"].includes(currentLanguage)
         ? currentLanguage : "ne";
+    const localized = {
+        ne: event.name_ne,
+        hi: event.name_hi,
+        en: event.name_en,
+        sa: event.name_sa
+    }[lang];
 
-    if (lang === "en") {
-        return event.name_en || event.name_ne || "Event";
-    }
-
-    return panchangaValue(event.name_ne || event.name_en || "कार्यक्रम");
+    // Do not display Nepali-language event text inside Hindi/English/Sanskrit
+    // UI when the source provides only the canonical English event name.
+    const fallback = lang === "ne"
+        ? (event.name_ne || event.name_en)
+        : (event.name_en || event.name_ne);
+    return panchangaValue(localized || fallback || "कार्यक्रम");
 }
 
 async function showCalendarPanchanga(date, autoLoad = false) {

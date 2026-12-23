@@ -85,12 +85,50 @@ function clearLocationResults() {
   if (box) box.innerHTML = "";
 }
 
+function renderSelectedLocation() {
+  const language = currentKundaliLanguage();
+  if (!selectedPlace) {
+    setText(
+      "selectedLocation",
+      translateText("कृपया सूचीबाट आफ्नो जन्मस्थान छान्नुहोस्।", language)
+    );
+    return;
+  }
+
+  const placeText = [selectedPlace.display_name || selectedPlace.name,
+    selectedPlace.display_admin1 || selectedPlace.admin1,
+    selectedPlace.display_country || selectedPlace.country].filter(Boolean).join(", ");
+  const prefix = translateText("चयन गरिएको स्थान: ", language);
+  const timezoneLabel = translateText(" | समय क्षेत्र: ", language);
+  const timezone = selectedPlace.timezone || "उपलब्ध छैन";
+  setText("selectedLocation", `${prefix}${placeText}${timezoneLabel}${translateText(timezone, language)}`);
+}
+
+function renderLocationMessage(message) {
+  const box = $("locationResults");
+  if (!box) return;
+  box.replaceChildren();
+  const node = document.createElement("div");
+  node.className = "location-item";
+  node.dataset.sourceMessage = String(message ?? "");
+  node.textContent = translateText(node.dataset.sourceMessage, currentKundaliLanguage());
+  box.appendChild(node);
+}
+
+function refreshLocationMessages() {
+  const box = $("locationResults");
+  if (!box) return;
+  box.querySelectorAll("[data-source-message]").forEach((node) => {
+    node.textContent = translateText(node.dataset.sourceMessage, currentKundaliLanguage());
+  });
+}
+
 function resetLocation() {
   selectedPlace = null;
   if ($("latitude")) $("latitude").value = "";
   if ($("longitude")) $("longitude").value = "";
   if ($("timezone")) $("timezone").value = "";
-  setText("selectedLocation", "कृपया सूचीबाट आफ्नो जन्मस्थान छान्नुहोस्।");
+  renderSelectedLocation();
 }
 
 function selectLocation(item) {
@@ -101,10 +139,7 @@ function selectLocation(item) {
   if ($("latitude")) $("latitude").value = item.lat;
   if ($("longitude")) $("longitude").value = item.lon;
   if ($("timezone")) $("timezone").value = item.timezone || "";
-  setText(
-    "selectedLocation",
-    `चयन गरिएको स्थान: ${placeText} | समय क्षेत्र: ${item.timezone || "उपलब्ध छैन"}`
-  );
+  renderSelectedLocation();
   clearLocationResults();
 }
 
@@ -116,7 +151,7 @@ async function searchLocation(query) {
 
   const box = $("locationResults");
   if (!box) return;
-  box.innerHTML = "<div class='location-item'>स्थान खोज्दै...</div>";
+  renderLocationMessage("स्थान खोज्दै...");
 
   try {
     const response = await fetch(
@@ -130,8 +165,7 @@ async function searchLocation(query) {
     box.innerHTML = "";
     const results = Array.isArray(data.results) ? data.results : [];
     if (!results.length) {
-      box.innerHTML =
-        "<div class='location-item'>स्थान भेटिएन। अर्को नाम प्रयास गर्नुहोस्।</div>";
+      renderLocationMessage("स्थान भेटिएन। अर्को नाम प्रयास गर्नुहोस्।");
       return;
     }
 
@@ -145,8 +179,7 @@ async function searchLocation(query) {
       box.appendChild(button);
     });
   } catch (error) {
-    box.innerHTML =
-      `<div class="location-item">स्थान खोज्न समस्या: ${escapeHTML(error.message)}</div>`;
+    renderLocationMessage(`स्थान खोज्न समस्या: ${error.message}`);
   }
 }
 
@@ -170,7 +203,7 @@ document.addEventListener("nepal-location-selected", (event) => {
         $("birthPlace").value = [
             item.display_name || item.name,
             item.display_admin1 || item.admin1,
-            item.country
+            item.display_country || item.country
         ].filter(Boolean).join(", ");
     }
 
@@ -180,11 +213,7 @@ document.addEventListener("nepal-location-selected", (event) => {
         $("timezone").value = item.timezone || "Asia/Kathmandu";
     }
 
-    setText(
-        "selectedLocation",
-        `चयन गरिएको स्थान: ${$("birthPlace")?.value || item.display_name || item.name} | ` +
-        `समय क्षेत्र: ${item.timezone || "Asia/Kathmandu"}`
-    );
+    renderSelectedLocation();
 
     clearLocationResults();
     showStatus("नेपालको स्थानीय तह र निर्देशांक चयन भयो।");
@@ -671,7 +700,7 @@ function displayConjunctions(data) {
       card.innerHTML = `
         <strong>${escapeHTML(a)} – ${escapeHTML(b)}</strong>
         <p>कोणीय दूरी: ${Number.isFinite(separation) ? separation.toFixed(4) + "°" : "—"}</p>
-        <p>युति अंश (Orb): ${Number.isFinite(orb) ? orb.toFixed(4) + "°" : "—"}</p>
+        <p>युति अंश: ${Number.isFinite(orb) ? orb.toFixed(4) + "°" : "—"}</p>
         <small>${item.same_sign ? "एउटै राशिमा" : "फरक राशिमा"} · ${item.within_display_orb ? "प्रदर्शन सीमाभित्र" : "एउटै राशि भएकाले समावेश"}</small>
       `;
       list.appendChild(card);
@@ -1508,6 +1537,8 @@ function initializeLanguages() {
     document.addEventListener("jyotishLanguageChanged", (event) => {
       if (event.detail?.language) {
         applyKundaliLanguage();
+        renderSelectedLocation();
+        refreshLocationMessages();
       }
     });
   }

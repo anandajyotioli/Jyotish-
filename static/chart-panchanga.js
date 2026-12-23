@@ -11,6 +11,12 @@
 
   const lang = () => window.JyotishLanguage?.get() || "ne";
   const tr = value => window.JyotishLanguage?.translate(value, lang()) || value;
+  const digits = value => window.JyotishLanguage?.digits
+    ? window.JyotishLanguage.digits(value, lang())
+    : String(value ?? "");
+
+  let transientState = "";
+  let transientError = "";
 
   function formatTime(value, timezoneName) {
     if (!value) return "—";
@@ -38,10 +44,10 @@
     row.className = "panchanga-detail-row";
 
     const title = document.createElement("strong");
-    title.textContent = tr(label);
+    title.textContent = digits(tr(label));
 
     const content = document.createElement("span");
-    content.textContent = value ?? "—";
+    content.textContent = digits(value ?? "—");
 
     row.append(title, content);
     parent.appendChild(row);
@@ -92,7 +98,10 @@
 
     loading = true;
     lastBirthKey = key;
-    output.textContent = tr("जन्मदिनको सूर्योदय पञ्चाङ्ग निकालिँदैछ...");
+    lastData = null;
+    transientState = "loading";
+    transientError = "";
+    output.textContent = digits(tr("जन्मदिनको सूर्योदय पञ्चाङ्ग निकालिँदैछ..."));
 
     try {
       const query = new URLSearchParams({
@@ -111,10 +120,15 @@
       }
 
       lastData = payload.panchanga;
+      transientState = "ready";
+      transientError = "";
       render(lastData);
     } catch (error) {
-      output.textContent =
-        `${tr("सूर्योदय पञ्चाङ्ग निकाल्न सकिएन")}: ${error.message}`;
+      transientState = "error";
+      transientError = String(error.message || "");
+      output.textContent = digits(
+        `${tr("सूर्योदय पञ्चाङ्ग निकाल्न सकिएन")}: ${tr(transientError)}`
+      );
       lastBirthKey = "";
       lastData = null;
     } finally {
@@ -132,7 +146,15 @@
   });
 
   document.addEventListener("jyotishLanguageChanged", () => {
-    if (lastData) render(lastData);
+    if (lastData) {
+      render(lastData);
+    } else if (transientState === "loading") {
+      output.textContent = digits(tr("जन्मदिनको सूर्योदय पञ्चाङ्ग निकालिँदैछ..."));
+    } else if (transientState === "error") {
+      output.textContent = digits(
+        `${tr("सूर्योदय पञ्चाङ्ग निकाल्न सकिएन")}: ${tr(transientError)}`
+      );
+    }
   });
 
   if (!resultSection.hidden) loadBirthPanchanga();

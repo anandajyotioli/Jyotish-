@@ -24,31 +24,118 @@
         return;
     }
 
-    function setStatus(message, error = false) {
-        if (!locationStatus) return;
+    const UI_TEXT = {
+        "प्रदेश छान्नुहोस्": ["प्रदेश चुनें", "Select Province", "प्रदेशं चिनुत"],
+        "पहिले प्रदेश छान्नुहोस्": ["पहले प्रदेश चुनें", "Select a province first", "प्रथमं प्रदेशं चिनुत"],
+        "पहिले जिल्ला छान्नुहोस्": ["पहले जिला चुनें", "Select a district first", "प्रथमं जनपदं चिनुत"],
+        "प्रदेशहरूको सूची लोड हुँदैछ...": ["प्रदेशों की सूची लोड हो रही है...", "Loading provinces...", "प्रदेशसूची प्रचलति..."],
+        "प्रदेश छान्नुहोस्।": ["प्रदेश चुनें।", "Select a province.", "प्रदेशं चिनुत।"],
+        "प्रदेशको सूची उपलब्ध छैन।": ["प्रदेशों की सूची उपलब्ध नहीं है।", "Province list unavailable.", "प्रदेशसूची अनुपलब्धा।"],
+        "जिल्लाहरू लोड हुँदैछन्...": ["जिलों की सूची लोड हो रही है...", "Loading districts...", "जनपदसूची प्रचलति..."],
+        "अब जिल्ला छान्नुहोस्।": ["अब जिला चुनें।", "Now select a district.", "अधुना जनपदं चिनुत।"],
+        "यस प्रदेशको जिल्ला सूची उपलब्ध छैन।": ["इस प्रदेश की जिला सूची उपलब्ध नहीं है।", "District list unavailable.", "अस्य प्रदेशस्य जनपदसूची अनुपलब्धा।"],
+        "स्थानीय तहहरू लोड हुँदैछन्...": ["स्थानीय निकायों की सूची लोड हो रही है...", "Loading local levels...", "स्थानीयस्तरसूची प्रचलति..."],
+        "अब आफ्नो स्थानीय तह छान्नुहोस्।": ["अब अपना स्थानीय निकाय चुनें।", "Now select your local level.", "अधुना स्वस्य स्थानीयस्तरं चिनुत।"],
+        "स्थानीय तहको सूची उपलब्ध छैन।": ["स्थानीय निकायों की सूची उपलब्ध नहीं है।", "Local-level list unavailable.", "स्थानीयस्तरसूची अनुपलब्धा।"],
+        "यस स्थानीय तहको निर्देशांक उपलब्ध छैन।": ["इस स्थानीय निकाय के निर्देशांक उपलब्ध नहीं हैं।", "Coordinates unavailable for this local level.", "अस्य स्थानीयस्तरस्य निर्देशाङ्काः अनुपलब्धाः।"],
+        "स्थान र निर्देशांक सफलतापूर्वक चयन भयो।": ["स्थान और निर्देशांक सफलतापूर्वक चुने गए।", "Location and coordinates selected successfully.", "स्थानं निर्देशाङ्काश्च सफलतया चयनिताः।"],
+        "स्थानसम्बन्धी जानकारी प्राप्त हुन सकेन।": ["स्थान संबंधी जानकारी प्राप्त नहीं हो सकी।", "Could not retrieve location information.", "स्थानसम्बद्धा सूचना प्राप्तुं न शक्यते।"],
+        "स्थानको जानकारी उपलब्ध छैन।": ["स्थान की जानकारी उपलब्ध नहीं है।", "Location information unavailable.", "स्थानसूचना अनुपलब्धा।"]
+    };
 
-        locationStatus.textContent = message;
+    let lastStatusMessage = "";
+    let lastStatusError = false;
+
+    function currentLanguage() {
+        return window.JyotishLanguage?.get?.() || "ne";
+    }
+
+    function localizedText(nepali) {
+        const language = currentLanguage();
+        if (language === "ne") return nepali;
+        const translations = UI_TEXT[nepali];
+        if (!translations) {
+            const translated = window.JyotishLanguage?.translate
+                ? window.JyotishLanguage.translate(nepali, language)
+                : nepali;
+            return window.JyotishLanguage?.digits
+                ? window.JyotishLanguage.digits(translated, language)
+                : translated;
+        }
+        const index = { hi: 0, en: 1, sa: 2 }[language];
+        const translated = translations[index] || nepali;
+        return window.JyotishLanguage?.digits
+            ? window.JyotishLanguage.digits(translated, language)
+            : translated;
+    }
+
+    function setStatus(message, error = false) {
+        lastStatusMessage = message;
+        lastStatusError = error;
+        if (!locationStatus) return;
+        locationStatus.textContent = localizedText(message);
         locationStatus.style.color = error ? "#c62828" : "";
     }
 
     function getName(item) {
+        const language = currentLanguage();
         const nepali = item.name_ne || "";
         const english = item.name_en || "";
+        // Place names are proper nouns: use the canonical English spelling
+        // when Hindi/Sanskrit-specific names are not supplied by the dataset.
+        const name = language === "ne"
+            ? (nepali || english || "Unknown")
+            : (english || nepali || "Unknown");
 
-        if (nepali && english) {
-            return `${nepali} (${english})`;
+        const typeNe = item.type_ne || "";
+        const typeEn = item.type_en || "";
+        if (!typeNe && !typeEn) return name;
+
+        const typeTranslations = {
+            "गाउँपालिका": ["ग्रामपालिका", "Rural Municipality", "ग्रामप्रशासनम्"],
+            "नगरपालिका": ["नगरपालिका", "Municipality", "नगरपालिका"],
+            "उपमहानगरपालिका": ["उपमहानगरपालिका", "Sub-Metropolitan City", "उपनगरपालिका"],
+            "महानगरपालिका": ["महानगरपालिका", "Metropolitan City", "महानगरपालिका"]
+        };
+
+        const translatedType = language === "en"
+            ? (typeEn || typeNe)
+            : (typeTranslations[typeNe]?.[
+                { hi: 0, sa: 2 }[language]
+            ] || typeNe || typeEn);
+
+        return translatedType ? `${name} (${translatedType})` : name;
+    }
+
+    function applyLocationLanguage() {
+        [provinceSelect, districtSelect, localSelect].forEach(select => {
+            Array.from(select.options).forEach(option => {
+                if (option.dataset.labelNe !== undefined) {
+                    option.textContent = localizedText(option.dataset.labelNe);
+                } else if (option.dataset.nameNe !== undefined) {
+                    option.textContent = getName({
+                        name_ne: option.dataset.nameNe,
+                        name_en: option.dataset.nameEn,
+                        type_ne: option.dataset.typeNe,
+                        type_en: option.dataset.typeEn
+                    });
+                }
+            });
+        });
+        if (lastStatusMessage) {
+            setStatus(lastStatusMessage, lastStatusError);
         }
-
-        return nepali || english || "Unknown";
+        if (provinceSelect.value && districtSelect.value && localSelect.value) {
+            updateBirthPlace();
+        }
     }
 
     function resetSelect(select, label) {
         select.innerHTML = "";
-
         const option = document.createElement("option");
         option.value = "";
-        option.textContent = label;
-
+        option.dataset.labelNe = label;
+        option.textContent = localizedText(label);
         select.appendChild(option);
         select.disabled = true;
     }
@@ -79,6 +166,8 @@
 
             option.dataset.nameNe = item.name_ne || "";
             option.dataset.nameEn = item.name_en || "";
+            option.dataset.typeNe = item.type_ne || "";
+            option.dataset.typeEn = item.type_en || "";
             option.dataset.latitude = item.latitude ?? "";
             option.dataset.longitude = item.longitude ?? "";
             option.dataset.coordinatesAvailable =
@@ -200,6 +289,21 @@
         const localName =
             localOption.dataset.nameEn || localOption.textContent;
 
+        const displayProvinceName = getName({
+            name_ne: provinceOption.dataset.nameNe,
+            name_en: provinceOption.dataset.nameEn
+        });
+        const displayDistrictName = getName({
+            name_ne: districtOption.dataset.nameNe,
+            name_en: districtOption.dataset.nameEn
+        });
+        const displayLocalName = getName({
+            name_ne: localOption.dataset.nameNe,
+            name_en: localOption.dataset.nameEn,
+            type_ne: localOption.dataset.typeNe,
+            type_en: localOption.dataset.typeEn
+        });
+
         const latitudeText = localOption.dataset.latitude;
         const longitudeText = localOption.dataset.longitude;
         const latitude = Number(latitudeText);
@@ -224,8 +328,16 @@
             "Nepal"
         ].join(", ");
 
+        const countryName = ({ ne: "नेपाल", hi: "नेपाल", en: "Nepal", sa: "नेपालदेशः" })[currentLanguage()];
+        const displayPlace = [
+            displayLocalName,
+            displayDistrictName,
+            displayProvinceName,
+            countryName
+        ].join(", ");
+
         if (birthPlace) {
-            birthPlace.value = place;
+            birthPlace.value = displayPlace;
         }
 
         document.dispatchEvent(new CustomEvent(
@@ -234,7 +346,10 @@
                 detail: {
                     name: localName,
                     admin1: districtName + ", " + provinceName,
+                    display_name: displayLocalName,
+                    display_admin1: displayDistrictName + ", " + displayProvinceName,
                     country: "Nepal",
+                    display_country: countryName,
                     lat: latitude,
                     lon: longitude,
                     timezone: "Asia/Kathmandu",
@@ -265,6 +380,9 @@
     localSelect.addEventListener("change", function () {
         updateBirthPlace();
     });
+
+    document.addEventListener("jyotishLanguageChanged", applyLocationLanguage);
+    applyLocationLanguage();
 
     loadProvinces();
 
