@@ -483,11 +483,42 @@
 
 
 
+    function calendarLocalizedName(ne, hi, en, sa) {
+        const values = { ne, hi, en, sa };
+        return values[currentLanguage] || ne || en || hi || sa || "";
+    }
+
     function calendarLocationName(item) {
         if (!item) return "";
-        return currentLanguage === "en"
-            ? (item.name_en || item.name_ne || item.code || "")
-            : (item.name_ne || item.name_en || item.code || "");
+        return calendarLocalizedName(
+            item.name_ne || item.nameNe,
+            item.name_hi || item.nameHi,
+            item.name_en || item.nameEn,
+            item.name_sa || item.nameSa
+        ) || item.code || "";
+    }
+
+    function calendarLocationType(item) {
+        if (!item) return "";
+
+        const direct = {
+            ne: item.typeNe || item.type_ne,
+            hi: item.typeHi || item.type_hi,
+            en: item.typeEn || item.type_en,
+            sa: item.typeSa || item.type_sa
+        };
+
+        if (direct[currentLanguage]) return direct[currentLanguage];
+
+        const raw = item.typeNe || item.type_ne || item.typeEn || item.type_en || "";
+        const translations = {
+            "गाउँपालिका": { hi: "ग्रामपालिका", sa: "ग्रामपालिका" },
+            "नगरपालिका": { hi: "नगरपालिका", sa: "नगरपालिका" },
+            "उपमहानगरपालिका": { hi: "उपमहानगरपालिका", sa: "उपमहानगरपालिका" },
+            "महानगरपालिका": { hi: "महानगरपालिका", sa: "महानगरपालिका" }
+        };
+
+        return translations[raw]?.[currentLanguage] || raw;
     }
 
     function refreshCalendarLocationLabels() {
@@ -500,40 +531,52 @@
                     option.textContent = calendarText(option.dataset.placeholderKey);
                     return;
                 }
-                const name = currentLanguage === "en"
-                    ? (option.dataset.nameEn || option.dataset.nameNe)
-                    : (option.dataset.nameNe || option.dataset.nameEn);
-                const type = currentLanguage === "en"
-                    ? option.dataset.typeEn
-                    : option.dataset.typeNe;
-                if (name) option.textContent = name + (type ? " (" + type + ")" : "");
+
+                const name = calendarLocationName(option.dataset);
+                const type = calendarLocationType(option.dataset);
+
+                if (name) {
+                    option.textContent = name + (type ? " (" + type + ")" : "");
+                }
             });
         });
 
         const status = el("calendarLocationStatus");
+
         if (status && !calendarPlace) {
             status.textContent = calendarText("defaultLocationStatus");
         }
 
         if (calendarPlace) {
-            calendarPlace.name = currentLanguage === "en"
-                ? (calendarPlace.nameEn || calendarPlace.nameNe)
-                : (calendarPlace.nameNe || calendarPlace.nameEn);
-            calendarPlace.district = currentLanguage === "en"
-                ? (calendarPlace.districtEn || calendarPlace.districtNe)
-                : (calendarPlace.districtNe || calendarPlace.districtEn);
-            calendarPlace.province = currentLanguage === "en"
-                ? (calendarPlace.provinceEn || calendarPlace.provinceNe)
-                : (calendarPlace.provinceNe || calendarPlace.provinceEn);
+            calendarPlace.name = calendarLocalizedName(
+                calendarPlace.nameNe,
+                calendarPlace.nameHi,
+                calendarPlace.nameEn,
+                calendarPlace.nameSa
+            );
+
+            calendarPlace.district = calendarLocalizedName(
+                calendarPlace.districtNe,
+                calendarPlace.districtHi,
+                calendarPlace.districtEn,
+                calendarPlace.districtSa
+            );
+
+            calendarPlace.province = calendarLocalizedName(
+                calendarPlace.provinceNe,
+                calendarPlace.provinceHi,
+                calendarPlace.provinceEn,
+                calendarPlace.provinceSa
+            );
+
             if (status) {
                 status.textContent = calendarPlace.coordinatesAvailable
                     ? calendarText("locationSelectedPrefix") + calendarPlace.name +
-                      calendarText("representativeCoordinatesSentence")
+                        calendarText("representativeCoordinatesSentence")
                     : calendarText("locationCoordinatesUnavailable");
             }
         }
     }
-
     function calendarText(key) {
         const value =
             TEXT[currentLanguage]?.[key] ??
@@ -952,9 +995,7 @@
                         option.dataset.typeNe = item.type_ne || "";
                         option.dataset.typeEn = item.type_en || "";
                         const localName = calendarLocationName(item);
-                        const localType = currentLanguage === "en"
-                            ? item.type_en
-                            : item.type_ne;
+                        const localType = calendarLocationType(item);
                         option.textContent = localName +
                             (localType ? " (" + localType + ")" : "");
                         option.dataset.lat = item.latitude == null ? "" : item.latitude;
@@ -1001,20 +1042,27 @@
                     districtEn: option.dataset.districtEn,
                     districtHi: option.dataset.districtHi,
                     districtSa: option.dataset.districtSa,
-                    name: currentLanguage === "en"
-                        ? (option.dataset.nameEn || option.dataset.nameNe)
-                        : (option.dataset.nameNe || option.dataset.nameEn),
-                    district: currentLanguage === "en"
-                        ? (option.dataset.districtEn || option.dataset.districtNe)
-                        : (option.dataset.districtNe || option.dataset.districtEn),
+                    name: calendarLocalizedName(
+                        option.dataset.nameNe, option.dataset.nameHi,
+                        option.dataset.nameEn, option.dataset.nameSa
+                    ),
+                    district: calendarLocalizedName(
+                        option.dataset.districtNe, option.dataset.districtHi,
+                        option.dataset.districtEn, option.dataset.districtSa
+                    ),
                     districtCode: option.dataset.districtCode,
                     provinceNe: el("calendarProvince")?.selectedOptions[0]?.dataset.nameNe ||
                         option.dataset.provinceNe,
                     provinceEn: el("calendarProvince")?.selectedOptions[0]?.dataset.nameEn ||
                         option.dataset.provinceEn,
-                    province: currentLanguage === "en"
-                        ? (el("calendarProvince")?.selectedOptions[0]?.dataset.nameEn || option.dataset.provinceEn)
-                        : (el("calendarProvince")?.selectedOptions[0]?.dataset.nameNe || option.dataset.provinceNe),
+                    provinceHi: el("calendarProvince")?.selectedOptions[0]?.dataset.nameHi || "",
+                    provinceSa: el("calendarProvince")?.selectedOptions[0]?.dataset.nameSa || "",
+                    province: calendarLocalizedName(
+                        el("calendarProvince")?.selectedOptions[0]?.dataset.nameNe || option.dataset.provinceNe,
+                        el("calendarProvince")?.selectedOptions[0]?.dataset.nameHi,
+                        el("calendarProvince")?.selectedOptions[0]?.dataset.nameEn || option.dataset.provinceEn,
+                        el("calendarProvince")?.selectedOptions[0]?.dataset.nameSa
+                    ),
                     lat: lat,
                     lon: lon,
                     timezone: "Asia/Kathmandu",
@@ -1152,6 +1200,80 @@ function formatPanchangaTime(value) {
     }).format(date);
 
     return translateDigits(time);
+}
+
+function localizedEventScope(scope) {
+    if (Array.isArray(scope)) {
+        return scope.map(localizedEventScope).join(" / ");
+    }
+
+    const raw = typeof scope === "string" ? scope.trim() : "";
+    if (!raw) return "";
+
+    const translations = {
+        "national": {
+            ne: "राष्ट्रिय", hi: "राष्ट्रीय",
+            en: "National", sa: "राष्ट्रव्यापी"
+        },
+        "office_open": {
+            ne: "कार्यालय खुला रहने",
+            hi: "कार्यालय खुले रहेंगे",
+            en: "Offices remain open",
+            sa: "कार्यालयानि उद्घाटितानि"
+        },
+        "Dura community": {
+            ne: "दुरा समुदाय", hi: "दुरा समुदाय",
+            en: "Dura community", sa: "दुरा समुदायः"
+        },
+        "Himalayan and hill districts": {
+            ne: "हिमाली तथा पहाडी जिल्ला",
+            hi: "हिमालयी तथा पहाड़ी जिले",
+            en: "Himalayan and hill districts",
+            sa: "हिमालयीयाः पर्वतीयाश्च जिल्लाः"
+        },
+        "Kathmandu Valley": {
+            ne: "काठमाडौं उपत्यका", hi: "काठमांडू घाटी",
+            en: "Kathmandu Valley", sa: "काठमाण्डू उपत्यका"
+        },
+        "Kirat community": {
+            ne: "किरात समुदाय", hi: "किरात समुदाय",
+            en: "Kirat community", sa: "किरात समुदायः"
+        },
+        "Newar community nationwide; Kathmandu Valley": {
+            ne: "देशभरका नेवार समुदाय तथा काठमाडौं उपत्यका",
+            hi: "देशभर के नेवार समुदाय तथा काठमांडू घाटी",
+            en: "Newar community nationwide; Kathmandu Valley",
+            sa: "देशव्यापिनः नेवारसमुदायः तथा काठमाण्डू उपत्यका"
+        },
+        "educational institutions": {
+            ne: "शैक्षिक संस्था", hi: "शैक्षणिक संस्थान",
+            en: "Educational institutions", sa: "शैक्षणिकसंस्थानानि"
+        },
+        "employees with disabilities": {
+            ne: "अपाङ्गता भएका कर्मचारी",
+            hi: "दिव्यांग कर्मचारी",
+            en: "Employees with disabilities",
+            sa: "दिव्याङ्गाः कर्मचारीणः"
+        },
+        "specified Terai districts": {
+            ne: "तोकिएका तराई जिल्ला",
+            hi: "निर्धारित तराई जिले",
+            en: "Specified Terai districts",
+            sa: "निर्दिष्टाः तराई-जिल्लाः"
+        },
+        "women employees": {
+            ne: "महिला कर्मचारी", hi: "महिला कर्मचारी",
+            en: "Women employees", sa: "महिलाकर्मचारिण्यः"
+        },
+        "women employees observing Jitiya": {
+            ne: "जितिया पर्व मनाउने महिला कर्मचारी",
+            hi: "जितिया पर्व मनाने वाली महिला कर्मचारी",
+            en: "Women employees observing Jitiya",
+            sa: "जितियापर्वम् आचरन्त्यः महिलाकर्मचारिण्यः"
+        }
+    };
+
+    return translations[raw]?.[currentLanguage] || panchangaValue(raw);
 }
 
 function localizedEventName(event) {
@@ -1343,11 +1465,9 @@ async function showCalendarPanchanga(date, autoLoad = false) {
                         }
 
                         line.className = "calendar-event-item " + colorClass;
-                        const scope = Array.isArray(event.scope)
-                ? event.scope.join(" / ")
-                : (typeof event.scope === "string" ? event.scope.trim() : "");
-            line.textContent = label + ": " + name +
-                (scope ? " — " + panchangaUI("scope") + ": " + scope : "");
+                        const scope = localizedEventScope(event.scope);
+                        line.textContent = label + ": " + name +
+                            (scope ? " — " + panchangaUI("scope") + ": " + scope : "");
                         result.appendChild(line);
                     });
                 } else {
@@ -1534,7 +1654,7 @@ async function showCalendarPanchanga(date, autoLoad = false) {
                 const weekday = getWeekday(day.weekday_en);
                 const eventNames = dayEvents.map(function (event) {
                     return localizedEventName(event) +
-                        (event.scope ? " (" + panchangaValue(event.scope) + ")" : "");
+                        (event.scope ? " (" + localizedEventScope(event.scope) + ")" : "");
                 });
 
                 cell.title =
