@@ -236,7 +236,7 @@
             informationTitle: "नेपाली पंचांग के बारे में",
 
             informationText1:
-                "यह पंचांग विक्रम संवत और उपलब्ध पंचांग आंकड़ों पर आधारित है। वर्तमान में प्रमाणित तिथि सीमा विक्रम संवत 2083 तक है।",
+                "यह पंचांग विक्रम संवत और उपलब्ध पंचांग आंकड़ों पर आधारित है। वर्तमान में प्रमाणित तिथि सीमा विक्रम संवत २०८३ तक है।",
 
             informationText2:
                 "भविष्य के अप्रमाणित वर्षों की तिथियों को सही पंचांग के रूप में प्रस्तुत नहीं किया जाएगा।",
@@ -485,11 +485,9 @@
 
     function calendarLocationName(item) {
         if (!item) return "";
-        if (currentLanguage === "ne") {
-            return item.name_ne || item.name_en || item.code || "";
-        }
-        return item["name_" + currentLanguage] ||
-            item.name_en || item.name_ne || item.code || "";
+        return currentLanguage === "en"
+            ? (item.name_en || item.name_ne || item.code || "")
+            : (item.name_ne || item.name_en || item.code || "");
     }
 
     function refreshCalendarLocationLabels() {
@@ -502,13 +500,12 @@
                     option.textContent = calendarText(option.dataset.placeholderKey);
                     return;
                 }
-                const name = currentLanguage === "ne"
-                    ? (option.dataset.nameNe || option.dataset.nameEn)
-                    : (option.dataset["name" + currentLanguage.toUpperCase()] ||
-                       option.dataset.nameEn || option.dataset.nameNe);
-                const type = currentLanguage === "ne"
-                    ? option.dataset.typeNe
-                    : option.dataset.typeEn;
+                const name = currentLanguage === "en"
+                    ? (option.dataset.nameEn || option.dataset.nameNe)
+                    : (option.dataset.nameNe || option.dataset.nameEn);
+                const type = currentLanguage === "en"
+                    ? option.dataset.typeEn
+                    : option.dataset.typeNe;
                 if (name) option.textContent = name + (type ? " (" + type + ")" : "");
             });
         });
@@ -519,14 +516,15 @@
         }
 
         if (calendarPlace) {
-            calendarPlace.name = currentLanguage === "ne"
-                ? (calendarPlace.nameNe || calendarPlace.nameEn)
-                : (calendarPlace["name" + currentLanguage.toUpperCase()] ||
-                   calendarPlace.nameEn || calendarPlace.nameNe);
-            calendarPlace.district = currentLanguage === "ne"
-                ? (calendarPlace.districtNe || calendarPlace.districtEn)
-                : (calendarPlace["district" + currentLanguage.toUpperCase()] ||
-                   calendarPlace.districtEn || calendarPlace.districtNe);
+            calendarPlace.name = currentLanguage === "en"
+                ? (calendarPlace.nameEn || calendarPlace.nameNe)
+                : (calendarPlace.nameNe || calendarPlace.nameEn);
+            calendarPlace.district = currentLanguage === "en"
+                ? (calendarPlace.districtEn || calendarPlace.districtNe)
+                : (calendarPlace.districtNe || calendarPlace.districtEn);
+            calendarPlace.province = currentLanguage === "en"
+                ? (calendarPlace.provinceEn || calendarPlace.provinceNe)
+                : (calendarPlace.provinceNe || calendarPlace.provinceEn);
             if (status) {
                 status.textContent = calendarPlace.coordinatesAvailable
                     ? calendarText("locationSelectedPrefix") + calendarPlace.name +
@@ -953,10 +951,12 @@
                         option.dataset.nameSa = item.name_sa || "";
                         option.dataset.typeNe = item.type_ne || "";
                         option.dataset.typeEn = item.type_en || "";
-                        option.textContent = calendarLocationName(item) +
-                            ((currentLanguage === "ne" ? item.type_ne : item.type_en)
-                                ? " (" + (currentLanguage === "ne" ? item.type_ne : item.type_en) + ")"
-                                : "");
+                        const localName = calendarLocationName(item);
+                        const localType = currentLanguage === "en"
+                            ? item.type_en
+                            : item.type_ne;
+                        option.textContent = localName +
+                            (localType ? " (" + localType + ")" : "");
                         option.dataset.lat = item.latitude == null ? "" : item.latitude;
                         option.dataset.lon = item.longitude == null ? "" : item.longitude;
                         option.dataset.available = item.coordinates_available ? "yes" : "no";
@@ -1001,17 +1001,20 @@
                     districtEn: option.dataset.districtEn,
                     districtHi: option.dataset.districtHi,
                     districtSa: option.dataset.districtSa,
-                    name: currentLanguage === "ne"
-                        ? (option.dataset.nameNe || option.dataset.nameEn)
-                        : (option.dataset["name" + currentLanguage.toUpperCase()] ||
-                           option.dataset.nameEn || option.dataset.nameNe),
-                    district: currentLanguage === "ne"
-                        ? (option.dataset.districtNe || option.dataset.districtEn)
-                        : (option.dataset["district" + currentLanguage.toUpperCase()] ||
-                           option.dataset.districtEn || option.dataset.districtNe),
+                    name: currentLanguage === "en"
+                        ? (option.dataset.nameEn || option.dataset.nameNe)
+                        : (option.dataset.nameNe || option.dataset.nameEn),
+                    district: currentLanguage === "en"
+                        ? (option.dataset.districtEn || option.dataset.districtNe)
+                        : (option.dataset.districtNe || option.dataset.districtEn),
                     districtCode: option.dataset.districtCode,
-                    province: currentLanguage === "ne"
-                        ? option.dataset.provinceNe : option.dataset.provinceEn,
+                    provinceNe: el("calendarProvince")?.selectedOptions[0]?.dataset.nameNe ||
+                        option.dataset.provinceNe,
+                    provinceEn: el("calendarProvince")?.selectedOptions[0]?.dataset.nameEn ||
+                        option.dataset.provinceEn,
+                    province: currentLanguage === "en"
+                        ? (el("calendarProvince")?.selectedOptions[0]?.dataset.nameEn || option.dataset.provinceEn)
+                        : (el("calendarProvince")?.selectedOptions[0]?.dataset.nameNe || option.dataset.provinceNe),
                     lat: lat,
                     lon: lon,
                     timezone: "Asia/Kathmandu",
@@ -1135,6 +1138,22 @@ function panchangaValue(value) {
     return translateDigits(translated);
 }
 
+function formatPanchangaTime(value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return panchangaValue(value);
+
+    const time = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kathmandu",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+    }).format(date);
+
+    return translateDigits(time);
+}
+
 function localizedEventName(event) {
     if (!event) return "";
 
@@ -1241,8 +1260,8 @@ async function showCalendarPanchanga(date, autoLoad = false) {
                 [panchangaUI("pada"), panchangaValue(data.nakshatra && data.nakshatra.pada)],
                 [panchangaUI("yoga"), panchangaValue(data.yoga && data.yoga.name)],
                 [panchangaUI("karana"), panchangaValue(data.karana && data.karana.name)],
-                [panchangaUI("sunrise"), panchangaValue(data.sunrise)],
-                [panchangaUI("sunset"), panchangaValue(data.sunset)]
+                [panchangaUI("sunrise"), formatPanchangaTime(data.sunrise)],
+                [panchangaUI("sunset"), formatPanchangaTime(data.sunset)]
             ];
 
             rows.forEach(function (item) {
