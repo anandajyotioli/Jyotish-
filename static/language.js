@@ -275,14 +275,19 @@
     const escapeRegex = value =>
       value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+    // देवनागरी वा अन्य Unicode शब्दको बीचमा प्रतिस्थापन नगर्ने।
+    // उदाहरण: "द्वारा" भित्रको "वार" लाई बदल्नु हुँदैन।
     const pattern = new RegExp(
-      sources.map(escapeRegex).join("|"),
+      `(^|[^\\p{L}\\p{M}\\p{N}])(${sources.map(escapeRegex).join("|")})(?=$|[^\\p{L}\\p{M}\\p{N}])`,
       "gu"
     );
 
     // मूल पाठमा एकपटक मात्र प्रतिस्थापन हुन्छ।
-    // अनुवाद भइसकेको शब्द फेरि अनुवाद हुँदैन।
-    return text.replace(pattern, match => translations.get(match));
+    // शब्दको सीमा सुरक्षित राखिन्छ।
+    return text.replace(
+      pattern,
+      (match, prefix, source) => prefix + translations.get(source)
+    );
   }
 
   function set(language) {
