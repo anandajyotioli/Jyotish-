@@ -10,6 +10,8 @@ const $ = (id) => document.getElementById(id);
 
 let selectedPlace = null;
 let chartData = null;
+let dashaData = null;
+let ashtakavargaData = null;
 let searchTimer = null;
 let latestRequest = 0;
 
@@ -58,12 +60,25 @@ function setHTML(id, value) {
   if (element) element.innerHTML = value ?? "";
 }
 
-function showStatus(message, type = "info") {
+let lastKundaliStatusMessage = "";
+let lastKundaliStatusType = "info";
+
+function renderKundaliStatus() {
   const box = $("statusMessage");
-  if (!box) return;
-  box.textContent = message;
-  box.className = `status-message ${type}`;
+  if (!box || !lastKundaliStatusMessage) return;
+
+  const language = currentKundaliLanguage();
+  box.textContent = translateText(lastKundaliStatusMessage, language);
+  box.className = `status-message ${lastKundaliStatusType}`;
 }
+
+function showStatus(message, type = "info") {
+  lastKundaliStatusMessage = String(message ?? "");
+  lastKundaliStatusType = type;
+  renderKundaliStatus();
+}
+
+document.addEventListener("jyotishLanguageChanged", renderKundaliStatus);
 
 function clearLocationResults() {
   const box = $("locationResults");
@@ -153,8 +168,8 @@ document.addEventListener("nepal-location-selected", (event) => {
 
     if ($("birthPlace")) {
         $("birthPlace").value = [
-            item.name,
-            item.admin1,
+            item.display_name || item.name,
+            item.display_admin1 || item.admin1,
             item.country
         ].filter(Boolean).join(", ");
     }
@@ -167,7 +182,7 @@ document.addEventListener("nepal-location-selected", (event) => {
 
     setText(
         "selectedLocation",
-        `चयन गरिएको स्थान: ${$("birthPlace")?.value || item.name} | ` +
+        `चयन गरिएको स्थान: ${$("birthPlace")?.value || item.display_name || item.name} | ` +
         `समय क्षेत्र: ${item.timezone || "Asia/Kathmandu"}`
     );
 
@@ -219,7 +234,11 @@ function buildBirthPayload() {
   return {
     bs_date: date,
     time,
-    place: $("birthPlace")?.value || "",
+    place: [
+      selectedPlace.name,
+      selectedPlace.admin1,
+      selectedPlace.country
+    ].filter(Boolean).join(", ") || $("birthPlace")?.value || "",
     lat: Number(lat),
     lon: Number(lon),
     timezone: timezone || ""
@@ -962,7 +981,8 @@ async function loadAndDisplayDasha(payload) {
         "दशा गणना असफल भयो।"
       );
     }
-    displayDasha(result.dasha || result);
+    dashaData = result.dasha || result;
+    displayDasha(dashaData);
     // Some backends may return yoga/dosha with the dasha response.
     if (result.yogas_doshas) renderYogaDosha(result.yogas_doshas);
   } catch (error) {
@@ -1217,7 +1237,8 @@ async function loadAndDisplayAshtakavarga(payload) {
     if (!response.ok || !result.success) {
       throw new Error(result.detail || result.error || "अष्टकवर्ग गणना असफल भयो।");
     }
-    displayAshtakavarga(result.ashtakavarga || result);
+    ashtakavargaData = result.ashtakavarga || result;
+    displayAshtakavarga(ashtakavargaData);
   } catch (error) {
     console.error("Ashtakavarga error:", error);
     if (loading) {
@@ -1332,6 +1353,13 @@ const languageDictionary = {
   "राशिको संख्या": ["राशियों की संख्या", "Number of Signs", "राशिसङ्ख्या"],
   "योगदान गर्ने ग्रह": ["योगदान देने वाले ग्रह", "Contributing Planets", "योगदानकर्तारः ग्रहाः"],
   "गणना सम्बन्धी जानकारी": ["गणना संबंधी जानकारी", "Calculation Notes", "गणनासम्बद्धविवरणम्"],
+  "चयन गरिएको स्थानको निर्देशांक अमान्य छ।": ["चुने गए स्थान के निर्देशांक अमान्य हैं।", "The selected location has invalid coordinates.", "चयनितस्थानस्य निर्देशाङ्काः अमान्याः सन्ति।"],
+  "नेपालको स्थानीय तह र निर्देशांक चयन भयो।": ["नेपाल का स्थानीय तह और निर्देशांक चुने गए।", "Nepal local level and coordinates selected.", "नेपालस्य स्थानीयप्रशासनिकक्षेत्रस्य निर्देशाङ्काश्च चयनिताः।"],
+  "जन्ममिति र जन्मसमय भर्नुहोस्।": ["जन्मतिथि और जन्मसमय भरें।", "Enter the birth date and birth time.", "जन्मतिथिं जन्मसमयं च प्रविशतु।"],
+  "जन्मस्थान लेखेपछि आएको सूचीबाट स्थान छान्नुहोस्।": ["जन्मस्थान लिखने के बाद दिखाई गई सूची से स्थान चुनें।", "Select a location from the list shown after entering the birthplace.", "जन्मस्थानं लिखित्वा प्रदर्शितायाः सूच्याः स्थानं चिनुत।"],
+  "जन्मकुण्डली सफल भयो। दशा र अष्टकवर्ग गणना हुँदैछ।": ["जन्मकुंडली तैयार हुई। दशा और अष्टकवर्ग की गणना हो रही है।", "Birth chart completed. Calculating dashas and Ashtakavarga.", "जन्मकुण्डली सिद्धा। दशा अष्टकवर्गगणना च प्रचलति।"],
+  "जन्मकुण्डली गणना सफल भयो।": ["जन्मकुंडली की गणना सफल रही।", "Birth chart calculated successfully.", "जन्मकुण्डलीगणना सफला अभवत्।"],
+  "कुण्डली गणना गर्न सकिएन: ": ["कुंडली की गणना नहीं हो सकी: ", "Could not calculate the birth chart: ", "कुण्डलीगणना कर्तुं न शक्यते: "],
   "स्थान खोज्दै...": ["स्थान खोजा जा रहा है...", "Searching location...", "स्थानम् अन्विष्यते..."],
   "स्थान भेटिएन। अर्को नाम प्रयास गर्नुहोस्।": ["स्थान नहीं मिला। दूसरा नाम आज़माएँ।", "Location not found. Try another name.", "स्थानं न प्राप्तम्। अन्यं नाम प्रयतन्ताम्।"],
   "कृपया सूचीबाट आफ्नो जन्मस्थान छान्नुहोस्।": ["कृपया सूची से अपना जन्मस्थान चुनें।", "Please select your birthplace from the list.", "कृपया सूचीतः जन्मस्थानं चिनुत।"],
@@ -1339,24 +1367,38 @@ const languageDictionary = {
 };
 
 const originalTextNodes = new WeakMap();
+// Kundali शब्दकोश साझा भाषा engine मा दर्ता।
+window.JyotishLanguage?.registerDictionary("kundali", languageDictionary);
+
 const originalAttributes = new WeakMap();
 const supportedLanguages = ["ne", "hi", "en", "sa"];
 
 function currentKundaliLanguage() {
-  return $("kundaliLanguage")?.value || "ne";
+  return window.JyotishLanguage?.get?.()
+    || $("kundaliLanguage")?.value
+    || "ne";
 }
 
 function translateText(source, language) {
-  const index = { hi: 0, en: 1, sa: 2 }[language];
-  if (index === undefined) return source;
+  let translated = String(source);
 
-  let result = String(source);
-  const entries = Object.entries(languageDictionary)
-    .sort((a, b) => b[0].length - a[0].length);
-  entries.forEach(([original, translations]) => {
-    result = result.split(original).join(translations[index]);
-  });
-  return result;
+  if (window.JyotishLanguage?.translate) {
+    translated = window.JyotishLanguage.translate(translated, language);
+  } else {
+    const index = { hi: 0, en: 1, sa: 2 }[language];
+    if (index !== undefined) {
+      const entries = Object.entries(languageDictionary)
+        .sort((a, b) => b[0].length - a[0].length);
+      entries.forEach(([original, translations]) => {
+        translated = translated.split(original).join(translations[index]);
+      });
+    }
+  }
+
+  // दृश्य पाठ र विशेषताहरूका अङ्क पनि चयन गरिएको भाषासँग मिलाउने।
+  return window.JyotishLanguage?.digits
+    ? window.JyotishLanguage.digits(translated, language)
+    : translated;
 }
 
 function translateSubtree(root, language) {
@@ -1367,6 +1409,10 @@ function translateSubtree(root, language) {
   while (walker.nextNode()) nodes.push(walker.currentNode);
 
   nodes.forEach((node) => {
+    // Keep canonical location names and select options unchanged.
+    if (node.parentElement?.closest(
+      '#locationResults, #selectedLocation, #nepalProvince, #nepalDistrict, #nepalLocalLevel, [data-no-translate], select'
+    )) return;
     if (!originalTextNodes.has(node)) {
       originalTextNodes.set(node, node.nodeValue);
     }
@@ -1378,6 +1424,9 @@ function translateSubtree(root, language) {
   if (root.querySelectorAll) elements.push(...root.querySelectorAll("*"));
 
   elements.forEach((element) => {
+    if (element.closest(
+      '#locationResults, #selectedLocation, [data-no-translate]'
+    ) || element.tagName === "OPTION") return;
     ["placeholder", "title", "aria-label"].forEach((attribute) => {
       if (!element.hasAttribute(attribute)) return;
       let saved = originalAttributes.get(element);
@@ -1403,16 +1452,37 @@ function applyKundaliLanguage() {
   localStorage.setItem("nepaliJyotish_kundali_language", language);
   translateSubtree(document.body, language);
 
-  // Navigation labels are mapped by their known link order.
-  const menuKeys = ["calendar", "kundali", "panchanga", "rashifal", "dasha", "matching"];
+  // Navigation labels are mapped by URL, not by link order.
   const menuTranslations = {
-    ne: ["नेपाली पात्रो", "ज्योतिष / जन्मकुण्डली", "पञ्चाङ्ग", "राशिफल", "दशा तथा गोचर", "विवाह मिलान"],
-    hi: ["नेपाली पंचांग", "ज्योतिष / जन्मकुंडली", "पंचांग", "राशिफल", "दशा तथा गोचर", "विवाह मिलान"],
-    en: ["Nepali Calendar", "Astrology / Birth Chart", "Panchanga", "Horoscope", "Dasha & Transit", "Marriage Matching"],
-    sa: ["नेपाली पञ्चाङ्गम्", "ज्योतिषम् / जन्मकुण्डली", "पञ्चाङ्गम्", "राशिफलम्", "दशा तथा गोचरः", "विवाहमेलनम्"]
+    ne: {
+      "/": "नेपाली पात्रो",
+      "/jyotish": "ज्योतिष / जन्मकुण्डली",
+      "/matching": "विवाह मिलान",
+      "/api/calendar/panchanga/page": "दैनिक पञ्चाङ्ग"
+    },
+    hi: {
+      "/": "नेपाली पंचांग",
+      "/jyotish": "ज्योतिष / जन्मकुंडली",
+      "/matching": "विवाह मिलान",
+      "/api/calendar/panchanga/page": "दैनिक पंचांग"
+    },
+    en: {
+      "/": "Nepali Calendar",
+      "/jyotish": "Astrology / Birth Chart",
+      "/matching": "Marriage Matching",
+      "/api/calendar/panchanga/page": "Daily Panchanga"
+    },
+    sa: {
+      "/": "नेपाली पञ्चाङ्गम्",
+      "/jyotish": "ज्योतिषम् / जन्मकुण्डली",
+      "/matching": "विवाहमेलनम्",
+      "/api/calendar/panchanga/page": "दैनिक पञ्चाङ्गम्"
+    }
   };
-  document.querySelectorAll(".main-navigation a").forEach((item, index) => {
-    if (menuKeys[index]) item.textContent = menuTranslations[language][index];
+  document.querySelectorAll(".page-navigation a, .main-navigation a").forEach((item) => {
+    const path = new URL(item.href, window.location.origin).pathname;
+    const label = menuTranslations[language]?.[path];
+    if (label) item.textContent = label;
   });
 }
 
@@ -1590,6 +1660,18 @@ function initializeNepaliJyotish() {
   initializeBirthForm();
   initializeLanguages();
   initializeLanguageObserver();
+
+  // Re-render cached API results after a language change; do not recalculate.
+  document.addEventListener("jyotishLanguageChanged", () => {
+    if (dashaData) {
+      try { displayDasha(dashaData); }
+      catch (error) { console.warn("Dasha language refresh failed:", error); }
+    }
+    if (ashtakavargaData) {
+      try { displayAshtakavarga(ashtakavargaData); }
+      catch (error) { console.warn("Ashtakavarga language refresh failed:", error); }
+    }
+  });
 }
 
 if (document.readyState === "loading") {
