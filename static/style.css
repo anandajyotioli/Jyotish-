@@ -1442,7 +1442,8 @@ select:focus-visible {
 .dashboard-menu-panel {
   position: absolute;
   top: calc(100% - 2px);
-  right: 5%;
+  left: 5%;
+  right: auto;
   width: min(310px, calc(100vw - 24px));
   max-height: min(75vh, 560px);
   overflow-y: auto;
@@ -1516,10 +1517,17 @@ select:focus-visible {
   }
 
   .dashboard-menu-toggle {
-    margin-left: auto;
+    margin-left: 0;
   }
 
   .dashboard-menu-panel {
-    right: 12px;
+    left: 12px;
+    right: auto;
   }
+}
+
+/* Prevent legacy navigation from flashing before the shared menu initializes. */
+.dashboard-menu-pending .site-header > nav.page-navigation,
+.dashboard-menu-pending .site-header > nav.main-navigation {
+    visibility: hidden !important;
 }

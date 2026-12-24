@@ -4,10 +4,16 @@
 
   function initializeDashboardMenu() {
     const header = document.querySelector(".site-header");
-    if (!header || header.querySelector(".dashboard-menu-toggle")) return;
+    if (!header || header.querySelector(".dashboard-menu-toggle")) {
+      document.documentElement.classList.remove("dashboard-menu-pending");
+      return;
+    }
 
     const navigation = header.querySelector("nav.page-navigation, nav.main-navigation");
-    if (!navigation) return;
+    if (!navigation) {
+      document.documentElement.classList.remove("dashboard-menu-pending");
+      return;
+    }
 
     const menu = document.createElement("div");
     menu.className = "dashboard-menu-panel";
@@ -59,8 +65,9 @@
       menu.appendChild(language);
     }
 
-    header.appendChild(toggle);
+    header.insertBefore(toggle, header.firstChild);
     header.appendChild(menu);
+    document.documentElement.classList.remove("dashboard-menu-pending");
 
     function updateMenuLanguage(languageCode) {
       const api = window.JyotishLanguage;
