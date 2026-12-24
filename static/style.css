@@ -341,7 +341,7 @@ img {
 #locationResults button {
     width: 100%;
     display: block;
-    padding: 11px 13px;
+    padding: 10px 12px;
     text-align: left;
     background: #ffffff;
     border: none;
@@ -1417,19 +1417,28 @@ select:focus-visible {
 }
 
 .dashboard-menu-toggle {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  z-index: 1102;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-  border: 1px solid rgba(255,255,255,.42);
-  border-radius: 10px;
-  background: rgba(255,255,255,.12);
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  margin: 0;
+  padding: 0 0 3px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 9px;
+  background: rgba(255,255,255,.10);
   color: #fff;
-  font-size: 30px;
+  font-family: Arial, sans-serif;
+  font-size: 25px;
+  font-weight: 700;
   line-height: 1;
   cursor: pointer;
+  transition: background .18s ease, transform .18s ease;
 }
 
 .dashboard-menu-toggle:hover,
@@ -1441,18 +1450,19 @@ select:focus-visible {
 
 .dashboard-menu-panel {
   position: absolute;
-  top: calc(100% - 2px);
-  left: 5%;
+  top: calc(100% + 5px);
+  left: 10px;
   right: auto;
-  width: min(310px, calc(100vw - 24px));
+  z-index: 1101;
+  width: min(280px, calc(100vw - 20px));
   max-height: min(75vh, 560px);
   overflow-y: auto;
-  padding: 12px;
-  border: 1px solid #d7e0ea;
-  border-radius: 12px;
+  padding: 9px;
+  border: 1px solid #dce3ec;
+  border-radius: 13px;
   background: #fff;
   color: #142b4a;
-  box-shadow: 0 12px 32px rgba(0,0,0,.22);
+  box-shadow: 0 10px 28px rgba(15, 35, 60, .18);
 }
 
 .dashboard-menu-panel[hidden] {
@@ -1517,11 +1527,12 @@ select:focus-visible {
   }
 
   .dashboard-menu-toggle {
-    margin-left: 0;
+    top: 8px;
+    left: 8px;
   }
 
   .dashboard-menu-panel {
-    left: 12px;
+    left: 8px;
     right: auto;
   }
 }
@@ -1530,4 +1541,38 @@ select:focus-visible {
 .dashboard-menu-pending .site-header > nav.page-navigation,
 .dashboard-menu-pending .site-header > nav.main-navigation {
     visibility: hidden !important;
+}
+
+
+/* FINAL MENU POSITION: viewport top-left corner */
+.dashboard-menu-toggle {
+  position: fixed !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: auto !important;
+  z-index: 12000 !important;
+  width: 38px;
+  height: 38px;
+  margin: 0 !important;
+}
+
+.dashboard-menu-panel {
+  position: fixed !important;
+  top: 52px !important;
+  left: 8px !important;
+  right: auto !important;
+  z-index: 11999 !important;
+  width: min(280px, calc(100vw - 16px));
+}
+
+@media (max-width: 640px) {
+  .dashboard-menu-toggle {
+    top: 8px !important;
+    left: 8px !important;
+  }
+
+  .dashboard-menu-panel {
+    top: 52px !important;
+    left: 8px !important;
+  }
 }
