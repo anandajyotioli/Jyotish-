@@ -1576,3 +1576,96 @@ select:focus-visible {
     left: 8px !important;
   }
 }
+
+
+/* FULL HEIGHT LEFT SIDE DRAWER */
+.dashboard-menu-panel {
+  position: fixed !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  z-index: 11999 !important;
+
+  width: min(320px, 88vw) !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: none !important;
+
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+
+  padding: 64px 13px 24px !important;
+  margin: 0 !important;
+
+  border: 0 !important;
+  border-right: 1px solid #dce3ec !important;
+  border-radius: 0 16px 16px 0 !important;
+
+  background: #fff !important;
+  color: #142b4a !important;
+  box-shadow: 8px 0 32px rgba(15, 35, 60, .20) !important;
+
+  transform: translateX(-105%);
+  visibility: hidden;
+  transition: transform .26s ease, visibility .26s ease;
+  will-change: transform;
+}
+
+.dashboard-menu-panel.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.dashboard-menu-panel[hidden] {
+  display: none !important;
+}
+
+.dashboard-menu-panel .page-navigation,
+.dashboard-menu-panel .main-navigation {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 9px !important;
+  width: 100%;
+}
+
+.dashboard-menu-panel .page-navigation a,
+.dashboard-menu-panel .main-navigation a {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+.dashboard-menu-panel .dashboard-menu-language,
+.dashboard-menu-panel .shared-language-settings {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 18px 4px 8px;
+  border-top: 1px solid #e1e7ef;
+}
+
+.dashboard-menu-panel .language-box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.dashboard-menu-panel select {
+  width: 100%;
+  max-width: 100%;
+  min-height: 42px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-menu-panel {
+    transition: none;
+  }
+}

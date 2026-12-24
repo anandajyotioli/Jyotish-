@@ -104,16 +104,35 @@
       updateMenuLanguage(event.detail?.language);
     });
 
+    let closeTimer = null;
+
+    function openMenu() {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      menu.hidden = false;
+      window.requestAnimationFrame(() => {
+        menu.classList.add("is-open");
+      });
+      toggle.setAttribute("aria-expanded", "true");
+    }
+
     function closeMenu() {
-      menu.hidden = true;
+      if (menu.hidden) return;
+      menu.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
+      if (closeTimer) window.clearTimeout(closeTimer);
+      closeTimer = window.setTimeout(() => {
+        menu.hidden = true;
+        closeTimer = null;
+      }, 280);
     }
 
     toggle.addEventListener("click", event => {
       event.stopPropagation();
-      const opening = menu.hidden;
-      menu.hidden = !opening;
-      toggle.setAttribute("aria-expanded", String(opening));
+      if (menu.hidden) openMenu();
+      else closeMenu();
     });
 
     menu.addEventListener("click", event => {
