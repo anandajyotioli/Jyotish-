@@ -1669,3 +1669,25 @@ select:focus-visible {
     transition: none;
   }
 }
+
+/* Keep the three-dot toggle fully visible above the open drawer */
+.dashboard-menu-toggle {
+  position: fixed !important;
+  top: 8px !important;
+  left: 8px !important;
+  right: auto !important;
+  z-index: 2147483647 !important;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+  display: inline-flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.dashboard-menu-panel {
+  z-index: 2147483000 !important;
+  padding-top: 64px !important;
+}
