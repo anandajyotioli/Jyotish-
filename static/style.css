@@ -1691,3 +1691,8 @@ select:focus-visible {
   z-index: 2147483000 !important;
   padding-top: 64px !important;
 }
+
+/* Hide the three-dot button while the drawer is open */
+.dashboard-menu-toggle[aria-expanded="true"] {
+  display: none !important;
+}
