@@ -1,6 +1,6 @@
 import unittest
 
-from app import build_vargas
+from app import build_vargas, SUPPORTED_VARGA_DIVISIONS
 from divisional_analysis import build_varga_analysis
 
 
@@ -28,15 +28,23 @@ class DivisionalAnalysisTests(unittest.TestCase):
         self.assertIn("D1", self.analysis)
         self.assertIn("D60", self.analysis)
 
-    def test_each_available_chart_has_twelve_houses(self):
-        for division, result in self.analysis.items():
+    def test_only_explicitly_supported_charts_are_available(self):
+        for number in range(1, 61):
+            division = f"D{number}"
+            result = self.analysis[division]
             with self.subTest(division=division):
-                self.assertTrue(result["available"])
-                self.assertEqual(len(result["houses"]), 12)
                 self.assertEqual(
-                    [item["house"] for item in result["houses"]],
-                    list(range(1, 13)),
+                    result["available"],
+                    number in SUPPORTED_VARGA_DIVISIONS,
                 )
+                if number in SUPPORTED_VARGA_DIVISIONS:
+                    self.assertEqual(len(result["houses"]), 12)
+                    self.assertEqual(
+                        [item["house"] for item in result["houses"]],
+                        list(range(1, 13)),
+                    )
+                else:
+                    self.assertEqual(result["houses"], [])
 
     def test_house_lord_and_sign_are_valid(self):
         for result in self.analysis.values():

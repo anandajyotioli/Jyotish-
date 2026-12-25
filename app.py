@@ -273,6 +273,14 @@ def planet_dignity(name, sign_index, degree_in_sign=None):
 # DIVISIONAL CHARTS D1-D60
 # ==================================================
 
+# Only divisions with an explicitly implemented rule are calculated.
+# Other D1-D60 divisions remain present in the API as unavailable.
+SUPPORTED_VARGA_DIVISIONS = frozenset({
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+    16, 20, 24, 27, 30, 40, 45, 60,
+})
+
+
 def varga_sign(longitude, division):
 
     if (
@@ -281,6 +289,11 @@ def varga_sign(longitude, division):
         or not 1 <= division <= 60
     ):
         raise ValueError("वर्ग संख्या 1 देखि 60 सम्म हुनुपर्छ।")
+
+    if division not in SUPPORTED_VARGA_DIVISIONS:
+        raise ValueError(
+            f"D{division} को प्रमाणित गणना सूत्र अहिले उपलब्ध छैन।"
+        )
 
     longitude = normalize(longitude)
 
@@ -457,13 +470,9 @@ def varga_sign(longitude, division):
         # BPHS 6.33: count Shashtiamsha from the occupied sign.
         return (rashi + part) % 12
 
-    start = (
-        rashi
-        if rashi % 2 == 0
-        else (rashi + 6) % 12
+    raise ValueError(
+        f"D{division} को प्रमाणित गणना सूत्र अहिले उपलब्ध छैन।"
     )
-
-    return (start + part) % 12
 
 
 def build_vargas(positions, ascendant_longitude=None):
@@ -484,6 +493,10 @@ def build_vargas(positions, ascendant_longitude=None):
     for division in range(1, 61):
 
         chart = {}
+
+        if division not in SUPPORTED_VARGA_DIVISIONS:
+            result[f"D{division}"] = chart
+            continue
 
         for name, planet in chart_positions.items():
 
