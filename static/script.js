@@ -728,11 +728,65 @@ function displayCalculationInfo(info, ayanamsa) {
 
 /* ----------------------- D1–D60 VARGAS ----------------------- */
 
+function createVargaGrid(chart, compact = false) {
+  const root = document.createElement("div");
+  root.className = compact ? "varga-rashi-grid varga-rashi-grid-compact" : "varga-rashi-grid";
+
+  const occupants = Array.from({ length: 12 }, () => []);
+
+  Object.entries(chart || {}).forEach(([name, item]) => {
+    const index = Number(item?.sign_index);
+    if (!Number.isInteger(index) || index < 0 || index > 11) return;
+
+    occupants[index].push({
+      name: name === "Ascendant" ? "लग्न" : (planetNames[name] || name),
+      isAscendant: name === "Ascendant"
+    });
+  });
+
+  signNamesNepali.forEach((sign, index) => {
+    const cell = document.createElement("div");
+    cell.className = "varga-rashi-cell";
+
+    const heading = document.createElement("div");
+    heading.className = "varga-rashi-name";
+    heading.textContent = `${index + 1}. ${sign}`;
+    cell.appendChild(heading);
+
+    const list = document.createElement("div");
+    list.className = "varga-rashi-occupants";
+
+    if (!occupants[index].length) {
+      const empty = document.createElement("span");
+      empty.className = "varga-empty";
+      empty.textContent = "—";
+      list.appendChild(empty);
+    } else {
+      occupants[index].forEach((entry) => {
+        const chip = document.createElement("span");
+        chip.className = entry.isAscendant
+          ? "varga-planet-chip varga-ascendant-chip"
+          : "varga-planet-chip";
+        chip.textContent = entry.isAscendant
+          ? "लग्न"
+          : entry.name;
+        list.appendChild(chip);
+      });
+    }
+
+    cell.appendChild(list);
+    root.appendChild(cell);
+  });
+
+  return root;
+}
+
 function setupVargaSelector(vargas) {
   const select = $("vargaSelect");
   if (!select) return;
 
   select.innerHTML = "";
+
   for (let i = 1; i <= 60; i++) {
     const option = document.createElement("option");
     option.value = String(i);
@@ -742,6 +796,7 @@ function setupVargaSelector(vargas) {
 
   select.value = "1";
   select.onchange = () => displayVarga(vargas, Number(select.value));
+
   displayVarga(vargas, 1);
   displayAllVargas(vargas);
 }
@@ -752,54 +807,45 @@ function displayVarga(vargas, number) {
   const box = $("vargaResult");
   if (!box) return;
 
+  box.innerHTML = "";
+
   if (!chart || typeof chart !== "object") {
     box.textContent = "यो कुण्डली उपलब्ध छैन।";
     return;
   }
 
-  box.innerHTML = `
-    <h4>${key} वर्ग कुण्डली</h4>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>ग्रह</th><th>राशि</th></tr></thead>
-        <tbody>
-          ${Object.entries(chart).map(([name, item]) => `
-            <tr>
-              <td>${escapeHTML(planetNames[name] || name)}</td>
-              <td>${escapeHTML(item?.sign || "—")}</td>
-            </tr>
-          `).join("")}
-        </tbody>
-      </table>
-    </div>
-  `;
+  const heading = document.createElement("h4");
+  heading.textContent = `${key} वर्ग कुण्डली — राशि स्थिति`;
+  box.appendChild(heading);
+
+  const note = document.createElement("p");
+  note.className = "varga-chart-note";
+  note.textContent = "प्रत्येक बाकसले राशि जनाउँछ। ग्रहको स्थान गणनाबाट प्राप्त sign_index अनुसार देखाइएको छ; यसलाई भावकुण्डली मान्नु हुँदैन।";
+  box.appendChild(note);
+
+  box.appendChild(createVargaGrid(chart));
 }
 
 function displayAllVargas(vargas) {
   const box = $("allVargasResult");
   if (!box) return;
+
   box.innerHTML = "";
 
   for (let i = 1; i <= 60; i++) {
     const key = `D${i}`;
     const chart = vargas?.[key] || {};
+
     const details = document.createElement("details");
-    details.innerHTML = `
-      <summary>${key} वर्ग कुण्डली</summary>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ग्रह</th><th>राशि</th></tr></thead>
-          <tbody>
-            ${Object.entries(chart).map(([name, item]) => `
-              <tr>
-                <td>${escapeHTML(planetNames[name] || name)}</td>
-                <td>${escapeHTML(item?.sign || "—")}</td>
-              </tr>
-            `).join("")}
-          </tbody>
-        </table>
-      </div>
-    `;
+    details.className = "varga-mini-card";
+
+    const summary = document.createElement("summary");
+    summary.textContent = `${key} वर्ग कुण्डली`;
+    details.appendChild(summary);
+
+    const grid = createVargaGrid(chart, true);
+    details.appendChild(grid);
+
     box.appendChild(details);
   }
 }

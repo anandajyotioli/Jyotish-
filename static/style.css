@@ -1961,3 +1961,118 @@ select:focus-visible {
     min-width: 580px;
   }
 }
+
+/* D1-D60: sign-index based visual varga grid */
+#vargaResult .varga-rashi-grid,
+#allVargasResult .varga-rashi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.varga-rashi-cell {
+  min-width: 0;
+  min-height: 88px;
+  padding: 11px;
+  border: 1px solid var(--border-color, #d8dce3);
+  border-radius: 11px;
+  background: var(--card-background, #f8fafc);
+  overflow-wrap: anywhere;
+}
+
+.varga-rashi-name {
+  padding-bottom: 7px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--border-color, #d8dce3);
+  font-weight: 800;
+  color: var(--heading-color, #294f74);
+}
+
+.varga-rashi-occupants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.varga-planet-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--surface-muted, #eaf0f6);
+  color: var(--text-color, #243447);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.varga-ascendant-chip {
+  background: #dcefe5;
+  color: #155b38;
+  border: 1px solid #8bc5a5;
+}
+
+.varga-empty {
+  color: var(--muted-color, #8793a0);
+}
+
+.varga-chart-note {
+  margin: 8px 0;
+  color: var(--muted-color, #687789);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#allVargasResult .varga-mini-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border-color, #d8dce3);
+  border-radius: 11px;
+  background: var(--card-background, #fff);
+}
+
+#allVargasResult .varga-mini-card > summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--heading-color, #294f74);
+  padding: 4px 2px;
+}
+
+#allVargasResult .varga-rashi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#allVargasResult .varga-rashi-cell {
+  min-height: 62px;
+  padding: 7px;
+  border-radius: 8px;
+}
+
+#allVargasResult .varga-rashi-name {
+  font-size: 12px;
+  margin-bottom: 5px;
+  padding-bottom: 4px;
+}
+
+#allVargasResult .varga-planet-chip {
+  font-size: 11px;
+  padding: 3px 5px;
+}
+
+@media (max-width: 600px) {
+  #vargaResult .varga-rashi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  #vargaResult .varga-rashi-cell {
+    min-height: 76px;
+    padding: 9px;
+  }
+
+  #allVargasResult .varga-rashi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
