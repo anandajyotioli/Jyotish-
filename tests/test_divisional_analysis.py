@@ -1,0 +1,76 @@
+import unittest
+
+from app import build_vargas
+from divisional_analysis import build_varga_analysis
+
+
+class DivisionalAnalysisTests(unittest.TestCase):
+    def setUp(self):
+        self.positions = {
+            "Sun": {"longitude": 10.0},
+            "Moon": {"longitude": 45.0},
+            "Mars": {"longitude": 75.0},
+            "Mercury": {"longitude": 100.0},
+            "Jupiter": {"longitude": 130.0},
+            "Venus": {"longitude": 160.0},
+            "Saturn": {"longitude": 190.0},
+            "Rahu": {"longitude": 220.0},
+            "Ketu": {"longitude": 40.0},
+        }
+        self.vargas = build_vargas(
+            self.positions,
+            ascendant_longitude=75.0,
+        )
+        self.analysis = build_varga_analysis(self.vargas)
+
+    def test_returns_all_sixty_divisions(self):
+        self.assertEqual(len(self.analysis), 60)
+        self.assertIn("D1", self.analysis)
+        self.assertIn("D60", self.analysis)
+
+    def test_each_available_chart_has_twelve_houses(self):
+        for division, result in self.analysis.items():
+            with self.subTest(division=division):
+                self.assertTrue(result["available"])
+                self.assertEqual(len(result["houses"]), 12)
+                self.assertEqual(
+                    [item["house"] for item in result["houses"]],
+                    list(range(1, 13)),
+                )
+
+    def test_house_lord_and_sign_are_valid(self):
+        for result in self.analysis.values():
+            for house in result["houses"]:
+                self.assertIn(house["sign"], (
+                    "मेष", "वृष", "मिथुन", "कर्कट", "सिंह", "कन्या",
+                    "तुला", "वृश्चिक", "धनु", "मकर", "कुम्भ", "मीन",
+                ))
+                self.assertIn(house["lord"], (
+                    "Sun", "Moon", "Mars", "Mercury",
+                    "Jupiter", "Venus", "Saturn",
+                ))
+
+    def test_same_sign_planets_are_reported_as_sign_based_conjunction(self):
+        chart = {
+            "Ascendant": {"sign_index": 0},
+            "Sun": {"sign_index": 1},
+            "Moon": {"sign_index": 1},
+        }
+        result = build_varga_analysis({"D1": chart})["D1"]
+        second_house = result["houses"][1]
+        self.assertEqual(len(second_house["conjunctions"]), 1)
+        self.assertIn("अंश उपलब्ध नभएकाले", second_house["conjunctions"][0]["limitation"])
+
+    def test_missing_ascendant_is_reported_unavailable(self):
+        result = build_varga_analysis({"D1": {"Sun": {"sign_index": 1}}})
+        self.assertFalse(result["D1"]["available"])
+        self.assertEqual(result["D1"]["houses"], [])
+
+    def test_does_not_mutate_source_vargas(self):
+        before = repr(self.vargas)
+        build_varga_analysis(self.vargas)
+        self.assertEqual(repr(self.vargas), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

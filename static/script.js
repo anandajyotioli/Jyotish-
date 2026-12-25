@@ -369,7 +369,7 @@ function displayChart(data) {
   displayParashariAspects(data.parashari_aspect_data || null);
   displayConjunctions(data.conjunction_data || null);
   displayCalculationInfo(data.calculation || {}, data.ayanamsa);
-  setupVargaSelector(data.vargas || {}, data.planets || {});
+  setupVargaSelector(data.vargas || {}, data.planets || {}, data.varga_analysis || {});
 }
 
 function displayPlanets(planets) {
@@ -970,7 +970,232 @@ function renderVargaPlanetTable(
   box.appendChild(table);
 }
 
-function renderPrimaryVargaCharts(vargas, planets) {
+
+function renderVargaAnalysis(container, analysis) {
+  if (!container || !analysis) return;
+
+  const section = document.createElement("section");
+  section.className = "varga-analysis-section";
+  section.style.marginTop = "18px";
+
+  addVargaHeading(
+    section,
+    `${analysis.name || "वर्ग"} विस्तृत भाव विश्लेषण`,
+    `${analysis.purpose || ""} लग्न: ${analysis.ascendant_sign || "उपलब्ध छैन"}। ` +
+    `${analysis.house_method || "भाव पद्धति उपलब्ध छैन।"}`
+  );
+
+  if (!analysis.available) {
+    const unavailable = document.createElement("p");
+    unavailable.textContent = analysis.message || "विस्तृत विश्लेषण उपलब्ध छैन।";
+    section.appendChild(unavailable);
+    container.appendChild(section);
+    return;
+  }
+
+  const summary = document.createElement("p");
+  summary.className = "varga-chart-note";
+  summary.textContent =
+    `उपलब्ध ग्रह: ${analysis.planet_count ?? 0}। ` +
+    "तलका १२ भावमा राशि, भावेश, ग्रहस्थिति र दृष्टि छुट्टाछुट्टै देखाइएको छ।";
+  section.appendChild(summary);
+
+  // Planet-by-planet divisional chart analysis
+  const planetHeading = document.createElement("h3");
+  planetHeading.textContent = "ग्रहगत विस्तृत विश्लेषण";
+  planetHeading.style.marginTop = "20px";
+  section.appendChild(planetHeading);
+
+  const planetGrid = document.createElement("div");
+  planetGrid.className = "varga-planet-analysis-grid";
+  planetGrid.style.display = "grid";
+  planetGrid.style.gridTemplateColumns = "repeat(auto-fit, minmax(260px, 1fr))";
+  planetGrid.style.gap = "12px";
+
+  (analysis.planet_analysis || []).forEach(planet => {
+    const card = document.createElement("article");
+    card.className = "varga-analysis-card varga-planet-card";
+    card.style.padding = "14px";
+    card.style.border = "1px solid var(--border-color, #ddd)";
+    card.style.borderRadius = "10px";
+    card.style.background = "var(--card-bg, transparent)";
+
+    const title = document.createElement("h4");
+    title.textContent = planet.planet_np || planet.planet || "ग्रह";
+    card.appendChild(title);
+
+    const addDetail = (label, value) => {
+      const p = document.createElement("p");
+      p.textContent = `${label}: ${value || "उपलब्ध छैन"}`;
+      card.appendChild(p);
+    };
+
+    addDetail("राशि", planet.sign);
+    addDetail("भाव", `${planet.house || "—"} औँ`);
+    addDetail("राशि अवस्था", planet.dignity?.label);
+
+    const owned = (planet.owned_houses || [])
+      .map(h => `${h} औँ`).join(", ");
+    addDetail("स्वामित्व भएका भाव", owned || "यस लग्नमा स्वामित्व छैन");
+
+    const conjunctions = (planet.conjunctions || []).join(", ");
+    addDetail("एउटै राशिमा रहेका ग्रह", conjunctions || "अन्य ग्रह छैन");
+
+    const given = (planet.aspects_given || []).map(item =>
+      `${item.aspect_number} औँ दृष्टि → ${item.target_house} औँ भाव (${item.target_sign})`
+    ).join("; ");
+    addDetail("दिने दृष्टि", given || "उपलब्ध छैन");
+
+    const received = (planet.aspects_received || []).map(item =>
+      `${item.planet_np} को ${item.aspect_number} औँ दृष्टि`
+    ).join("; ");
+    addDetail("पाउने दृष्टि", received || "देखिएन");
+    const relationships = planet.relationships || [];
+
+    if (relationships.length) {
+      const relationDetails = document.createElement("details");
+      relationDetails.className = "varga-planet-relationships";
+
+      const relationSummary = document.createElement("summary");
+      relationSummary.textContent = "अन्य ग्रहसँगको मैत्रीसम्बन्ध";
+      relationDetails.appendChild(relationSummary);
+
+      const relationList = document.createElement("ul");
+
+      relationships.forEach(relation => {
+        const li = document.createElement("li");
+
+        li.textContent =
+          (relation.planet_np || relation.planet || "ग्रह") +
+          " — प्राकृतिक: " + (relation.natural_label || "निर्धारण छैन") +
+          "; तात्कालिक: " + (relation.temporary_label || "निर्धारण छैन") +
+          "; संयुक्त: " + (relation.compound_label || "निर्धारण छैन");
+
+        relationList.appendChild(li);
+      });
+
+      relationDetails.appendChild(relationList);
+      card.appendChild(relationDetails);
+    }
+
+    const interpretation = document.createElement("p");
+    interpretation.textContent =
+      planet.interpretation || "विस्तृत व्याख्या उपलब्ध छैन।";
+    interpretation.className = "varga-planet-interpretation";
+    card.appendChild(interpretation);
+
+    if (planet.limitations?.length) {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "यस ग्रहको विश्लेषणका सीमाहरू";
+      details.appendChild(summary);
+
+      const list = document.createElement("ul");
+      planet.limitations.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+      });
+      details.appendChild(list);
+      card.appendChild(details);
+    }
+
+    planetGrid.appendChild(card);
+  });
+
+  if (planetGrid.childElementCount) {
+    section.appendChild(planetGrid);
+  } else {
+    const unavailable = document.createElement("p");
+    unavailable.textContent = "ग्रहगत विस्तृत विश्लेषण उपलब्ध छैन।";
+    section.appendChild(unavailable);
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "varga-analysis-grid";
+  grid.style.display = "grid";
+  grid.style.gridTemplateColumns = "repeat(auto-fit, minmax(250px, 1fr))";
+  grid.style.gap = "12px";
+
+  (analysis.houses || []).forEach(house => {
+    const card = document.createElement("article");
+    card.className = "varga-analysis-card";
+    card.style.padding = "12px";
+    card.style.border = "1px solid var(--border-color, #ddd)";
+    card.style.borderRadius = "10px";
+    card.style.background = "var(--card-bg, transparent)";
+
+    const title = document.createElement("h4");
+    title.textContent =
+      `${house.house} औँ भाव — ${house.theme || ""} (${house.sign || "—"})`;
+    card.appendChild(title);
+
+    const lord = document.createElement("p");
+    lord.textContent = `भावेश: ${house.lord_np || house.lord || "—"}`;
+    card.appendChild(lord);
+
+    const lordPosition = document.createElement("p");
+    if (house.lord_position) {
+      lordPosition.textContent =
+        `भावेशको स्थिति: ${house.lord_position.sign || "—"} राशि, ` +
+        `${house.lord_position.house || "—"} औँ भाव`;
+    } else {
+      lordPosition.textContent = "भावेशको स्थिति उपलब्ध छैन।";
+    }
+    card.appendChild(lordPosition);
+
+    const occupants = document.createElement("p");
+    occupants.textContent = "स्थित ग्रह: " +
+      ((house.occupants || []).map(item => item.planet_np).join(", ") || "कुनै ग्रह छैन");
+    card.appendChild(occupants);
+
+    const aspects = document.createElement("p");
+    aspects.textContent = "दृष्टि: " +
+      ((house.aspects || []).map(item =>
+        `${item.planet_np} (${item.aspect_number} औँ)`
+      ).join(", ") || "देखिएन");
+    card.appendChild(aspects);
+
+    const interpretation = document.createElement("p");
+    interpretation.textContent = house.interpretation || "व्याख्या उपलब्ध छैन।";
+    card.appendChild(interpretation);
+
+    if (house.conjunctions?.length) {
+      const conjunction = document.createElement("p");
+      conjunction.textContent =
+        "युति संकेत: " + house.conjunctions
+          .map(item => item.planets.join(" + "))
+          .join("; ") +
+        "। अंश/अर्ब उपलब्ध नभएकाले राशि-आधारित उपस्थिति मात्र हो।";
+      card.appendChild(conjunction);
+    }
+
+    grid.appendChild(card);
+  });
+
+  section.appendChild(grid);
+
+  if (analysis.limitations?.length) {
+    const limits = document.createElement("details");
+    limits.style.marginTop = "12px";
+    const summary = document.createElement("summary");
+    summary.textContent = "गणना आधार तथा सीमाहरू";
+    limits.appendChild(summary);
+
+    const list = document.createElement("ul");
+    analysis.limitations.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      list.appendChild(li);
+    });
+    limits.appendChild(list);
+    section.appendChild(limits);
+  }
+
+  container.appendChild(section);
+}
+
+function renderPrimaryVargaCharts(vargas, planets, analysis = {}) {
   const d1Box = $("d1MainChart");
   const d9Box = $("d9MainChart");
   const d1Details = $("d1PlanetDetails");
@@ -1013,10 +1238,13 @@ function renderPrimaryVargaCharts(vargas, planets) {
     );
     renderVargaPlanetTable(d9Details, vargas?.D1, planets, vargas?.D9);
   }
+
+  renderVargaAnalysis(d1Box, analysis?.D1);
+  renderVargaAnalysis(d9Box, analysis?.D9);
 }
 
-function setupVargaSelector(vargas, planets = {}) {
-  renderPrimaryVargaCharts(vargas, planets);
+function setupVargaSelector(vargas, planets = {}, analysis = {}) {
+  renderPrimaryVargaCharts(vargas, planets, analysis);
 
   const select = $("vargaSelect");
   if (!select) return;
@@ -1031,12 +1259,12 @@ function setupVargaSelector(vargas, planets = {}) {
   }
 
   select.value = "2";
-  select.onchange = () => displayVarga(vargas, Number(select.value), planets);
+  select.onchange = () => displayVarga(vargas, Number(select.value), planets, analysis);
 
-  displayVarga(vargas, 2, planets);
+  displayVarga(vargas, 2, planets, analysis);
 }
 
-function displayVarga(vargas, number, planets = {}) {
+function displayVarga(vargas, number, planets = {}, analysis = {}) {
   const key = `D${number}`;
   const chart = vargas?.[key];
   const box = $("vargaResult");
@@ -1072,6 +1300,7 @@ function displayVarga(vargas, number, planets = {}) {
   );
   renderVargaPlanetTable(details, chart, planets, null, number);
   box.appendChild(details);
+  renderVargaAnalysis(box, analysis?.[key]);
 }
 
 

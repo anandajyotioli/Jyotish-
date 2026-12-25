@@ -13,6 +13,7 @@ from astrology.aspect_calculation import calculate_parashari_aspects
 from astrology.conjunction_analysis import calculate_conjunctions
 from aspect_interpretation import build_aspect_analysis
 from bhava_analysis import build_bhava_analysis
+from divisional_analysis import build_varga_analysis
 from matching import calculate_matching
 from nepal_locations import nepal_locations_bp, get_local_levels
 from location_time import parse_birth_datetime, LocationTimeError
@@ -1473,6 +1474,8 @@ def chart():
             ascendant_longitude=asc
         )
 
+        varga_analysis = build_varga_analysis(vargas)
+
         aspects = get_aspects(
             positions,
             asc_details["sign_index"]
@@ -1576,6 +1579,8 @@ def chart():
             "bhava_analysis": bhava_analysis,
 
             "vargas": vargas,
+
+            "varga_analysis": varga_analysis,
 
             "panchang": panchang,
 
