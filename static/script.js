@@ -1254,7 +1254,10 @@ function setupVargaSelector(vargas, planets = {}, analysis = {}) {
   for (let i = 2; i <= 60; i++) {
     const option = document.createElement("option");
     option.value = String(i);
-    option.textContent = `D${i} — ${vargaPurpose(i).split("—")[0].trim()}`;
+    const chart = vargas?.[`D${i}`];
+    const hasChart = chart && typeof chart === "object" && Object.keys(chart).length > 0;
+    const availability = hasChart ? "" : " — गणना उपलब्ध छैन";
+    option.textContent = `D${i} — ${vargaPurpose(i).split("—")[0].trim()}${availability}`;
     select.appendChild(option);
   }
 
@@ -1272,8 +1275,20 @@ function displayVarga(vargas, number, planets = {}, analysis = {}) {
 
   box.innerHTML = "";
 
-  if (!chart || typeof chart !== "object") {
-    box.textContent = `${key} कुण्डली उपलब्ध छैन।`;
+  if (!chart || typeof chart !== "object" || Object.keys(chart).length === 0) {
+    addVargaHeading(
+      box,
+      `${key} वर्ग कुण्डली`,
+      vargaPurpose(number)
+    );
+
+    const unavailable = document.createElement("p");
+    unavailable.className = "varga-chart-note";
+    unavailable.setAttribute("role", "status");
+    unavailable.textContent =
+      analysis?.[key]?.message ||
+      `${key} को गणना सूत्र प्रमाणित नभएकाले यो वर्ग कुण्डली अहिले उपलब्ध छैन।`;
+    box.appendChild(unavailable);
     return;
   }
 
