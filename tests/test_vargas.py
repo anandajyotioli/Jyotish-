@@ -31,6 +31,33 @@ class VargaCalculationTests(unittest.TestCase):
         self.assertEqual(varga_sign(4.999, 30), 0)
         self.assertEqual(varga_sign(5, 30), 10)
 
+    def test_d5_panchamsha_sequences(self):
+        self.assertEqual(
+            [varga_sign(i * 6, 5) for i in range(5)],
+            [0, 10, 8, 2, 6],
+        )
+        self.assertEqual(
+            [varga_sign(30 + i * 6, 5) for i in range(5)],
+            [1, 5, 11, 9, 7],
+        )
+
+    def test_d6_shashthamsha_odd_even_starts(self):
+        self.assertEqual(varga_sign(0, 6), 0)
+        self.assertEqual(varga_sign(5, 6), 1)
+        self.assertEqual(varga_sign(30, 6), 6)
+        self.assertEqual(varga_sign(35, 6), 7)
+
+    def test_d8_ashtamsha_modality_starts(self):
+        self.assertEqual(varga_sign(0, 8), 0)
+        self.assertEqual(varga_sign(30, 8), 8)
+        self.assertEqual(varga_sign(60, 8), 4)
+
+    def test_d11_rudramsha_reverse_start(self):
+        self.assertEqual(varga_sign(0, 11), 0)
+        self.assertEqual(varga_sign(30, 11), 11)
+        self.assertEqual(varga_sign(60, 11), 10)
+        self.assertEqual(varga_sign(30 + 30 / 11, 11), 0)
+
     def test_every_chart_includes_ascendant_without_mutating_input(self):
         planets = {"Sun": {"longitude": 10.0}}
         charts = build_vargas(planets, ascendant_longitude=75.0)

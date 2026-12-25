@@ -302,7 +302,7 @@ def varga_sign(longitude, division):
 
     part = min(
         division - 1,
-        int((degree / 30.0) * division)
+        int((degree / 30.0) * division + 1e-10)
     )
 
     if division == 3:
@@ -310,6 +310,28 @@ def varga_sign(longitude, division):
 
     if division == 4:
         return (rashi + part * 3) % 12
+
+    if division == 5:
+        odd_starts = (0, 10, 8, 2, 6)
+        even_starts = (1, 5, 11, 9, 7)
+        starts = odd_starts if rashi % 2 == 0 else even_starts
+        return starts[part]
+
+    if division == 6:
+        start = 0 if rashi % 2 == 0 else 6
+        return (start + part) % 12
+
+    if division == 8:
+        starts = {
+            0: 0,
+            1: 8,
+            2: 4,
+        }
+        return (starts[rashi % 3] + part) % 12
+
+    if division == 11:
+        start = (-rashi) % 12
+        return (start + part) % 12
 
     if division == 7:
 
