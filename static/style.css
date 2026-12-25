@@ -1696,3 +1696,268 @@ select:focus-visible {
 .dashboard-menu-toggle[aria-expanded="true"] {
   display: none !important;
 }
+
+/* =====================================================
+   KUNDALI RESULTS — STRUCTURED DASHBOARD PRESENTATION
+   Presentation only: no calculation or API changes.
+   ===================================================== */
+
+#resultSection {
+  --kundali-border: #e1e8f0;
+  --kundali-muted: #64748b;
+  --kundali-accent: #315f91;
+  --kundali-soft: #f5f8fc;
+}
+
+#resultSection > h2 {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #173b63, #315f91);
+  color: #fff;
+  box-shadow: 0 5px 16px rgba(23, 59, 99, .15);
+}
+
+#birthSummary {
+  padding: 17px 20px;
+  margin-bottom: 18px;
+  border-left: 5px solid #3977ad;
+  background: #f3f7fc;
+  color: #29445f;
+  font-weight: 650;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#resultSection > .result-grid {
+  margin-bottom: 20px;
+  gap: 14px;
+}
+
+#resultSection > .result-grid > .result-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--kundali-border);
+  border-top: 3px solid #6b8fb5;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(30, 55, 80, .055);
+}
+
+#resultSection > .result-grid h3 {
+  color: var(--kundali-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+#resultSection > .result-grid > .result-card > div {
+  color: #193b5c;
+  font-size: 19px;
+  font-weight: 750;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+#resultSection > section.result-card {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--kundali-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(30, 55, 80, .045);
+}
+
+#resultSection > section.result-card > h2 {
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--kundali-border);
+  color: #244d75;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+#resultSection .table-responsive {
+  border: 1px solid var(--kundali-border);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+#resultSection .table-responsive table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#resultSection .table-responsive th {
+  padding: 12px 11px;
+  background: #edf3f9;
+  color: #294b6b;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+#resultSection .table-responsive td {
+  padding: 11px;
+  border-bottom: 1px solid #edf0f4;
+  color: #35465a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#resultSection .table-responsive tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+#resultSection .table-responsive tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+#resultSection .panchang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 11px;
+}
+
+#resultSection .panchang-item {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--kundali-border);
+  border-radius: 10px;
+  background: var(--kundali-soft);
+  overflow-wrap: anywhere;
+}
+
+#resultSection .panchang-item span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--kundali-muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+#resultSection .panchang-item strong {
+  display: block;
+  color: #234d75;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#bhavaAnalysisSection .bhava-house-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#bhavaAnalysisSection .bhava-detail-card {
+  min-width: 0;
+  border: 1px solid var(--kundali-border);
+  border-radius: 11px;
+  background: #fbfcfe;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+#bhavaAnalysisSection .bhava-detail-card[open] {
+  border-color: #9bb5d0;
+  box-shadow: 0 3px 12px rgba(40, 75, 110, .07);
+  background: #fff;
+}
+
+#bhavaAnalysisSection .bhava-detail-card > summary {
+  padding: 12px 14px;
+  color: #294f74;
+  line-height: 1.65;
+}
+
+#bhavaAnalysisSection .bhava-detail-card[open] > summary {
+  border-bottom: 1px solid var(--kundali-border);
+  background: #f1f6fb;
+  border-radius: 10px 10px 0 0;
+}
+
+#bhavaAnalysisSection .bhava-detail-content {
+  padding: 12px 14px;
+}
+
+#bhavaAnalysisSection .bhava-detail-content p {
+  padding-bottom: 7px;
+  border-bottom: 1px dashed #e8edf3;
+}
+
+#dashaSection,
+#ashtakavargaSection {
+  padding: 20px;
+  border: 1px solid var(--kundali-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(30, 55, 80, .045);
+}
+
+#dashaSection > h3,
+#ashtakavargaSection > h3 {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--kundali-border);
+  color: #244d75;
+}
+
+#dashaSection details,
+#ashtakavargaSection details {
+  margin: 10px 0;
+  padding: 12px;
+  border: 1px solid var(--kundali-border);
+  border-radius: 9px;
+  background: #fbfcfe;
+}
+
+#dashaSection details > summary,
+#ashtakavargaSection details > summary {
+  color: #294f74;
+  font-weight: 700;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+#resultSection #vargaResult,
+#resultSection #allVargasResult,
+#resultSection #aspectResult,
+#resultSection #yogaDoshaResult,
+#resultSection #calculationInfo {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  #resultSection > h2 {
+    font-size: 21px;
+    padding: 13px 15px;
+  }
+
+  #resultSection > section.result-card,
+  #dashaSection,
+  #ashtakavargaSection {
+    padding: 14px;
+    margin-top: 15px;
+  }
+
+  #resultSection > .result-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  #resultSection > .result-grid > .result-card {
+    padding: 13px 11px;
+  }
+
+  #resultSection > .result-grid > .result-card > div {
+    font-size: 16px;
+  }
+
+  #resultSection .panchang-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #bhavaAnalysisSection .bhava-house-list {
+    grid-template-columns: 1fr;
+  }
+
+  #resultSection .table-responsive table {
+    min-width: 580px;
+  }
+}
