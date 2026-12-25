@@ -411,6 +411,40 @@ def _analyse_planets(planets, ascendant, division):
                 "compound_label": RELATIONSHIP_LABELS.get(compound, "निर्धारण गरिएको छैन"),
             })
 
+        # Sign lord (dispositor) and its relationship with this planet.
+        dispositor_name = SIGN_LORDS[sign]
+        dispositor_fact = planets.get(dispositor_name)
+
+        if dispositor_name == name:
+            dispositor = {
+                "available": True,
+                "planet": dispositor_name,
+                "planet_np": PLANET_NAMES[dispositor_name],
+                "relationship": "self_owned",
+                "relationship_label": "स्वराशि स्वामित्व",
+            }
+        elif dispositor_fact:
+            relation = next(
+                (item for item in relationships
+                 if item["planet"] == dispositor_name),
+                None,
+            )
+            dispositor = {
+                "available": True,
+                "planet": dispositor_name,
+                "planet_np": PLANET_NAMES[dispositor_name],
+                "sign": dispositor_fact["sign"],
+                "house": dispositor_fact["house"],
+                "relationship": relation,
+            }
+        else:
+            dispositor = {
+                "available": False,
+                "planet": dispositor_name,
+                "planet_np": PLANET_NAMES[dispositor_name],
+                "message": "राशि स्वामीको ग्रहस्थिति यस वर्गमा उपलब्ध छैन।",
+            }
+
         interpretation = (
             f"{fact['planet_np']} D{division} मा {fact['sign']} राशिको "
             f"{house} औँ भावमा छ। यसको राशि-अवस्था: "
@@ -435,11 +469,13 @@ def _analyse_planets(planets, ascendant, division):
             "aspects_received": aspects_received,
             "conjunctions": conjunctions,
             "relationships": relationships,
+            "dispositor": dispositor,
             "interpretation": interpretation,
             "evidence": {
                 "sign_and_house": True,
                 "ownership_method": "Whole Sign — वर्गीय लग्नबाट",
                 "aspect_method": "ASPECT_RULES मा परिभाषित राशि-आधारित दृष्टि",
+                "node_aspects_disputed": True,
                 "conjunction_basis": "एउटै वर्गीय राशि",
             },
             "limitations": [
@@ -609,8 +645,8 @@ def _analyse_chart(chart, division):
             "वर्गीय ग्रहको अंश उपलब्ध छैन; युति-अर्ब र सूक्ष्म युति बल गणना गरिएको छैन।",
             "षड्बल, भावबल, चेष्टाबल तथा अन्य ग्रहबल गणना गरिएको छैन।",
             "उच्च, नीच र स्वराशि मात्र देखाइएको छ; मित्र/शत्रु राशि तथा पूर्ण ग्रहबल होइन।",
-            "दृष्टि राशि-आधारित पराशरी नियमअनुसार देखाइएको छ।",
-            "राहु-केतुको विशेष दृष्टिमा परम्परागत मतभेद छन्।",
+            "दृष्टि राशि-आधारित नियमअनुसार देखाइएको छ; ग्रहांश र दृष्टिबल गणना गरिएको छैन।",
+            "राहु-केतुको ५/७/९ विशेष दृष्टि परम्पराअनुसार विवादित छ; यसलाई सर्वमान्य नियम मान्नु हुँदैन।",
             "वर्गीय कुण्डलीको शुद्धता जन्मसमय र मूल ग्रहस्थितिको शुद्धतामा निर्भर हुन्छ।",
             "यो गणना उपलब्ध तथ्यमा आधारित परम्परागत अध्ययन हो, निश्चित भविष्यवाणी होइन।",
         ],

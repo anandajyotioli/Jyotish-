@@ -69,6 +69,62 @@ class DivisionalAnalysisTests(unittest.TestCase):
         self.assertEqual(len(second_house["conjunctions"]), 1)
         self.assertIn("अंश उपलब्ध नभएकाले", second_house["conjunctions"][0]["limitation"])
 
+    def test_planet_reports_dispositor_and_relationship(self):
+        chart = {
+            "Ascendant": {"sign_index": 0},
+            "Sun": {"sign_index": 1},
+            "Venus": {"sign_index": 2},
+        }
+        result = build_varga_analysis({"D1": chart})["D1"]
+        sun = next(
+            item for item in result["planet_analysis"]
+            if item["planet"] == "Sun"
+        )
+
+        self.assertTrue(sun["dispositor"]["available"])
+        self.assertEqual(sun["dispositor"]["planet"], "Venus")
+        self.assertEqual(
+            sun["dispositor"]["relationship"]["natural"],
+            "enemy",
+        )
+        self.assertEqual(
+            sun["dispositor"]["relationship"]["temporary"],
+            "friend",
+        )
+        self.assertEqual(
+            sun["dispositor"]["relationship"]["compound"],
+            "neutral",
+        )
+
+    def test_dispositor_unavailable_when_sign_lord_is_absent(self):
+        chart = {
+            "Ascendant": {"sign_index": 0},
+            "Sun": {"sign_index": 1},
+        }
+        result = build_varga_analysis({"D1": chart})["D1"]
+        sun = next(
+            item for item in result["planet_analysis"]
+            if item["planet"] == "Sun"
+        )
+
+        self.assertFalse(sun["dispositor"]["available"])
+        self.assertEqual(sun["dispositor"]["planet"], "Venus")
+
+    def test_node_aspect_disagreement_is_disclosed(self):
+        result = build_varga_analysis({
+            "D1": {
+                "Ascendant": {"sign_index": 0},
+                "Rahu": {"sign_index": 1},
+            }
+        })["D1"]
+
+        self.assertTrue(
+            result["planet_analysis"][0]["evidence"]["node_aspects_disputed"]
+        )
+        self.assertTrue(
+            any("विवादित" in item for item in result["limitations"])
+        )
+
     def test_missing_ascendant_is_reported_unavailable(self):
         result = build_varga_analysis({"D1": {"Sun": {"sign_index": 1}}})
         self.assertFalse(result["D1"]["available"])
