@@ -2076,3 +2076,197 @@ select:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* North Indian diamond-style Kundali: D1-D60 */
+.north-indian-chart {
+  position: relative;
+  width: min(100%, 540px);
+  aspect-ratio: 1 / 1;
+  margin: 18px auto;
+  overflow: hidden;
+  background: var(--card-background, #fff);
+  border: 1px solid var(--border-color, #b58b52);
+  border-radius: 4px;
+}
+
+.north-indian-chart-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.north-indian-chart-lines path {
+  fill: none;
+  stroke: var(--heading-color, #80552d);
+  stroke-width: 1.7;
+  vector-effect: non-scaling-stroke;
+}
+
+.north-indian-house {
+  position: absolute;
+  width: 22%;
+  height: 18%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px;
+  overflow: hidden;
+  padding: 2px;
+  z-index: 1;
+}
+
+.north-indian-sign {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--heading-color, #80552d);
+  line-height: 1.2;
+}
+
+.north-indian-occupants {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2px 4px;
+  max-width: 100%;
+}
+
+.north-indian-planet {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-color, #263445);
+  overflow-wrap: anywhere;
+}
+
+.north-indian-ascendant {
+  color: #147344;
+}
+
+.north-indian-chart-compact {
+  width: min(100%, 300px);
+  margin: 10px auto;
+}
+
+.north-indian-chart-compact .north-indian-house {
+  width: 23%;
+  height: 18%;
+  gap: 1px;
+}
+
+.north-indian-chart-compact .north-indian-sign {
+  font-size: 10px;
+}
+
+.north-indian-chart-compact .north-indian-planet {
+  font-size: 9px;
+}
+
+@media (max-width: 600px) {
+  #vargaResult .north-indian-chart {
+    width: 100%;
+  }
+
+  #vargaResult .north-indian-planet {
+    font-size: 10px;
+  }
+
+  #vargaResult .north-indian-sign {
+    font-size: 11px;
+  }
+}
+
+/* Correct placement and sizing for the 12 North Indian houses */
+.north-indian-chart .north-indian-house {
+  width: 18%;
+  height: 16%;
+}
+
+.north-indian-chart .north-indian-house[data-house="1"],
+.north-indian-chart .north-indian-house[data-house="4"],
+.north-indian-chart .north-indian-house[data-house="7"],
+.north-indian-chart .north-indian-house[data-house="10"] {
+  width: 27%;
+  height: 21%;
+}
+
+.north-indian-chart-compact .north-indian-house {
+  width: 18%;
+  height: 16%;
+}
+
+.north-indian-chart-compact .north-indian-house[data-house="1"],
+.north-indian-chart-compact .north-indian-house[data-house="4"],
+.north-indian-chart-compact .north-indian-house[data-house="7"],
+.north-indian-chart-compact .north-indian-house[data-house="10"] {
+  width: 27%;
+  height: 21%;
+}
+
+
+/* Primary D1/D9 and selected divisional chart presentation */
+.varga-primary-section {
+  margin-block: 18px;
+}
+
+.varga-primary-section > h2 {
+  margin-bottom: 8px;
+}
+
+.varga-primary-section > div[id],
+.varga-planet-details {
+  min-width: 0;
+}
+
+.varga-primary-section .north-indian-chart {
+  width: min(100%, 560px);
+}
+
+.varga-primary-section .table-responsive,
+.varga-planet-details .table-responsive {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.varga-primary-section table,
+.varga-planet-details table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.varga-primary-section th,
+.varga-primary-section td,
+.varga-planet-details th,
+.varga-planet-details td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-color, #d8dce3);
+  text-align: left;
+  vertical-align: top;
+}
+
+#vargaSelect {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px 0 18px;
+  padding: 10px;
+}
+
+@media (max-width: 600px) {
+  .varga-primary-section .north-indian-chart {
+    width: 100%;
+  }
+
+  .varga-primary-section th,
+  .varga-primary-section td,
+  .varga-planet-details th,
+  .varga-planet-details td {
+    padding: 7px;
+    font-size: 13px;
+  }
+}

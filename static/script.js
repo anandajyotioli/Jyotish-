@@ -369,7 +369,7 @@ function displayChart(data) {
   displayParashariAspects(data.parashari_aspect_data || null);
   displayConjunctions(data.conjunction_data || null);
   displayCalculationInfo(data.calculation || {}, data.ayanamsa);
-  setupVargaSelector(data.vargas || {});
+  setupVargaSelector(data.vargas || {}, data.planets || {});
 }
 
 function displayPlanets(planets) {
@@ -728,80 +728,315 @@ function displayCalculationInfo(info, ayanamsa) {
 
 /* ----------------------- D1–D60 VARGAS ----------------------- */
 
+
 function createVargaGrid(chart, compact = false) {
   const root = document.createElement("div");
-  root.className = compact ? "varga-rashi-grid varga-rashi-grid-compact" : "varga-rashi-grid";
+  root.className = compact
+    ? "north-indian-chart north-indian-chart-compact"
+    : "north-indian-chart";
 
-  const occupants = Array.from({ length: 12 }, () => []);
+  const ascendant = chart?.Ascendant;
+  const ascSign = Number(ascendant?.sign_index);
+
+  if (!Number.isInteger(ascSign) || ascSign < 0 || ascSign > 11) {
+    const error = document.createElement("p");
+    error.className = "varga-chart-note";
+    error.textContent = "लग्न राशिको प्रमाणित sign_index उपलब्ध छैन।";
+    root.appendChild(error);
+    return root;
+  }
+
+  // उत्तर भारतीय शैलीमा भावको स्थान स्थिर हुन्छ।
+  // लग्न राशिबाट प्रत्येक भावको राशि निकालिन्छ।
+  const houses = Array.from({ length: 12 }, (_, i) => ({
+    house: i + 1,
+    signIndex: (ascSign + i) % 12,
+    planets: []
+  }));
 
   Object.entries(chart || {}).forEach(([name, item]) => {
-    const index = Number(item?.sign_index);
-    if (!Number.isInteger(index) || index < 0 || index > 11) return;
+    if (name === "Ascendant") return;
 
-    occupants[index].push({
-      name: name === "Ascendant" ? "लग्न" : (planetNames[name] || name),
-      isAscendant: name === "Ascendant"
-    });
+    const signIndex = Number(item?.sign_index);
+    if (!Number.isInteger(signIndex) || signIndex < 0 || signIndex > 11) return;
+
+    const houseIndex = (signIndex - ascSign + 12) % 12;
+    houses[houseIndex].planets.push(planetNames[name] || name);
   });
 
-  signNamesNepali.forEach((sign, index) => {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 400 400");
+  svg.setAttribute("class", "north-indian-chart-lines");
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "उत्तर भारतीय शैलीको बाह्र भावको कुण्डली");
+
+  const lines = [
+    "M 2 2 H 398 V 398 H 2 Z",
+    "M 2 2 L 398 398",
+    "M 398 2 L 2 398",
+    "M 200 2 L 398 200 L 200 398 L 2 200 Z"
+  ];
+
+  lines.forEach((d) => {
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", d);
+    svg.appendChild(path);
+  });
+
+  root.appendChild(svg);
+
+  // प्रत्येक भावको स्थान उत्तर भारतीय चार्टअनुसार स्थिर।
+  const positions = [
+    [50, 25],  // 1: माथिको बीचको हीरा
+    [25, 8],   // 2: माथि-बायाँ
+    [8, 25],   // 3: बायाँ-माथि
+    [25, 50],  // 4: बायाँको हीरा
+    [8, 75],   // 5: बायाँ-तल
+    [25, 92],  // 6: तल-बायाँ
+    [50, 75],  // 7: तलको हीरा
+    [75, 92],  // 8: तल-दायाँ
+    [92, 75],  // 9: दायाँ-तल
+    [75, 50],  // 10: दायाँको हीरा
+    [92, 25],  // 11: दायाँ-माथि
+    [75, 8]    // 12: माथि-दायाँ
+  ];
+
+  houses.forEach((house, index) => {
     const cell = document.createElement("div");
-    cell.className = "varga-rashi-cell";
+    cell.className = "north-indian-house";
+    cell.dataset.house = String(house.house);
 
-    const heading = document.createElement("div");
-    heading.className = "varga-rashi-name";
-    heading.textContent = `${index + 1}. ${sign}`;
-    cell.appendChild(heading);
+    cell.style.left = `${positions[index][0]}%`;
+    cell.style.top = `${positions[index][1]}%`;
 
-    const list = document.createElement("div");
-    list.className = "varga-rashi-occupants";
+    const sign = document.createElement("span");
+    sign.className = "north-indian-sign";
+    sign.textContent = String(house.signIndex + 1)
+      .replace(/\d/g, d => "०१२३४५६७८९"[Number(d)]);
 
-    if (!occupants[index].length) {
-      const empty = document.createElement("span");
-      empty.className = "varga-empty";
-      empty.textContent = "—";
-      list.appendChild(empty);
-    } else {
-      occupants[index].forEach((entry) => {
-        const chip = document.createElement("span");
-        chip.className = entry.isAscendant
-          ? "varga-planet-chip varga-ascendant-chip"
-          : "varga-planet-chip";
-        chip.textContent = entry.isAscendant
-          ? "लग्न"
-          : entry.name;
-        list.appendChild(chip);
-      });
+    const occupants = document.createElement("div");
+    occupants.className = "north-indian-occupants";
+
+    if (index === 0) {
+      const asc = document.createElement("span");
+      asc.className = "north-indian-planet north-indian-ascendant";
+      asc.textContent = "लग्न";
+      occupants.appendChild(asc);
     }
 
-    cell.appendChild(list);
+    house.planets.forEach((planet) => {
+      const item = document.createElement("span");
+      item.className = "north-indian-planet";
+      item.textContent = planet;
+      occupants.appendChild(item);
+    });
+
+    cell.append(sign, occupants);
     root.appendChild(cell);
   });
 
   return root;
 }
 
-function setupVargaSelector(vargas) {
+const VARGA_PURPOSES = {
+  2: "होरा — धन, स्रोत र आर्थिक प्रवृत्तिको परम्परागत अध्ययन।",
+  3: "द्रेष्काण — सहोदर, साहस, प्रयास र पराक्रम।",
+  4: "चतुर्थांश — घर, भूमि, सम्पत्ति र सुख।",
+  5: "पञ्चमांश — केही परम्परामा प्रतिभा तथा विशेष क्षमता; प्रयोगमा मतभेद छन्।",
+  6: "षष्ठांश — स्वास्थ्य तथा चुनौतीसम्बन्धी केही परम्परागत अध्ययन; नियममा मतभेद छन्।",
+  7: "सप्तमांश — सन्तान तथा सन्तानसम्बन्धी विषय।",
+  8: "अष्टमांश — परिवर्तन तथा कठिनाइसम्बन्धी केही परम्परागत अध्ययन।",
+  9: "नवमांश — धर्म, वैवाहिक जीवन र ग्रहको नवमांश स्थिति।",
+  10: "दशमांश — कर्म, पेशा र सार्वजनिक भूमिकाको अध्ययन।",
+  11: "एकादशांश — लाभ तथा उपलब्धिसम्बन्धी केही परम्परागत प्रयोग।",
+  12: "द्वादशांश — वंश, माता-पिता र पारिवारिक पृष्ठभूमि।",
+  16: "षोडशांश — वाहन, सुविधा र सुख।",
+  20: "विंशांश — आध्यात्मिक अभ्यास तथा उपासना।",
+  24: "चतुर्विंशांश — शिक्षा, अध्ययन र विद्या।",
+  27: "भांश — क्षमता, सामर्थ्य र कमजोरीको परम्परागत अध्ययन।",
+  30: "त्रिंशांश — कठिनाइ तथा अशुभ प्रवृत्तिको परम्परागत अध्ययन।",
+  40: "खवेदांश — शुभ-अशुभ सूक्ष्म वर्गीय अध्ययन।",
+  45: "अक्षवेदांश — चरित्र तथा धर्मसम्बन्धी केही परम्परागत अध्ययन।",
+  60: "षष्ट्यंश — सूक्ष्म वर्ग; जन्मसमयको सानो फरकले पनि परिणाम बदलिन सक्छ।"
+};
+
+function vargaPurpose(number) {
+  return VARGA_PURPOSES[number] ||
+    `D${number} वर्ग — यस वर्गको विशिष्ट परम्परागत नियमअनुसार अध्ययन गर्नुपर्छ।`;
+}
+
+function addVargaHeading(box, title, description) {
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+  box.appendChild(heading);
+
+  const note = document.createElement("p");
+  note.className = "varga-chart-note";
+  note.textContent = description;
+  box.appendChild(note);
+}
+
+function renderVargaPlanetTable(
+  box,
+  chart,
+  sourcePlanets = null,
+  compareChart = null,
+  divisionNumber = 1
+) {
+  if (!chart || typeof chart !== "object") {
+    box.textContent = "ग्रहस्थितिको विवरण उपलब्ध छैन।";
+    return;
+  }
+
+  const table = document.createElement("div");
+  table.className = "table-responsive";
+
+  const rows = Object.entries(chart).filter(([name]) => name !== "Ascendant");
+  const tableElement = document.createElement("table");
+  const division = `D${divisionNumber}`;
+
+  const headers = [
+    "ग्रह",
+    `${division} राशि`,
+    `${division} भाव`,
+    "D1 अंश",
+    "D1 अवस्था"
+  ];
+
+  if (compareChart) {
+    headers.push("D9 राशि", "D9 भाव");
+  }
+
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+
+  headers.forEach(label => {
+    const th = document.createElement("th");
+    th.textContent = label;
+    headerRow.appendChild(th);
+  });
+
+  thead.appendChild(headerRow);
+  tableElement.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+  const ascSign = Number(chart?.Ascendant?.sign_index);
+  const compareAscSign = Number(compareChart?.Ascendant?.sign_index);
+
+  function getHouse(item, ascendantSign) {
+    const sign = Number(item?.sign_index);
+    if (!Number.isInteger(sign) || !Number.isInteger(ascendantSign)) {
+      return "—";
+    }
+    return String(((sign - ascendantSign + 12) % 12) + 1);
+  }
+
+  rows.forEach(([name, item]) => {
+    const planet = sourcePlanets?.[name] || {};
+    const degree = Number(planet.degree_in_sign);
+
+    const state = [
+      planet.dignity || "",
+      planet.retrograde ? "वक्री" : "",
+      planet.combust ? "अस्त" : ""
+    ].filter(Boolean).join(" / ") || "D1 अवस्था उपलब्ध छैन";
+
+    const cells = [
+      planetNames[name] || name,
+      item?.sign || "—",
+      getHouse(item, ascSign),
+      Number.isFinite(degree) ? `${degree.toFixed(2)}°` : "—",
+      state
+    ];
+
+    if (compareChart) {
+      cells.push(
+        compareChart?.[name]?.sign || "—",
+        getHouse(compareChart?.[name], compareAscSign)
+      );
+    }
+
+    const tr = document.createElement("tr");
+    cells.forEach(value => {
+      const td = document.createElement("td");
+      td.textContent = String(value);
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+
+  tableElement.appendChild(tbody);
+  table.appendChild(tableElement);
+  box.appendChild(table);
+}
+
+function renderPrimaryVargaCharts(vargas, planets) {
+  const d1Box = $("d1MainChart");
+  const d9Box = $("d9MainChart");
+  const d1Details = $("d1PlanetDetails");
+  const d9Details = $("d9PlanetComparison");
+
+  if (d1Box) {
+    d1Box.innerHTML = "";
+    if (vargas?.D1) {
+      d1Box.appendChild(createVargaGrid(vargas.D1));
+    } else {
+      d1Box.textContent = "D1 चार्ट उपलब्ध छैन।";
+    }
+  }
+
+  if (d9Box) {
+    d9Box.innerHTML = "";
+    if (vargas?.D9) {
+      d9Box.appendChild(createVargaGrid(vargas.D9));
+    } else {
+      d9Box.textContent = "D9 चार्ट उपलब्ध छैन।";
+    }
+  }
+
+  if (d1Details) {
+    d1Details.innerHTML = "";
+    addVargaHeading(
+      d1Details,
+      "D1 ग्रहस्थिति",
+      "ग्रहको वास्तविक जन्मकुण्डली राशि र भाव। ग्रहको dignity, वक्री तथा अस्त अवस्था उपलब्ध D1 गणनाबाट लिइएको हो।"
+    );
+    renderVargaPlanetTable(d1Details, vargas?.D1, planets);
+  }
+
+  if (d9Details) {
+    d9Details.innerHTML = "";
+    addVargaHeading(
+      d9Details,
+      "D1 र D9 ग्रहस्थिति तुलना",
+      "यो तुलना राशि स्थितिमा आधारित छ। D9 को राशि परिवर्तनलाई एक्लै शुभ वा अशुभ निष्कर्ष मानिएको छैन।"
+    );
+    renderVargaPlanetTable(d9Details, vargas?.D1, planets, vargas?.D9);
+  }
+}
+
+function setupVargaSelector(vargas, planets = {}) {
+  renderPrimaryVargaCharts(vargas, planets);
+
   const select = $("vargaSelect");
   if (!select) return;
 
   select.innerHTML = "";
 
-  for (let i = 1; i <= 60; i++) {
+  for (let i = 2; i <= 60; i++) {
     const option = document.createElement("option");
     option.value = String(i);
-    option.textContent = `D${i} - वर्ग कुण्डली`;
+    option.textContent = `D${i} — ${vargaPurpose(i).split("—")[0].trim()}`;
     select.appendChild(option);
   }
 
-  select.value = "1";
-  select.onchange = () => displayVarga(vargas, Number(select.value));
+  select.value = "2";
+  select.onchange = () => displayVarga(vargas, Number(select.value), planets);
 
-  displayVarga(vargas, 1);
-  displayAllVargas(vargas);
+  displayVarga(vargas, 2, planets);
 }
 
-function displayVarga(vargas, number) {
+function displayVarga(vargas, number, planets = {}) {
   const key = `D${number}`;
   const chart = vargas?.[key];
   const box = $("vargaResult");
@@ -810,45 +1045,35 @@ function displayVarga(vargas, number) {
   box.innerHTML = "";
 
   if (!chart || typeof chart !== "object") {
-    box.textContent = "यो कुण्डली उपलब्ध छैन।";
+    box.textContent = `${key} कुण्डली उपलब्ध छैन।`;
     return;
   }
 
-  const heading = document.createElement("h4");
-  heading.textContent = `${key} वर्ग कुण्डली — राशि स्थिति`;
-  box.appendChild(heading);
+  addVargaHeading(
+    box,
+    `${key} वर्ग कुण्डली`,
+    vargaPurpose(number)
+  );
 
   const note = document.createElement("p");
   note.className = "varga-chart-note";
-  note.textContent = "प्रत्येक बाकसले राशि जनाउँछ। ग्रहको स्थान गणनाबाट प्राप्त sign_index अनुसार देखाइएको छ; यसलाई भावकुण्डली मान्नु हुँदैन।";
+  note.textContent =
+    "चार्टमा लग्न राशिबाट भाव क्रम निर्धारण गरिएको छ। राशि अंकले मेषदेखि मीनसम्मको क्रम जनाउँछ।";
   box.appendChild(note);
 
   box.appendChild(createVargaGrid(chart));
+
+  const details = document.createElement("div");
+  details.className = "varga-planet-details";
+  addVargaHeading(
+    details,
+    `${key} ग्रहहरूको राशि तथा भाव स्थिति`,
+    "यो तालिका उपलब्ध वर्गीय राशि र त्यस वर्गको लग्नबाट निकालिएको भावमा आधारित छ। D1 का dignity, वक्री र अस्त अवस्था D1 का तथ्य हुन्; तिनलाई स्वतः यस वर्गको बल मानिएको छैन।"
+  );
+  renderVargaPlanetTable(details, chart, planets, null, number);
+  box.appendChild(details);
 }
 
-function displayAllVargas(vargas) {
-  const box = $("allVargasResult");
-  if (!box) return;
-
-  box.innerHTML = "";
-
-  for (let i = 1; i <= 60; i++) {
-    const key = `D${i}`;
-    const chart = vargas?.[key] || {};
-
-    const details = document.createElement("details");
-    details.className = "varga-mini-card";
-
-    const summary = document.createElement("summary");
-    summary.textContent = `${key} वर्ग कुण्डली`;
-    details.appendChild(summary);
-
-    const grid = createVargaGrid(chart, true);
-    details.appendChild(grid);
-
-    box.appendChild(details);
-  }
-}
 
 /* ----------------------- YOGA / DOSHA ----------------------- */
 

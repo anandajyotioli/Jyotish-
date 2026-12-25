@@ -57,7 +57,29 @@
         </section>
         <section class="result-card"><h2>जन्म समयमा पञ्चाङ्ग</h2><div id="panchangResult"></div><p>यो विवरण जन्मको ठीक समयमा आधारित छ। तलको दैनिक पञ्चाङ्ग स्थानीय सूर्योदयमा आधारित हुन्छ।</p></section>
         <section class="result-card"><h2>जन्मदिनको सूर्योदय पञ्चाङ्ग</h2><div id="birthDailyPanchanga" aria-live="polite">सूर्योदय पञ्चाङ्ग लोड हुँदैछ...</div></section>
-        <section class="result-card"><h2>वर्ग कुण्डली D1–D60</h2><label for="vargaSelect">वर्ग कुण्डली छान्नुहोस्</label><select id="vargaSelect"></select><div id="vargaResult"></div><div id="allVargasResult"></div></section>
+
+
+<section class="result-card varga-primary-section">
+  <h2>जन्मकुण्डली D1 — मुख्य राशि चार्ट</h2>
+  <p class="varga-chart-note">जन्मकुण्डलीका ग्रहस्थिति, लग्न र भावको आधारभूत चार्ट। विस्तृत १२ भाव विश्लेषण तल उपलब्ध छ।</p>
+  <div id="d1MainChart"></div>
+  <div id="d1PlanetDetails"></div>
+</section>
+
+<section class="result-card varga-primary-section">
+  <h2>नवमांश D9 — धर्म तथा विवाह चार्ट</h2>
+  <p class="varga-chart-note">नवमांशमा लग्न र ग्रहहरूको राशि स्थिति। D1 सँग तुलना गरेर मात्र यसको परम्परागत अर्थ लगाउनुपर्छ।</p>
+  <div id="d9MainChart"></div>
+  <div id="d9PlanetComparison"></div>
+</section>
+
+<section class="result-card">
+  <h2>अन्य वर्ग कुण्डली D2–D60</h2>
+  <label for="vargaSelect">वर्ग कुण्डली छान्नुहोस्</label>
+  <select id="vargaSelect"></select>
+  <div id="vargaResult" aria-live="polite"></div>
+</section>
+
         <section class="result-card"><h2>ग्रह दृष्टि</h2><div id="aspectResult"></div></section>
         <section class="result-card"><h2>गणना जानकारी</h2><div id="calculationInfo"></div></section>
     </section>
