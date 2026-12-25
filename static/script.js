@@ -1050,6 +1050,38 @@ function renderVargaAnalysis(container, analysis) {
       `${item.planet_np} को ${item.aspect_number} औँ दृष्टि`
     ).join("; ");
     addDetail("पाउने दृष्टि", received || "देखिएन");
+
+    // Sign lord (dispositor) and its chart relationship
+    const dispositor = planet.dispositor || {};
+    const dispositorDetails = document.createElement("details");
+    dispositorDetails.className = "varga-planet-dispositor";
+
+    const dispositorSummary = document.createElement("summary");
+    dispositorSummary.textContent = "राशि स्वामी (Dispositor)";
+    dispositorDetails.appendChild(dispositorSummary);
+
+    const dispositorInfo = document.createElement("p");
+
+    if (dispositor.available && dispositor.relationship === "self_owned") {
+      dispositorInfo.textContent =
+        `${dispositor.planet_np || dispositor.planet || "स्वयं"} — आफ्नै राशिको स्वामी`;
+    } else if (dispositor.available) {
+      const relation = dispositor.relationship || {};
+      dispositorInfo.textContent =
+        `${dispositor.planet_np || dispositor.planet || "ग्रह"}` +
+        `; राशि: ${dispositor.sign || "—"}` +
+        `; भाव: ${dispositor.house || "—"}` +
+        `; प्राकृतिक: ${relation.natural_label || "निर्धारण छैन"}` +
+        `; तात्कालिक: ${relation.temporary_label || "निर्धारण छैन"}` +
+        `; संयुक्त: ${relation.compound_label || "निर्धारण छैन"}`;
+    } else {
+      dispositorInfo.textContent =
+        dispositor.message || "राशि स्वामीको ग्रहस्थिति उपलब्ध छैन।";
+    }
+
+    dispositorDetails.appendChild(dispositorInfo);
+    card.appendChild(dispositorDetails);
+
     const relationships = planet.relationships || [];
 
     if (relationships.length) {
