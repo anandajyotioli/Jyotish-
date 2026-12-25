@@ -58,6 +58,15 @@ class VargaCalculationTests(unittest.TestCase):
         self.assertEqual(varga_sign(60, 11), 10)
         self.assertEqual(varga_sign(30 + 30 / 11, 11), 0)
 
+    def test_d60_shashtiamsha_counts_from_occupied_sign(self):
+        self.assertEqual(varga_sign(0, 60), 0)
+        self.assertEqual(varga_sign(0.5, 60), 1)
+        self.assertEqual(varga_sign(1.0, 60), 2)
+        self.assertEqual(varga_sign(30, 60), 1)
+        self.assertEqual(varga_sign(30.5, 60), 2)
+        self.assertEqual(varga_sign(31.0, 60), 3)
+        self.assertEqual(varga_sign(359.5, 60), 10)
+
     def test_every_chart_includes_ascendant_without_mutating_input(self):
         planets = {"Sun": {"longitude": 10.0}}
         charts = build_vargas(planets, ascendant_longitude=75.0)

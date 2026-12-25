@@ -454,10 +454,8 @@ def varga_sign(longitude, division):
         return (starts[rashi % 3] + part) % 12
 
     if division == 60:
-
-        start = 0 if rashi % 2 == 0 else 6
-
-        return (start + part) % 12
+        # BPHS 6.33: count Shashtiamsha from the occupied sign.
+        return (rashi + part) % 12
 
     start = (
         rashi
