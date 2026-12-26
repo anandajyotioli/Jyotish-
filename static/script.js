@@ -515,56 +515,60 @@ function displayLifeAreaAnalysis(data) {
 
   section.innerHTML = "";
 
+  const language = currentKundaliLanguage();
+  const addText = (parent, text, className = "") => {
+    const node = document.createElement("p");
+    if (className) node.className = className;
+    node.textContent = translateText(String(text ?? "—"), language);
+    parent.appendChild(node);
+    return node;
+  };
+
+  const addHeading = (parent, text, level = "h5") => {
+    const node = document.createElement(level);
+    node.textContent = translateText(text, language);
+    parent.appendChild(node);
+    return node;
+  };
+
   const heading = document.createElement("h3");
-  heading.textContent = translateText("जीवनका १२ क्षेत्रको विश्लेषण", currentKundaliLanguage());
+  heading.textContent = translateText(
+    "जीवनका १२ क्षेत्रको विस्तृत विश्लेषण",
+    language
+  );
   section.appendChild(heading);
 
-  const note = document.createElement("p");
-  note.className = "muted";
-  note.textContent = translateText(
-    "यो विश्लेषण D1 का भावमा उपलब्ध तथ्यमा आधारित छ; निश्चित भविष्यवाणी होइन।",
-    currentKundaliLanguage()
-  );
-  section.appendChild(note);
+  addText(
+    section,
+    "D1 का भाव, भावेश, ग्रहस्थिति, दृष्टि र युतिमा उपलब्ध तथ्यमा आधारित सर्तसहितको व्याख्या।"
+  , "muted");
 
   if (!data?.available || !Array.isArray(data.areas)) {
-    const message = document.createElement("p");
-    message.textContent = translateText(
-      "जीवनक्षेत्र विश्लेषण उपलब्ध छैन।",
-      currentKundaliLanguage()
-    );
-    section.appendChild(message);
+    addText(section, "जीवनक्षेत्र विश्लेषण उपलब्ध छैन।");
     return;
   }
 
   const grid = document.createElement("div");
   grid.className = "life-area-grid";
 
-  const makeText = (parent, label, value) => {
-    const line = document.createElement("p");
-    const strong = document.createElement("strong");
-    strong.textContent = translateText(label + ": ", currentKundaliLanguage());
-    line.appendChild(strong);
+  const addAnalysisList = (card, title, items, field = "interpretation") => {
+    addHeading(card, title);
+    const list = document.createElement("ul");
+    list.className = "life-area-analysis-list";
 
-    const content = document.createElement("span");
-    let rendered = value;
+    (Array.isArray(items) ? items : []).forEach((item) => {
+      const li = document.createElement("li");
+      const value = typeof item === "string" ? item : item?.[field];
+      li.textContent = translateText(value || "विवरण उपलब्ध छैन।", language);
+      list.appendChild(li);
+    });
 
-    if (Array.isArray(value)) {
-      rendered = value.map((item) =>
-        typeof item === "object" && item !== null
-          ? JSON.stringify(item)
-          : String(item)
-      ).join(", ");
-    } else if (value && typeof value === "object") {
-      rendered = JSON.stringify(value);
+    if (!list.children.length) {
+      const li = document.createElement("li");
+      li.textContent = translateText("यस विषयको विवरण उपलब्ध छैन।", language);
+      list.appendChild(li);
     }
-
-    content.textContent = rendered === null || rendered === undefined || rendered === ""
-      ? "—"
-      : translateText(String(rendered), currentKundaliLanguage());
-
-    line.appendChild(content);
-    parent.appendChild(line);
+    card.appendChild(list);
   };
 
   data.areas.forEach((area) => {
@@ -572,33 +576,49 @@ function displayLifeAreaAnalysis(data) {
     card.className = "life-area-card";
 
     const title = document.createElement("h4");
-    title.textContent = translateText(area.title || area.key || "जीवनक्षेत्र", currentKundaliLanguage());
+    title.textContent = translateText(
+      area.title || area.key || "जीवनक्षेत्र",
+      language
+    );
     card.appendChild(title);
 
-    makeText(card, "सम्बन्धित भाव", (area.houses || []).join(", "));
-    makeText(card, "परम्परागत आधार", area.traditional_basis);
-    makeText(card, "सर्तसहितको व्याख्या", area.conditional_reading);
+    addText(card, `सम्बन्धित भाव: ${(area.houses || []).join(", ")}`);
 
-    (area.evidence || []).forEach((item) => {
-      const evidence = document.createElement("div");
-      evidence.className = "life-area-evidence";
+    if (!area.available) {
+      addText(card, area.conditional_reading || "आवश्यक भावको प्रमाण उपलब्ध छैन।");
+      grid.appendChild(card);
+      return;
+    }
 
-      makeText(evidence, "भाव", item.house);
-      makeText(evidence, "राशि", item.sign);
-      makeText(evidence, "भावेश", item.lord_np || item.lord);
-      makeText(evidence, "भावेशको अवस्था", item.lord_state);
-      makeText(evidence, "भावमा रहेका ग्रह", item.occupants);
-      makeText(evidence, "दृष्टि", item.aspects);
-      makeText(evidence, "युति", item.conjunctions);
+    addHeading(card, "भावेशको विश्लेषण");
+    addText(card, area.lord_analysis?.text || "भावेशको विवरण उपलब्ध छैन।");
 
-      card.appendChild(evidence);
-    });
+    addAnalysisList(
+      card,
+      "भावमा रहेका ग्रहहरूको विश्लेषण",
+      area.occupant_analysis
+    );
+
+    addAnalysisList(
+      card,
+      "ग्रहदृष्टिको विश्लेषण",
+      area.aspect_analysis
+    );
+
+    addAnalysisList(
+      card,
+      "ग्रहयुतिको विश्लेषण",
+      area.conjunction_analysis
+    );
+
+    const synthesis = document.createElement("div");
+    synthesis.className = "life-area-synthesis";
+    addHeading(synthesis, "समग्र जीवनक्षेत्र निष्कर्ष", "h5");
+    addText(synthesis, area.synthesis || area.conditional_reading || "निष्कर्ष उपलब्ध छैन।");
+    card.appendChild(synthesis);
 
     (area.limitations || []).forEach((limitation) => {
-      const line = document.createElement("p");
-      line.className = "muted";
-      line.textContent = translateText(limitation, currentKundaliLanguage());
-      card.appendChild(line);
+      addText(card, limitation, "muted");
     });
 
     grid.appendChild(card);
@@ -607,10 +627,7 @@ function displayLifeAreaAnalysis(data) {
   section.appendChild(grid);
 
   (data.limitations || []).forEach((limitation) => {
-    const line = document.createElement("p");
-    line.className = "muted";
-    line.textContent = translateText(limitation, currentKundaliLanguage());
-    section.appendChild(line);
+    addText(section, limitation, "muted");
   });
 }
 

@@ -60,5 +60,49 @@ class LifeAreaAnalysisTests(unittest.TestCase):
         self.assertEqual(repr(self.bhava), before)
 
 
+    def test_all_twelve_life_area_readings_are_differentiated(self):
+        result = build_life_area_analysis(self.bhava)
+        readings = [area["synthesis"] for area in result["areas"]]
+        self.assertEqual(len(readings), 12)
+        self.assertEqual(len(set(readings)), 12)
+
+    def test_synthesis_includes_lord_occupant_aspect_and_conjunction(self):
+        chart = {"available": True, "houses": [dict(self.bhava["houses"][0])]}
+        house = chart["houses"][0]
+        house["lord_state"] = {
+            "available": True,
+            "planet": "Mars",
+            "house": 6,
+            "sign": "मीन",
+            "dignity": "नीच",
+        }
+        house["occupants"] = [{
+            "planet": "Venus",
+            "planet_np": "शुक्र",
+            "sign": "मेष",
+            "dignity": "अन्य",
+        }]
+        house["aspects"] = [{
+            "planet": "Jupiter",
+            "planet_np": "बृहस्पति",
+            "aspect_number": 7,
+        }]
+        house["conjunctions"] = [{
+            "planet_a": "Sun",
+            "planet_b": "Venus",
+        }]
+
+        result = build_life_area_analysis(chart)
+        area = result["areas"][0]
+
+        self.assertIn("मंगल", area["lord_analysis"]["text"])
+        self.assertIn("शुक्र", area["occupant_analysis"][0]["interpretation"])
+        self.assertIn("बृहस्पति", area["aspect_analysis"][0]["interpretation"])
+        self.assertIn("सूर्य", area["conjunction_analysis"][0]["interpretation"])
+        self.assertIn("शुक्र", area["conjunction_analysis"][0]["interpretation"])
+        self.assertIn("बृहस्पति", area["synthesis"])
+        self.assertIn("शुक्र", area["synthesis"])
+        self.assertIn("युति", area["synthesis"])
+
 if __name__ == "__main__":
     unittest.main()

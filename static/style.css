@@ -2270,3 +2270,53 @@ select:focus-visible {
     font-size: 13px;
   }
 }
+
+
+/* D1 life-area interpretation dashboard */
+.life-area-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.life-area-card {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border-color, #8885);
+  border-radius: 12px;
+  background: var(--card-bg, transparent);
+  overflow-wrap: anywhere;
+}
+
+.life-area-card h4 {
+  margin-top: 0;
+  margin-bottom: 0.65rem;
+}
+
+.life-area-card h5 {
+  margin: 1rem 0 0.4rem;
+}
+
+.life-area-analysis-list {
+  margin: 0.35rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.life-area-analysis-list li {
+  margin: 0.4rem 0;
+  line-height: 1.65;
+}
+
+.life-area-synthesis {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-left: 3px solid var(--accent-color, currentColor);
+  border-radius: 6px;
+  background: var(--surface-color, #8881);
+}
+
+.life-area-synthesis p {
+  line-height: 1.7;
+  margin-bottom: 0;
+}
