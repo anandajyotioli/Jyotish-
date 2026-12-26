@@ -364,6 +364,7 @@ function displayChart(data) {
   displayPlanets(data.planets || {});
   displayHouses(data.houses || []);
   displayBhavaAnalysis(data.bhava_analysis || null);
+  displayLifeAreaAnalysis(data.life_area_analysis || null);
   displayPanchang(data.panchang || {});
   displayAspects(data.aspects || {}, data.aspect_analysis || null);
   displayParashariAspects(data.parashari_aspect_data || null);
@@ -497,6 +498,120 @@ function displayBhavaAnalysis(data) {
   });
 
   section.appendChild(list);
+}
+
+
+function displayLifeAreaAnalysis(data) {
+  const root = $("resultSection");
+  if (!root) return;
+
+  let section = $("lifeAreaAnalysisSection");
+  if (!section) {
+    section = document.createElement("section");
+    section.id = "lifeAreaAnalysisSection";
+    section.className = "result-card";
+    root.appendChild(section);
+  }
+
+  section.innerHTML = "";
+
+  const heading = document.createElement("h3");
+  heading.textContent = translateText("जीवनका १२ क्षेत्रको विश्लेषण", currentKundaliLanguage());
+  section.appendChild(heading);
+
+  const note = document.createElement("p");
+  note.className = "muted";
+  note.textContent = translateText(
+    "यो विश्लेषण D1 का भावमा उपलब्ध तथ्यमा आधारित छ; निश्चित भविष्यवाणी होइन।",
+    currentKundaliLanguage()
+  );
+  section.appendChild(note);
+
+  if (!data?.available || !Array.isArray(data.areas)) {
+    const message = document.createElement("p");
+    message.textContent = translateText(
+      "जीवनक्षेत्र विश्लेषण उपलब्ध छैन।",
+      currentKundaliLanguage()
+    );
+    section.appendChild(message);
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "life-area-grid";
+
+  const makeText = (parent, label, value) => {
+    const line = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = translateText(label + ": ", currentKundaliLanguage());
+    line.appendChild(strong);
+
+    const content = document.createElement("span");
+    let rendered = value;
+
+    if (Array.isArray(value)) {
+      rendered = value.map((item) =>
+        typeof item === "object" && item !== null
+          ? JSON.stringify(item)
+          : String(item)
+      ).join(", ");
+    } else if (value && typeof value === "object") {
+      rendered = JSON.stringify(value);
+    }
+
+    content.textContent = rendered === null || rendered === undefined || rendered === ""
+      ? "—"
+      : translateText(String(rendered), currentKundaliLanguage());
+
+    line.appendChild(content);
+    parent.appendChild(line);
+  };
+
+  data.areas.forEach((area) => {
+    const card = document.createElement("article");
+    card.className = "life-area-card";
+
+    const title = document.createElement("h4");
+    title.textContent = translateText(area.title || area.key || "जीवनक्षेत्र", currentKundaliLanguage());
+    card.appendChild(title);
+
+    makeText(card, "सम्बन्धित भाव", (area.houses || []).join(", "));
+    makeText(card, "परम्परागत आधार", area.traditional_basis);
+    makeText(card, "सर्तसहितको व्याख्या", area.conditional_reading);
+
+    (area.evidence || []).forEach((item) => {
+      const evidence = document.createElement("div");
+      evidence.className = "life-area-evidence";
+
+      makeText(evidence, "भाव", item.house);
+      makeText(evidence, "राशि", item.sign);
+      makeText(evidence, "भावेश", item.lord_np || item.lord);
+      makeText(evidence, "भावेशको अवस्था", item.lord_state);
+      makeText(evidence, "भावमा रहेका ग्रह", item.occupants);
+      makeText(evidence, "दृष्टि", item.aspects);
+      makeText(evidence, "युति", item.conjunctions);
+
+      card.appendChild(evidence);
+    });
+
+    (area.limitations || []).forEach((limitation) => {
+      const line = document.createElement("p");
+      line.className = "muted";
+      line.textContent = translateText(limitation, currentKundaliLanguage());
+      card.appendChild(line);
+    });
+
+    grid.appendChild(card);
+  });
+
+  section.appendChild(grid);
+
+  (data.limitations || []).forEach((limitation) => {
+    const line = document.createElement("p");
+    line.className = "muted";
+    line.textContent = translateText(limitation, currentKundaliLanguage());
+    section.appendChild(line);
+  });
 }
 
 function displayPanchang(panchang) {

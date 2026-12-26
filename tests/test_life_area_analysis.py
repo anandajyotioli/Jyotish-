@@ -1,0 +1,64 @@
+import unittest
+
+from life_area_analysis import build_life_area_analysis
+
+
+class LifeAreaAnalysisTests(unittest.TestCase):
+    def setUp(self):
+        self.bhava = {
+            "available": True,
+            "houses": [
+                {
+                    "house": number,
+                    "sign": "मेष",
+                    "lord": "Mars",
+                    "lord_np": "मंगल",
+                    "lord_state": {"available": True},
+                    "is_empty": number != 1,
+                    "occupants": ["Sun"] if number == 1 else [],
+                    "aspects": [],
+                    "conjunctions": [],
+                }
+                for number in range(1, 13)
+            ],
+        }
+
+    def test_returns_all_twelve_life_areas(self):
+        result = build_life_area_analysis(self.bhava)
+        self.assertTrue(result["available"])
+        self.assertEqual(len(result["areas"]), 12)
+
+    def test_each_area_contains_its_house_evidence(self):
+        result = build_life_area_analysis(self.bhava)
+        for area in result["areas"]:
+            with self.subTest(area=area["key"]):
+                self.assertTrue(area["available"])
+                self.assertEqual(len(area["evidence"]), 1)
+                self.assertEqual(area["evidence"][0]["house"], area["houses"][0])
+
+    def test_preserves_existing_house_facts(self):
+        result = build_life_area_analysis(self.bhava)
+        first = result["areas"][0]["evidence"][0]
+        self.assertEqual(first["occupants"], ["Sun"])
+        self.assertEqual(first["lord"], "Mars")
+
+    def test_missing_house_is_disclosed(self):
+        partial = {"houses": self.bhava["houses"][:-1]}
+        result = build_life_area_analysis(partial)
+        last_area = result["areas"][-1]
+        self.assertFalse(last_area["available"])
+        self.assertEqual(last_area["evidence"], [])
+
+    def test_invalid_input_returns_unavailable(self):
+        result = build_life_area_analysis(None)
+        self.assertFalse(result["available"])
+        self.assertEqual(result["areas"], [])
+
+    def test_does_not_mutate_source(self):
+        before = repr(self.bhava)
+        build_life_area_analysis(self.bhava)
+        self.assertEqual(repr(self.bhava), before)
+
+
+if __name__ == "__main__":
+    unittest.main()

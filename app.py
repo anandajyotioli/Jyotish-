@@ -13,6 +13,7 @@ from astrology.aspect_calculation import calculate_parashari_aspects
 from astrology.conjunction_analysis import calculate_conjunctions
 from aspect_interpretation import build_aspect_analysis
 from bhava_analysis import build_bhava_analysis
+from life_area_analysis import build_life_area_analysis
 from divisional_analysis import build_varga_analysis
 from matching import calculate_matching
 from nepal_locations import nepal_locations_bp, get_local_levels
@@ -1536,6 +1537,8 @@ def chart():
             vargas=vargas,
         )
 
+        life_area_analysis = build_life_area_analysis(bhava_analysis)
+
         chart_stage = "panchanga_calculation"
         panchang = calculate_panchang(
             jd,
@@ -1610,6 +1613,7 @@ def chart():
             "conjunction_data": conjunction_data,
 
             "bhava_analysis": bhava_analysis,
+            "life_area_analysis": life_area_analysis,
 
             "vargas": vargas,
 
