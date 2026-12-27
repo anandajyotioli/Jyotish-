@@ -957,3 +957,102 @@ Not yet established:
 No marriage prediction rule is approved by this section. The verse does not authorize a deterministic prediction of a person's number of marriages.
 
 `CLASSICAL_RULES` must remain empty until the textual, grammatical, contextual, and rule-condition audits are complete.
+
+## 19. Secondary Sanskrit Grammar Analysis — BPHS 18.6
+
+### 19.1 Secondary Grammar Source
+
+A secondary online Sanskrit grammar resource was consulted:
+
+- Enjoy Learning Sanskrit, BPHS Chapter 18, Verse 6:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-6/
+
+The resource supplies Devanagari text, IAST transliteration, word meanings and morphological labels.
+
+This is a secondary grammatical aid. It is not a critical edition, manuscript witness, or independent proof of the Santhanam printed reading.
+
+### 19.2 Morphological Forms Reported
+
+For the reading:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।`
+`स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥`
+
+The secondary resource reports:
+
+- `मन्दभे`: locative singular, neuter.
+- `शुक्रगेहे`: locative singular, neuter.
+- `जायाधीशे`: locative singular, masculine.
+- `शुभेक्षिते`: locative singular, masculine; agrees with `जायाधीशे`.
+- `स्वोच्चगे`: locative singular, masculine.
+- `वा`: indeclinable, expressing an alternative.
+- `तु`: indeclinable particle.
+- `विशेषेण`: instrumental singular, used adverbially in the sense of especially or particularly.
+- `बहुभार्यो`: surface form in the verse; analysed in Section 19.5 as sandhi of `बहुभार्यः` before `नरः`.
+- `नरः`: nominative singular, masculine.
+- `भवेत्`: third-person singular active optative of `भू`.
+
+These labels are recorded as the secondary resource's analysis and remain subject to independent grammatical verification.
+
+### 19.3 Preliminary Syntactic Interpretation
+
+The pair `जायाधीशे शुभेक्षिते` is analysed by the secondary resource as a locative absolute construction.
+
+The locative forms `मन्दभे` and `शुक्रगेहे` appear to express alternative sign-placement conditions associated with the implied seventh-house lord. `वा` supports an alternative reading between these expressions.
+
+`स्वोच्चगे` appears to introduce or emphasize an exaltation condition in the second half of the verse. The precise syntactic relationship between this form and the preceding locative construction still requires independent confirmation.
+
+The printed English translation is consistent with the broad interpretation that the seventh lord's placement in a Saturn-related or Venus-ruled sign, together with benefic aspect, is one condition, while exaltation is specially emphasized. This remains a translation-level interpretation, not an approved evaluator rule.
+
+### 19.4 `मन्दभे` — Meaning Not Yet Settled
+
+The secondary resource associates `मन्द` with slowness and Saturn, but also gives a broader malefic-sign interpretation.
+
+The printed English translation uses Saturn's sign. Other digital translations also use Saturn.
+
+The exact lexical and contextual scope of `मन्दभे` has not yet been established through a sufficiently authoritative Sanskrit lexicon or critical textual commentary.
+
+Therefore, the evaluator must not silently expand this expression to every malefic planet's sign.
+
+### 19.5 `बहुभार्यो नरो भवेत्` — Sandhi and Agreement
+
+The OCR form `बहुभार्यो` is consistent with the underlying nominative masculine singular form `बहुभार्यः` before `नरः`.
+
+The secondary resource analyses:
+- `बहुभार्यः` as a nominative masculine singular adjective.
+- `नरः` as the nominative subject.
+- `भवेत्` as third-person singular optative.
+
+This provides a plausible grammatical explanation for the OCR surface form. It does not establish that the verse's traditional result should be applied as a deterministic modern prediction.
+
+### 19.6 Remaining Verification
+
+Still required:
+
+- Independent verification of the locative absolute construction.
+- Authoritative lexical evidence for `मन्दभ`.
+- Independent parsing of the relationship between `मन्दभे`, `शुक्रगेहे`, and `जायाधीशे शुभेक्षिते`.
+- Independent confirmation of the second-half condition involving `स्वोच्चगे`.
+- Comparison with the printed Sanskrit image and the provenance of other textual witnesses.
+- Contextual examination of the surrounding chapter before defining any rule conditions.
+
+No marriage prediction rule is approved by this section.
+
+`CLASSICAL_RULES` must remain empty until the source, grammar, context, conditions, exceptions, and evaluator requirements are independently verified.
+
+### 19.7 Interpretive Limits — Saturn, Malefic Sign, and Exaltation
+
+The Enjoy Learning Sanskrit page glosses `मन्दभे` as a malefic's sign and gives `mandabha` as a sign of a slow planet or malefic. It also notes that `manda` often refers to Saturn.
+
+The Santhanam printed English translation, however, specifically renders this expression as a sign of Saturn. These are not identical levels of interpretation:
+- The secondary website's lexical gloss is broader.
+- The Santhanam translation is narrower and specifically names Saturn.
+- The consulted digital Sanskrit reproductions preserve the expression `मन्दभे`; they do not, by themselves, settle its full lexical scope.
+
+Until an authoritative Sanskrit lexicon and relevant classical commentary are checked, the audit must preserve this difference. The evaluator must not generalize `मन्दभे` to every malefic planet's sign.
+
+The expression `स्वोच्चगे` is treated by the secondary resource as referring to exaltation. It must not be confused with `स्वक्षेत्र` (own sign). The exact force of `स्व`, the compound construction, and its relation to the preceding condition still require independent review.
+
+The locative-absolute analysis of `जायाधीशे शुभेक्षिते` is reported by the secondary grammar website. It is a useful grammatical hypothesis, not an independently established critical reading.
+
+No rule condition is approved by this clarification.
