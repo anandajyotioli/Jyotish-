@@ -406,3 +406,67 @@ Textual points:
 - Translation, commentary, conditions, exceptions, cancellations and D1/D9 applicability require separate verification.
 - No predictive rule is approved by this section.
 - CLASSICAL_RULES must remain empty.
+
+## 13. English OCR Cross-Check — BPHS 18.4–18.5
+
+### Source inspected
+- Edition: R. Santhanam, Brihat Parasara Hora Sastra, Volume I.
+- Printed page: 161.
+- PDF page: 160.
+- Image: `bphs_ch18_printed161.png`.
+- OCR: Tesseract English, `--psm 6`.
+- This is OCR-assisted reading, not character-by-character visual verification.
+
+### Verse 18.4 — Translation
+The English OCR reads:
+
+"Should the 7th lord be endowed with strength and be conjunct or be aspected by a benefic, the native will be wealthy, honourable, happy and fortunate."
+
+Preliminary condition structure from the translation:
+- The 7th lord is endowed with strength.
+- The 7th lord is conjunct with a benefic OR aspected by a benefic.
+- The stated results are wealth, honour, happiness and good fortune.
+
+The exact Sanskrit grammatical scope of `वा` and `बलसंयुतः` still requires verification. No operational strength threshold is approved.
+
+### Verse 18.5 — Translation
+The English OCR reads:
+
+"Conversely, if the 7th lord is in fall or is combust or is in an enemy's sign, one will acquire sick wives and many wives."
+
+The translation separately names:
+- Debilitation.
+- Combustion.
+- Placement in an inimical sign.
+
+The Sanskrit text also contains `निर्बले`. Its precise relationship to the translated conditions and its independent operational meaning remain unresolved.
+
+### Santhanam commentary — OCR reading
+The English OCR substantially reads:
+
+"Plurality of wives and sickness to them will come to pass with the 7th lord's occupying his sign of debilitation or having got combust or inimical placement."
+
+It further states:
+
+"There is more to the 7th lord for plurality of wives than what it stated, as it will be evident from practical experience."
+
+The commentary separately mentions:
+- Affliction to the 7th lord causing delays and disappointments in marriage, apart from sickness to spouse.
+- The 7th lord in an enemy's sign and the wife scarcely honouring the native.
+
+These are commentary statements and must not be silently merged into the verse translation or converted into deterministic predictions.
+
+### Source and interpretation limitations
+- The English OCR is clearer than the earlier layout/raw extraction, but remains OCR output.
+- The OCR phrase concerning additional factors for plurality of wives is incomplete in its explanation: it does not specify a complete set of additional conditions.
+- The commentary's practical-experience qualification must be preserved.
+- `निर्बले` still needs Sanskrit grammatical and contextual verification.
+- Debilitation, combustion, inimical placement and general weakness must remain distinct evidence fields until their textual relationship is verified.
+- D1/D9 scope, strength calculation, exceptions and cancellation conditions are not established by this passage alone.
+- No marriage prediction rule is approved.
+- `CLASSICAL_RULES` must remain empty.
+
+### Updated status
+The English translation and commentary on printed page 161 have now been cross-checked using English OCR in addition to the earlier layout/raw extraction and Nepali OCR attempts.
+
+This improves the preliminary textual comparison but does not constitute complete visual Sanskrit collation or approval for implementation.
