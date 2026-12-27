@@ -435,7 +435,20 @@ function displayBhavaAnalysis(data) {
   }
 
   section.querySelectorAll(".bhava-house-list").forEach((node) => node.remove());
+  section.querySelectorAll(".bhava-unavailable").forEach((node) => node.remove());
+
   const houses = Array.isArray(data?.houses) ? data.houses : [];
+  if (!houses.length) {
+    const unavailable = document.createElement("p");
+    unavailable.className = "muted bhava-unavailable";
+    unavailable.textContent = translateText(
+      "भाव विश्लेषण उपलब्ध छैन।",
+      currentKundaliLanguage()
+    );
+    section.appendChild(unavailable);
+    return;
+  }
+
   const list = document.createElement("div");
   list.className = "bhava-house-list";
 
@@ -444,7 +457,7 @@ function displayBhavaAnalysis(data) {
     const strong = document.createElement("strong");
     strong.textContent = `${label}: `;
     p.appendChild(strong);
-    p.appendChild(document.createTextNode(value || "यो विवरण गणना गरिएको छैन"));
+    p.appendChild(document.createTextNode(value ?? "यो विवरण गणना गरिएको छैन"));
     return p;
   };
 
@@ -478,7 +491,7 @@ function displayBhavaAnalysis(data) {
 
     const conjunctions = Array.isArray(house.conjunctions) ? house.conjunctions : [];
     const conjunctionText = conjunctions.length
-      ? conjunctions.map((item) => `${item.planet_a_np || item.planet_a}–${item.planet_b_np || item.planet_b}, orb ${Number(item.orb).toFixed(3)}°`).join(" • ")
+      ? conjunctions.map((item) => `${item.planet_a_np || item.planet_a}–${item.planet_b_np || item.planet_b}, orb ${(typeof item.orb === "number" && Number.isFinite(item.orb) ? item.orb.toFixed(3) : "—")}°`).join(" • ")
       : "यस भावका ग्रहहरूबीच सूचीबद्ध युति छैन।";
     body.appendChild(makeLine("भावभित्रका युति", conjunctionText));
 
@@ -540,10 +553,17 @@ function displayLifeAreaAnalysis(data) {
 
   addText(
     section,
-    "D1 का भाव, भावेश, ग्रहस्थिति, दृष्टि र युतिमा उपलब्ध तथ्यमा आधारित सर्तसहितको व्याख्या।"
-  , "muted");
+    "D1 का भाव, भावेश, ग्रहस्थिति, दृष्टि र युतिमा उपलब्ध तथ्यमा आधारित सर्तसहितको व्याख्या।",
+    "muted"
+  );
 
-  if (!data?.available || !Array.isArray(data.areas)) {
+  addText(
+    section,
+    "यो तथ्यमा आधारित प्रस्तुति हो; प्रमाणित शास्त्रीय फलादेश होइन।",
+    "muted life-area-evidence-notice"
+  );
+
+  if (!data?.available || !Array.isArray(data.areas) || !data.areas.length) {
     addText(section, "जीवनक्षेत्र विश्लेषण उपलब्ध छैन।");
     return;
   }
@@ -613,7 +633,7 @@ function displayLifeAreaAnalysis(data) {
 
     const synthesis = document.createElement("div");
     synthesis.className = "life-area-synthesis";
-    addHeading(synthesis, "समग्र जीवनक्षेत्र निष्कर्ष", "h5");
+    addHeading(synthesis, "उपलब्ध तथ्यको सारांश", "h5");
     addText(synthesis, area.synthesis || area.conditional_reading || "निष्कर्ष उपलब्ध छैन।");
     card.appendChild(synthesis);
 
