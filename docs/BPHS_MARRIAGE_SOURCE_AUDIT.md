@@ -809,3 +809,61 @@ marital outcome may be generated from these verses on the basis of this
 incomplete audit.
 
 `CLASSICAL_RULES` must remain empty.
+
+## 17. Santhanam Printed Commentary — BPHS 18.4–18.5
+
+### 17.1 Evidence and Recovery Method
+
+Printed source:
+- R. Santhanam, Brihat Parasara Hora Sastra, Volume I.
+- Chapter 18, printed page 161.
+- Local source PDF: `BPHS-Santhanam-Vol-1.pdf`.
+- Full-page image: `bphs161_full500.png`.
+
+Text recovery was checked against:
+- `pdftotext -layout` extraction around Chapter 18.
+- Tesseract English OCR, PSM 3.
+- Tesseract English OCR, PSM 4.
+
+The two full-page OCR passes substantially agree on the English commentary. OCR is a recovery aid, not a substitute for direct visual verification of the printed page. The Sanskrit text and the exact printed punctuation still require visual checking.
+
+### 17.2 Verse Translation — 18.4
+
+The printed English translation states that the 7th lord, when endowed with strength and conjunct or aspected by a benefic, makes the native wealthy, honourable, happy and fortunate.
+
+This is recorded as the translator's rendering of the verse. The grammatical scope of the Sanskrit coordination remains unresolved as documented in Sections 15 and 16.
+
+### 17.3 Verse Translation — 18.5
+
+The printed English translation states that if the 7th lord is in fall, combust, or an enemy's sign, the native will acquire sick wives and many wives.
+
+This records the printed translation only. It does not establish that the translated outcomes are suitable for deterministic modern prediction.
+
+### 17.4 Commentary — Repetition and Qualification
+
+The note following the combined 18.4–18.5 translation states, in substance, that plurality of wives and sickness to them are associated with the 7th lord occupying its debilitation sign, being combust, or having inimical placement.
+
+The commentary then adds:
+- There is more to the question of plurality of wives than what is stated, as practical experience would show.
+- Affliction to the 7th lord is said to cause delays and disappointments concerning marriage, apart from sickness to the spouse.
+- If the 7th lord is in an enemy's sign, the native's wife will scarcely honour him.
+
+These are commentary statements, not additional words in the Sanskrit verses. They must not be merged into the verse translation or treated as independently verified classical rules.
+
+### 17.5 OCR Discrepancy
+
+In the PSM 3 OCR, the final commentary sentence was recovered as `If the 2th lord is in an enemy's sign`.
+
+The PSM 4 OCR and the earlier `pdftotext -layout` extraction both recover `7th lord` in this sentence. Therefore, `7th lord` is the better-supported reading, while the printed image remains the controlling source for final verification.
+
+### 17.6 Boundary with Verse 18.6
+
+The next heading, `6. PLURALITY OF WIVES`, begins a separate numbered statement. Its conditions must not be silently imported into verses 18.4–18.5 or their commentary.
+
+### 17.7 Rule Approval Status
+
+- The printed translation and commentary have been separated for audit purposes.
+- The commentary's additional claims have not been independently established as universally applicable rules.
+- No marriage prediction rule is approved by this section.
+- No deterministic claim about illness, death, number of marriages, or marital outcome is authorized.
+- `CLASSICAL_RULES` must remain empty until the Sanskrit text, grammar, source context, conditions, exceptions and cancellation factors have been independently verified.
