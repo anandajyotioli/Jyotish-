@@ -470,3 +470,89 @@ These are commentary statements and must not be silently merged into the verse t
 The English translation and commentary on printed page 161 have now been cross-checked using English OCR in addition to the earlier layout/raw extraction and Nepali OCR attempts.
 
 This improves the preliminary textual comparison but does not constitute complete visual Sanskrit collation or approval for implementation.
+
+
+## 14. Digital Sanskrit Cross-Check — BPHS 18.2–18.5
+
+### Sources compared
+
+1. KALKAISA, BPHS Chapter 18:
+   https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/18
+
+2. KALKAISA, Verse 18.4:
+   https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/18/4
+
+3. siva.sh, Verses 18.1–18.5:
+   https://www.siva.sh/brihat-parashara-hora-shastra/18/1-5
+
+4. Arshavela, BPHS Chapter 18:
+   https://arshavela.com/text/j-bphs/18
+
+### Source provenance
+
+KALKAISA states that its Sanskrit text and chapter/verse numbering
+were checked against R. Santhanam, Ranjan Publications, Volume I.
+Its translations and commentary are its own, not Santhanam's.
+
+Arshavela's page credits Sanskrit Wikisource as a source.
+However, its credits page separately states that BPHS Chapter 18
+was restored using scans and edition references associated with
+Padmanabha Sharma, Ganesa Datta Pathaka, Tarachandra Shastri and
+Kamakhya Prasada Sharma, and that
+the text remains to be proofread.
+
+Therefore, Arshavela's Chapter 18 text has additional printed-edition
+provenance, but it is not yet a fully proofread critical transcription.
+Its exact relationship to the Santhanam edition must be checked
+before treating it as an independent textual witness.
+
+The provenance of the corresponding siva.sh transcription has not
+been established in this audit.
+
+### Preliminary textual comparison
+
+- Verse 18.2: The principal Sanskrit wording agrees across the
+  consulted digital transcriptions and the reading recorded in
+  Section 12.
+
+- Verse 18.3: The wording is substantially the same. Some digital
+  transcriptions join `यत्रकुत्रस्थिते`, while others separate it as
+  `यत्र कुत्र स्थिते`. This is a spacing/transcription difference
+  requiring comparison with the printed scan, not a confirmed
+  substantive variant.
+
+- Verse 18.4: The Sanskrit wording agrees:
+  `जायाधीशः शुभैर्युक्तो दृष्टो वा बलसंयुतः ।`
+  The translations do not settle the exact grammatical scope of
+  `वा` and `बलसंयुतः`. Santhanam's OCR and KALKAISA's translation
+  should remain separately recorded until the syntax is verified.
+
+- Verse 18.5: The Sanskrit wording agrees:
+  `नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे ।`
+  KALKAISA explicitly translates the weak 7th lord as an additional
+  condition. The Santhanam English OCR recorded in Section 13
+  explicitly names debilitation, combustion and inimical placement,
+  but does not separately render `निर्बले` in that sentence.
+  The commentary OCR also does not by itself settle the precise
+  grammatical relation of `निर्बले`.
+
+### Unresolved questions
+
+1. Does `निर्बले च कलत्रपे` state an additional independent
+   condition, or qualify the preceding conditions?
+2. What is the exact grammatical coordination in verse 18.4?
+3. Does the printed Santhanam Sanskrit scan confirm every character
+   and sandhi exactly as transcribed digitally?
+4. Are the digital witnesses independent, or derived from a shared
+   transcription?
+
+### Audit decision
+
+This comparison is a digital transcription cross-check, not
+character-by-character proof from the printed Sanskrit page.
+
+No grammatical ambiguity is to be resolved merely by selecting
+one website's translation.
+
+No marriage prediction rule is approved.
+`CLASSICAL_RULES` must remain empty.
