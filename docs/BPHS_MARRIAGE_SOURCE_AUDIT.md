@@ -1107,3 +1107,70 @@ The broader interpretation "any malefic planet's sign" remains unverified by the
 This is a provisional lexical finding, not a final critical-text or rule-condition approval. The compound `मन्दभ` and its contextual meaning still require examination in authoritative classical commentary and the relevant Sanskrit grammatical context.
 
 `CLASSICAL_RULES` must remain empty.
+
+## 21. Internal Contextual Cross-Check — Manda Compounds in Chapter 18
+
+### 21.1 BPHS 18.13 — `मन्दांशक` and `मन्दक्षेत्र`
+
+The chapter text reads:
+
+`मन्दांशकगते शुक्रे मन्दक्षेत्रगतेऽपि च`
+
+The expressions `मन्दांशक` and `मन्दक्षेत्र` occur in a context describing Venus's placement.
+
+These compounds are relevant internal parallels for interpreting `मन्द` in the same chapter. In Jyotisha usage, they are consistent with reference to Saturn's divisional portion and sign respectively.
+
+However, the verse alone does not provide a grammatical commentary explaining each compound. This parallel is contextual evidence, not a separately verified commentary.
+
+### 21.2 BPHS 18.25 — `मन्दराशि`
+
+The chapter text reads:
+
+`लग्नकेन्द्रगते शुक्रे लग्नेशे मन्दराशिगे`
+
+The expression `मन्दराशि` is another internal occurrence of `मन्द` combined with a term for zodiacal sign.
+
+This usage supports reading `मन्द` in the chapter's astrological vocabulary as Saturn, rather than automatically treating the adjective meanings "slow", "dull", or "weak" as a reference to every malefic planet.
+
+### 21.3 BPHS 18.11 — `मन्दभौमे` and `मन्दभूमिजे`
+
+The chapter reads:
+
+`जातश्च भार्यावश्यः स्यादिति जातिविरोधकृत् ।`
+`जामित्रे मन्दभौमे च तदीशे मन्दभूमिजे ॥`
+
+Several modern digital translations interpret `मन्दभौमे` as Saturn and Mars in the seventh house.
+
+The following expression, `तदीशे मन्दभूमिजे`, is not translated uniformly:
+- One interpretation connects the seventh-house lord with a sign belonging to Saturn or Mars.
+- Another interpretation describes the lord as associated with Saturn and Mars.
+
+These are secondary translations, not a critical grammatical edition. The exact compound division and syntactic relation require independent verification.
+
+For the present lexical audit, 18.11 provides contextual evidence that `मन्द` can denote Saturn in a compound alongside `भौम` (Mars). It does not independently settle the construction `मन्दभे` in 18.6.
+
+### 21.4 Comparison with `मन्दभे` in BPHS 18.6
+
+The verse under audit reads:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।`
+
+The same chapter's expressions `मन्दक्षेत्र` and `मन्दराशि` provide internal contextual support for understanding `मन्द` as Saturn in this astrological setting.
+
+This internal evidence converges with:
+- the masculine nominal meaning of `मन्द` as Saturn in Monier-Williams and Apte;
+- the Santhanam printed English translation of 18.6 as a sign of Saturn.
+
+The broader gloss "any malefic planet's sign" is not established by these internal parallels.
+
+### 21.5 Provisional Finding and Limitation
+
+The Saturn interpretation of `मन्द` is supported by multiple expressions within Chapter 18 itself, especially `मन्दक्षेत्र` and `मन्दराशि`.
+
+This makes the Saturn reading of `मन्दभे` better supported than the unrestricted "any malefic's sign" interpretation among the sources examined so far.
+
+Nevertheless, the exact compound formation and grammatical force of `मन्दभे` remain open for authoritative commentary and textual verification.
+
+This is an internal contextual finding, not final rule approval.
+
+`CLASSICAL_RULES` must remain empty.
