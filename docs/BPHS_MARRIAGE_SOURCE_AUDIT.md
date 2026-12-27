@@ -1353,3 +1353,71 @@ The exact scope of `वा`, `तु`, and `विशेषेण`, and the atta
 This section records a grammatical test only. It does not approve a marriage prediction rule or authorize a deterministic prediction of marriage count.
 
 `CLASSICAL_RULES` must remain empty.
+
+
+
+## 24. Digital Text-Witness and Translation Comparison — BPHS 18.6
+
+### 24.1 Scope and Method
+
+This section records a limited comparison of accessible digital transcriptions and translations. Digital agreement does not establish manuscript independence or critical-edition status.
+
+### 24.2 Sanskrit Reading
+
+The following reading is displayed by the two sources used for this provisional comparison:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते । स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥`
+
+Sources:
+
+- Enjoy Learning Sanskrit, BPHS Chapter 18, Verse 6:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-6/
+- Siva.sh, BPHS Chapter 18, Verse 6:
+  https://www.siva.sh/brihat-parashara-hora-shastra/18/6
+
+Candidate references not counted as verified witnesses here:
+
+- TransLiteral:
+  https://www.transliteral.org/pages/z110720151439/view
+- Indike Pramāṇa:
+  https://indike.org/pramana/in.astro.hora.yavana.brhatparasara.18
+- Vedic Pupil:
+  https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-18
+
+The two sources used above display the commonly circulated Sanskrit reading. This is limited digital corroboration only.
+
+### 24.3 Translation Comparison
+
+The English interpretations on Enjoy Learning Sanskrit and Siva.sh attach benefic aspect to the first sign-placement condition and present exaltation as a further specially stated condition.
+
+This recurring translation pattern is relevant evidence for the traditional interpretation, but translation agreement does not independently prove the Sanskrit syntax.
+
+The candidate references listed in Section 24.2 are not used here to claim additional translation agreement.
+
+### 24.4 `मन्दभे`: Saturn or a Broader Malefic Sign?
+
+The Enjoy Learning Sanskrit page gives a broader malefic-sign gloss as well as a slow-planet-sign gloss associated with Saturn. Siva.sh interprets the expression through Saturn's sign.
+
+This limited comparison does not settle the compound's meaning. The dictionary and internal Chapter 18 evidence in Sections 20 and 21 remain relevant.
+
+### 24.5 OCR and Text-Quality Caution
+
+Previously reported OCR readings around this verse have not been independently re-verified against the corresponding printed page image in this section.
+
+They are not accepted as textual variants. The printed page image and bibliographic details must be checked before any variant is recorded as evidence.
+
+### 24.6 Provisional Finding
+
+The two digital sources used here display the commonly circulated Sanskrit reading and a similar broad translation structure.
+
+However:
+
+1. Their manuscript independence and textual ancestry have not been established.
+2. Translation agreement does not replace a complete grammatical analysis.
+3. The exact scope of `वा`, `तु`, and `विशेषेण` remains unresolved.
+4. The previously reported OCR readings remain unverified and cannot establish a textual variant.
+5. The meaning of `मन्दभे` remains subject to the lexical and internal-context evidence documented earlier.
+
+This section does not approve an executable marriage rule, a prediction of multiple marriages, or a deterministic marriage count.
+
+`CLASSICAL_RULES` must remain empty.
