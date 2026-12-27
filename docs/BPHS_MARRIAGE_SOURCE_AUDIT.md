@@ -1542,3 +1542,55 @@ No direct visual verification of the printed Sanskrit characters has been achiev
 Accordingly, the digital reading `विशेषेण` and the OCR reading `विशेषण` must remain separately documented. Neither is promoted to a verified critical reading on the basis of this evidence alone.
 
 No executable marriage rule or marriage-count prediction is approved. `CLASSICAL_RULES` must remain empty.
+
+## 26. Santhanam PDF Text-Extraction Discrepancy — Verse 18.6
+
+### 26.1 Common Digital Reading
+
+The following reading is reproduced by multiple digital Sanskrit text pages:
+
+मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।
+स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥
+
+IAST:
+mandabhe śukragehe vā jāyādhīśe śubhekṣite |
+svoccage tu viśeṣeṇa bahubhāryo naro bhavet || 6 ||
+
+References:
+- https://www.siva.sh/brihat-parashara-hora-shastra/18/6
+- https://karmasakha.com/texts/brihat-parashara-hora-shastra/18
+- https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-6/
+
+These are digital reproductions. Their agreement does not establish that they are independent manuscript witnesses.
+
+### 26.2 Santhanam PDF Text Extraction
+
+The Sanskrit text layer extracted from the Santhanam Volume I PDF is corrupted and does not provide a reliable, continuous transcription of this verse.
+
+Different OCR attempts on the rendered page produced inconsistent readings. Those outputs are documented in Section 25 as machine-recognition results only. They must not be combined into a reconstructed Sanskrit verse or treated as independent textual witnesses.
+
+The printed English translation on the relevant page reads:
+
+> If the 7th lord is in a sign of Saturn or of Venus and be aspected by a benefic, there will be many wives. Should the 7th lord be particularly in exaltation, the same effects will come to pass.
+
+This is evidence of the translator's interpretation, not a substitute for a verified Sanskrit transcription.
+
+Reference:
+https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
+
+### 26.3 Evidentiary Classification
+
+No reliable Sanskrit reading has been established from the Santhanam PDF text layer or the OCR attempts recorded so far.
+
+The inconsistent machine outputs are not accepted as verified printed readings, manuscript variants, or critical-edition variants.
+
+The English translation supports the translator's Saturn/Venus sign and exaltation interpretation. It does not independently establish the exact Sanskrit wording, compound formation, or grammatical construction.
+
+### 26.4 Required Follow-up
+
+- Compare the actual printed Sanskrit glyphs on the relevant Santhanam page with the extracted text.
+- Determine whether the apparent differences are OCR corruption, typographical errors, or an actual printed reading.
+- Keep the common digital reading and the Santhanam English translation as separate evidence categories.
+- Do not alter the normalized verse, approve a marriage evaluator rule, or infer a new condition from the extracted string.
+
+No new marriage rule is approved by this section.
