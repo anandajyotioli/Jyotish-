@@ -1503,3 +1503,42 @@ The new OCR results strengthen the documentation of the printed English translat
 No marriage-count prediction, executable condition, or deterministic result is approved by this section.
 
 `CLASSICAL_RULES` must remain empty.
+
+### 25.7 Comparative OCR Results (PSM 4 and 12)
+
+The same rendered Santhanam PDF page (PDF page index 160, corresponding to printed page 161) was processed with four Tesseract page segmentation modes using the Nepali language model.
+
+The relevant raw OCR readings were:
+
+- **PSM 6:**
+  `मन्दने शाक्रगोहे वा जायाधीशे शुभेक्षिते। स्वोच्चगे तु विशेषण बहुभार्यो नरो भवेत्`
+- **PSM 11:**
+  `मन्दने शाक्रगोहे वा जायाधीशे शुभेक्षिते। स्वोच्चगे तु विशेषण बहुभार्यो नरो भवेत्`
+- **PSM 4:**
+  `मन्दने शाक्रगोहे वा जायाधीशे शुभेक्षिते। स्वोच्चगे तु विशेषण बहुभार्यो नरो भवेत्`
+- **PSM 12:**
+  `मन्दने शाक्रगोहे वा जायाधीशे शुभेक्षिते। स्वोच्चगे तु विशेषण बहुभार्यो नरो भवेत्`
+
+These excerpts preserve the relevant wording reported by the user from each OCR run. They are not manually corrected Sanskrit transcriptions. The first expression is particularly uncertain: the OCR output from this run reads `मन्दने शाक्रगोहे`, whereas earlier OCR output recorded in Section 25.2 differed.
+
+All four modes returned `विशेषण` in the final expression. This repeated OCR result increases confidence that the OCR engine consistently recognizes those characters in this image, but it does not establish the exact printed Sanskrit spelling. The four outputs are repeated machine readings of one image, not four independent textual witnesses.
+
+### 25.8 Complete English Translation OCR
+
+A separate English OCR run on the same rendered page, using Tesseract `eng` with PSM 6, returned the following passage. The line-break hyphen in `exalta-tion` is joined here for readability:
+
+> If the 7th lord is in a sign of Saturn or of Venus and be aspected by a benefic, there will be many wives. Should the 7th lord be particularly in exaltation, the same effects will come to pass.
+
+The OCR output also contained surrounding commentary, including a statement that practical experience indicates further considerations concerning plurality of wives. That commentary is the translator/commentator's discussion and must not be conflated with the wording of verse 18.6.
+
+This English OCR confirms the complete wording recognized from the printed translation, subject to normal OCR limitations. It does not independently establish the Sanskrit text or resolve the syntax of `स्वोच्चगे तु विशेषण`.
+
+### 25.9 Updated Evidence Assessment
+
+The additional PSM runs provide consistent machine recognition of `विशेषण` in the final expression, while the opening expression remains unstable across OCR readings. The complete English translation supports the broad interpretation recorded in Section 25.3.
+
+No direct visual verification of the printed Sanskrit characters has been achieved. No independent printed edition or manuscript witness has been added by these OCR runs.
+
+Accordingly, the digital reading `विशेषेण` and the OCR reading `विशेषण` must remain separately documented. Neither is promoted to a verified critical reading on the basis of this evidence alone.
+
+No executable marriage rule or marriage-count prediction is approved. `CLASSICAL_RULES` must remain empty.
