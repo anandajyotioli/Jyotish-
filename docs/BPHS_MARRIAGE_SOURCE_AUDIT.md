@@ -1,0 +1,408 @@
+# BPHS Marriage Source Audit
+
+Status: SOURCE CANDIDATES — NOT APPROVED
+Date: 2026-12-28
+
+## 1. Scope
+
+Initial research area: Marriage / spouse-related classical rules.
+
+No predictive rule is approved or registered through this document.
+
+## 2. Source Candidate: BPHS Chapter 7, Verse 3
+
+Chapter:
+Vargavivekadhyaya (वर्गविवेकाध्यायः)
+
+Sanskrit text:
+
+नवमांशे कलत्राणां दशमांशे महत्फलम् ।
+द्वादशांशे तथा पित्रोश्चिन्तनं षोडशांशके ॥३॥
+
+Provisional meaning:
+Spouse-related matters are considered in Navamsha (D9).
+
+References:
+- https://enjoylearningsanskrit.com/scriptures/parashara/chapter-7/verse-3/
+- https://karmasakha.com/texts/brihat-parashara-hora-shastra/7
+
+Current assessment:
+- Sanskrit text found in two online transcriptions.
+- Printed edition and page number not yet verified.
+- Translation requires independent review.
+- This verse establishes a D9 spouse-related area of consideration.
+- It does not independently establish that D9 confirms or cancels a D1 prediction.
+
+Status: source_located
+
+## 3. Source Candidate: BPHS Chapter 18
+
+Chapter title:
+जायाभावफलाध्यायः
+
+References:
+- https://arshavela.com/text/j-bphs/18
+- https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/18
+- https://karmasakha.com/texts/brihat-parashara-hora-shastra/18
+
+Discrepancy:
+Online transcriptions differ in displayed verse counts and numbering.
+The chapter must be collated against a named printed edition before
+any verse number or predictive rule is approved.
+
+Important:
+Do not implement claims concerning spouse death, illness, character,
+or number of marriages as certain real-world predictions.
+
+Status: source_located_pending_edition_comparison
+
+## 4. Verification Still Required
+
+- Identify a specific printed edition.
+- Record editor / translator / publisher / publication year.
+- Record volume and page number.
+- Compare Sanskrit text and verse numbering.
+- Verify translation against the Sanskrit grammar and context.
+- Identify all conditions stated by the source.
+- Identify exceptions and cancellation provisions.
+- Determine chart facts required by the verified rule.
+- Review D1 and D9 applicability separately.
+
+## 5. Registry Decision
+
+CLASSICAL_RULES remains empty.
+
+No predictive rule may be registered until all required checks pass.
+
+## 6. Additional Edition Comparison — 2026-12-28
+
+### R. Santhanam / Ranjan Publications
+
+Available Volume I PDF:
+https://www.horasad.com/download/ebooks/BRIHAT_PARASHARA_HORA_SHASTRA_1.pdf
+
+Publisher catalogue:
+https://www.motilalbanarsidass.com/products/बृहत्-पाराशर-होरा-शास्त्रम्-brihat-parasara-hora-shastra-of-maharshi-parasara-in-2-vol-set
+
+Bibliographic observations:
+- Translator, commentary, annotation and editing: R. Santhanam.
+- Publisher named in PDF: Ranjan Publications, New Delhi.
+- Publisher catalogue identifies the two-volume English set.
+- Publisher's preface says the Sanskrit text was selected after comparison
+  of four versions, choosing the Sitaram Jha version.
+- Volume I contains 45 chapters.
+- Exact publication year and edition/printing of the inspected PDF
+  remain unverified.
+
+### Seventh-house chapter discrepancy
+
+- Volume I contents lists Chapter 18, "Effects of the 7th House",
+  beginning on printed page 169.
+- The Sanskrit chapter heading in the PDF appears as
+  "अथ जायाभावफलाध्यायः ॥१९॥".
+- Online transcriptions label the same titled chapter as Chapter 18.
+- Karma Sakha displays 42 verses.
+- Other online transcriptions display different numbering/counts.
+- Therefore chapter number and verse numbering must not be treated
+  as stable identifiers without edition-specific collation.
+
+### D9 verse 7.3
+
+The online Sanskrit transcription gives:
+
+नवमांशे कलत्राणां दशमांशे महत्फलम् ।
+द्वादशांशे तथा पित्रोश्चिन्तनं षोडशांशके ॥३॥
+
+This supports a textual association between Navamsha and spouse-related
+consideration in that transcription.
+
+However:
+- The exact corresponding printed Sanskrit verse and page in the
+  selected R. Santhanam edition have not yet been collated.
+- This verse alone does not define how D1 and D9 findings must be
+  combined.
+- It does not establish automatic confirmation or cancellation.
+
+### Current decision
+
+The R. Santhanam / Ranjan Publications text is a useful edition
+candidate, not yet a fully verified critical base text.
+
+No predictive rule is approved.
+CLASSICAL_RULES remains empty.
+
+## 7. Cross-Edition Sanskrit Collation — 2026-12-28
+
+### Digital collation reference
+
+Reference:
+https://kalkaisa.com/hi/shodh/granth/brihat-parashara-hora/7
+
+The reference explicitly states that its Sanskrit text and
+chapter/verse numbering were collated with:
+- R. Santhanam, Ranjan Publications, Volume I.
+- Khemraj Shrikrishnadas edition (1989).
+
+The site's translations are its own, not the publisher's translation.
+
+### BPHS 7.3 — Navamsha and spouse-related consideration
+
+The reference identifies this as Chapter 7, Verse 3:
+
+नवमांशे कलत्राणां दशमांशे महत्फलम्।
+द्वादशांशे तथा पित्रोश्चिन्तनं षोडशांशके॥३॥
+
+Textual observation:
+- The verse explicitly associates Navamsha with kalatra-related
+  consideration.
+- This supports using D9 as a spouse-related divisional context.
+- It does not, by itself, define a D1-D9 synthesis method.
+- It does not say that D9 automatically confirms, cancels,
+  or overrides a D1 indication.
+
+Verification limitation:
+- Digital collation with the Santhanam edition is reported by
+  the reference.
+- The exact printed PDF page and physical copy have not yet
+  been independently inspected.
+- Therefore this is a strong secondary textual cross-check,
+  not a completed primary-edition page verification.
+
+### BPHS 7.42 — Venus as a spouse-related reference
+
+The same chapter gives:
+
+पुत्रस्य च गुरोः पुत्रे जायायाः सप्तमे भृगोः।
+अष्टमस्य व्ययस्यापि मन्दान्मृत्यौ व्यये तथा॥४२॥
+
+The digital reference translates the relevant portion as:
+- Children: fifth from Jupiter.
+- Spouse: seventh from Venus.
+- Eighth and twelfth matters: also considered from Saturn.
+
+This records a separate spouse-related reference from Venus.
+It does not, by itself, establish a complete marriage prediction,
+a strength threshold, an exception, or a D1-D9 cancellation rule.
+
+### Updated source status
+
+- BPHS 7.3: Sanskrit text and numbering have a reported
+  digital cross-check against the Santhanam edition.
+- BPHS 7.42: Sanskrit text and numbering have the same
+  reported digital cross-check.
+- Printed page verification remains open.
+- Translation and interpretive conditions require separate review.
+- No predictive marriage rule is approved.
+- CLASSICAL_RULES remains empty.
+
+## 8. General Bhava-Lord Principle — BPHS 7.43
+
+Digital reference:
+https://kalkaisa.com/hi/shodh/granth/brihat-parashara-hora/7
+
+Sanskrit:
+
+यद्भावाद्यत्फलं चिन्त्यं तदीशात्तत्फलं विदुः।
+ज्ञेयं तस्य फलं तद्धि तत्र चिन्त्यं शुभाऽशुभम्॥४३॥
+
+Textual observation:
+- The verse states a general principle: the result considered
+  from a bhava is also to be considered from that bhava's lord.
+- This is relevant to the general evidence model for house-based
+  analysis.
+- It does not specify a marriage-only rule.
+- It does not define the required dignity, placement, aspect,
+  conjunction, strength threshold, or exception for the seventh lord.
+- It does not define how D1 and D9 evidence must be combined.
+
+Implementation boundary:
+- Record the relevant bhava and its lord as separate chart facts.
+- Do not infer a positive or negative marriage result from this
+  general verse alone.
+- Do not treat the verse as sufficient approval for a predictive rule.
+
+Source status:
+- Digital Sanskrit text and numbering are reported as collated
+  with the R. Santhanam edition.
+- Independent printed-page verification remains open.
+- CLASSICAL_RULES remains empty.
+
+## 9. Verse Numbering and Textual Variant Caution
+
+The bhava-lord principle Sanskrit verse is displayed with
+different verse numbers across online transcriptions:
+
+- KALKAISA: Chapter 7, Verse 43.
+- Siva.sh: Chapter 7, Verse 43.
+- Arshavela: Chapter 7, Verse 44.
+- Kundali Vigyan identifies a mixed-edition numbering:
+  Santhanam Chapter 7, Verse 43; another edition Chapter 8, Verse 43.
+
+The Sanskrit wording is substantially consistent across
+the inspected digital references.
+
+Decision:
+- Identify this passage by its opening Sanskrit words as well
+  as its edition-specific chapter and verse number.
+- Do not cite a verse number without naming the edition.
+- Printed-edition page verification remains pending.
+- No predictive rule is approved from this general principle.
+- CLASSICAL_RULES remains empty.
+
+## 10. BPHS Chapter 18, Verse 1 — Preliminary Source Verification
+
+Primary edition:
+- Brihat Parasara Hora Sastra, Vol. I.
+- English translation, commentary, annotation and editing: R. Santhanam.
+- Publisher: Ranjan Publications.
+- Translator's preface is dated Vijaya Dasami 1984.
+- Printed contents identifies Chapter 18 as "Effects of the 7th House", beginning on page 160.
+
+Santhanam translation:
+- The 7th lord in its own sign or exaltation is translated as giving full happiness through wife/marriage.
+- This confirms the English rendering in the inspected digital copy.
+- The extracted PDF text does not clearly expose the Sanskrit wording of verse 1. Exact Sanskrit collation against the printed Santhanam page remains pending.
+
+Parallel digital Sanskrit reading:
+जायाभावफलं वक्ष्ये शृणु त्वं द्विजसत्तम ।
+जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् ॥१॥
+
+The same reading and general translation appear in multiple digital transcriptions. These are supporting references, not a substitute for direct printed-edition Sanskrit verification.
+
+Preliminary rule facts:
+- Subject: seventh-house lord.
+- Stated dignity conditions: own sign OR exaltation.
+- Stated result: complete happiness from wife/spouse.
+- The verse does not explicitly specify house placement, aspects, conjunctions, combustion, D9 conditions, or a quantitative strength threshold.
+
+Unresolved:
+- Verify exact Sanskrit wording from the printed Santhanam page.
+- Verify the meaning and scope of "स्त्रीसुखम्" in context.
+- Determine whether other verses in the same chapter qualify or modify this result.
+- Identify any applicable general rules, exceptions, or cancellation principles from verified sources.
+
+Status:
+- Preliminary source evidence only.
+- Not approved for rule registration.
+- No predictive evaluator conditions have been implemented.
+- CLASSICAL_RULES must remain empty.
+
+## 11. BPHS Chapter 18, Verses 2–5 — Preliminary Comparison
+
+### Verse 18.2
+- Subject: 7th lord placed in the 6th, 8th or 12th.
+- Santhanam's English translation describes an adverse spouse-health result.
+- Santhanam's commentary explicitly notes an exception when the placement is in the lord's own sign or exaltation.
+- Parallel digital Sanskrit transcriptions support the same general reading.
+- Santhanam Volume I, printed page 160 (PDF page 159), was inspected through the scanned page and OCR.
+- The English OCR reads "6th, 8th or the 12th"; the following commentary independently states "6th/8th/12th".
+- This resolves the earlier duplicated "6th" in the extracted PDF text as an OCR/extraction error.
+- The Sanskrit line on the printed scan is not yet reliably readable for character-by-character collation.
+- Do not interpret this as a medical diagnosis or certain prediction.
+
+### Verse 18.3
+- Subject A: Venus placed in the 7th.
+- Subject B: Venus joined with a malefic.
+- Santhanam's English translation gives separate results for these two configurations.
+- The spouse-death statement is not approved for deterministic application.
+- The meaning of malefic, relevant chart scope and qualifications require further source verification.
+- Santhanam Volume I, printed page 161 (PDF page 160), was rendered at 400 DPI and inspected through Nepali-language OCR.
+- The OCR recovers both Sanskrit lines; the reading is substantially consistent with the parallel digital transcription in Section 12.
+- This is OCR-assisted comparison, not final visual verification of every Sanskrit character.
+
+### Verse 18.4
+- Subject: 7th lord described with reference to benefic association, benefic aspect and strength. Their exact grammatical relationship, including the scope of 'वा' and 'बलसंयुतः', requires verification; do not treat the alternatives as settled.
+- Santhanam's translation associates this configuration with wealth, honour, happiness and good fortune.
+- Santhanam Volume I, printed page 161 (PDF page 160), was inspected through Nepali-language OCR.
+- The OCR recovers the Sanskrit lines substantially consistently with the parallel digital transcription in Section 12.
+- The exact visual reading and grammatical scope of "वा" and "बलसंयुतः" still require manual verification.
+- The meaning and method of assessing strength must be verified from the relevant classical sources.
+- Do not substitute an unverified modern strength score.
+
+### Verse 18.5
+- Subject: 7th lord debilitated, in an enemy sign, combust or weak.
+- Santhanam's translation and commentary describe adverse spouse-related results.
+- The translation groups multiple conditions; each condition must be separately checked against the Sanskrit text.
+- The commentary discusses additional effects and qualifications.
+- Santhanam Volume I, printed page 161 (PDF page 160), was inspected through Nepali-language OCR.
+- The OCR recovers the Sanskrit lines substantially consistently with the parallel digital transcription in Section 12.
+- The exact visual reading, grammatical grouping and relationship between the verse and commentary remain subject to manual verification.
+
+### Cross-check and limitations
+- The scanned Santhanam edition was inspected at printed pages 160–161 (PDF pages 159–160).
+- Printed page 160: English OCR supports the 6th/8th/12th reading in verse 18.2; the Sanskrit line has not been reliably transcribed from the scan.
+- Printed page 161: Nepali OCR recovers the Sanskrit lines of verses 18.3–18.5, substantially matching the parallel digital transcription.
+- OCR-assisted agreement is not equivalent to character-by-character visual verification; some OCR characters remain uncertain.
+- The extracted PDF text contains OCR corruption in Sanskrit lines and must not be treated as an authoritative Sanskrit transcription.
+- Verse 18.4–18.5 must not be converted into one combined condition without verifying the original wording.
+- Natural and functional malefic classifications, combustion criteria, strength criteria, and D1/D9 scope are not yet fully established for these candidate statements.
+- No rule is approved from this section.
+
+Status:
+- Preliminary source comparison only.
+- Partial printed-scan inspection completed: verse 18.2 English translation checked on printed page 160; verses 18.3–18.5 Sanskrit recovered by OCR on printed page 161.
+- Character-by-character visual verification of the Sanskrit scan remains pending; parallel digital readings are recorded in Section 12.
+- Conditions, exceptions and cancellations not fully verified.
+- D1/D9 application not established.
+- No evaluator implementation authorized.
+- CLASSICAL_RULES must remain empty.
+
+## 12. Sanskrit Text Collation — BPHS Chapter 18, Verses 2–5
+
+### Digital source and edition relationship
+- KALKAISA states that its Sanskrit text and chapter/verse numbering are checked against R. Santhanam, Ranjan Publications, Volume I.
+- KALKAISA translations and commentary are its own, not Santhanam's.
+- Arshavela provides a parallel digital Sanskrit transcription.
+- The scanned R. Santhanam Volume I PDF was also inspected directly as page images.
+- Printed page 160 (PDF page 159) was checked for the English translation of verse 18.2.
+- Printed page 161 (PDF page 160) was checked using Nepali-language OCR for the Sanskrit lines of verses 18.3–18.5.
+- OCR-assisted readings are preliminary and do not establish character-by-character visual certainty.
+
+### Verse 18.2
+कलत्रपो विना स्वर्क्षं व्ययषष्ठाष्टमस्थितः ।
+रोगिणीं कुरुते नारीं तथा तुङ्गादिकं विना ॥ २ ॥
+
+Textual points:
+- The verse refers to the 7th lord in the 12th, 6th or 8th, with wording concerning own sign and exaltation.
+- The exact scope of the exception must be checked against the complete sentence and Santhanam's commentary.
+- Do not convert the spouse-health statement into a medical diagnosis.
+
+### Verse 18.3
+सप्तमे तु स्थिते शुक्रेऽतीवकामी भवेन्नरः ।
+यत्र कुत्र स्थिते पापयुते स्त्रीमरणं भवेत् ॥ ३ ॥
+
+Textual points:
+- The first statement concerns Venus in the 7th.
+- The second concerns Venus joined with a malefic.
+- These are separate textual clauses.
+- The second clause is not approved for deterministic or fatalistic prediction.
+- The scope of "malefic", relevant chart factors and qualifications remain unresolved.
+
+### Verse 18.4
+जायाधीशः शुभैर्युक्तो दृष्टो वा बलसंयुतः ।
+तदा जातो धनी मानी सुखसौभाग्यसंयुतः ॥ ४ ॥
+
+Textual points:
+- The verse names the 7th lord.
+- The wording includes association with benefics, aspect by benefics, and strength.
+- A preliminary grammatical reading treats these as alternative qualifying descriptions; the exact syntactic scope of "वा" and "बलसंयुतः" must be checked before evaluator implementation.
+- The verse's strength criterion is not yet operationally defined.
+- Do not substitute an unverified modern strength score.
+
+### Verse 18.5
+नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे ।
+तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ॥ ५ ॥
+
+Textual points:
+- The verse names debilitation, enemy sign, combustion and weakness in relation to the 7th lord.
+- These conditions must be separately represented during source analysis.
+- Their grammatical grouping and the scope of the resulting statements require further verification.
+- Do not turn the spouse-health or multiple-marriage statements into certain predictions.
+
+### Collation status
+- The above Sanskrit readings are supported by parallel digital transcriptions.
+- KALKAISA explicitly reports checking its Sanskrit text and numbering against the Santhanam edition.
+- Partial printed-scan comparison has been performed as documented above; full character-by-character visual collation remains pending.
+- Translation, commentary, conditions, exceptions, cancellations and D1/D9 applicability require separate verification.
+- No predictive rule is approved by this section.
+- CLASSICAL_RULES must remain empty.
