@@ -226,3 +226,65 @@ class LifeAreaPlanetEvidenceTests(unittest.TestCase):
         )
         self.assertIsNone(area["d9_evidence"]["interpretation"])
         self.assertEqual(area["applied_rules"], [])
+
+
+class LifeAreaRelationshipEvidenceTests(unittest.TestCase):
+    def test_d1_evidence_includes_aspect_source_and_conjunction_members(self):
+        bhava = {
+            "houses": [{
+                "house": 1,
+                "lord": "Mars",
+                "lord_state": {
+                    "available": True,
+                    "planet": "Mars",
+                    "sign": "मेष",
+                    "house": 1,
+                },
+                "occupants": [{"planet": "Venus", "sign": "मेष", "house": 1}],
+                "aspects": [{
+                    "planet": "Jupiter",
+                    "aspect_number": 5,
+                    "source_sign": "धनु",
+                    "source_house": 9,
+                    "source_dignity": "स्वगृही",
+                }],
+                "conjunctions": [{
+                    "planet_a": "Venus",
+                    "planet_b": "Mercury",
+                    "orb": 3.2,
+                }],
+            }]
+        }
+
+        area = build_life_area_analysis(bhava)["areas"][0]
+        records = {
+            item["planet"]: item
+            for item in area["d1_planet_evidence"]
+        }
+
+        self.assertEqual(
+            records["Jupiter"]["roles"],
+            ["aspect_source"],
+        )
+        self.assertEqual(
+            records["Jupiter"]["facts"]["aspect_number"],
+            5,
+        )
+        self.assertEqual(
+            records["Jupiter"]["facts"]["source_house"],
+            9,
+        )
+        self.assertIn("conjunction_member", records["Venus"]["roles"])
+        self.assertIn("conjunction_member", records["Mercury"]["roles"])
+        self.assertTrue(records["Mercury"]["available"])
+        self.assertTrue(records["Venus"]["available"])
+        self.assertEqual(
+            records["Venus"]["relations"][0]["other_planet"],
+            "Mercury",
+        )
+        self.assertEqual(
+            records["Mercury"]["relations"][0]["other_planet"],
+            "Venus",
+        )
+        self.assertEqual(area["applied_rules"], [])
+        self.assertEqual(area["rule_status"], "no_verified_rule_applied")

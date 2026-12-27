@@ -177,8 +177,10 @@ def _conjunction_analysis(conjunctions):
 
 
 
-def _d1_planet_evidence(lord, lord_state, occupants):
-    """Preserve D1 lord and occupant facts without interpreting them."""
+def _d1_planet_evidence(
+    lord, lord_state, occupants, aspects=None, conjunctions=None
+):
+    """Preserve D1 lord, occupant, aspect and conjunction facts only."""
     output = []
     fact_keys = (
         "planet", "planet_np", "sign", "sign_index",
@@ -186,19 +188,45 @@ def _d1_planet_evidence(lord, lord_state, occupants):
         "retrograde", "combust", "nakshatra", "pada",
     )
 
+    def get_record(name):
+        return next(
+            (record for record in output if record["planet"] == name),
+            None,
+        )
+
+    def add_planet(name, role, facts=None):
+        if not isinstance(name, str) or not name:
+            return None
+
+        facts = facts or {}
+        record = get_record(name)
+
+        if record is None:
+            record = {
+                "planet": name,
+                "planet_np": _planet_name(name),
+                "roles": [],
+                "available": bool(facts),
+                "facts": {},
+                "relations": [],
+            }
+            output.append(record)
+
+        if role not in record["roles"]:
+            record["roles"].append(role)
+
+        record["facts"].update(facts)
+        record["available"] = bool(record["facts"])
+        return record
+
     if isinstance(lord_state, dict) and lord_state.get("available") is not False:
         name = lord_state.get("planet") or lord
-        output.append({
-            "planet": name,
-            "planet_np": lord_state.get("planet_np") or _planet_name(name),
-            "roles": ["house_lord"],
-            "available": True,
-            "facts": {
-                key: lord_state.get(key)
-                for key in fact_keys
-                if lord_state.get(key) is not None
-            },
-        })
+        facts = {
+            key: lord_state.get(key)
+            for key in fact_keys
+            if lord_state.get(key) is not None
+        }
+        add_planet(name, "house_lord", facts)
 
     for item in occupants if isinstance(occupants, list) else []:
         if isinstance(item, dict):
@@ -212,26 +240,52 @@ def _d1_planet_evidence(lord, lord_state, occupants):
             name = item
             facts = {}
 
+        add_planet(name, "occupant", facts)
+
+    for item in aspects if isinstance(aspects, list) else []:
+        if not isinstance(item, dict):
+            continue
+
+        name = item.get("planet")
         if not isinstance(name, str) or not name:
             continue
 
-        existing = next(
-            (record for record in output if record["planet"] == name),
-            None,
-        )
-        if existing:
-            if "occupant" not in existing["roles"]:
-                existing["roles"].append("occupant")
-            if facts:
-                existing["facts"].update(facts)
-        else:
-            output.append({
-                "planet": name,
-                "planet_np": _planet_name(name),
-                "roles": ["occupant"],
-                "available": bool(facts),
-                "facts": facts,
-            })
+        facts = {
+            "aspect_number": item.get("aspect_number"),
+            "source_sign": item.get("source_sign"),
+            "source_house": item.get("source_house"),
+            "source_dignity": item.get("source_dignity"),
+        }
+        facts = {key: value for key, value in facts.items() if value is not None}
+        add_planet(name, "aspect_source", facts)
+
+    for item in conjunctions if isinstance(conjunctions, list) else []:
+        if not isinstance(item, dict):
+            continue
+
+        planet_a = item.get("planet_a")
+        planet_b = item.get("planet_b")
+
+        if not isinstance(planet_a, str) or not isinstance(planet_b, str):
+            continue
+        if not planet_a or not planet_b or planet_a == planet_b:
+            continue
+
+        relation_facts = dict(item)
+
+        for name, other in ((planet_a, planet_b), (planet_b, planet_a)):
+            record = add_planet(name, "conjunction_member")
+            relation = {
+                "type": "conjunction",
+                "other_planet": other,
+                "facts": relation_facts,
+            }
+            if relation not in record["relations"]:
+                record["relations"].append(relation)
+
+            record["available"] = bool(
+                record["facts"] or record["relations"]
+            )
 
     return output
 
@@ -388,6 +442,8 @@ def build_life_area_analysis(bhava_analysis, varga_analysis=None):
             house.get("lord"),
             house.get("lord_state"),
             evidence["occupants"],
+            evidence["aspects"],
+            evidence["conjunctions"],
         )
         relevant_planets = [
             item["planet"] for item in d1_planet_evidence
