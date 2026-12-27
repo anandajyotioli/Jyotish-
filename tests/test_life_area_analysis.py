@@ -357,3 +357,108 @@ class LifeAreaLordPlacementTests(unittest.TestCase):
             personality["lord_placement"]["status"],
             "lord_placement_unavailable",
         )
+
+
+class LifeAreaD1LordEvidenceTests(unittest.TestCase):
+    def _bhava(self):
+        return {
+            "houses": [{
+                "house": 1,
+                "sign": "मेष",
+                "lord": "Mars",
+                "lord_state": {
+                    "available": True,
+                    "planet": "Mars",
+                    "sign": "मकर",
+                    "sign_index": 9,
+                    "degree_in_sign": 12.5,
+                    "house": 10,
+                    "dignity": "उच्च",
+                    "retrograde": False,
+                    "combust": False,
+                    "nakshatra": "श्रवण",
+                    "pada": 1,
+                },
+                "occupants": [],
+                "aspects": [],
+                "conjunctions": [],
+            }]
+        }
+
+    def _varga(self):
+        return {
+            "D1": {
+                "available": True,
+                "planet_analysis": [{
+                    "planet": "Mars",
+                    "planet_np": "मंगल",
+                    "sign": "मकर",
+                    "sign_index": 9,
+                    "house": 10,
+                    "dignity": {"status": "exalted"},
+                    "owned_houses": [1, 8],
+                    "aspects_given": [{"aspect_number": 4, "target_house": 1}],
+                    "aspects_received": [{"planet": "Jupiter", "aspect_number": 5}],
+                    "conjunctions": ["Saturn"],
+                    "relationships": {
+                        "natural": "neutral",
+                        "temporary": "friend",
+                        "compound": "friend",
+                    },
+                    "dispositor": {
+                        "available": True,
+                        "planet": "Saturn",
+                        "sign": "मकर",
+                    },
+                }],
+            }
+        }
+
+    def test_lord_receives_complete_existing_d1_chart_evidence(self):
+        result = build_life_area_analysis(self._bhava(), self._varga())
+        area = result["areas"][0]
+
+        original = area["lord_analysis"]["facts"]
+        evidence = area["lord_analysis"]["d1_chart_evidence"]
+
+        self.assertTrue(evidence["available"])
+        self.assertEqual(evidence["status"], "factual_chart_analysis_only")
+        self.assertEqual(evidence["facts"]["owned_houses"], [1, 8])
+        self.assertEqual(
+            evidence["facts"]["aspects_received"][0]["planet"], "Jupiter"
+        )
+        self.assertEqual(evidence["facts"]["aspects_given"][0]["aspect_number"], 4)
+        self.assertEqual(evidence["facts"]["conjunctions"], ["Saturn"])
+        self.assertEqual(evidence["facts"]["relationships"]["compound"], "friend")
+        self.assertEqual(evidence["facts"]["dispositor"]["planet"], "Saturn")
+
+        self.assertEqual(original["degree_in_sign"], 12.5)
+        self.assertEqual(original["nakshatra"], "श्रवण")
+        self.assertEqual(original["pada"], 1)
+        self.assertFalse(original["retrograde"])
+        self.assertFalse(original["combust"])
+        self.assertEqual(area["applied_rules"], [])
+
+    def test_missing_d1_chart_evidence_is_explicit(self):
+        result = build_life_area_analysis(self._bhava())
+        area = result["areas"][0]
+        evidence = area["lord_analysis"]["d1_chart_evidence"]
+
+        self.assertFalse(evidence["available"])
+        self.assertEqual(evidence["division"], "D1")
+        self.assertEqual(evidence["status"], "d1_chart_evidence_unavailable")
+        self.assertEqual(evidence["facts"], {})
+        self.assertEqual(area["applied_rules"], [])
+
+    def test_duplicate_d1_planet_records_are_not_silently_selected(self):
+        varga = self._varga()
+        varga["D1"]["planet_analysis"].append(
+            dict(varga["D1"]["planet_analysis"][0])
+        )
+
+        result = build_life_area_analysis(self._bhava(), varga)
+        evidence = result["areas"][0]["lord_analysis"]["d1_chart_evidence"]
+
+        self.assertFalse(evidence["available"])
+        self.assertEqual(evidence["status"], "duplicate_d1_planet_records")
+        self.assertEqual(result["areas"][0]["applied_rules"], [])

@@ -337,6 +337,73 @@ def _d1_planet_evidence(
     return output
 
 
+
+def _d1_chart_planet_evidence(varga_analysis, planet_name):
+    """Return existing D1 planetary analysis as factual evidence only."""
+    unavailable = {
+        "available": False,
+        "division": "D1",
+        "planet": planet_name,
+        "status": "d1_chart_evidence_unavailable",
+        "facts": {},
+        "message": "D1 वर्गीय ग्रह-विश्लेषण वा सम्बन्धित ग्रहको विवरण उपलब्ध छैन।",
+        "interpretation": None,
+    }
+
+    if not isinstance(varga_analysis, dict):
+        return unavailable
+
+    d1 = varga_analysis.get("D1")
+    if not isinstance(d1, dict) or d1.get("available") is not True:
+        return unavailable
+
+    raw_planets = d1.get("planet_analysis")
+    if not isinstance(raw_planets, list):
+        return unavailable
+
+    matches = [
+        item for item in raw_planets
+        if isinstance(item, dict) and item.get("planet") == planet_name
+    ]
+
+    if not matches:
+        return unavailable
+
+    if len(matches) > 1:
+        return {
+            **unavailable,
+            "status": "duplicate_d1_planet_records",
+            "message": "D1 विश्लेषणमा एउटै ग्रहका एकभन्दा बढी अभिलेख भेटिए; स्वतः छनोट गरिएको छैन।",
+        }
+
+    item = matches[0]
+    keys = (
+        "planet", "planet_np", "sign", "sign_index", "house",
+        "dignity", "owned_houses", "aspects_given",
+        "aspects_received", "conjunctions", "relationships",
+        "dispositor", "evidence", "limitations",
+    )
+    facts = {
+        key: item.get(key)
+        for key in keys
+        if item.get(key) is not None
+    }
+
+    return {
+        "available": True,
+        "division": "D1",
+        "planet": planet_name,
+        "status": "factual_chart_analysis_only",
+        "facts": facts,
+        "interpretation": None,
+        "limitations": [
+            "भावेशको अंश, नक्षत्र, पाद, वक्री र अस्त अवस्था मूल D1 lord_state बाट अलग सुरक्षित राखिएको छ।",
+            "स्वामित्व, दृष्टि, युति, ग्रहसम्बन्ध र डिस्पोजिटर गणनात्मक विवरण मात्र हुन्।",
+            "यी तथ्यबाट स्वतः शुभ-अशुभ वा जीवनफल निष्कर्ष निकालिएको छैन।",
+        ],
+    }
+
+
 def _d9_planet_evidence(varga_analysis, relevant_planets):
     """Return D9 facts for D1-relevant planets; never infer predictions."""
     unavailable = {
@@ -491,6 +558,9 @@ def build_life_area_analysis(bhava_analysis, varga_analysis=None):
 
         lord_result = _lord_analysis(
             number, house.get("lord"), house.get("lord_state")
+        )
+        lord_result["d1_chart_evidence"] = _d1_chart_planet_evidence(
+            varga_analysis, house.get("lord")
         )
         lord_placement = _lord_placement_analysis(
             number,
