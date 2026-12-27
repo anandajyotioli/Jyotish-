@@ -867,3 +867,93 @@ The next heading, `6. PLURALITY OF WIVES`, begins a separate numbered statement.
 - No marriage prediction rule is approved by this section.
 - No deterministic claim about illness, death, number of marriages, or marital outcome is authorized.
 - `CLASSICAL_RULES` must remain empty until the Sanskrit text, grammar, source context, conditions, exceptions and cancellation factors have been independently verified.
+
+## 18. BPHS Chapter 18, Verse 6 — Preliminary Source and Text Audit
+
+### 18.1 Printed Source and Page Identification
+
+Printed source:
+- R. Santhanam, Brihat Parasara Hora Sastra, Volume I.
+- Chapter 18, printed page 161.
+- Local PDF: `BPHS-Santhanam-Vol-1.pdf`.
+- High-resolution page image: `bphs_ch18_printed161_final.png`.
+
+Page identification was cross-checked using:
+- `pdftotext -f 160 -l 160 -layout`.
+- A 500 DPI rendering of PDF page 160.
+- Tesseract English OCR, PSM 3.
+- Tesseract Nepali OCR, PSM 6 and PSM 11.
+
+The printed English heading is `6. PLURALITY OF WIVES`. The next numbered heading, `7-8. MISCELLANEOUS MATTERS`, begins on printed page 162. Verse 18.6 must therefore be kept separate from verses 18.7–18.8.
+
+### 18.2 Sanskrit Text Recovered from the Local Printed Page
+
+The local Nepali OCR outputs recover the following reading:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।`
+`स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥`
+
+PSM 6 and PSM 11 substantially agree on this reading. OCR output is evidence for text recovery, not final character-by-character visual verification. In particular, the exact readings and sandhi/word boundaries in `मन्दभे`, `शुक्रगेहे`, `जायाधीशे`, and `स्वोच्चगे` remain subject to direct inspection of the printed image.
+
+### 18.3 Printed English Translation
+
+The Santhanam printed English translation states, in substance:
+
+- If the 7th lord is in a sign of Saturn or Venus and is aspected by a benefic, there will be many wives.
+- If the 7th lord is particularly in exaltation, the same effects will come to pass.
+
+This is recorded as the translator's rendering. It is not, by itself, proof that every grammatical and conditional relationship has been resolved.
+
+### 18.4 Preliminary Grammatical Questions
+
+The local OCR reading contains the forms:
+- `मन्दभे`
+- `शुक्रगेहे`
+- `वा`
+- `जायाधीशे`
+- `शुभेक्षिते`
+- `स्वोच्चगे`
+- `तु विशेषेण`
+- `बहुभार्यो` (OCR form; its underlying grammatical form and sandhi require review)
+
+The locative-looking forms require a complete syntactic analysis. In particular:
+- Whether `मन्दभे` and `शुक्रगेहे` are coordinated alternatives governed by `वा`.
+- Whether `जायाधीशे शुभेक्षिते` forms a locative construction with the preceding expressions.
+- Whether `स्वोच्चगे` is a separate condition or is syntactically connected to the preceding construction.
+- The precise scope and force of `तु विशेषेण`.
+- The grammatical form and syntactic role of `बहुभार्यः` in the complete sentence.
+
+The printed English translation suggests a particular interpretation, but it must not replace independent Sanskrit grammatical analysis.
+
+### 18.5 Digital Text Variant
+
+A separately consulted digital reproduction gives a reading reported as:
+
+`मन्दभे शुक्रगेहे वा जायाधीशो शुभेक्षितः ।`
+`स्वोच्चस्थो तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥`
+
+This differs from the local OCR reading in forms including:
+- `जायाधीशे शुभेक्षिते` versus `जायाधीशो शुभेक्षितः`.
+- `स्वोच्चगे` versus `स्वोच्चस्थो`.
+
+These are potentially significant grammatical differences. They must remain visible in the audit rather than being silently harmonized. The exact edition and manuscript lineage of the digital reproduction must also be established before treating it as an independent textual witness.
+
+### 18.6 Evidence Limits and Rule Approval
+
+Established for this audit:
+- The local Santhanam PDF places the English statement under the separate heading `6. PLURALITY OF WIVES`.
+- The printed English translation gives the two conditions summarized in Section 18.3.
+- Two Nepali OCR modes substantially recover the Sanskrit text recorded in Section 18.2.
+- A digital reproduction reports variant grammatical forms.
+
+Not yet established:
+- Character-by-character visual confirmation of the Sanskrit in the local printed image.
+- A critically verified Sanskrit reading and its edition provenance.
+- Complete padaccheda, grammatical parsing, and syntactic scope.
+- Whether the two conditions are independent alternatives and the exact conditions required for each.
+- Any exceptions, qualifications, cancellation factors, or corroborating rules elsewhere in the text.
+- Whether the translated result can be used as a valid rule for a modern chart evaluator.
+
+No marriage prediction rule is approved by this section. The verse does not authorize a deterministic prediction of a person's number of marriages.
+
+`CLASSICAL_RULES` must remain empty until the textual, grammatical, contextual, and rule-condition audits are complete.
