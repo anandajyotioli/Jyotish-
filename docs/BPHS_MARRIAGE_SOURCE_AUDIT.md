@@ -1056,3 +1056,54 @@ The expression `स्वोच्चगे` is treated by the secondary resourc
 The locative-absolute analysis of `जायाधीशे शुभेक्षिते` is reported by the secondary grammar website. It is a useful grammatical hypothesis, not an independently established critical reading.
 
 No rule condition is approved by this clarification.
+
+## 20. Lexical Cross-Check — `मन्द` in BPHS 18.6
+
+### 20.1 Monier-Williams Dictionary
+
+Reference:
+https://sanskrit.uohyd.ac.in/SKT/MW/196.html
+
+The Monier-Williams Sanskrit-English Dictionary records:
+- `मन्द` as an adjective meaning slow, tardy, sluggish, weak, dull, and other context-dependent senses.
+- `मन्द` as a masculine noun meaning the planet Saturn, with a Varāha literature citation.
+
+This establishes that Saturn is a recognized lexical meaning of the masculine noun `मन्द`. It does not, by itself, prove the exact compound interpretation of `मन्दभे` in BPHS 18.6.
+
+### 20.2 V. S. Apte Dictionary
+
+Reference:
+https://www.bhagavadgita.org.in/apte?word=%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6
+
+The V. S. Apte Practical Sanskrit-English Dictionary separately records:
+- `मन्द` as a masculine noun meaning the planet Saturn.
+- `मन्द` as an adjective meaning slow, tardy, inactive, dull, weak, and related senses.
+
+This independently supports Saturn as an established nominal meaning. The adjective meanings must not automatically be converted into the astrological category of every malefic planet.
+
+### 20.3 Comparison with BPHS 18.6
+
+The verse reads:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।`
+
+The Santhanam printed English translation renders the relevant expression as a sign of Saturn. The two consulted dictionaries establish that `मन्द` can denote Saturn as a masculine noun.
+
+The Enjoy Learning Sanskrit page instead glosses `मन्दभे` as a malefic's sign and also mentions a slow planet's sign:
+https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-6/
+
+The broader gloss is not established merely by the dictionary's adjective meanings. The lexical distinction between:
+- `मन्द` as the masculine noun Saturn; and
+- `मन्द` as an adjective meaning slow, dull, weak, or other qualities
+
+must be preserved.
+
+### 20.4 Provisional Finding
+
+The Saturn interpretation has direct lexical support from both Monier-Williams and Apte, and agrees with the Santhanam printed English translation.
+
+The broader interpretation "any malefic planet's sign" remains unverified by the consulted dictionary entries.
+
+This is a provisional lexical finding, not a final critical-text or rule-condition approval. The compound `मन्दभ` and its contextual meaning still require examination in authoritative classical commentary and the relevant Sanskrit grammatical context.
+
+`CLASSICAL_RULES` must remain empty.
