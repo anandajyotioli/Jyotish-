@@ -886,14 +886,14 @@ Page identification was cross-checked using:
 
 The printed English heading is `6. PLURALITY OF WIVES`. The next numbered heading, `7-8. MISCELLANEOUS MATTERS`, begins on printed page 162. Verse 18.6 must therefore be kept separate from verses 18.7–18.8.
 
-### 18.2 Sanskrit Text Recovered from the Local Printed Page
+### 18.2 OCR-Based Reconstructed Sanskrit Reading (Not Verbatim OCR)
 
-The local Nepali OCR outputs recover the following reading:
+An earlier normalized/reconstructed reading based on the local Nepali OCR review was recorded as:
 
 `मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।`
 `स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥`
 
-PSM 6 and PSM 11 substantially agree on this reading. OCR output is evidence for text recovery, not final character-by-character visual verification. In particular, the exact readings and sandhi/word boundaries in `मन्दभे`, `शुक्रगेहे`, `जायाधीशे`, and `स्वोच्चगे` remain subject to direct inspection of the printed image.
+This is not a verbatim transcription of both raw OCR outputs. As documented in Section 25.2, the reported PSM 6 and PSM 11 outputs both contain `विशेषण`, while other characters also differ or are uncertain. Therefore, the form `विशेषेण` in this reconstructed reading must not be attributed directly to agreement between the two raw OCR outputs. It remains a normalized reading requiring visual confirmation against the printed page. OCR output is evidence for text recovery, not final character-by-character verification.
 
 ### 18.3 Printed English Translation
 
@@ -906,15 +906,15 @@ This is recorded as the translator's rendering. It is not, by itself, proof that
 
 ### 18.4 Preliminary Grammatical Questions
 
-The local OCR reading contains the forms:
+The earlier normalized/reconstructed reading contains the forms:
 - `मन्दभे`
 - `शुक्रगेहे`
 - `वा`
 - `जायाधीशे`
 - `शुभेक्षिते`
 - `स्वोच्चगे`
-- `तु विशेषेण`
-- `बहुभार्यो` (OCR form; its underlying grammatical form and sandhi require review)
+- `तु विशेषेण` (reconstructed form; the raw OCR outputs reported in Section 25.2 read `विशेषण`)
+- `बहुभार्यो` (surface form; its underlying grammatical form and sandhi require review)
 
 The locative-looking forms require a complete syntactic analysis. In particular:
 - Whether `मन्दभे` and `शुक्रगेहे` are coordinated alternatives governed by `वा`.
@@ -1419,5 +1419,87 @@ However:
 5. The meaning of `मन्दभे` remains subject to the lexical and internal-context evidence documented earlier.
 
 This section does not approve an executable marriage rule, a prediction of multiple marriages, or a deterministic marriage count.
+
+`CLASSICAL_RULES` must remain empty.
+
+
+## 25. Printed-Page OCR Evidence and Grammatical Reassessment
+
+### 25.1 Scope of the New OCR Check
+
+The local printed-page image was processed with Tesseract using the Nepali and English language models. The available language data were `nep` and `eng`; Sanskrit (`san`) language data were unavailable.
+
+ImageMagick utilities (`magick`, `convert`, and `identify`) were also unavailable in the inspected Termux environment. No image enhancement or independent visual character verification is therefore claimed in this section.
+
+The OCR output is treated as machine-readable evidence only. It is not equivalent to direct palaeographic inspection of the printed page.
+
+### 25.2 Nepali OCR Readings
+
+The reported Nepali OCR output using page segmentation mode 6 was:
+
+`मन्दभे शृक्रमोहिे वा जापाधीशे शुभेक्षिते । स्वोच्चगे तु विशेषण बहुभार्यो नरो भवेत् ॥1६॥`
+
+The reported output using page segmentation mode 11 was:
+
+`मन्दभे शृक्रगेहे वा जायाधीशे शुभेक्षिते । स्वोच्चगे तु विशेषण बहुभार्यो नरो भवेत् ॥ ६॥`
+
+The second output is more legible in several positions, but both outputs contain uncertain characters or spellings. In particular:
+
+- `मन्दभे` is an OCR reading, not independently confirmed from the page image.
+- The OCR varies around `शुक्रगेहे`.
+- `जायाधीशे` is clearer in the second output but remains unverified by direct visual inspection.
+- Both reported Nepali OCR outputs read the final expression as `विशेषण`; this does not establish that the printed form is not `विशेषेण`.
+
+No silent normalization of these readings is permitted. The digital Sanskrit reading recorded in Section 24 remains a separate digital-text reading, not a correction proven by this OCR run.
+
+### 25.3 English OCR of the Printed Translation
+
+The reported English OCR of the same printed page reads:
+
+> If the 7th lord is in a sign of Saturn or of Venus and be aspected by a benefic, there will be many wives. Should the 7th lord be particularly in exaltation, the same effects will come to pass.
+
+This is evidence for the wording of the printed English translation as recognized by OCR. It is not direct evidence that every grammatical relation in the Sanskrit verse has been established.
+
+The translation presents two broad statements:
+1. The seventh lord in a Saturn or Venus sign, with benefic aspect, is associated by the translator with plurality of wives.
+2. The seventh lord particularly in exaltation is translated as producing the same effects.
+
+This translation structure is consistent with the broad interpretation already noted in Section 24. It does not, by itself, settle whether the Sanskrit syntax makes the second statement independent, elliptical, or qualified by the preceding condition.
+
+### 25.4 Reassessment of the Sanskrit Expressions
+
+The digital Sanskrit reading under comparison remains:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते । स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥`
+
+The OCR outputs provide no secure basis for replacing this reading with a different Sanskrit text.
+
+The following grammatical questions remain open:
+
+- Whether `मन्दभे` denotes a Saturn-related sign expression or has another contextually justified meaning.
+- The precise construction and attachment of `शुक्रगेहे`.
+- The syntactic relation between the sign-placement expressions and `जायाधीशे शुभेक्षिते`.
+- Whether `स्वोच्चगे` states an independent alternative or an additional qualification.
+- The scope and force of `वा`, `तु`, and `विशेषेण`.
+
+The locative agreement observations in Section 23 remain relevant, but OCR does not resolve these syntactic questions. In particular, the OCR form `विशेषण` must not be silently treated as proof either for or against the digitally displayed `विशेषेण`.
+
+### 25.5 Evidence Classification
+
+For this verse, the evidence must be kept in distinct categories:
+
+1. **Digital Sanskrit transcription:** two previously compared websites display the reading documented in Section 24.
+2. **Printed English translation:** local OCR reports the translation wording quoted in Section 25.3.
+3. **Printed Sanskrit text:** Nepali OCR gives provisional readings, but the relevant characters have not been independently confirmed by visual inspection.
+4. **Sanskrit grammatical interpretation:** the exact syntactic scope remains unresolved.
+5. **Executable astrological rule:** not established by the evidence collected so far.
+
+Agreement between digital transcriptions, OCR output, and a translation must not be counted as independent manuscript witnesses without evidence of their textual ancestry.
+
+### 25.6 Provisional Finding and Implementation Boundary
+
+The new OCR results strengthen the documentation of the printed English translation and provide provisional readings of the Sanskrit line. They do not establish a verified Sanskrit textual variant or complete grammatical interpretation.
+
+No marriage-count prediction, executable condition, or deterministic result is approved by this section.
 
 `CLASSICAL_RULES` must remain empty.
