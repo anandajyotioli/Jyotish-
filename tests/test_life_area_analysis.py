@@ -288,3 +288,72 @@ class LifeAreaRelationshipEvidenceTests(unittest.TestCase):
         )
         self.assertEqual(area["applied_rules"], [])
         self.assertEqual(area["rule_status"], "no_verified_rule_applied")
+
+class LifeAreaLordPlacementTests(unittest.TestCase):
+    def test_lord_placement_links_source_house_to_destination_area(self):
+        bhava = {
+            "houses": [{
+                "house": 1,
+                "sign": "मेष",
+                "lord": "Mars",
+                "lord_state": {
+                    "available": True,
+                    "planet": "Mars",
+                    "house": 10,
+                    "sign": "मकर",
+                },
+                "occupants": [],
+                "aspects": [],
+                "conjunctions": [],
+            }, {
+                "house": 10,
+                "sign": "मकर",
+                "lord": "Saturn",
+                "lord_state": {
+                    "available": True,
+                    "planet": "Saturn",
+                    "house": 4,
+                    "sign": "कर्कट",
+                },
+                "occupants": [],
+                "aspects": [],
+                "conjunctions": [],
+            }],
+        }
+
+        result = build_life_area_analysis(bhava)
+        areas = {item["key"]: item for item in result["areas"]}
+
+        placement = areas["personality"]["lord_placement"]
+        self.assertTrue(placement["available"])
+        self.assertEqual(placement["from_house"], 1)
+        self.assertEqual(placement["to_house"], 10)
+        self.assertEqual(placement["to_life_area_key"], "career")
+        self.assertEqual(placement["to_house_lord"], "Saturn")
+        self.assertIsNone(placement["interpretation"])
+        self.assertEqual(
+            areas["personality"]["applied_rules"], []
+        )
+
+    def test_missing_lord_placement_is_not_inferred(self):
+        bhava = {
+            "houses": [{
+                "house": 1,
+                "lord": "Mars",
+                "lord_state": {
+                    "available": True,
+                    "planet": "Mars",
+                },
+                "occupants": [],
+                "aspects": [],
+                "conjunctions": [],
+            }],
+        }
+
+        result = build_life_area_analysis(bhava)
+        personality = result["areas"][0]
+        self.assertFalse(personality["lord_placement"]["available"])
+        self.assertEqual(
+            personality["lord_placement"]["status"],
+            "lord_placement_unavailable",
+        )

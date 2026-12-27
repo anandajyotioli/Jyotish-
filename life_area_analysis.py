@@ -79,6 +79,53 @@ def _lord_analysis(house_number, lord, state):
     }
 
 
+
+def _lord_placement_analysis(house_number, lord, lord_state,
+                             houses_by_number, area_by_house):
+    """Link a bhava lord to its calculated D1 placement house; no prediction."""
+    if not isinstance(lord_state, dict):
+        return {
+            "available": False,
+            "status": "lord_placement_unavailable",
+            "facts": {},
+            "interpretation": None,
+        }
+
+    placement = lord_state.get("house")
+    if type(placement) is not int or not 1 <= placement <= 12:
+        return {
+            "available": False,
+            "status": "lord_placement_unavailable",
+            "facts": {
+                "planet": lord_state.get("planet") or lord,
+                "from_house": house_number,
+            },
+            "interpretation": None,
+        }
+
+    target = houses_by_number.get(placement)
+    area = area_by_house.get(placement)
+
+    return {
+        "available": True,
+        "status": "calculated_placement_fact_only",
+        "planet": lord_state.get("planet") or lord,
+        "planet_np": _planet_name(lord_state.get("planet") or lord),
+        "from_house": house_number,
+        "to_house": placement,
+        "to_sign": target.get("sign") if target else None,
+        "to_house_lord": target.get("lord") if target else None,
+        "to_life_area_key": area[0] if area else None,
+        "to_life_area_title": area[1] if area else None,
+        "target_house_available": target is not None,
+        "interpretation": None,
+        "limitations": [
+            "यो भावेशको गणनात्मक स्थान-सम्बन्ध मात्र हो।",
+            "यसबाट स्वतः शुभ-अशुभ वा जीवनफल निष्कर्ष निकालिएको छैन।",
+        ],
+    }
+
+
 def _occupant_analysis(occupants):
     output = []
     for item in occupants if isinstance(occupants, list) else []:
@@ -390,6 +437,11 @@ def build_life_area_analysis(bhava_analysis, varga_analysis=None):
         if isinstance(item, dict) and isinstance(item.get("house"), int)
     }
 
+    area_by_house = {
+        number: (key, title)
+        for key, title, number in LIFE_AREAS
+    }
+
     results = []
     for key, title, number in LIFE_AREAS:
         house = by_number.get(number)
@@ -406,6 +458,12 @@ def build_life_area_analysis(bhava_analysis, varga_analysis=None):
                     "available": False,
                     "facts": {},
                     "text": "सम्बन्धित भावको विवरण उपलब्ध छैन।",
+                },
+                "lord_placement": {
+                    "available": False,
+                    "status": "house_data_unavailable",
+                    "facts": {},
+                    "interpretation": None,
                 },
                 "occupant_analysis": [],
                 "aspect_analysis": [],
@@ -433,6 +491,13 @@ def build_life_area_analysis(bhava_analysis, varga_analysis=None):
 
         lord_result = _lord_analysis(
             number, house.get("lord"), house.get("lord_state")
+        )
+        lord_placement = _lord_placement_analysis(
+            number,
+            house.get("lord"),
+            house.get("lord_state"),
+            by_number,
+            area_by_house,
         )
         occupants = _occupant_analysis(evidence["occupants"])
         aspects = _aspect_analysis(evidence["aspects"])
@@ -466,6 +531,7 @@ def build_life_area_analysis(bhava_analysis, varga_analysis=None):
             "evidence": [evidence],
             "traditional_basis": None,
             "lord_analysis": lord_result,
+            "lord_placement": lord_placement,
             "occupant_analysis": occupants,
             "aspect_analysis": aspects,
             "conjunction_analysis": conjunctions,
