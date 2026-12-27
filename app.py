@@ -1509,7 +1509,7 @@ def chart():
             vargas=vargas,
         )
 
-        life_area_analysis = build_life_area_analysis(bhava_analysis)
+        life_area_analysis = build_life_area_analysis(bhava_analysis, varga_analysis)
 
         chart_stage = "panchanga_calculation"
         panchang = calculate_panchang(

@@ -130,3 +130,99 @@ class LifeAreaAnalysisTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LifeAreaPlanetEvidenceTests(unittest.TestCase):
+    def test_d1_evidence_includes_lord_and_string_occupants(self):
+        bhava = {
+            "houses": [{
+                "house": 1,
+                "lord": "Mars",
+                "lord_state": {
+                    "available": True,
+                    "planet": "Mars",
+                    "sign": "मीन",
+                    "sign_index": 11,
+                    "degree_in_sign": 12.5,
+                    "house": 6,
+                },
+                "occupants": ["Sun"],
+                "aspects": [],
+                "conjunctions": [],
+            }]
+        }
+
+        result = build_life_area_analysis(bhava)
+        area = result["areas"][0]
+        facts = area["d1_planet_evidence"]
+
+        self.assertEqual(
+            [item["planet"] for item in facts],
+            ["Mars", "Sun"],
+        )
+        self.assertEqual(facts[0]["roles"], ["house_lord"])
+        self.assertEqual(facts[0]["facts"]["degree_in_sign"], 12.5)
+        self.assertEqual(facts[1]["roles"], ["occupant"])
+        self.assertFalse(facts[1]["available"])
+        self.assertEqual(area["applied_rules"], [])
+
+    def test_d1_lord_also_occupant_is_not_duplicated(self):
+        bhava = {
+            "houses": [{
+                "house": 1,
+                "lord": "Mars",
+                "lord_state": {
+                    "available": True,
+                    "planet": "Mars",
+                    "sign": "मेष",
+                    "house": 1,
+                },
+                "occupants": [{"planet": "Mars", "sign": "मेष"}],
+                "aspects": [],
+                "conjunctions": [],
+            }]
+        }
+
+        area = build_life_area_analysis(bhava)["areas"][0]
+        facts = area["d1_planet_evidence"]
+
+        self.assertEqual(len(facts), 1)
+        self.assertEqual(
+            facts[0]["roles"],
+            ["house_lord", "occupant"],
+        )
+
+    def test_d9_receives_d1_lord_and_string_occupant(self):
+        bhava = {
+            "houses": [{
+                "house": 1,
+                "lord": "Mars",
+                "lord_state": {"available": True, "planet": "Mars"},
+                "occupants": ["Sun"],
+                "aspects": [],
+                "conjunctions": [],
+            }]
+        }
+        vargas = {
+            "D9": {
+                "available": True,
+                "ascendant_sign": "मेष",
+                "planet_analysis": [
+                    {"planet": "Mars", "sign": "मकर", "house": 10},
+                    {"planet": "Sun", "sign": "सिंह", "house": 5},
+                ],
+            }
+        }
+
+        area = build_life_area_analysis(bhava, vargas)["areas"][0]
+        d9_names = [
+            item["planet"] for item in area["d9_evidence"]["planets"]
+        ]
+
+        self.assertEqual(d9_names, ["Mars", "Sun"])
+        self.assertEqual(
+            area["d9_evidence"]["status"],
+            "factual_comparison_only",
+        )
+        self.assertIsNone(area["d9_evidence"]["interpretation"])
+        self.assertEqual(area["applied_rules"], [])

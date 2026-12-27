@@ -175,7 +175,144 @@ def _conjunction_analysis(conjunctions):
     return output
 
 
-def build_life_area_analysis(bhava_analysis):
+
+
+def _d1_planet_evidence(lord, lord_state, occupants):
+    """Preserve D1 lord and occupant facts without interpreting them."""
+    output = []
+    fact_keys = (
+        "planet", "planet_np", "sign", "sign_index",
+        "degree_in_sign", "degree", "house", "dignity",
+        "retrograde", "combust", "nakshatra", "pada",
+    )
+
+    if isinstance(lord_state, dict) and lord_state.get("available") is not False:
+        name = lord_state.get("planet") or lord
+        output.append({
+            "planet": name,
+            "planet_np": lord_state.get("planet_np") or _planet_name(name),
+            "roles": ["house_lord"],
+            "available": True,
+            "facts": {
+                key: lord_state.get(key)
+                for key in fact_keys
+                if lord_state.get(key) is not None
+            },
+        })
+
+    for item in occupants if isinstance(occupants, list) else []:
+        if isinstance(item, dict):
+            name = item.get("planet") or item.get("name")
+            facts = {
+                key: item.get(key)
+                for key in fact_keys
+                if item.get(key) is not None
+            }
+        else:
+            name = item
+            facts = {}
+
+        if not isinstance(name, str) or not name:
+            continue
+
+        existing = next(
+            (record for record in output if record["planet"] == name),
+            None,
+        )
+        if existing:
+            if "occupant" not in existing["roles"]:
+                existing["roles"].append("occupant")
+            if facts:
+                existing["facts"].update(facts)
+        else:
+            output.append({
+                "planet": name,
+                "planet_np": _planet_name(name),
+                "roles": ["occupant"],
+                "available": bool(facts),
+                "facts": facts,
+            })
+
+    return output
+
+
+def _d9_planet_evidence(varga_analysis, relevant_planets):
+    """Return D9 facts for D1-relevant planets; never infer predictions."""
+    unavailable = {
+        "available": False,
+        "division": "D9",
+        "comparison_method": "planet_identity_only",
+        "planets": [],
+        "status": "d9_unavailable",
+        "interpretation": None,
+    }
+
+    if not isinstance(varga_analysis, dict):
+        return unavailable
+
+    d9 = varga_analysis.get("D9")
+    if not isinstance(d9, dict) or d9.get("available") is not True:
+        return unavailable
+
+    raw_planets = d9.get("planet_analysis")
+    if not isinstance(raw_planets, list):
+        return unavailable
+
+    by_name = {
+        item.get("planet"): item
+        for item in raw_planets
+        if isinstance(item, dict)
+        and isinstance(item.get("planet"), str)
+    }
+
+    selected = []
+    seen = set()
+
+    for name in relevant_planets:
+        if not isinstance(name, str) or name in seen:
+            continue
+        seen.add(name)
+
+        fact = by_name.get(name)
+        if not isinstance(fact, dict):
+            selected.append({
+                "planet": name,
+                "available": False,
+                "message": "यस ग्रहको D9 स्थिति उपलब्ध छैन।",
+            })
+            continue
+
+        keys = (
+            "planet", "planet_np", "sign", "sign_index", "house",
+            "dignity", "owned_houses", "aspects_given",
+            "aspects_received", "conjunctions", "dispositor",
+        )
+        selected.append({
+            "planet": name,
+            "available": True,
+            "facts": {
+                key: fact.get(key)
+                for key in keys
+                if fact.get(key) is not None
+            },
+        })
+
+    return {
+        "available": True,
+        "division": "D9",
+        "ascendant_sign": d9.get("ascendant_sign"),
+        "comparison_method": "D1_relevant_planets_located_in_D9",
+        "planets": selected,
+        "status": "factual_comparison_only",
+        "interpretation": None,
+        "limitations": [
+            "D9 तथ्यलाई D1 को समान भावसँग स्वतः समान अर्थ दिइएको छैन।",
+            "D9 स्थिति मात्रबाट D1 को फल पुष्टि वा रद्द गरिएको छैन।",
+            "स्रोत, सर्त र अपवाद प्रमाणित नभएसम्म कुनै फलादेश नियम लागू हुँदैन।",
+        ],
+    }
+
+def build_life_area_analysis(bhava_analysis, varga_analysis=None):
     """Group D1 facts without applying unverified interpretive rules."""
     unavailable = {
         "available": False,
@@ -219,6 +356,7 @@ def build_life_area_analysis(bhava_analysis):
                 "occupant_analysis": [],
                 "aspect_analysis": [],
                 "conjunction_analysis": [],
+                "d9_evidence": _d9_planet_evidence(varga_analysis, []),
                 "synthesis": "आवश्यक गणनात्मक प्रमाण उपलब्ध छैन।",
                 "conditional_reading": "आवश्यक गणनात्मक प्रमाण उपलब्ध छैन।",
                 "rule_status": "insufficient_evidence",
@@ -246,6 +384,18 @@ def build_life_area_analysis(bhava_analysis):
         aspects = _aspect_analysis(evidence["aspects"])
         conjunctions = _conjunction_analysis(evidence["conjunctions"])
 
+        d1_planet_evidence = _d1_planet_evidence(
+            house.get("lord"),
+            house.get("lord_state"),
+            evidence["occupants"],
+        )
+        relevant_planets = [
+            item["planet"] for item in d1_planet_evidence
+        ]
+        d9_evidence = _d9_planet_evidence(
+            varga_analysis, relevant_planets
+        )
+
         synthesis = (
             f"{number}औँ भाव ({house.get('sign') or 'राशि अज्ञात'}): "
             "उपलब्ध गणनात्मक तथ्य तल देखाइएको छ। "
@@ -263,6 +413,8 @@ def build_life_area_analysis(bhava_analysis):
             "occupant_analysis": occupants,
             "aspect_analysis": aspects,
             "conjunction_analysis": conjunctions,
+            "d1_planet_evidence": d1_planet_evidence,
+            "d9_evidence": d9_evidence,
             "synthesis": synthesis,
             "conditional_reading": synthesis,
             "rule_status": "no_verified_rule_applied",
@@ -281,6 +433,7 @@ def build_life_area_analysis(bhava_analysis):
         "areas": results,
         "rule_status": "evidence_only_no_unverified_interpretation",
         "limitations": [
+            "D9 उपलब्ध भएमा सम्बन्धित ग्रहका तथ्य मात्र तुलना गरिएको छ; फलादेश गरिएको छैन।",
             "यो प्रतिवेदनमा bhava_analysis बाट प्राप्त गणनात्मक तथ्य मात्र समूहबद्ध गरिएको छ।",
             "दृष्टि वा युतिको सूचीकरणलाई स्वतः शुभ-अशुभ फल मानिएको छैन।",
             "स्रोत र नियम प्रमाणित नभएसम्म कुनै वैकल्पिक वा अनुमानित फलादेश लागू हुँदैन।",
