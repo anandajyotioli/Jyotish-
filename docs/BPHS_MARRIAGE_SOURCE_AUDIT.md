@@ -1269,3 +1269,87 @@ The exact scope of `तु विशेषेण` and the benefic-aspect conditi
 This is a grammatical and contextual finding, not final approval of an executable marriage rule.
 
 `CLASSICAL_RULES` must remain empty.
+
+## 23. Independent Grammar Test — Locative Absolute in BPHS 18.6
+
+### 23.1 General Grammatical Criterion
+
+The locative absolute is conventionally analysed as a construction containing a subject and a predicate in the locative case. A participle commonly supplies the predicate. The absolute subject is syntactically distinct from the subject of the main clause.
+
+References consulted:
+
+- A. M. Ruppel, *The Cambridge Introduction to Sanskrit*, Chapter 36, "Absolute Constructions; Pronouns IV": https://www.cambridge.org/highereducation/books/the-cambridge-introduction-to-sanskrit/F582EC3F55C22CFDC95FACAE05C0A5D6/absolute-constructions-pronouns-iv/99BCD9C6B3A9E930A91A05A11A1A0268
+- A. K. Aruna, *The Aruna Sanskrit Grammar Reference*, Section 7.14, "Absolute Construction": https://www.upasanayoga.org/SG.htm
+- William Dwight Whitney, *Sanskrit Grammar*, Chapter IV, Section 301, on the locative and its absolute use: https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_IV
+
+These are general Sanskrit grammar references. They do not constitute a commentary on BPHS 18.6.
+
+### 23.2 Application to `जायाधीशे शुभेक्षिते`
+
+In the Santhanam/OCR reading:
+
+`जायाधीशे शुभेक्षिते`
+
+the two forms are reported as locative singular masculine:
+
+- `जायाधीशे` — the seventh-house or wife-lord expression; locative singular masculine.
+- `शुभेक्षिते` — a form analysed as a past passive participle; locative singular masculine, agreeing with `जायाधीशे`.
+
+The agreement is consistent with a locative absolute construction. The main clause has `नरः` as its nominative subject and `भवेत्` as its verb. The implied seventh lord and the man in the main clause are distinct referents.
+
+This makes the locative-absolute analysis grammatically plausible and better specified than merely calling the two words a locative phrase.
+
+It remains a grammatical analysis of the reported reading, not proof of the exact printed Sanskrit characters or of the complete verse syntax.
+
+### 23.3 The Role of `मन्दभे` and `शुक्रगेहे`
+
+Both forms are reported as locative singular neuter:
+
+- `मन्दभे`
+- `शुक्रगेहे`
+
+They do not agree in gender with masculine `जायाधीशे`. Therefore, they should not be described as adjectives agreeing directly with `जायाधीशे`.
+
+A plausible construction is that they express alternative sign-placement circumstances associated with the seventh lord, with `वा` marking an alternative. The exact syntactic attachment still requires a fuller traditional commentary or independently verified parsing.
+
+The grammar alone does not establish whether `मन्दभे` means specifically Saturn's sign or a broader category.
+
+### 23.4 The Additional Form `स्वोच्चगे`
+
+`स्वोच्चगे` is also reported as locative singular masculine. Its case, gender and number are compatible with `जायाधीशे`.
+
+This agreement permits a connection with the same implied seventh lord. It does not determine whether the form is:
+
+1. an additional predicate or state within the same locative construction;
+2. a separately stated, elliptical condition; or
+3. an emphatic restatement or qualification of the preceding condition.
+
+The particle `तु` and adverbial `विशेषेण` may contribute contrast or emphasis, but they do not independently settle the syntactic scope.
+
+### 23.5 Does Benefic Aspect Apply to Exaltation?
+
+The grammatical evidence supports the following limited observations:
+
+- `जायाधीशे शुभेक्षिते` forms a plausible locative subject–participle pair.
+- `स्वोच्चगे` is compatible in inflection with the same locative subject.
+- Inflectional agreement alone cannot establish whether benefic aspect is required in the exaltation condition.
+- The printed Santhanam translation presents exaltation as a specially stated condition, but translation is not a substitute for a complete syntactic demonstration.
+
+Consequently, neither of these evaluator interpretations is approved:
+
+- benefic aspect is necessarily required when the seventh lord is exalted;
+- benefic aspect is definitely not required when the seventh lord is exalted.
+
+Both remain unresolved pending stronger BPHS-specific grammatical or commentary evidence.
+
+### 23.6 Provisional Grammatical Finding
+
+The locative-absolute analysis of `जायाधीशे शुभेक्षिते` has a sound general grammatical basis: the locative subject and agreeing participle are distinct from the nominative subject of the main clause.
+
+The locative agreement of `स्वोच्चगे` makes a connection with the same seventh lord possible, but does not decide whether exaltation is an independent alternative or shares every qualification of the preceding condition.
+
+The exact scope of `वा`, `तु`, and `विशेषेण`, and the attachment of the sign-placement expressions, remain open.
+
+This section records a grammatical test only. It does not approve a marriage prediction rule or authorize a deterministic prediction of marriage count.
+
+`CLASSICAL_RULES` must remain empty.
