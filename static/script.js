@@ -1498,14 +1498,18 @@ function renderYogaDosha(data) {
   const html = items.map(([key, title]) => {
     const item = data[key];
     if (!item) return "";
-    const present = Boolean(item.is_present);
-    const border = present
-      ? (key.includes("yoga") ? "#5cb85c" : "#d9534f")
-      : "#5cb85c";
+    const preliminary = item.status === "preliminary";
+    const unavailable = item.status === "unavailable";
+    const border = preliminary ? "#b8860b" : (unavailable ? "#888" : "#b8860b");
+    const statusLabel = preliminary
+      ? "प्रारम्भिक स्थानगत सङ्केत — पुष्टि भएको योग/दोष होइन"
+      : (unavailable ? "गणना उपलब्ध छैन" : "स्थिति अप्रमाणित");
     return `
       <div style="margin-bottom:10px;padding:10px;border-left:4px solid ${border};background:#f9f9f9;">
         <strong>${title}:</strong>
-        ${escapeHTML(item.description || (present ? "उपस्थित" : "उपस्थित छैन"))}
+        <div style="font-size:.9em;color:#765b12;margin:4px 0;">${escapeHTML(statusLabel)}</div>
+        ${escapeHTML(item.description || "विवरण उपलब्ध छैन।")}
+        ${item.limitation ? `<div style="font-size:.88em;color:#666;margin-top:5px;">${escapeHTML(item.limitation)}</div>` : ""}
       </div>
     `;
   }).join("");

@@ -13,15 +13,9 @@ SIGNS = [
 
 
 def _valid_int(value, low=0, high=11):
-    if isinstance(value, bool):
+    if type(value) is not int or not low <= value <= high:
         return None
-    try:
-        number = int(value)
-    except (TypeError, ValueError, OverflowError):
-        return None
-    if number != value or not low <= number <= high:
-        return None
-    return number
+    return value
 
 
 def build_aspect_analysis(positions, ascendant_sign_index):
@@ -51,9 +45,9 @@ def build_aspect_analysis(positions, ascendant_sign_index):
             entries.append({
                 "source_planet": source,
                 "aspect": aspect_number,
-                "source_sign": source_data.get("sign"),
+                "source_sign": SIGNS[source_sign_index],
                 "source_sign_index": source_sign_index,
-                "source_house": source_data.get("house"),
+                "source_house": ((source_sign_index - ascendant) % 12) + 1,
                 "source_degree": source_data.get("degree_in_sign"),
                 "target_sign": SIGNS[target_index],
                 "target_sign_index": target_index,

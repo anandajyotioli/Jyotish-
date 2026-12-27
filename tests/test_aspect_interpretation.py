@@ -47,3 +47,34 @@ def test_invalid_positions_raise(positions):
 def test_invalid_ascendant_raises(ascendant):
     with pytest.raises(ValueError):
         build_aspect_analysis({}, ascendant)
+
+
+@pytest.mark.parametrize("sign_index", [True, 1.0, "1", -1, 12])
+def test_non_integer_or_out_of_range_planet_sign_is_skipped(sign_index):
+    result = build_aspect_analysis(
+        {"Mars": {"sign_index": sign_index}},
+        0,
+    )
+    assert result["items"] == {}
+
+
+@pytest.mark.parametrize("ascendant", [1.0, "1"])
+def test_non_integer_ascendant_is_rejected(ascendant):
+    with pytest.raises(ValueError):
+        build_aspect_analysis({}, ascendant)
+
+
+def test_source_house_is_derived_from_sign_and_ascendant():
+    positions = {
+        "Mars": {
+            "sign_index": 2,
+            "sign": "गलत पुरानो राशि",
+            "house": 12,
+            "degree_in_sign": 4.5,
+        }
+    }
+    result = build_aspect_analysis(positions, 0)
+    first = result["items"]["Mars"][0]
+    assert first["source_sign"] == "मिथुन"
+    assert first["source_house"] == 3
+    assert first["target_house"] == 6

@@ -5,8 +5,10 @@ Yoga and Dosha Calculation Engine
 Compatible with current app.py and existing frontend.
 
 Output compatibility:
-    is_present
-    description
+    is_present (None until classical verification is complete)
+    base_condition_met
+    status / evidence_level / verified
+    description / limitation
 """
 
 import math
@@ -17,14 +19,17 @@ import math
 # ==================================================
 
 def _valid_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
     try:
-        number = float(value)
-        return math.isfinite(number)
-    except (TypeError, ValueError):
+        return math.isfinite(float(value))
+    except (TypeError, ValueError, OverflowError):
         return False
 
 
 def _longitude(positions, planet):
+    if not isinstance(positions, dict):
+        return None
     data = positions.get(planet)
 
     if not isinstance(data, dict):
@@ -35,10 +40,15 @@ def _longitude(positions, planet):
     if not _valid_number(value):
         return None
 
-    return float(value) % 360.0
+    number = float(value)
+    if not 0.0 <= number < 360.0:
+        return None
+    return number
 
 
 def _sign(positions, planet):
+    if not isinstance(positions, dict):
+        return None
     data = positions.get(planet)
 
     if not isinstance(data, dict):
@@ -46,21 +56,14 @@ def _sign(positions, planet):
 
     value = data.get("sign_index")
 
-    if isinstance(value, bool):
+    if type(value) is not int or not 0 <= value <= 11:
         return None
-
-    try:
-        value = int(value)
-    except (TypeError, ValueError):
-        return None
-
-    if not 0 <= value <= 11:
-        return None
-
     return value
 
 
 def _house(positions, planet):
+    if not isinstance(positions, dict):
+        return None
     data = positions.get(planet)
 
     if not isinstance(data, dict):
@@ -68,25 +71,26 @@ def _house(positions, planet):
 
     value = data.get("house")
 
-    if isinstance(value, bool):
+    if type(value) is not int or not 1 <= value <= 12:
         return None
-
-    try:
-        value = int(value)
-    except (TypeError, ValueError):
-        return None
-
-    if not 1 <= value <= 12:
-        return None
-
     return value
 
 
 def _unavailable(message):
+    """Fail closed when required chart facts are missing or invalid."""
     return {
-        "is_present": False,
-        "description": message
+        "status": "unavailable",
+        "evidence_level": "unavailable",
+        "verified": False,
+        "is_present": None,
+        "base_condition_met": None,
+        "description": message,
+        "limitation": (
+            "आवश्यक गणना उपलब्ध नभएकाले योग वा दोषको उपस्थिति/अनुपस्थिति "
+            "निर्धारण गरिएको छैन।"
+        ),
     }
+
 
 
 # ==================================================
@@ -111,21 +115,17 @@ def calculate_manglik(positions):
     # app.py already assigns Mars whole-sign house from Ascendant.
     checks["लग्न"] = mars_house
 
-    # Moon reference:
+    # Moon and Venus references are required for this configured three-reference check.
     moon_sign = _sign(positions, "Moon")
-
-    if moon_sign is not None:
-        checks["चन्द्र"] = (
-            (mars_sign - moon_sign) % 12
-        ) + 1
-
-    # Venus reference:
     venus_sign = _sign(positions, "Venus")
+    if moon_sign is None or venus_sign is None:
+        return _unavailable(
+            "मङ्गल दोषको लग्न, चन्द्र र शुक्र तीनै सन्दर्भबाट परीक्षण गर्न "
+            "मङ्गल, चन्द्र वा शुक्रको राशि/भाव विवरण अपूरो छ।"
+        )
 
-    if venus_sign is not None:
-        checks["शुक्र"] = (
-            (mars_sign - venus_sign) % 12
-        ) + 1
+    checks["चन्द्र"] = ((mars_sign - moon_sign) % 12) + 1
+    checks["शुक्र"] = ((mars_sign - venus_sign) % 12) + 1
 
     affected = {
         reference: house
@@ -141,7 +141,15 @@ def calculate_manglik(positions):
         ]
 
         return {
-            "is_present": True,
+            "status": "preliminary",
+            "evidence_level": "positional_indicator",
+            "verified": False,
+            "is_present": None,
+            "base_condition_met": True,
+            "limitation": (
+                "यो आधारभूत स्थानगत सङ्केत मात्र हो। शास्त्रीय स्रोत, पूर्ण सर्त, "
+                "अपवाद, दोषभङ्ग तथा ग्रहबल प्रमाणित नभएकाले अन्तिम निर्णय गरिएको छैन।"
+            ),
             "description": (
                 "मङ्गल दोषको आधारभूत स्थिति भेटियो। "
                 + " र ".join(descriptions)
@@ -151,7 +159,15 @@ def calculate_manglik(positions):
         }
 
     return {
-        "is_present": False,
+        "status": "preliminary",
+        "evidence_level": "positional_indicator",
+        "verified": False,
+        "is_present": None,
+        "base_condition_met": False,
+        "limitation": (
+            "यो आधारभूत स्थानगत परीक्षण मात्र हो। यसबाट योग/दोषको अन्तिम "
+            "अनुपस्थिति प्रमाणित हुँदैन।"
+        ),
         "description": (
             "लग्न, चन्द्र र शुक्रबाट गणना गर्दा "
             "मङ्गल दोषको निर्धारित भाव स्थिति भेटिएन।"
@@ -180,7 +196,15 @@ def calculate_gajakesari(positions):
     if distance in {1, 4, 7, 10}:
 
         return {
-            "is_present": True,
+            "status": "preliminary",
+            "evidence_level": "positional_indicator",
+            "verified": False,
+            "is_present": None,
+            "base_condition_met": True,
+            "limitation": (
+                "यो आधारभूत स्थानगत सङ्केत मात्र हो। शास्त्रीय स्रोत, पूर्ण सर्त, "
+                "अपवाद, दोषभङ्ग तथा ग्रहबल प्रमाणित नभएकाले अन्तिम निर्णय गरिएको छैन।"
+            ),
             "description": (
                 f"बृहस्पति चन्द्रमाबाट {distance} औँ "
                 "केन्द्र भावमा रहेको हुनाले "
@@ -190,7 +214,15 @@ def calculate_gajakesari(positions):
         }
 
     return {
-        "is_present": False,
+        "status": "preliminary",
+        "evidence_level": "positional_indicator",
+        "verified": False,
+        "is_present": None,
+        "base_condition_met": False,
+        "limitation": (
+            "यो आधारभूत स्थानगत परीक्षण मात्र हो। यसबाट योग/दोषको अन्तिम "
+            "अनुपस्थिति प्रमाणित हुँदैन।"
+        ),
         "description": (
             f"बृहस्पति चन्द्रमाबाट {distance} औँ स्थानमा छन्। "
             "गजकेसरी योगको आधारभूत केन्द्र स्थिति मिलेको छैन।"
@@ -267,7 +299,15 @@ def calculate_kaal_sarp(positions):
     if rahu_to_ketu or ketu_to_rahu:
 
         return {
-            "is_present": True,
+            "status": "preliminary",
+            "evidence_level": "positional_indicator",
+            "verified": False,
+            "is_present": None,
+            "base_condition_met": True,
+            "limitation": (
+                "यो आधारभूत स्थानगत सङ्केत मात्र हो। शास्त्रीय स्रोत, पूर्ण सर्त, "
+                "अपवाद, दोषभङ्ग तथा ग्रहबल प्रमाणित नभएकाले अन्तिम निर्णय गरिएको छैन।"
+            ),
             "description": (
                 "सात मुख्य ग्रह राहु–केतुको एउटै "
                 "अर्धचक्रमा रहेका छन्। "
@@ -278,7 +318,15 @@ def calculate_kaal_sarp(positions):
         }
 
     return {
-        "is_present": False,
+        "status": "preliminary",
+        "evidence_level": "positional_indicator",
+        "verified": False,
+        "is_present": None,
+        "base_condition_met": False,
+        "limitation": (
+            "यो आधारभूत स्थानगत परीक्षण मात्र हो। यसबाट योग/दोषको अन्तिम "
+            "अनुपस्थिति प्रमाणित हुँदैन।"
+        ),
         "description": (
             "सात मुख्य ग्रह राहु–केतुको एउटै अर्धचक्रमा "
             "सीमित छैनन्। आधारभूत कालसर्प दोष भेटिएन।"
@@ -324,7 +372,15 @@ def calculate_pitru_dosha(positions):
     if indicators:
 
         return {
-            "is_present": True,
+            "status": "preliminary",
+            "evidence_level": "positional_indicator",
+            "verified": False,
+            "is_present": None,
+            "base_condition_met": True,
+            "limitation": (
+                "यो आधारभूत स्थानगत सङ्केत मात्र हो। शास्त्रीय स्रोत, पूर्ण सर्त, "
+                "अपवाद, दोषभङ्ग तथा ग्रहबल प्रमाणित नभएकाले अन्तिम निर्णय गरिएको छैन।"
+            ),
             "description": (
                 "पितृ दोषसँग सम्बन्धित परम्परागत संकेत भेटिएका छन्: "
                 + "। ".join(indicators)
@@ -335,7 +391,15 @@ def calculate_pitru_dosha(positions):
         }
 
     return {
-        "is_present": False,
+        "status": "preliminary",
+        "evidence_level": "positional_indicator",
+        "verified": False,
+        "is_present": None,
+        "base_condition_met": False,
+        "limitation": (
+            "यो आधारभूत स्थानगत परीक्षण मात्र हो। यसबाट योग/दोषको अन्तिम "
+            "अनुपस्थिति प्रमाणित हुँदैन।"
+        ),
         "description": (
             "सूर्य वा चन्द्रसँग राहु–केतुको "
             "एउटै राशि संयोग भेटिएन। "
