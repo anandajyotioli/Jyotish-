@@ -110,20 +110,41 @@ class DivisionalAnalysisTests(unittest.TestCase):
         self.assertFalse(sun["dispositor"]["available"])
         self.assertEqual(sun["dispositor"]["planet"], "Venus")
 
-    def test_node_aspect_disagreement_is_disclosed(self):
+    def test_nodes_are_excluded_from_bphs_verified_varga_aspects(self):
         result = build_varga_analysis({
             "D1": {
                 "Ascendant": {"sign_index": 0},
                 "Rahu": {"sign_index": 1},
+                "Ketu": {"sign_index": 7},
+                "Sun": {"sign_index": 4},
             }
         })["D1"]
 
-        self.assertTrue(
-            result["planet_analysis"][0]["evidence"]["node_aspects_disputed"]
+        rahu = next(
+            item for item in result["planet_analysis"]
+            if item["planet"] == "Rahu"
         )
-        self.assertTrue(
-            any("विवादित" in item for item in result["limitations"])
+        ketu = next(
+            item for item in result["planet_analysis"]
+            if item["planet"] == "Ketu"
         )
+        self.assertEqual(rahu["aspects_given"], [])
+        self.assertEqual(ketu["aspects_given"], [])
+        self.assertEqual(
+            rahu["evidence"]["node_aspect_status"],
+            "excluded_insufficient_verified_bphs_basis",
+        )
+        self.assertEqual(
+            rahu["evidence"]["excluded_node_planets"],
+            ["Rahu", "Ketu"],
+        )
+
+        # Classical planets retain their configured aspect rules.
+        sun = next(
+            item for item in result["planet_analysis"]
+            if item["planet"] == "Sun"
+        )
+        self.assertTrue(sun["aspects_given"])
 
     def test_missing_ascendant_is_reported_unavailable(self):
         result = build_varga_analysis({"D1": {"Sun": {"sign_index": 1}}})

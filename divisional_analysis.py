@@ -4,6 +4,8 @@ Only uses the sign positions and divisional ascendant already calculated
 by build_vargas(). Does not invent divisional degrees, Shadbala, or timing.
 """
 
+from astrology.aspect_calculation import ASPECT_RULES
+
 SIGN_NAMES = (
     "मेष", "वृष", "मिथुन", "कर्कट", "सिंह", "कन्या",
     "तुला", "वृश्चिक", "धनु", "मकर", "कुम्भ", "मीन",
@@ -34,12 +36,6 @@ EXALTATION = {
 DEBILITATION = {
     "Sun": 6, "Moon": 7, "Mars": 3, "Mercury": 11,
     "Jupiter": 9, "Venus": 5, "Saturn": 0,
-}
-
-ASPECT_RULES = {
-    "Sun": (7,), "Moon": (7,), "Mars": (4, 7, 8),
-    "Mercury": (7,), "Jupiter": (5, 7, 9), "Venus": (7,),
-    "Saturn": (3, 7, 10), "Rahu": (5, 7, 9), "Ketu": (5, 7, 9),
 }
 
 HOUSE_THEMES = {
@@ -328,7 +324,7 @@ def _analyse_planets(planets, ascendant, division):
         ]
 
         aspects_given = []
-        for aspect_number in ASPECT_RULES.get(name, (7,)):
+        for aspect_number in ASPECT_RULES.get(name, ()):
             target_sign = _target_sign(sign, aspect_number)
             target_house = _house_from_sign(target_sign, ascendant)
             aspects_given.append({
@@ -342,7 +338,7 @@ def _analyse_planets(planets, ascendant, division):
         for other_name, other_fact in planets.items():
             if other_name == name:
                 continue
-            for aspect_number in ASPECT_RULES.get(other_name, (7,)):
+            for aspect_number in ASPECT_RULES.get(other_name, ()):
                 if _target_sign(other_fact["sign_index"], aspect_number) == sign:
                     aspects_received.append({
                         "planet": other_name,
@@ -474,8 +470,11 @@ def _analyse_planets(planets, ascendant, division):
             "evidence": {
                 "sign_and_house": True,
                 "ownership_method": "Whole Sign — वर्गीय लग्नबाट",
-                "aspect_method": "ASPECT_RULES मा परिभाषित राशि-आधारित दृष्टि",
-                "node_aspects_disputed": True,
+                "aspect_method": "BPHS Ch.26 — सात परम्परागत ग्रहको राशि-आधारित दृष्टि",
+                "node_aspect_status": "excluded_insufficient_verified_bphs_basis",
+                "excluded_node_planets": [
+                    node for node in ("Rahu", "Ketu") if node in planets
+                ],
                 "conjunction_basis": "एउटै वर्गीय राशि",
             },
             "limitations": [
@@ -524,7 +523,7 @@ def _analyse_chart(chart, division):
 
         aspects = []
         for name, fact in planets.items():
-            for aspect_number in ASPECT_RULES.get(name, (7,)):
+            for aspect_number in ASPECT_RULES.get(name, ()):
                 if _target_sign(fact["sign_index"], aspect_number) == sign_index:
                     aspects.append({
                         "planet": name,

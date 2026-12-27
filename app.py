@@ -527,52 +527,23 @@ def build_vargas(positions, ascendant_longitude=None):
 # PLANETARY ASPECTS
 # ==================================================
 
-def get_aspects(positions, ascendant_sign=None):
-
-    rules = {
-        "Sun": [7],
-        "Moon": [7],
-        "Mars": [4, 7, 8],
-        "Mercury": [7],
-        "Jupiter": [5, 7, 9],
-        "Venus": [7],
-        "Saturn": [3, 7, 10],
-        "Rahu": [5, 7, 9],
-        "Ketu": [5, 7, 9],
-    }
+def get_aspects(positions, ascendant_sign=None, calculated=None):
+    """Return the legacy UI shape from the shared aspect calculation."""
+    result = calculated
+    if result is None:
+        result = calculate_parashari_aspects(
+            positions,
+            ascendant_sign
+        )
 
     output = {}
-
-    for name, data in positions.items():
-
-        if (
-            not isinstance(data, dict)
-            or "sign_index" not in data
-        ):
-            continue
-
-        source = data["sign_index"]
-
-        if (
-            isinstance(source, bool)
-            or not isinstance(source, int)
-            or not 0 <= source <= 11
-        ):
-            continue
-
-        targets = []
-
-        for aspect in rules.get(name, [7]):
-
-            target = (source + aspect - 1) % 12
-
-            targets.append({
-                "aspect": aspect,
-                "sign": SIGNS[target],
-                "sign_index": target,
-            })
-
-        output[name] = targets
+    for item in result.get("items", []):
+        source = item["source_planet"]
+        output.setdefault(source, []).append({
+            "aspect": item["aspect_number"],
+            "sign": item["target_sign_np"],
+            "sign_index": item["target_sign_index"],
+        })
 
     return output
 
@@ -1510,17 +1481,18 @@ def chart():
 
         varga_analysis = build_varga_analysis(vargas)
 
-        aspects = get_aspects(
+        parashari_aspect_data = calculate_parashari_aspects(
             positions,
             asc_details["sign_index"]
+        )
+
+        aspects = get_aspects(
+            positions,
+            asc_details["sign_index"],
+            calculated=parashari_aspect_data
         )
 
         aspect_analysis = build_aspect_analysis(
-            positions,
-            asc_details["sign_index"]
-        )
-
-        parashari_aspect_data = calculate_parashari_aspects(
             positions,
             asc_details["sign_index"]
         )

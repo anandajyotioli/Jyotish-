@@ -6,6 +6,11 @@ Source transcription: R. Santhanam, BPHS Vol. I, Ch.26, pp.254-258.
 """
 from __future__ import annotations
 
+CLASSICAL_GRAHAS = (
+    "Sun", "Moon", "Mars", "Mercury",
+    "Jupiter", "Venus", "Saturn",
+)
+
 SPECIAL_ASPECTS = {
     "Mars": {4: 1.0, 8: 1.0},
     "Jupiter": {5: 1.0, 9: 1.0},
@@ -21,10 +26,19 @@ def _validate_longitude(value: float, name: str) -> float:
 
 
 def sign_aspect_fraction(planet: str, counted_signs: int) -> float:
-    """BPHS Ch.26 ordinary graded aspect; special aspects are full."""
-    if not 1 <= int(counted_signs) <= 12:
-        raise ValueError("counted_signs must be 1..12")
-    n = int(counted_signs)
+    """BPHS Ch.26 aspect fraction for the seven classical grahas."""
+    if planet not in CLASSICAL_GRAHAS:
+        raise ValueError(
+            "BPHS Ch.26 aspect fraction is restricted to seven classical grahas"
+        )
+    if isinstance(counted_signs, bool):
+        raise ValueError("counted_signs must be an integer from 1 to 12")
+    try:
+        n = int(counted_signs)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("counted_signs must be an integer from 1 to 12") from exc
+    if n != counted_signs or not 1 <= n <= 12:
+        raise ValueError("counted_signs must be an integer from 1 to 12")
     if n == 7:
         return 1.0
     if n in SPECIAL_ASPECTS.get(planet, {}):

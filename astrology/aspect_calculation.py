@@ -20,8 +20,6 @@ ASPECT_RULES = {
     "Jupiter": [5, 7, 9],
     "Venus": [7],
     "Saturn": [3, 7, 10],
-    "Rahu": [5, 7, 9],
-    "Ketu": [5, 7, 9],
 }
 
 SIGN_NAMES_NP = [
@@ -98,6 +96,9 @@ def calculate_parashari_aspects(
 
     for source_planet, source_sign in planet_signs.items():
 
+        if source_planet not in ASPECT_RULES:
+            continue
+
         for aspect_number in ASPECT_RULES[source_planet]:
 
             target_sign = (
@@ -169,7 +170,13 @@ def calculate_parashari_aspects(
     return {
         "method": "Parashari sign-based Graha Drishti",
         "aspect_rules": ASPECT_RULES,
-        "rahu_ketu_convention": "5th, 7th and 9th aspects",
+        "node_aspect_status": (
+            "excluded_insufficient_verified_bphs_basis"
+        ),
+        "excluded_node_planets": [
+            planet for planet in ("Rahu", "Ketu")
+            if planet in planet_signs
+        ],
         "items": items,
         "calculation_status": "calculated"
     }

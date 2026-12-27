@@ -682,32 +682,19 @@ function displayAspects(aspects, analysis) {
       if (!detail) {
         body.innerHTML = `<p><strong>यो विवरण गणना गरिएको छैन।</strong></p><p>दृष्टिको राशि देखिएको छ, तर व्यक्तिगत विश्लेषणका लागि आवश्यक गणना उपलब्ध छैन।</p>`;
       } else {
-        const lord = detail.sign_lord_state || {};
-        const interp = detail.interpretation || {};
         const facts = [
+          ["दृष्टि दिने ग्रह", planetNames[detail.source_planet] || planet],
+          ["दृष्टिको क्रम", `${detail.aspect} औँ दृष्टि`],
           ["दृष्टि दिने ग्रहको राशि", detail.source_sign],
           ["दृष्टि दिने ग्रहको भाव", detail.source_house],
-          ["दृष्टि दिने ग्रहको अंश", detail.source_degree == null ? null : `${Number(detail.source_degree).toFixed(4)}°`],
-          ["दृष्टि दिने ग्रहको अवस्था", detail.source_dignity],
           ["दृष्टि पर्ने राशि", detail.target_sign],
-          ["राशिको तत्व / स्वभाव", `${detail.target_element || "—"} / ${detail.target_mode || "—"}`],
-          ["दृष्टि पर्ने भाव", detail.target_house],
-          ["भावको विषय", detail.house_theme],
-          ["राशि स्वामी", planetNames[detail.sign_lord] || detail.sign_lord],
-          ["भावेशको वास्तविक स्थिति", lord.available ? `${lord.sign || "—"} राशि, ${lord.house || "—"} भाव, ${lord.dignity || "—"}` : lord.message]
+          ["दृष्टि पर्ने भाव", detail.target_house]
         ];
         body.innerHTML = `
-          <h5>कुण्डलीबाट निकालिएका तथ्य</h5>
+          <h5>गणनाबाट प्राप्त तथ्य</h5>
           <dl class="aspect-facts">${facts.map(([label,value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(safe(value))}</dd></div>`).join("")}</dl>
-          <h5>यस दृष्टिको ज्योतिषीय आधार</h5>
-          <p>${escapeHTML(safe(interp.planet_theme))}</p>
-          <p>${escapeHTML(safe(interp.sign_context))}</p>
-          <p>${escapeHTML(safe(interp.house_context))}</p>
-          <p>${escapeHTML(safe(interp.lord_context))}</p>
-          <h5>सर्तसहितको व्याख्या</h5>
-          <p>${escapeHTML(safe(interp.conditional_reading))}</p>
-          <h5>अहिले नजोडिएका तथ्य</h5>
-          <ul>${(interp.limitations || []).map(x => `<li>${escapeHTML(x)}</li>`).join("")}</ul>
+          <h5>शास्त्रीय नियमको सीमा</h5>
+          <p>यो BPHS अध्याय २६ अनुसार दृष्टि पर्ने स्थानको गणना हो। यसबाट मात्र ग्रहको बल, शुभाशुभ फल वा जीवनघटनाको निष्कर्ष निकालिएको छैन।</p>
         `;
       }
       disclosure.appendChild(body);
@@ -754,7 +741,10 @@ function displayParashariAspects(data) {
   }
 
   const method = document.createElement("p");
-  method.textContent = `${data.method || "पराशरी राशि-आधारित ग्रह दृष्टि"}। राहु–केतु नियम: ${data.rahu_ketu_convention || "उपलब्ध छैन"}`;
+  const nodeNote = data.node_aspect_status === "excluded_insufficient_verified_bphs_basis"
+    ? "राहु–केतुको दृष्टि प्रमाणित BPHS अध्याय २६ आधार नपुगेकाले गणनाबाट अलग राखिएको छ।"
+    : "राहु–केतुको दृष्टि सम्बन्धी स्थिति उपलब्ध छैन।";
+  method.textContent = `${data.method || "पराशरी राशि-आधारित ग्रह दृष्टि"}। ${nodeNote}`;
   content.appendChild(method);
 
   if (data.items.length === 0) {

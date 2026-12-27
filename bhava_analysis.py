@@ -4,6 +4,8 @@ This module reports chart facts and conditional traditional context. It does
 not claim to calculate Shadbala, dasha timing, or guaranteed predictions.
 """
 
+from astrology.aspect_calculation import ASPECT_RULES
+
 SIGN_NAMES = (
     "मेष", "वृष", "मिथुन", "कर्कट", "सिंह", "कन्या",
     "तुला", "वृश्चिक", "धनु", "मकर", "कुम्भ", "मीन",
@@ -46,11 +48,6 @@ NATURAL_KARAKAS = {
     10: ("Sun", "Mercury", "Jupiter", "Saturn"),
     11: ("Jupiter",),
     12: ("Saturn", "Ketu"),
-}
-ASPECT_RULES = {
-    "Sun": (7,), "Moon": (7,), "Mars": (4, 7, 8),
-    "Mercury": (7,), "Jupiter": (5, 7, 9), "Venus": (7,),
-    "Saturn": (3, 7, 10), "Rahu": (5, 7, 9), "Ketu": (5, 7, 9),
 }
 RELATED_VARGAS = {
     1: (("D1", "समग्र जन्मकुण्डली"), ("D9", "धर्म/विवाह तथा ग्रहधर्म")),
@@ -136,7 +133,7 @@ def build_bhava_analysis(
 
         aspect_sources = []
         for name, data in normalized.items():
-            for aspect_number in ASPECT_RULES[name]:
+            for aspect_number in ASPECT_RULES.get(name, ()):
                 target_sign = (data["sign_index"] + aspect_number - 1) % 12
                 if target_sign == sign_index:
                     aspect_sources.append({
