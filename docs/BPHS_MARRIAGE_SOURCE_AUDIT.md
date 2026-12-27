@@ -556,3 +556,126 @@ one website's translation.
 
 No marriage prediction rule is approved.
 `CLASSICAL_RULES` must remain empty.
+
+
+## 15. Preliminary Sanskrit Grammar Analysis — BPHS 18.4–18.5
+
+### Scope and limitation
+
+This section records grammatical forms and competing syntactic readings.
+It is a preliminary analysis, not a scholarly Sanskrit edition or
+final grammatical adjudication.
+
+### Verse 18.4 — पदरूप and agreement
+
+Text:
+
+`जायाधीशः शुभैर्युक्तो दृष्टो वा बलसंयुतः ।`
+
+Preliminary morphology:
+
+- `जायाधीशः`: nominative masculine singular; subject.
+- `शुभैः`: instrumental masculine plural; benefic planets.
+- `युक्तः`: nominative masculine singular past passive participle;
+  agrees with `जायाधीशः`.
+- `दृष्टः`: nominative masculine singular past passive participle;
+  agrees with `जायाधीशः`.
+- `वा`: indeclinable; or.
+- `बलसंयुतः`: nominative masculine singular adjective;
+  agrees with `जायाधीशः`.
+
+The instrumental `शुभैः` directly supports the construction
+`शुभैर्युक्तः`. Its possible semantic relation to `दृष्टः` also
+requires consideration.
+
+Two translation structures remain under review:
+
+1. Santhanam's translation treats strength as a condition together
+   with benefic conjunction OR benefic aspect.
+2. Other digital translations treat benefic conjunction OR aspect,
+   OR strength as an alternative.
+
+The nominative agreement establishes that the participles and
+adjective describe the 7th lord. It does not, by itself, settle
+the complete scope of `वा`.
+
+No evaluator condition may be selected until the syntax is verified.
+
+### Verse 18.5 — सप्तमी विभक्ति
+
+Text:
+
+`नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे ।`
+
+Preliminary forms:
+
+- `नीचे`: locative singular of `नीच`; debilitated/in a low state.
+- `शत्रुगृहे`: locative singular of `शत्रुगृह`; enemy's house/sign.
+- `अस्ते`: locative singular form associated with `अस्त`;
+  its contextual technical meaning remains disputed.
+- `वा`: indeclinable; or.
+- `निर्बले`: locative masculine singular of `निर्बल`; weak.
+- `च`: indeclinable; and/also.
+- `कलत्रपे`: locative masculine singular of `कलत्रप`; 7th lord.
+
+`निर्बले` agrees in gender, number and case with `कलत्रपे`.
+This supports reading the phrase as describing the 7th lord
+in a weak condition.
+
+The other locative forms also describe conditions or states
+associated with the 7th lord. The exact syntactic coordination
+of `वा` and `च` remains to be adjudicated.
+
+### The word `अस्ते` — unresolved technical meaning
+
+The word `अस्त` has more than one relevant lexical meaning:
+
+- Setting, disappearance or obscuration.
+- In astronomical terminology, the seventh place from the ascendant.
+
+Santhanam translates the verse condition as combustion.
+Some digital translations also interpret `अस्ते` as combustion,
+while another grammatical presentation interprets it as placement
+in the seventh house.
+
+These are competing contextual interpretations. A dictionary
+meaning alone does not establish which one Parashara intended
+in this verse.
+
+The audit must therefore preserve both possibilities:
+
+1. Combustion of the 7th lord.
+2. Placement of the 7th lord in the seventh place from the ascendant.
+
+Neither interpretation is approved for implementation until
+the printed Sanskrit context, commentary and relevant classical
+usage are examined together.
+
+### Grammar references and limitations
+
+- Enjoy Learning Sanskrit, BPHS Chapter 18, verses 4 and 5:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-4/
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-5/
+
+- A. M. Ruppel, The Cambridge Introduction to Sanskrit,
+  Chapter 36, Absolute Constructions:
+  https://www.cambridge.org/highereducation/books/the-cambridge-introduction-to-sanskrit/F582EC3F55C22CFDC95FACAE05C0A5D6/absolute-constructions-pronouns-iv/99BCD9C6B3A9E930A91A05A11A1A0268
+
+- Sanskrit Dictionary, `अस्त`:
+  https://kosha.sanskrit.today/word/sa/%E0%A4%85%E0%A4%B8%E0%A5%8D%E0%A4%A4
+
+These references assist with morphology and general grammar.
+They do not replace direct examination of the printed edition
+or review by a qualified Sanskrit scholar.
+
+### Audit decision
+
+- The case forms and agreement are recorded as preliminary evidence.
+- The scope of `वा` in verse 18.4 remains unresolved.
+- The coordination of `वा` and `च` in verse 18.5 remains unresolved.
+- `अस्ते` remains ambiguous between combustion/setting and
+  the technical astronomical sense of the seventh place.
+- Neither interpretation is approved without contextual
+  and textual confirmation.
+- No marriage prediction rule is approved.
+- `CLASSICAL_RULES` must remain empty.
