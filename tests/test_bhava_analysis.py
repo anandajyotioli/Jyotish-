@@ -34,6 +34,65 @@ class BhavaAnalysisTests(unittest.TestCase):
         self.assertEqual([p["planet"] for p in first["occupants"]], ["Sun"])
         self.assertEqual(first["lord_state"]["house"], 3)
 
+    def test_whole_sign_house_is_derived_from_sign_not_stale_input_label(self):
+        positions = {
+            "Mars": {"sign_index": 2, "sign": "मिथुन", "house": 12},
+        }
+        result = build_bhava_analysis(positions, 0)
+        third = result["houses"][2]
+        self.assertEqual(third["occupants"][0]["planet"], "Mars")
+        self.assertEqual(third["occupants"][0]["house"], 3)
+
+    def test_boolean_sign_index_is_not_treated_as_sign_one(self):
+        result = build_bhava_analysis(
+            {"Sun": {"sign_index": True, "sign": "वृष", "house": 2}},
+            0,
+        )
+        self.assertTrue(all(not house["occupants"] for house in result["houses"]))
+
+    def test_malformed_conjunction_and_varga_inputs_do_not_crash(self):
+        result = build_bhava_analysis(
+            self.positions,
+            0,
+            conjunction_data={"items": ["not-a-conjunction"]},
+            vargas=[],
+        )
+        self.assertEqual(len(result["houses"]), 12)
+
+    def test_unhashable_conjunction_planets_are_ignored(self):
+        result = build_bhava_analysis(
+            self.positions,
+            0,
+            conjunction_data={
+                "items": [
+                    {"planet_a": ["Sun"], "planet_b": "Moon"},
+                    {"planet_a": "Sun", "planet_b": "Moon"},
+                ]
+            },
+        )
+        first = result["houses"][0]
+        self.assertEqual(first["conjunctions"], [])
+
+    def test_malformed_nested_varga_records_are_ignored(self):
+        result = build_bhava_analysis(
+            self.positions,
+            0,
+            vargas={
+                "D1": {
+                    "Ascendant": ["invalid"],
+                    "Mars": "invalid",
+                },
+                "D9": ["invalid chart"],
+            },
+        )
+        self.assertEqual(len(result["houses"]), 12)
+        self.assertTrue(all(
+            item["status"] == "उपलब्ध छैन वा गणना गरिएको छैन"
+            for house in result["houses"]
+            for item in house["related_vargas"]
+            if item["division"] in ("D1", "D9")
+        ))
+
     def test_empty_house_is_not_reported_as_fruitless(self):
         result = build_bhava_analysis(self.positions, 0)
         empty = next(item for item in result["houses"] if item["is_empty"])

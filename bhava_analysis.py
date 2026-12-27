@@ -108,15 +108,51 @@ def build_bhava_analysis(
     normalized = {}
     for name in planet_names:
         data = positions.get(name)
-        if isinstance(data, dict) and isinstance(data.get("sign_index"), int):
-            normalized[name] = data
+        if not isinstance(data, dict):
+            continue
+        planet_sign = data.get("sign_index")
+        if type(planet_sign) is not int or not 0 <= planet_sign <= 11:
+            continue
+
+        # Whole Sign house is derived from the ascendant and the planet's
+        # sidereal sign. Do not trust a supplied house label that may belong
+        # to another house system or contain stale/inconsistent data.
+        normalized[name] = {
+            **data,
+            "house": ((planet_sign - asc) % 12) + 1,
+        }
 
     conjunction_items = (
         conjunction_data.get("items", [])
         if isinstance(conjunction_data, dict)
         else []
     )
-    conjunction_items = conjunction_items if isinstance(conjunction_items, list) else []
+    # Accept only structurally valid conjunction records. In particular,
+    # list/dict values must not reach set-membership checks below.
+    conjunction_items = (
+        [
+            item for item in conjunction_items
+            if isinstance(item, dict)
+            and isinstance(item.get("planet_a"), str)
+            and isinstance(item.get("planet_b"), str)
+            and item.get("planet_a") in planet_names
+            and item.get("planet_b") in planet_names
+            and item.get("planet_a") != item.get("planet_b")
+        ]
+        if isinstance(conjunction_items, list) else []
+    )
+
+    # Varga chart entries and their planet records must both be dictionaries.
+    raw_varga_data = vargas if isinstance(vargas, dict) else {}
+    varga_data = {}
+    for division_name, chart in raw_varga_data.items():
+        if not isinstance(chart, dict):
+            continue
+        varga_data[division_name] = {
+            planet: record
+            for planet, record in chart.items()
+            if isinstance(record, dict)
+        }
 
     result = []
     for house_number in range(1, 13):
@@ -161,9 +197,9 @@ def build_bhava_analysis(
 
         varga_context = []
         for division_name, description in RELATED_VARGAS.get(house_number, ()):
-            chart = (vargas or {}).get(division_name, {})
-            asc_varga = chart.get("Ascendant", {}) if isinstance(chart, dict) else {}
-            lord_varga = chart.get(lord, {}) if isinstance(chart, dict) else {}
+            chart = varga_data.get(division_name, {})
+            asc_varga = chart.get("Ascendant", {})
+            lord_varga = chart.get(lord, {})
             varga_context.append({
                 "division": division_name,
                 "description": description,
