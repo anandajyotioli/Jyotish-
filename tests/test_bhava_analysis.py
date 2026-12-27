@@ -108,5 +108,12 @@ class BhavaAnalysisTests(unittest.TestCase):
         )
 
 
+    def test_ascendant_sign_index_requires_strict_integer(self):
+        for invalid in (True, False, 1.0, "1", -1, 12):
+            with self.subTest(value=invalid):
+                with self.assertRaises(ValueError):
+                    build_bhava_analysis({}, invalid)
+
+
 if __name__ == "__main__":
     unittest.main()

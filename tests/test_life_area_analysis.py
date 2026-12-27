@@ -101,5 +101,32 @@ class LifeAreaAnalysisTests(unittest.TestCase):
         )
 
 
+    def test_preserves_degree_in_sign_for_lord_and_occupants(self):
+        chart = {"houses": [dict(self.bhava["houses"][0])]}
+        house = chart["houses"][0]
+        house["lord_state"] = {
+            "available": True,
+            "planet": "Mars",
+            "house": 6,
+            "sign": "मीन",
+            "degree_in_sign": 12.345,
+        }
+        house["occupants"] = [{
+            "planet": "Venus",
+            "sign": "मेष",
+            "house": 1,
+            "degree_in_sign": 23.456,
+        }]
+
+        area = build_life_area_analysis(chart)["areas"][0]
+
+        self.assertEqual(
+            area["lord_analysis"]["facts"]["degree_in_sign"], 12.345
+        )
+        self.assertEqual(
+            area["occupant_analysis"][0]["facts"]["degree_in_sign"], 23.456
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

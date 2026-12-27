@@ -66,15 +66,9 @@ RELATED_VARGAS = {
 
 
 def _valid_sign(value):
-    if isinstance(value, bool):
-        raise ValueError("लग्न राशि सूचकांक गलत छ।")
-    try:
-        number = int(value)
-    except (TypeError, ValueError, OverflowError) as exc:
-        raise ValueError("लग्न राशि सूचकांक गलत छ।") from exc
-    if number != value or not 0 <= number <= 11:
-        raise ValueError("लग्न राशि सूचकांक ० देखि ११ सम्म हुनुपर्छ।")
-    return number
+    if type(value) is not int or not 0 <= value <= 11:
+        raise ValueError("लग्न राशि सूचकांक ० देखि ११ सम्मको पूर्णाङ्क हुनुपर्छ।")
+    return value
 
 
 def _planet_fact(name, data):

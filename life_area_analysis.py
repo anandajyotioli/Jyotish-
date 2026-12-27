@@ -51,7 +51,7 @@ def _lord_analysis(house_number, lord, state):
     facts = {
         key: state.get(key)
         for key in (
-            "planet", "house", "sign", "dignity",
+            "planet", "house", "sign", "degree_in_sign", "dignity",
             "retrograde", "combust", "nakshatra", "pada",
         )
         if state.get(key) is not None
@@ -86,7 +86,7 @@ def _occupant_analysis(occupants):
             planet = item.get("planet") or item.get("name")
             facts = {
                 key: item.get(key)
-                for key in ("sign", "house", "degree", "dignity",
+                for key in ("sign", "house", "degree", "degree_in_sign", "dignity",
                             "retrograde", "combust", "nakshatra", "pada")
                 if item.get(key) is not None
             }
