@@ -679,3 +679,133 @@ or review by a qualified Sanskrit scholar.
   and textual confirmation.
 - No marriage prediction rule is approved.
 - `CLASSICAL_RULES` must remain empty.
+
+## 16. Additional Digital Grammar and Translation Comparison — BPHS 18.4–18.5
+
+### 16.1 Scope
+
+This section records a source-specific comparison of digital Sanskrit
+morphology and English translations for BPHS verses 18.4 and 18.5.
+
+Digital grammatical explanations and machine translations are secondary
+evidence. They do not replace direct examination of the printed Sanskrit
+edition, its commentary, and qualified grammatical review.
+
+### 16.2 Verse 18.4 — Competing Translation Structures
+
+Text:
+
+`जायाधीशः शुभैर्युक्तो दृष्टो वा बलसंयुतः ।`
+
+Enjoy Learning Sanskrit gives the translation:
+
+- The seventh lord is conjoined with benefics;
+- or aspected by benefics;
+- or endowed with strength.
+
+Its morphology notes identify:
+
+- `जायाधीशः`: nominative masculine singular.
+- `शुभैः`: instrumental masculine plural; explicitly noted as used with
+  `युक्तः`.
+- `युक्तः`: nominative masculine singular participle.
+- `दृष्टः`: nominative masculine singular participle.
+- `वा`: indeclinable conjunction, "or".
+- `बलसंयुतः`: nominative masculine singular adjective.
+
+The source states that `युक्तः`, `दृष्टः`, and `बलसंयुतः` modify
+`जायाधीशः`.
+
+Pramāṇa's English machine translation instead renders the condition as
+the seventh lord being conjoined with or aspected by benefics and
+endowed with strength.
+
+Thus, the two translations differ in how they coordinate benefic
+association/aspect and strength.
+
+The morphology establishes agreement with `जायाधीशः`, but agreement alone
+does not settle the complete coordination structure. The explicit
+morphology note links `शुभैः` with `युक्तः`; whether the instrumental
+also supplies the understood agent of `दृष्टः`, and how `वा` scopes over
+the remaining expressions, require further syntactic examination.
+
+**Audit decision:** preserve both translation structures as competing
+readings. Neither is approved as the definitive interpretation.
+
+### 16.3 Verse 18.5 — `अस्ते` and the Locative Construction
+
+Text:
+
+`नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे ।`
+
+Enjoy Learning Sanskrit translates the conditions as:
+
+- the seventh lord in its debilitation sign;
+- in an enemy sign;
+- or situated in the seventh house;
+- or otherwise weak.
+
+Its morphology notes identify:
+
+- `नीचे`: locative masculine singular of `नीच`, agreeing with the
+  implied `कलत्रप`.
+- `शत्रुगृहे`: locative neuter singular.
+- `अस्ते`: locative masculine singular of `अस्त`; the source gives
+  "setting place" and "seventh house" as relevant meanings.
+- `निर्बले`: locative masculine singular of `निर्बल`.
+- `कलत्रपे`: locative masculine singular of `कलत्रप`.
+
+The same source describes `निर्बले च कलत्रपे` as a locative absolute
+construction.
+
+Pramāṇa's English machine translation renders `अस्ते` as "combust"
+and translates the verse's conditions as debilitation, enemy sign,
+combustion, or weakness.
+
+These are materially different interpretations of the same Sanskrit
+expression. The digital morphology and translation establish what each
+source proposes; they do not independently prove which interpretation
+the printed edition and its commentary intend.
+
+The exact relationship between the earlier locative expressions and
+`निर्बले च कलत्रपे`, including the scope of `वा` and `च`, also requires
+further contextual grammatical analysis.
+
+**Audit decision:** retain both the seventh-house and combustion readings
+as unresolved. Do not treat either as established.
+
+### 16.4 Source References and Evidence Limits
+
+- Enjoy Learning Sanskrit, BPHS 18.4:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-4/
+- Enjoy Learning Sanskrit, BPHS 18.5:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-5/
+- Pramāṇa, BPHS Chapter 18:
+  https://indike.org/pramana/in.astro.hora.yavana.brhatparasara.18
+- Arshavela, BPHS Chapter 18:
+  https://arshavela.com/text/j-bphs/18
+
+Pramāṇa explicitly labels its English renderings as machine translations.
+Enjoy Learning Sanskrit supplies word meanings and morphology notes.
+These sources are useful for identifying competing readings, but their
+agreement or disagreement is not a substitute for independent textual
+and grammatical verification.
+
+Still unresolved:
+
+- The complete coordination structure of verse 18.4.
+- Whether `शुभैः` is understood with both `युक्तः` and `दृष्टः`.
+- The scope of `वा` in verse 18.4.
+- The contextual meaning of `अस्ते` in verse 18.5.
+- The precise syntactic relationship and scope of `वा` and `च` in verse 18.5.
+- Whether the printed edition's commentary resolves these questions.
+
+### 16.5 Rule Approval Status
+
+No marriage prediction rule is approved by this comparison.
+
+No deterministic claim about illness, death, number of marriages, or
+marital outcome may be generated from these verses on the basis of this
+incomplete audit.
+
+`CLASSICAL_RULES` must remain empty.
