@@ -462,3 +462,125 @@ class LifeAreaD1LordEvidenceTests(unittest.TestCase):
         self.assertFalse(evidence["available"])
         self.assertEqual(evidence["status"], "duplicate_d1_planet_records")
         self.assertEqual(result["areas"][0]["applied_rules"], [])
+
+
+class LifeAreaD1D9ConsistencyTests(unittest.TestCase):
+    def _bhava(self, sign="मकर", house=10, planet="Mars"):
+        return {
+            "houses": [{
+                "house": 1,
+                "sign": "मेष",
+                "lord": "Mars",
+                "lord_state": {
+                    "available": True,
+                    "planet": planet,
+                    "sign": sign,
+                    "house": house,
+                },
+                "occupants": [],
+                "aspects": [],
+                "conjunctions": [],
+            }]
+        }
+
+    def _vargas(self, d1_sign="मकर", d1_house=10, d9_planets=None):
+        return {
+            "D1": {
+                "available": True,
+                "planet_analysis": [{
+                    "planet": "Mars",
+                    "sign": d1_sign,
+                    "house": d1_house,
+                }],
+            },
+            "D9": {
+                "available": True,
+                "planet_analysis": (
+                    d9_planets if d9_planets is not None else [
+                        {"planet": "Mars", "sign": "कर्क", "house": 4}
+                    ]
+                ),
+            },
+        }
+
+    def test_matching_d1_sources_are_consistent(self):
+        result = build_life_area_analysis(
+            self._bhava(), self._vargas()
+        )
+        evidence = result["areas"][0]["lord_analysis"]["d1_chart_evidence"]
+
+        self.assertEqual(evidence["consistency"]["status"], "consistent")
+        self.assertEqual(
+            [x["status"] for x in evidence["consistency"]["checks"]],
+            ["match", "match", "match"],
+        )
+        self.assertEqual(result["areas"][0]["applied_rules"], [])
+
+    def test_d1_sign_mismatch_is_reported_with_both_sources(self):
+        result = build_life_area_analysis(
+            self._bhava(), self._vargas(d1_sign="कुम्भ")
+        )
+        evidence = result["areas"][0]["lord_analysis"]["d1_chart_evidence"]
+
+        self.assertEqual(evidence["consistency"]["status"], "mismatch")
+        mismatch = evidence["consistency"]["mismatches"][0]
+        self.assertEqual(mismatch["field"], "sign")
+        self.assertEqual(mismatch["lord_state"], "मकर")
+        self.assertEqual(mismatch["d1_planet_analysis"], "कुम्भ")
+        self.assertEqual(result["areas"][0]["applied_rules"], [])
+
+    def test_missing_d1_comparison_fact_is_unavailable(self):
+        bhava = self._bhava()
+        bhava["houses"][0]["lord_state"].pop("house")
+
+        result = build_life_area_analysis(bhava, self._vargas())
+        evidence = result["areas"][0]["lord_analysis"]["d1_chart_evidence"]
+
+        self.assertEqual(evidence["consistency"]["status"], "unavailable")
+
+    def test_d1_planet_identity_mismatch_is_reported(self):
+        result = build_life_area_analysis(
+            self._bhava(planet="Venus"), self._vargas()
+        )
+        evidence = result["areas"][0]["lord_analysis"]["d1_chart_evidence"]
+
+        self.assertEqual(evidence["consistency"]["status"], "mismatch")
+        self.assertEqual(
+            evidence["consistency"]["mismatches"][0]["field"], "planet"
+        )
+
+    def test_d9_duplicate_planet_records_are_not_selected(self):
+        duplicate = [
+            {"planet": "Mars", "sign": "कर्क", "house": 4},
+            {"planet": "Mars", "sign": "मेष", "house": 1},
+        ]
+        result = build_life_area_analysis(
+            self._bhava(), self._vargas(d9_planets=duplicate)
+        )
+        item = result["areas"][0]["d9_evidence"]["planets"][0]
+
+        self.assertFalse(item["available"])
+        self.assertEqual(item["status"], "duplicate_records")
+        self.assertNotIn("facts", item)
+        self.assertEqual(result["areas"][0]["applied_rules"], [])
+
+    def test_d9_missing_planet_is_explicit(self):
+        result = build_life_area_analysis(
+            self._bhava(), self._vargas(d9_planets=[])
+        )
+        item = result["areas"][0]["d9_evidence"]["planets"][0]
+
+        self.assertFalse(item["available"])
+        self.assertEqual(item["status"], "unavailable")
+
+    def test_d9_identity_match_does_not_require_same_sign_or_house(self):
+        result = build_life_area_analysis(
+            self._bhava(), self._vargas()
+        )
+        item = result["areas"][0]["d9_evidence"]["planets"][0]
+
+        self.assertTrue(item["available"])
+        self.assertEqual(item["status"], "identity_match")
+        self.assertEqual(item["facts"]["sign"], "कर्क")
+        self.assertEqual(item["facts"]["house"], 4)
+        self.assertEqual(result["areas"][0]["applied_rules"], [])

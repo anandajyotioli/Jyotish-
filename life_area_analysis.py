@@ -338,14 +338,19 @@ def _d1_planet_evidence(
 
 
 
-def _d1_chart_planet_evidence(varga_analysis, planet_name):
-    """Return existing D1 planetary analysis as factual evidence only."""
+def _d1_chart_planet_evidence(varga_analysis, planet_name, lord_state=None):
+    """Compare D1 lord_state with D1 chart evidence without inference."""
     unavailable = {
         "available": False,
         "division": "D1",
         "planet": planet_name,
         "status": "d1_chart_evidence_unavailable",
         "facts": {},
+        "consistency": {
+            "status": "unavailable",
+            "checks": [],
+            "mismatches": [],
+        },
         "message": "D1 वर्गीय ग्रह-विश्लेषण वा सम्बन्धित ग्रहको विवरण उपलब्ध छैन।",
         "interpretation": None,
     }
@@ -373,6 +378,11 @@ def _d1_chart_planet_evidence(varga_analysis, planet_name):
         return {
             **unavailable,
             "status": "duplicate_d1_planet_records",
+            "consistency": {
+                "status": "unavailable",
+                "checks": [],
+                "mismatches": [],
+            },
             "message": "D1 विश्लेषणमा एउटै ग्रहका एकभन्दा बढी अभिलेख भेटिए; स्वतः छनोट गरिएको छैन।",
         }
 
@@ -389,23 +399,65 @@ def _d1_chart_planet_evidence(varga_analysis, planet_name):
         if item.get(key) is not None
     }
 
+    state = lord_state if isinstance(lord_state, dict) else {}
+    checks = []
+
+    comparisons = (
+        ("planet", state.get("planet"), item.get("planet")),
+        ("sign", state.get("sign"), item.get("sign")),
+        ("house", state.get("house"), item.get("house")),
+    )
+
+    for field, left, right in comparisons:
+        if left is None or right is None:
+            status = "unavailable"
+        elif left == right:
+            status = "match"
+        else:
+            status = "mismatch"
+
+        checks.append({
+            "field": field,
+            "status": status,
+            "lord_state": left,
+            "d1_planet_analysis": right,
+        })
+
+    mismatches = [
+        check for check in checks
+        if check["status"] == "mismatch"
+    ]
+
+    if mismatches:
+        consistency_status = "mismatch"
+    elif any(check["status"] == "unavailable" for check in checks):
+        consistency_status = "unavailable"
+    else:
+        consistency_status = "consistent"
+
     return {
         "available": True,
         "division": "D1",
         "planet": planet_name,
         "status": "factual_chart_analysis_only",
         "facts": facts,
+        "consistency": {
+            "status": consistency_status,
+            "checks": checks,
+            "mismatches": mismatches,
+        },
         "interpretation": None,
         "limitations": [
             "भावेशको अंश, नक्षत्र, पाद, वक्री र अस्त अवस्था मूल D1 lord_state बाट अलग सुरक्षित राखिएको छ।",
             "स्वामित्व, दृष्टि, युति, ग्रहसम्बन्ध र डिस्पोजिटर गणनात्मक विवरण मात्र हुन्।",
+            "D1 का स्रोतबीच तथ्य बाझिएमा कुनै स्रोतलाई स्वतः सही मानिएको छैन।",
             "यी तथ्यबाट स्वतः शुभ-अशुभ वा जीवनफल निष्कर्ष निकालिएको छैन।",
         ],
     }
 
 
 def _d9_planet_evidence(varga_analysis, relevant_planets):
-    """Return D9 facts for D1-relevant planets; never infer predictions."""
+    """Return identity-checked D9 facts without silently selecting duplicates."""
     unavailable = {
         "available": False,
         "division": "D9",
@@ -426,13 +478,6 @@ def _d9_planet_evidence(varga_analysis, relevant_planets):
     if not isinstance(raw_planets, list):
         return unavailable
 
-    by_name = {
-        item.get("planet"): item
-        for item in raw_planets
-        if isinstance(item, dict)
-        and isinstance(item.get("planet"), str)
-    }
-
     selected = []
     seen = set()
 
@@ -441,39 +486,72 @@ def _d9_planet_evidence(varga_analysis, relevant_planets):
             continue
         seen.add(name)
 
-        fact = by_name.get(name)
-        if not isinstance(fact, dict):
+        matches = [
+            item for item in raw_planets
+            if isinstance(item, dict) and item.get("planet") == name
+        ]
+
+        if not matches:
             selected.append({
                 "planet": name,
                 "available": False,
+                "status": "unavailable",
                 "message": "यस ग्रहको D9 स्थिति उपलब्ध छैन।",
             })
             continue
 
+        if len(matches) > 1:
+            selected.append({
+                "planet": name,
+                "available": False,
+                "status": "duplicate_records",
+                "message": "D9 विश्लेषणमा एउटै ग्रहका एकभन्दा बढी अभिलेख भेटिए; स्वतः छनोट गरिएको छैन।",
+            })
+            continue
+
+        fact = matches[0]
         keys = (
             "planet", "planet_np", "sign", "sign_index", "house",
             "dignity", "owned_houses", "aspects_given",
             "aspects_received", "conjunctions", "dispositor",
         )
+        facts = {
+            key: fact.get(key)
+            for key in keys
+            if fact.get(key) is not None
+        }
+
         selected.append({
             "planet": name,
             "available": True,
-            "facts": {
-                key: fact.get(key)
-                for key in keys
-                if fact.get(key) is not None
+            "status": (
+                "identity_match"
+                if fact.get("planet") == name
+                else "identity_mismatch"
+            ),
+            "identity_check": {
+                "requested_planet": name,
+                "d9_planet": fact.get("planet"),
+                "status": (
+                    "match"
+                    if fact.get("planet") == name
+                    else "mismatch"
+                ),
             },
+            "facts": facts,
         })
 
     return {
         "available": True,
         "division": "D9",
         "ascendant_sign": d9.get("ascendant_sign"),
-        "comparison_method": "D1_relevant_planets_located_in_D9",
+        "comparison_method": "planet_identity_only",
         "planets": selected,
         "status": "factual_comparison_only",
         "interpretation": None,
         "limitations": [
+            "D1 र D9 मा एउटै ग्रहको पहिचान मात्र तुलना गरिएको छ; राशि र भाव समान हुनुपर्ने अपेक्षा गरिएको छैन।",
+            "D9 मा duplicate अभिलेख भेटिए स्वतः कुनै अभिलेख छनोट गरिएको छैन।",
             "D9 तथ्यलाई D1 को समान भावसँग स्वतः समान अर्थ दिइएको छैन।",
             "D9 स्थिति मात्रबाट D1 को फल पुष्टि वा रद्द गरिएको छैन।",
             "स्रोत, सर्त र अपवाद प्रमाणित नभएसम्म कुनै फलादेश नियम लागू हुँदैन।",
@@ -560,7 +638,9 @@ def build_life_area_analysis(bhava_analysis, varga_analysis=None):
             number, house.get("lord"), house.get("lord_state")
         )
         lord_result["d1_chart_evidence"] = _d1_chart_planet_evidence(
-            varga_analysis, house.get("lord")
+            varga_analysis,
+            house.get("lord"),
+            house.get("lord_state"),
         )
         lord_placement = _lord_placement_analysis(
             number,
