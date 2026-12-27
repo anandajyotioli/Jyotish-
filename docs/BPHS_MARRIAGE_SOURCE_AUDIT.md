@@ -1174,3 +1174,98 @@ Nevertheless, the exact compound formation and grammatical force of `मन्�
 This is an internal contextual finding, not final rule approval.
 
 `CLASSICAL_RULES` must remain empty.
+
+## 22. Grammatical and Contextual Analysis — `स्वोच्चगे तु विशेषेण` in BPHS 18.6
+
+### 22.1 Text Under Examination
+
+BPHS 18.6 reads:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।`
+`स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥`
+
+The present section examines:
+- `स्वोच्चगे`;
+- `तु विशेषेण`;
+- the relation of `स्वोच्चगे` to `जायाधीशे शुभेक्षिते`;
+- whether the benefic-aspect condition necessarily applies to the exaltation condition.
+
+### 22.2 Morphological Observation — `स्वोच्चगे`
+
+The consulted secondary grammatical resource analyses `स्वोच्चगे` as a locative singular masculine form associated with the compound `स्वोच्चग`.
+
+The form is compatible in gender, number and case with `जायाधीशे`, also locative singular masculine.
+
+This morphological agreement supports reading the expression as referring to the same seventh-house lord. It does not, by itself, establish the full syntactic construction.
+
+Reference:
+https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-6/
+
+### 22.3 Internal Parallel — BPHS 18.14
+
+The same chapter contains:
+
+`दारेशे स्वोच्चराशिस्थे मदे शुभसमन्विते`
+
+The expression `दारेशे स्वोच्चराशिस्थे` explicitly connects the lord of the spouse/seventh house with placement in an exaltation sign.
+
+This is a relevant internal parallel for interpreting `स्वोच्चगे` in 18.6 as placement in exaltation.
+
+The parallel supports the lexical and astrological sense; it is not a substitute for a full grammatical commentary on 18.6.
+
+### 22.4 Internal Parallel — BPHS 18.22
+
+The chapter also reads:
+
+`दारेशे शुभराशिस्थे स्वोच्चस्वर्क्षगतो भृगुः ।`
+
+Here `स्वोच्च` and `स्वर्क्ष` occur as distinguishable elements in the expression describing Venus.
+
+The consulted translation interprets them respectively as exaltation and own sign.
+
+This is important because it cautions against translating `स्वोच्च` alone as both "own sign" and "exaltation sign".
+
+Reference:
+https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-22/
+
+### 22.5 `तु विशेषेण` — Provisional Syntax
+
+`तु` is an indeclinable particle whose contextual force may include contrast, qualification or emphasis.
+
+`विशेषेण` is an instrumental singular form used adverbially in the sense of especially or particularly.
+
+The combination `तु विशेषेण` therefore supports an emphatic reading of the exaltation condition.
+
+The printed Santhanam translation also presents exaltation as a particularly emphasized condition.
+
+However, the exact scope of the emphasis and its syntactic relation to the preceding clause require caution. The particle and adverb alone do not conclusively settle whether the benefic-aspect qualification is repeated elliptically in the second condition.
+
+### 22.6 Condition Structure — What Is Supported
+
+The verse contains:
+- `मन्दभे शुक्रगेहे वा` — alternative sign-placement expressions;
+- `जायाधीशे शुभेक्षिते` — a locative expression connecting the seventh-house lord with benefic aspect;
+- `स्वोच्चगे तु विशेषेण` — an emphatic exaltation expression.
+
+The morphology and internal parallels support understanding `स्वोच्चगे` as the seventh-house lord being in exaltation.
+
+The following points remain unresolved:
+- whether `शुभेक्षिते` qualifies only the preceding sign-placement alternatives or also the exaltation condition;
+- whether the second condition is an independent elliptical clause or a continuation of the first construction;
+- the exact syntactic scope of `वा` and `तु`.
+
+No condition should be silently added or removed in implementation until these questions are resolved from stronger grammatical or classical commentary evidence.
+
+### 22.7 Provisional Finding
+
+The most strongly supported provisional meaning of `स्वोच्चगे` in BPHS 18.6 is "when the seventh-house lord is in exaltation".
+
+The translation "in its own sign of exaltation" is potentially misleading if it conflates exaltation with own-sign placement.
+
+BPHS 18.14 and 18.22 provide useful internal parallels distinguishing exaltation from own-sign terminology.
+
+The exact scope of `तु विशेषेण` and the benefic-aspect condition remains open.
+
+This is a grammatical and contextual finding, not final approval of an executable marriage rule.
+
+`CLASSICAL_RULES` must remain empty.
