@@ -1004,13 +1004,13 @@ The locative forms `मन्दभे` and `शुक्रगेहे` appear
 
 The printed English translation is consistent with the broad interpretation that the seventh lord's placement in a Saturn-related or Venus-ruled sign, together with benefic aspect, is one condition, while exaltation is specially emphasized. This remains a translation-level interpretation, not an approved evaluator rule.
 
-### 19.4 `मन्दभे` — Meaning Not Yet Settled
+### 19.4 `मन्दभे` — Lexical Meaning and Compound Still Under Review
 
-The secondary resource associates `मन्द` with slowness and Saturn, but also gives a broader malefic-sign interpretation.
+The Monier-Williams and V. S. Apte dictionaries both record `मन्द` as a masculine noun meaning the planet Saturn. The Santhanam printed English translation also renders the expression in 18.6 as a sign of Saturn. The internal Chapter 18 parallels `मन्दक्षेत्र` and `मन्दराशि` provide further contextual support for the Saturn interpretation.
 
-The printed English translation uses Saturn's sign. Other digital translations also use Saturn.
+The lexical meaning of `मन्द` as Saturn is therefore supported by the consulted dictionaries and the chapter's internal usage.
 
-The exact lexical and contextual scope of `मन्दभे` has not yet been established through a sufficiently authoritative Sanskrit lexicon or critical textual commentary.
+However, this does not by itself establish the complete compound formation, grammatical force, or exact contextual meaning of `मन्दभे`. The broader interpretation "any malefic planet's sign" is not established by the evidence examined so far.
 
 Therefore, the evaluator must not silently expand this expression to every malefic planet's sign.
 
@@ -1030,7 +1030,7 @@ This provides a plausible grammatical explanation for the OCR surface form. It d
 Still required:
 
 - Independent verification of the locative absolute construction.
-- Authoritative lexical evidence for `मन्दभ`.
+- Further examination of the compound formation and contextual meaning of `मन्दभे`, including authoritative classical commentary.
 - Independent parsing of the relationship between `मन्दभे`, `शुक्रगेहे`, and `जायाधीशे शुभेक्षिते`.
 - Independent confirmation of the second-half condition involving `स्वोच्चगे`.
 - Comparison with the printed Sanskrit image and the provenance of other textual witnesses.
@@ -1049,7 +1049,7 @@ The Santhanam printed English translation, however, specifically renders this ex
 - The Santhanam translation is narrower and specifically names Saturn.
 - The consulted digital Sanskrit reproductions preserve the expression `मन्दभे`; they do not, by themselves, settle its full lexical scope.
 
-Until an authoritative Sanskrit lexicon and relevant classical commentary are checked, the audit must preserve this difference. The evaluator must not generalize `मन्दभे` to every malefic planet's sign.
+The dictionary evidence is now sufficient to establish `मन्द` as a recognized name of Saturn. The Santhanam translation and internal Chapter 18 parallels support the Saturn-related interpretation in this context. However, the exact compound formation and grammatical force of `मन्दभे` still require authoritative classical commentary or independently verified parsing. The evaluator must not generalize the expression to every malefic planet's sign.
 
 The expression `स्वोच्चगे` is treated by the secondary resource as referring to exaltation. It must not be confused with `स्वक्षेत्र` (own sign). The exact force of `स्व`, the compound construction, and its relation to the preceding condition still require independent review.
 
@@ -1312,7 +1312,7 @@ They do not agree in gender with masculine `जायाधीशे`. Therefore
 
 A plausible construction is that they express alternative sign-placement circumstances associated with the seventh lord, with `वा` marking an alternative. The exact syntactic attachment still requires a fuller traditional commentary or independently verified parsing.
 
-The grammar alone does not establish whether `मन्दभे` means specifically Saturn's sign or a broader category.
+The grammatical form alone does not establish the compound's complete meaning. However, the lexical evidence for `मन्द` as Saturn, the Santhanam translation, and the internal Chapter 18 parallels support the Saturn-related interpretation more strongly than the unrestricted "any malefic's sign" interpretation. The precise compound formation and contextual force of `मन्दभे` remain open.
 
 ### 23.4 The Additional Form `स्वोच्चगे`
 
