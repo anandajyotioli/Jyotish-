@@ -1626,3 +1626,100 @@ The English translation supports the translator's Saturn/Venus sign and exaltati
 - Do not alter the normalized verse, approve a marriage evaluator rule, or infer a new condition from the extracted string.
 
 No new marriage rule is approved by this section.
+
+## 27. Internal Lexical Contrast — `मन्दभे` and `पापर्क्षे`
+
+### 27.1 BPHS 18.19 — Occurrence of `पापर्क्षे`
+
+The commonly reproduced digital text of BPHS 18.19 reads:
+
+`सप्तमेशे स्वनीचस्थे पापर्क्षे पापसंयुते ।
+सप्तमे क्लीवराश्यंशे द्विभार्यो जातको भवेत् ॥१९॥`
+
+The expression `पापर्क्षे` occurs in a condition concerning the seventh lord. This is an internal Chapter 18 occurrence of an expression formed with `पाप` and `ऋक्ष`.
+
+Digital text references:
+- Karma Sakha, BPHS Chapter 18, verse 18.19: https://karmasakha.com/texts/brihat-parashara-hora-shastra/18
+- Arshavela, BPHS Chapter 18, verse 18.19: https://arshavela.com/text/j-bphs/18
+
+These are digital reproductions. Their agreement does not establish independent manuscript witnesses or critical-edition status.
+
+### 27.2 Lexical Range of `भम्`
+
+V. S. Apte's *The Practical Sanskrit-English Dictionary* records `भम्` with meanings including a star, lunar mansion, planet, and sign of the zodiac.
+
+Reference:
+- Apte dictionary entry `भ`: https://www.bhagavadgita.org.in/apte?word=%E0%A4%AD
+- Dictionary cross-reference: https://kosha.sanskrit.today/word/sa/bha
+
+This lexical range makes a zodiacal interpretation of the final element in `मन्दभे` possible. It does not, by itself, establish the exact compound formation or prove that the complete expression means "Saturn's sign".
+
+### 27.3 Comparison with BPHS 18.6
+
+The verse under audit reads:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।
+स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥`
+
+The internal comparison is:
+
+- BPHS 18.6 uses `मन्दभे`.
+- BPHS 18.19 uses `पापर्क्षे`.
+- Chapter 18 also contains `मन्दक्षेत्र` in 18.13 and `मन्दराशि` in 18.25.
+- The Santhanam printed English translation of 18.6 explicitly interprets the first expression as a sign of Saturn.
+
+The Saturn-sign interpretation of `मन्दभे` is supported provisionally by the lexical use of `मन्द` for Saturn, the internal Chapter 18 expressions `मन्दक्षेत्र` and `मन्दराशि`, and the Santhanam printed English translation.
+
+However, the comparison with `पापर्क्षे` must not be treated as evidence of a semantic opposition. The dictionaries consulted give overlapping meanings for `भम्` and `ऋक्षम्`, particularly star, lunar mansion, and zodiacal sign. The cited entry for `भम्` additionally includes "planet"; that meaning is not included in the cited `ऋक्षम्` entry. The two expressions may therefore overlap semantically even though their lexical formations differ.
+
+### 27.4 Limits of the Comparison
+
+The following questions remain unresolved:
+
+- The precise compound analysis and grammatical derivation of `मन्दभे`.
+- Whether `मन्द` is functioning specifically as the proper planetary name Saturn in this compound.
+- Whether the use of `पापर्क्षे` in 18.19 was intended as a deliberate contrast with `मन्दभे` in 18.6.
+- Whether an authoritative classical commentary explicitly explains either expression.
+- Whether the digital readings reflect the same underlying textual witness.
+
+No new marriage rule or evaluator condition is approved by this comparison. The evidence supports a provisional lexical preference, not final textual or grammatical proof.
+
+### 27.5 Reassessment — Semantic Overlap Between `भम्` and `ऋक्षम्`
+
+A closer dictionary comparison changes the evidentiary value of the contrast proposed above.
+
+Apte's dictionary gives `भम्` meanings including:
+- a star;
+- a lunar mansion or asterism;
+- a planet;
+- a sign of the zodiac.
+
+The same dictionary gives `ऋक्षम्` meanings including:
+- a star or constellation;
+- a lunar mansion;
+- a sign of the zodiac;
+- the star under which a person is born.
+
+References:
+- V. S. Apte, *The Practical Sanskrit-English Dictionary*, entry `भ`: https://www.bhagavadgita.org.in/apte?word=%E0%A4%AD
+- V. S. Apte, *The Practical Sanskrit-English Dictionary*, entry `ऋक्ष`: https://kosha.sanskrit.today/word/sa/%E0%A4%8B%E0%A4%95%E0%A5%8D%E0%A4%B7
+- Monier-Williams, entry `ऋक्ष`: https://sanskrit.uohyd.ac.in/SKT/MW/46.html
+
+Consequently, `पापर्क्षे` in 18.19 cannot be used to prove that `मन्दभे` in 18.6 belongs to a mutually exclusive semantic category. The two final lexical elements share some astronomical meanings in the consulted dictionaries, particularly star, lunar mansion, and zodiacal sign; the cited `भम्` entry additionally lists "planet", whereas the cited `ऋक्षम्` entry does not.
+
+The forms are not identical:
+- `मन्दभे` contains the element `भ`.
+- `पापर्क्षे` contains the element `ऋक्ष`.
+
+This lexical difference is observable, but it does not by itself establish a difference in the astrological category intended by the author. A specific contrast would require contextual or commentarial evidence beyond dictionary definitions.
+
+The revised evidentiary position is therefore:
+
+1. `मन्द` as a name of Saturn is supported by the dictionaries and Chapter 18 parallels.
+2. The Saturn-sign reading of `मन्दभे` is also supported by the Santhanam translator's explicit English rendering.
+3. The comparison with `पापर्क्षे` does not independently strengthen that reading by semantic opposition.
+4. The exact compound analysis and intended scope of `मन्दभे` remain unresolved.
+
+This reassessment corrects the earlier overstatement. It does not establish a final grammatical derivation or approve a marriage rule.
+
+`CLASSICAL_RULES` must remain empty.
