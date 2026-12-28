@@ -1356,6 +1356,38 @@ This section records a grammatical test only. It does not approve a marriage pre
 
 
 
+### 23.7 Whitney's Locative Construction — Additional Possibility for `स्वोच्चगे`
+
+William Dwight Whitney's *Sanskrit Grammar*, Section 303, provides an additional general grammatical distinction relevant to the second half of this verse.
+
+Section 303 describes the locative as expressing a sphere, condition, or circumstance. Section 303(d) further notes that a participle may sometimes be omitted, with a copula such as `sati` understood. Whitney gives examples including `dūre bhaye`, interpreted as "the cause of fear being remote".
+
+Reference:
+- William Dwight Whitney, *Sanskrit Grammar*, Chapter IV, Section 303(d): https://en.wikisource.org/wiki/Sanskrit_Grammar_(Whitney)/Chapter_IV
+
+This evidence adds a grammatical possibility to the examination of `स्वोच्चगे`:
+
+1. It may be connected with `जायाधीशे` as a locative form referring to the same implied seventh lord.
+2. It may form part of an elliptical locative expression in which a copula such as `सति` is understood.
+3. It may express a locative state or circumstance without necessarily being a separate fully expressed clause.
+
+These are possibilities permitted by general Sanskrit grammatical usage. Whitney's examples do not constitute a BPHS-specific parsing of this verse.
+
+The Cambridge Introduction to Sanskrit describes the ordinary locative absolute as a noun or pronoun and a participle both in the locative case. The pair `जायाधीशे शुभेक्षिते` remains compatible with that ordinary pattern. The form `स्वोच्चगे`, however, requires a separate syntactic assessment; matching case, gender, and number alone does not prove that it is an additional member of the same construction.
+
+Reference:
+- A. M. Ruppel, *The Cambridge Introduction to Sanskrit*, Chapter 36, "Locative and Genitive Absolute": https://www.cambridge.org/highereducation/books/the-cambridge-introduction-to-sanskrit/F582EC3F55C22CFDC95FACAE05C0A5D6/absolute-constructions-pronouns-iv/99BCD9C6B3A9E930A91A05A11A1A0268
+
+The new evidence therefore broadens the grammatical possibilities but does not decide:
+- whether `स्वोच्चगे` is syntactically attached to `जायाधीशे`;
+- whether an implied `सति` is intended;
+- whether exaltation is an independent alternative or shares the benefic-aspect qualification;
+- the exact scope of `तु विशेषेण`.
+
+No BPHS-specific commentary establishing one of these constructions has been verified here. The grammatical question remains open.
+
+This addition does not establish a new marriage condition, prediction, or executable rule. `CLASSICAL_RULES` must remain empty.
+
 ## 24. Digital Text-Witness and Translation Comparison — BPHS 18.6
 
 ### 24.1 Scope and Method
