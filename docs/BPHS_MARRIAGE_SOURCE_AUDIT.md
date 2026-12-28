@@ -1723,3 +1723,140 @@ The revised evidentiary position is therefore:
 This reassessment corrects the earlier overstatement. It does not establish a final grammatical derivation or approve a marriage rule.
 
 `CLASSICAL_RULES` must remain empty.
+
+
+## 28. BPHS 18.6 — Pada Analysis and Anvaya
+
+### 28.1 Scope and Evidence Classification
+
+This section examines the grammatical relationships among the expressions in BPHS 18.6. It distinguishes:
+
+1. Sanskrit forms reproduced in commonly available digital texts.
+2. Modern grammatical descriptions and translations.
+3. Interpretive questions that remain unresolved.
+
+The Enjoy Learning Sanskrit page provides word meanings and morphological analysis. It is a modern secondary grammatical aid, not a critical edition, manuscript witness, or classical commentary.
+
+Reference:
+- Enjoy Learning Sanskrit, BPHS 18.6:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-6/
+
+The Siva.sh page provides an English translation identifying Saturn's sign, Venus's sign, benefic aspect, and exaltation. This is translation evidence, not an independent grammatical authority.
+
+Reference:
+- Siva.sh, BPHS 18.6:
+  https://www.siva.sh/brihat-parashara-hora-shastra/18/6
+
+### 28.2 Pada Division
+
+The commonly reproduced verse can provisionally be divided into these lexical units:
+
+- `मन्दभे`
+- `शुक्रगेहे`
+- `वा`
+- `जायाधीशे`
+- `शुभेक्षिते`
+- `स्वोच्चगे`
+- `तु`
+- `विशेषेण`
+- `बहुभार्यः`
+- `नरः`
+- `भवेत्`
+
+This division identifies the visible lexical units. It does not by itself settle their syntactic attachment.
+
+### 28.3 Morphological Observations
+
+The modern grammatical analysis identifies these forms:
+
+| Form | Morphological observation | Evidentiary limit |
+|---|---|---|
+| `मन्दभे` | Locative neuter singular, as analysed from `मन्दभ` | Exact compound meaning remains disputed |
+| `शुक्रगेहे` | Locative neuter singular, from `शुक्रगृह` | Venus's sign is the conventional astrological interpretation |
+| `जायाधीशे` | Locative masculine singular | Refers contextually to the lord of the wife / seventh lord |
+| `शुभेक्षिते` | Locative masculine singular, past passive participle | Agreement with `जायाधीशे` is grammatically plausible |
+| `स्वोच्चगे` | Locative masculine singular | May agree with the implied seventh lord; syntactic scope is unresolved |
+| `विशेषेण` | Instrumental singular used adverbially | "Especially" or "particularly" is a plausible contextual rendering |
+| `बहुभार्यः` | Masculine nominative singular adjective | Agrees with `नरः` |
+| `नरः` | Masculine nominative singular | Subject of `भवेत्` |
+| `भवेत्` | Third-person singular optative of `भू` | Expresses a potential or contemplated result in this context |
+
+These observations follow the cited modern grammatical aid. They are not a substitute for verification against an authoritative Sanskrit edition.
+
+### 28.4 `जायाधीशे शुभेक्षिते` — Locative Absolute
+
+Both words are masculine locative singular:
+
+- `जायाधीशे` — the seventh lord.
+- `शुभेक्षिते` — aspected by a benefic.
+
+Their matching case, gender, and number support a Locative Absolute analysis. The modern grammatical source explicitly adopts this analysis.
+
+A cautious provisional sense is:
+
+"When the seventh lord is aspected by a benefic..."
+
+This construction is grammatically plausible. The printed Sanskrit glyphs and an authoritative classical commentary have not independently confirmed the complete syntactic analysis.
+
+### 28.5 `मन्दभे शुक्रगेहे वा` — Location Alternatives
+
+Both `मन्दभे` and `शुक्रगेहे` are analysed as neuter locative singular forms.
+
+The particle `वा` ordinarily expresses an alternative or disjunction. A plausible contextual reading is that the seventh lord is located in one of the specified signs or sign-classes.
+
+However, these two neuter locative expressions do not agree in gender with masculine `जायाधीशे`. Their precise syntactic relationship therefore cannot be established merely by matching endings.
+
+Questions requiring further grammatical investigation include:
+
+1. Whether these locatives function as circumstantial expressions associated with the seventh lord.
+2. Whether an omitted participle or copula is understood.
+3. Whether these expressions are syntactically integrated with the Locative Absolute or form a compressed parallel condition.
+
+None of these possibilities is established as the final derivation.
+
+### 28.6 `स्वोच्चगे तु विशेषेण` — Exaltation Clause
+
+`स्वोच्चगे` is masculine locative singular and is compatible in form with the implied `जायाधीशे`.
+
+`विशेषेण` is instrumental singular and can function adverbially as "especially" or "particularly". `तु` can mark contrast, transition, or emphasis.
+
+A plausible reading is:
+
+"Especially when [the seventh lord] is in its exaltation..."
+
+This is consistent with modern translations. Nevertheless, an important question remains unresolved:
+
+Does the benefic-aspect qualification expressed by `शुभेक्षिते` also apply to the exaltation condition, or does `स्वोच्चगे तु विशेषेण` state a distinct or additional condition?
+
+The case forms and conjunction alone do not settle this scope question. Modern translations are interpretive evidence, not conclusive proof of the author's intended syntax.
+
+### 28.7 Provisional Anvaya
+
+The following is a working interpretive arrangement, not a reconstructed critical text:
+
+`मन्दभे शुक्रगेहे वा [स्थिते] जायाधीशे शुभेक्षिते, स्वोच्चगे तु विशेषेण, बहुभार्यो नरः भवेत्।`
+
+The bracketed `स्थिते` is supplied only to make the possible sense explicit. It is not present in the quoted verse and must not be represented as an attested textual reading.
+
+In this provisional arrangement, `स्थिते` is understood as a masculine locative singular form agreeing with `जायाधीशे`; the preceding locatives are tentatively associated with the implied placement. This is an interpretive reconstruction, not a confirmed syntactic derivation.
+
+The arrangement captures a plausible reading in which the seventh lord's sign placement and benefic aspect form a condition, while exaltation receives additional emphasis. It does not prove whether the exaltation condition is independent of benefic aspect.
+
+### 28.8 Findings and Open Questions
+
+Supported provisionally:
+
+1. `जायाधीशे शुभेक्षिते` has a strong formal basis for a Locative Absolute reading.
+2. `मन्दभे` and `शुक्रगेहे` are locative neuter forms.
+3. `स्वोच्चगे` is locative masculine singular and can agree with an implied seventh lord.
+4. `वा` expresses an alternative, while `विशेषेण` plausibly adds emphasis.
+
+Not established:
+
+1. The final compound derivation and exact meaning of `मन्दभे`.
+2. The exact syntactic attachment of the first two locatives.
+3. Whether benefic aspect is required in the exaltation condition.
+4. Whether `तु` introduces a separate condition or emphasizes the preceding one.
+5. Whether an authoritative classical commentary confirms this complete anvaya.
+
+No executable marriage rule is approved by this grammatical analysis. `CLASSICAL_RULES` must remain empty.
