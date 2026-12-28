@@ -1677,7 +1677,7 @@ However, the comparison with `पापर्क्षे` must not be treated a
 The following questions remain unresolved:
 
 - The precise compound analysis and grammatical derivation of `मन्दभे`.
-- Whether `मन्द` is functioning specifically as the proper planetary name Saturn in this compound.
+- Whether `मन्द` in this compound specifically denotes Saturn. The dictionaries establish `मन्द` as a recognized name of Saturn, but that lexical fact alone does not prove that this is its intended contextual function in BPHS 18.6.
 - Whether the use of `पापर्क्षे` in 18.19 was intended as a deliberate contrast with `मन्दभे` in 18.6.
 - Whether an authoritative classical commentary explicitly explains either expression.
 - Whether the digital readings reflect the same underlying textual witness.
