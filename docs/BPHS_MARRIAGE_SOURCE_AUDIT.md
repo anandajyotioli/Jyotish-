@@ -2260,3 +2260,59 @@ The newly retrieved OCR excerpts require the following distinctions:
 - Lines 14669–14682 belong to a different topic and are excluded from this marriage audit.
 
 No diplomatic Sanskrit transcription or executable marriage rule is approved from these OCR excerpts. Printed-page verification remains necessary. `CLASSICAL_RULES` remains unchanged.
+
+### 31.7 Khemraj Commentary and Giridhara OCR Search Boundary
+
+#### Khemraj Hindi Commentary
+
+The Khemraj OCR excerpt at `khemraj_djvu.txt` lines 7745–7790
+contains the heading `सप्तम भाव फल` and Hindi prose commentary.
+The excerpt includes the following interpretations in connection
+with the seventh-house discussion:
+
+1. A seventh lord strengthened by own-sign, exaltation, or
+   retrogression-related conditions is associated by the commentator
+   with multiple wives.
+2. The commentator states that inimical-sign, debilitation, or
+   combustion conditions may be associated with the wives not
+   surviving, even where plurality is indicated.
+3. A condition involving the lord of Saturn's occupied sign,
+   exceptional exaltation with Saturn, and benefic association or
+   aspect is interpreted as indicating more than one woman.
+4. The commentator explicitly says that the stated yoga should
+   also be examined from Venus.
+
+These are summaries of the Khemraj Hindi commentary OCR, not
+diplomatic transcriptions. The wording and exact verse-to-commentary
+mapping still require printed-page verification. They must not be
+treated as independently verified Sanskrit rules.
+
+#### Giridhara Hindi Commentary Search
+
+The following Giridhara OCR regions were inspected:
+
+- Lines 6390–6435: damaged Sanskrit verse text, including material
+  following the passage broadly corresponding to verses 155–156.
+- Lines 6425–6475: predominantly Sanskrit verses, approximately
+  verses 160–171.
+- Lines 6470–6505: predominantly Sanskrit marriage-timing verses,
+  approximately verses 171–181.
+- A targeted Hindi-prose pattern search over lines 6300–6600
+  returned no convincing Hindi commentary matches. Matches for
+  `विवाह` were Sanskrit verse text, not Hindi prose.
+
+This negative OCR search result does not establish that the
+Giridhara edition lacks a Hindi commentary. OCR may omit, corrupt,
+or fail to recognize the relevant prose, and the inspected range
+may not contain every relevant page.
+
+#### Evidence Boundary
+
+Khemraj commentary evidence and Giridhara OCR search results are
+kept separate. No claim is made that Giridhara confirms the Khemraj
+commentary. Similar Sanskrit OCR fragments do not establish
+independent manuscript witnesses or identical commentary readings.
+
+Printed-page verification of both editions remains necessary.
+No executable marriage rule is approved from these OCR excerpts.
+`CLASSICAL_RULES` remains unchanged.
