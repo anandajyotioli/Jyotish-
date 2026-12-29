@@ -2145,3 +2145,104 @@ must not be conflated with the Sanskrit verse itself.
 
 The printed Sanskrit reading and its grammatical construction require
 independent verification before implementation.
+
+## 31. Khemraj and Giridhara OCR: Verses 155–156 and Commentary
+
+### 31.1 Khemraj Sanskrit OCR: Verse 155
+
+The available Khemraj OCR gives the following passage:
+
+`कलत्रेशे बहुगुणे तुगवक्रादिहेतुभि ॥ बहूभायांन्तरं विद्याच्छन्रुनीचास्तगेषु च ॥ १५५॥`
+
+The OCR is visibly corrupted. In particular, the exact readings of
+`तुगवक्रादिहेतुभि` and the following compound require printed-page
+verification.
+
+The passage is kept separate from verse 156. Its OCR appears to
+discuss strength-related conditions of the seventh-house lord and
+enemy-sign, debilitation, or combustion conditions. This is a
+provisional description of the OCR, not an approved diplomatic
+transcription or a final grammatical interpretation.
+
+### 31.2 Khemraj Sanskrit OCR: Verse 156
+
+The available Khemraj OCR reads:
+
+`परमोच्चगते मन्दाधिनाथे मन्दराशौ शुभखेचरेण दृष्टे. अथवा मृगुसदने तुगे बहुभार्यं प्रवदंति बुद्धिमन्तः ॥ १५६॥`
+
+The OCR reading `मृगुसदने` is uncertain. It must not silently be
+corrected to `भृगुसदने` without checking the printed page.
+
+The reading `मन्दाधिनाथे` and the construction of the first half
+also require printed-page verification. The OCR alone does not
+establish the exact syntax or the scope of `अथवा`.
+
+### 31.3 Khemraj Hindi Commentary on Verses 155–156
+
+The available Hindi commentary OCR states, in substance:
+
+- A seventh-house lord made strong by own sign, exaltation,
+  retrogression, and similar factors is associated with many wives.
+- In an enemy sign, debilitation, or combustion, the wives are
+  described as not surviving, despite plurality.
+- The lord of the sign occupied by Saturn, when exceptionally
+  exalted together with Saturn and joined or aspected by a benefic,
+  is associated with more than one woman.
+- The same yoga is also to be examined from Venus.
+
+These are statements of the Khemraj Hindi commentator as represented
+by OCR. They are not a substitute for the Sanskrit wording, and
+their precise relationship to verses 155 and 156 must be checked
+against the printed commentary before being treated as a verified
+edition-level reading.
+
+The commentary's explanation must not be merged into the Sanskrit
+verse as though every explanatory condition were explicitly present
+in that verse.
+
+### 31.4 Giridhara Sanskrit OCR Cross-Check
+
+The Giridhara OCR contains a passage in the corresponding seventh-
+house section:
+
+`परमोच्चगते मंदाधिनाये मंदराश्चौ ञुभखेचरेण ... अयवा ... ग्गुसदने तुगे ...`
+
+The OCR is substantially corrupted. Its verse number is also
+unreliable (`१९६६४` in the extracted text). The passage resembles
+the Khemraj OCR in its sequence and wording, but the available
+extraction does not establish a clean Sanskrit reading.
+
+A targeted search of the available Giridhara OCR did not retrieve
+a corresponding Hindi commentary passage. This is only a limitation
+of the searchable OCR; it does not prove that the printed edition
+contains no commentary on the passage.
+
+### 31.5 Comparative Evidentiary Assessment
+
+1. Khemraj OCR preserves a readable, though imperfect, sequence for
+   verses 155 and 156.
+2. Khemraj Hindi commentary OCR explicitly explains the Saturn-sign
+   lord condition and says to examine the same yoga from Venus.
+3. Giridhara OCR preserves a similar-looking Sanskrit passage, but
+   its damaged words and verse number prevent diplomatic
+   transcription.
+4. The available OCR does not establish whether the two editions
+   derive from independent manuscript witnesses.
+5. The reading `मृगुसदने` remains unresolved; `भृगुसदने` is only a
+   possible emendation and is not adopted as verified text.
+6. The conditions described in the Hindi commentary remain
+   commentary evidence, not automatically executable Sanskrit rules.
+7. No rule is approved for `CLASSICAL_RULES`.
+
+### 31.6 Required Verification Before Rule Extraction
+
+The next source-critical step is direct verification of the printed
+Khemraj and Giridhara pages containing verses 155–156 and the
+associated Hindi commentary. The verification must record the
+edition, printed page, exact Sanskrit reading, commentary wording,
+and any visible textual variants separately.
+
+Until that evidence is available, the Sanskrit text, its grammar,
+and the commentator's application remain distinct evidentiary
+layers. No marriage prediction rule is to be implemented from
+these OCR excerpts alone.
