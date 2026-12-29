@@ -261,7 +261,14 @@ Primary edition:
 Santhanam translation:
 - The 7th lord in its own sign or exaltation is translated as giving full happiness through wife/marriage.
 - This confirms the English rendering in the inspected digital copy.
-- The extracted PDF text does not clearly expose the Sanskrit wording of verse 1. Exact Sanskrit collation against the printed Santhanam page remains pending.
+- The extracted PDF text does not clearly expose the Sanskrit wording of verse 1. The printed page image has therefore been examined separately using OCR; this provides supporting evidence but not definitive glyph-level verification.
+
+Printed-page OCR cross-check (Santhanam, Vol. I, printed page 160):
+- OCR of the original-resolution page initially read the final verb inconsistently as `आविशेत्`.
+- OCR of the 3× enhanced page, using both page-layout modes, favored `आदिशेत्`; one output imperfectly rendered it as `आदिशंत्`.
+- A separate enlarged crop of the verse also returned `आदिशेत्`.
+- The crop OCR contains other recognition errors, including `थक्ष्ये` for the expected `वक्ष्ये` and `पुर्णम्` for `पूर्णम्`. These errors demonstrate why OCR output must not be treated as a diplomatic transcription.
+- The repeated enhanced/cropped OCR reading `आदिशेत्` agrees with the parallel digital Sanskrit reading. It is therefore the best-supported provisional reading of the final verb in the available evidence, but direct visual confirmation of the printed glyphs remains outstanding.
 
 Parallel digital Sanskrit reading:
 जायाभावफलं वक्ष्ये शृणु त्वं द्विजसत्तम ।
@@ -276,7 +283,7 @@ Preliminary rule facts:
 - The verse does not explicitly specify house placement, aspects, conjunctions, combustion, D9 conditions, or a quantitative strength threshold.
 
 Unresolved:
-- Verify exact Sanskrit wording from the printed Santhanam page.
+- Directly verify the printed Sanskrit glyphs on the Santhanam page; OCR and digital-text agreement remain supporting, not conclusive, evidence.
 - Verify the meaning and scope of "स्त्रीसुखम्" in context.
 - Determine whether other verses in the same chapter qualify or modify this result.
 - Identify any applicable general rules, exceptions, or cancellation principles from verified sources.
