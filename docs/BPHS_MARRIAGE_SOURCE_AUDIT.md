@@ -2086,3 +2086,62 @@ independently establish a complete executable astrological rule.
 No rule is approved for `CLASSICAL_RULES`. Further rule implementation
 requires a verified printed reading and a defensible interpretation
 of its conditions.
+
+## 30. Santhanam Chapter 18, Printed Page 161: Text-Layer Cross-Check
+
+### 30.1 Extraction
+
+The Santhanam PDF was extracted for printed page 161 (PDF page 160)
+using both `pdftotext -layout` and `pdftotext -raw`.
+
+Both extraction modes preserve substantial English translation and
+commentary text, but the Sanskrit text is heavily corrupted. These
+text-layer results are not accepted as a diplomatic transcription
+of the Sanskrit verses.
+
+### 30.2 Translator's Headings and Translation
+
+The page labels verse 3:
+
+`EXCESSIVE LIBIDINOUSNESS/DEATH OF WIFE`
+
+The accompanying English translation says that Venus in the seventh
+is associated with excessive libidinousness, and Venus joining a
+malefic in any house is associated with loss of wife.
+
+The English heading is an editorial heading, not part of the Sanskrit
+verse.
+
+The translation under verses 4–5 associates strength of the seventh
+lord and benefic conjunction/aspect with a happy and fortunate wife.
+It associates debilitation, combustion, or an inimical placement with
+sick wives and plurality of wives.
+
+These statements are recorded as the Santhanam translator's
+presentation. The damaged Sanskrit extraction does not independently
+verify their exact grammatical basis.
+
+### 30.3 Translator's Notes
+
+The notes following verses 4–5 discuss plurality of wives and sickness
+in relation to the seventh lord's debilitation, combustion, or inimical
+placement. A sentence concerning the justification for plurality is
+corrupted in both text extractions and cannot safely be reconstructed.
+
+The notes also discuss delay and disappointment in marriage and
+sickness of the spouse. These are commentary-level explanations and
+must not be conflated with the Sanskrit verse itself.
+
+### 30.4 Evidentiary Decision
+
+1. The English translation and notes are identifiable in the PDF text
+   layer, but the Sanskrit verses on this page are not reliably
+   recoverable from that layer.
+2. The editorial heading for verse 3 is not primary Sanskrit evidence.
+3. The translation's plurality-of-wives claim is not, by itself,
+   sufficient to establish the syntax or scope of the Sanskrit rule.
+4. The corrupted sentence in the notes remains unresolved.
+5. No executable rule is approved for `CLASSICAL_RULES`.
+
+The printed Sanskrit reading and its grammatical construction require
+independent verification before implementation.
