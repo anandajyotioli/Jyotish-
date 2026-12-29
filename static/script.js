@@ -1643,34 +1643,48 @@ const dashaUiLabels = {
 
 const dashaPhalaLabels = {
   ne: {
-    heading:"दशा फलादेश", planet:"दशा स्वामी", conditions:"विशेष अवस्था",
-    favorable:"अनुकूल पक्ष", challenges:"चुनौती तथा सावधानी",
-    remedy:"परम्परागत उपाय", mantra:"मन्त्र", meaning:"अर्थ",
-    method:"विधि", weekday:"सम्बन्धित बार", caution:"सावधानी",
-    unavailable:"दशा फलादेश उपलब्ध छैन।"
+    heading:"दशा ग्रहस्थिति", planet:"दशा स्वामी", conditions:"देखिएका अवस्था",
+    favorable:"प्रमाणित अनुकूल फल", challenges:"प्रमाणित चुनौती",
+    remedy:"उपाय", mantra:"मन्त्र", meaning:"अर्थ", method:"विधि",
+    weekday:"सम्बन्धित बार", caution:"प्रमाणीकरण स्थिति",
+    unavailable:"दशा ग्रहस्थिति उपलब्ध छैन।",
+    periodLords:"तीन तहका दशा स्वामी", maha:"महादशा", antara:"अन्तर्दशा",
+    pratyantara:"प्रत्यन्तर्दशा", house:"भाव", sign:"राशि सूचकाङ्क",
+    longitude:"दीर्घांश", dignity:"ग्रहको अवस्था", facts:"ग्रहगत तथ्य",
+    noPrediction:"प्रमाणित नियम नभएकाले फलादेश दिइएको छैन।"
   },
   hi: {
-    heading:"दशा फलादेश", planet:"दशा स्वामी", conditions:"विशेष स्थिति",
-    favorable:"अनुकूल पक्ष", challenges:"चुनौतियाँ और सावधानियाँ",
-    remedy:"पारंपरिक उपाय", mantra:"मंत्र", meaning:"अर्थ",
-    method:"विधि", weekday:"संबंधित वार", caution:"सावधानी",
-    unavailable:"दशा फलादेश उपलब्ध नहीं है।"
+    heading:"दशा ग्रहस्थिति", planet:"दशा स्वामी", conditions:"दर्ज स्थितियाँ",
+    favorable:"प्रमाणित अनुकूल फल", challenges:"प्रमाणित चुनौतियाँ",
+    remedy:"उपाय", mantra:"मंत्र", meaning:"अर्थ", method:"विधि",
+    weekday:"संबंधित वार", caution:"सत्यापन स्थिति",
+    unavailable:"दशा ग्रहस्थिति उपलब्ध नहीं है।",
+    periodLords:"तीन स्तरों के दशा स्वामी", maha:"महादशा", antara:"अंतर्दशा",
+    pratyantara:"प्रत्यंतरदशा", house:"भाव", sign:"राशि सूचकांक",
+    longitude:"दीर्घांश", dignity:"ग्रह की स्थिति", facts:"ग्रह संबंधी तथ्य",
+    noPrediction:"प्रमाणित नियम उपलब्ध न होने से फलादेश नहीं दिया गया है।"
   },
   en: {
-    heading:"Dasha Interpretation", planet:"Dasha Lord",
-    conditions:"Special Conditions", favorable:"Favorable Indications",
-    challenges:"Challenges and Cautions", remedy:"Traditional Remedies",
-    mantra:"Mantra", meaning:"Meaning", method:"Method",
-    weekday:"Associated Weekday", caution:"Caution",
-    unavailable:"Dasha interpretation is unavailable."
+    heading:"Dasha Planetary Facts", planet:"Dasha Lord", conditions:"Recorded Conditions",
+    favorable:"Verified Favorable Results", challenges:"Verified Challenges",
+    remedy:"Remedies", mantra:"Mantra", meaning:"Meaning", method:"Method",
+    weekday:"Associated Weekday", caution:"Verification Status",
+    unavailable:"Dasha planetary facts are unavailable.",
+    periodLords:"Three Dasha Levels", maha:"Mahadasha", antara:"Antardasha",
+    pratyantara:"Pratyantardasha", house:"House", sign:"Sign Index",
+    longitude:"Longitude", dignity:"Dignity", facts:"Planetary Facts",
+    noPrediction:"No prediction is provided without verified rules."
   },
   sa: {
-    heading:"दशाफलविचारः", planet:"दशेशः",
-    conditions:"विशेषस्थितयः", favorable:"अनुकूलफलानि",
-    challenges:"आव्हानानि सावधानताश्च", remedy:"पारम्परिकोपायाः",
-    mantra:"मन्त्रः", meaning:"अर्थः", method:"विधिः",
-    weekday:"सम्बद्धवासरः", caution:"सावधानी",
-    unavailable:"दशाफलविचारः उपलब्धः नास्ति।"
+    heading:"दशाग्रहस्थितयः", planet:"दशेशः", conditions:"अभिलिखितस्थितयः",
+    favorable:"प्रमाणितानुकूलफलानि", challenges:"प्रमाणिताः समस्याः",
+    remedy:"उपायाः", mantra:"मन्त्रम्", meaning:"अर्थः", method:"विधिः",
+    weekday:"सम्बद्धवासरः", caution:"प्रमाणीकरणस्थितिः",
+    unavailable:"दशाग्रहस्थितयः अनुपलब्धाः।",
+    periodLords:"दशानां त्रयः स्तराः", maha:"महादशा", antara:"अन्तर्दशा",
+    pratyantara:"प्रत्यन्तर्दशा", house:"भावः", sign:"राशिसूचकाङ्कः",
+    longitude:"दीर्घांशः", dignity:"ग्रहावस्था", facts:"ग्रहविषयकानि तथ्यानि",
+    noPrediction:"प्रमाणितनियमाभावात् फलादेशः न दीयते।"
   }
 };
 
@@ -1745,6 +1759,7 @@ function dashaPeriodTable(periods, level) {
   `;
 }
 
+
 function renderDashaPhala(data) {
   const lang = dashaLanguage();
   const L = dashaPhalaLabels[lang] || dashaPhalaLabels.ne;
@@ -1754,37 +1769,40 @@ function renderDashaPhala(data) {
     return `<p>${escapeHTML(L.unavailable)}</p>`;
   }
 
-  const esc = v => escapeHTML(String(v ?? ""));
-  const list = v => {
-    if (!Array.isArray(v)) v = v ? [v] : [];
-    return v.map(x => {
-      if (x && typeof x === "object") {
-        x = x.text || x.description || x.name || x.meaning || "";
-      }
-      return `<li>${esc(x)}</li>`;
-    }).join("");
+  const esc = v => escapeHTML(String(v ?? "—"));
+  const planets = Array.isArray(f.period_planets) ? f.period_planets : [];
+  const levelLabels = {
+    mahadasha: L.maha,
+    antardasha: L.antara,
+    pratyantardasha: L.pratyantara
   };
-  const p = f.planet || {};
-  const r = f.remedy || {};
-  const section = (title, value) => {
-    const items = list(value);
-    return items ? `<h4>${esc(title)}</h4><ul>${items}</ul>` : "";
-  };
+
+  const planetRows = planets.map(item => {
+    const facts = Array.isArray(item.facts) ? item.facts.join(", ") : "";
+    const details = item.available
+      ? `<small>${esc(L.house)}: ${esc(item.house)}</small>
+         <small>${esc(L.sign)}: ${esc(item.sign_index)}</small>
+         <small>${esc(L.longitude)}: ${esc(item.longitude)}</small>
+         <small>${esc(L.dignity)}: ${esc(item.dignity)}</small>
+         ${facts ? `<small>${esc(L.facts)}: ${esc(facts)}</small>` : ""}`
+      : `<small>${esc(item.message)}</small>`;
+
+    return `<div class="panchang-item">
+      <span>${esc(levelLabels[item.level] || item.level_name || item.level)}</span>
+      <strong>${esc(item.name || item.key)}</strong>
+      ${details}
+    </div>`;
+  }).join("");
 
   return `
     <section class="result-card" style="margin-top:18px;">
       <h4>${esc(f.title || L.heading)}</h4>
-      <p><strong>${esc(L.planet)}:</strong> ${esc(p.name || p.key || "—")}</p>
-      ${p.dignity ? `<p>${esc(p.dignity)}</p>` : ""}
-      ${section(L.conditions, f.conditions)}
-      ${section(L.favorable, f.favorable)}
-      ${section(L.challenges, f.challenges)}
-      <h4>${esc(L.remedy)}</h4>
-      ${r.mantra_sanskrit ? `<p><strong>${esc(L.mantra)}:</strong> ${esc(r.mantra_sanskrit)}</p>` : ""}
-      ${r.meaning ? `<p><strong>${esc(L.meaning)}:</strong> ${esc(r.meaning)}</p>` : ""}
-      ${r.method ? `<p><strong>${esc(L.method)}:</strong> ${esc(r.method)}</p>` : ""}
-      ${r.weekday ? `<p><strong>${esc(L.weekday)}:</strong> ${esc(r.weekday)}</p>` : ""}
-      ${f.caution ? `<p class="status-message info"><strong>${esc(L.caution)}:</strong> ${esc(f.caution)}</p>` : ""}
+      <h4>${esc(L.periodLords)}</h4>
+      <div class="panchang-grid">${planetRows}</div>
+      ${f.interpretation_message
+        ? `<p class="status-message info">${esc(f.interpretation_message)}</p>` : ""}
+      ${f.caution
+        ? `<p class="status-message info"><strong>${esc(L.caution)}:</strong> ${esc(f.caution)}</p>` : ""}
     </section>
   `;
 }

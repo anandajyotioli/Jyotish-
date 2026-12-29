@@ -946,178 +946,161 @@ def get_dasha_phala(
     pratyantardasha_lord: Optional[str] = None,
     language: str = "ne",
 ) -> Dict[str, Any]:
+    """Return chart facts for the three Vimshottari period lords.
+
+    This function deliberately does not turn generic planetary themes,
+    dignity, combustion or retrogression into personal predictions.
+    Classical interpretation remains unavailable until verified rules
+    and their conditions/exceptions are implemented.
     """
-    Generate multilingual Dasha interpretation.
-
-    positions:
-        Existing chart planet-position dictionary.
-
-    mahadasha_lord:
-        Main Vimshottari Dasha planet.
-
-    antardasha_lord:
-        Optional sub-period planet.
-
-    pratyantardasha_lord:
-        Optional sub-sub-period planet.
-
-    language:
-        ne, hi, en or sa
-    """
-
     language = _get_language(language)
     labels = LABELS[language]
 
     if not isinstance(positions, dict):
-        return {
-            "success": False,
-            "error": labels["not_available"],
-        }
+        return {"success": False, "error": labels["not_available"]}
 
-    if mahadasha_lord not in SUPPORTED_PLANETS:
-        return {
-            "success": False,
-            "error": "Invalid Mahadasha lord",
-        }
+    periods = (
+        ("mahadasha", mahadasha_lord),
+        ("antardasha", antardasha_lord),
+        ("pratyantardasha", pratyantardasha_lord),
+    )
 
-    if antardasha_lord and antardasha_lord not in SUPPORTED_PLANETS:
-        return {
-            "success": False,
-            "error": "Invalid Antardasha lord",
-        }
+    for level, lord in periods:
+        if lord is not None and lord not in SUPPORTED_PLANETS:
+            return {"success": False, "error": f"Invalid {level} lord"}
 
-    if pratyantardasha_lord and pratyantardasha_lord not in SUPPORTED_PLANETS:
-        return {
-            "success": False,
-            "error": "Invalid Pratyantardasha lord",
-        }
+    if not mahadasha_lord:
+        return {"success": False, "error": labels["not_available"]}
 
-    planet = mahadasha_lord
-    position = _get_planet(positions, planet)
+    translations = {
+        "ne": {
+            "title": "विंशोत्तरी दशा ग्रहस्थिति",
+            "status": "शास्त्रीय फलादेश प्रमाणीकरण बाँकी",
+            "no_prediction": "प्रमाणित शास्त्रीय नियम र आवश्यक अपवाद परीक्षण उपलब्ध नभएकाले शुभ–अशुभ फलादेश दिइएको छैन।",
+            "missing": "यस ग्रहको जन्मकुण्डली विवरण उपलब्ध छैन।",
+            "retrograde": "वक्री",
+            "combust": "अस्त",
+        },
+        "hi": {
+            "title": "विंशोत्तरी दशा ग्रहस्थिति",
+            "status": "शास्त्रीय फलादेश का सत्यापन बाकी है",
+            "no_prediction": "प्रमाणित शास्त्रीय नियम और आवश्यक अपवाद-परीक्षण उपलब्ध न होने के कारण शुभ-अशुभ फलादेश नहीं दिया गया है।",
+            "missing": "इस ग्रह का जन्मकुंडली विवरण उपलब्ध नहीं है।",
+            "retrograde": "वक्री",
+            "combust": "अस्त",
+        },
+        "en": {
+            "title": "Vimshottari Dasha Planetary Facts",
+            "status": "Classical interpretation not yet verified",
+            "no_prediction": "Favorable or unfavorable predictions are withheld because verified classical rules and their exception checks are not yet available.",
+            "missing": "Birth-chart data for this planet is unavailable.",
+            "retrograde": "Retrograde",
+            "combust": "Combust",
+        },
+        "sa": {
+            "title": "विंशोत्तरीदशायाः ग्रहस्थितयः",
+            "status": "शास्त्रीयफलादेशस्य प्रमाणीकरणम् अवशिष्टम्",
+            "no_prediction": "प्रमाणिताः शास्त्रीयनियमाः आवश्यकापवादपरीक्षणानि च अनुपलब्धानि; अतः शुभाशुभफलादेशः न दीयते।",
+            "missing": "अस्य ग्रहस्य जन्मकुण्डलीविवरणम् अनुपलब्धम्।",
+            "retrograde": "वक्रः",
+            "combust": "अस्तः",
+        },
+    }
+    text = translations[language]
 
-    if not position:
-        return {
-            "success": False,
-            "error": labels["not_available"],
-        }
+    level_names = {
+        "ne": {
+            "mahadasha": "महादशा",
+            "antardasha": "अन्तर्दशा",
+            "pratyantardasha": "प्रत्यन्तर्दशा",
+        },
+        "hi": {
+            "mahadasha": "महादशा",
+            "antardasha": "अन्तर्दशा",
+            "pratyantardasha": "प्रत्यन्तर्दशा",
+        },
+        "en": {
+            "mahadasha": "Mahadasha",
+            "antardasha": "Antardasha",
+            "pratyantardasha": "Pratyantardasha",
+        },
+        "sa": {
+            "mahadasha": "महादशा",
+            "antardasha": "अन्तर्दशा",
+            "pratyantardasha": "प्रत्यन्तर्दशा",
+        },
+    }
 
-    content = PLANET_DATA[planet]
-    translated = content[language]
+    period_planets = []
+    for level, lord in periods:
+        if lord is None:
+            continue
 
-    house = _valid_house(position.get("house"))
+        position = _get_planet(positions, lord)
+        if not position:
+            period_planets.append({
+                "level": level,
+                "key": lord,
+                "name": PLANET_DATA[lord][language]["name"],
+                "available": False,
+                "message": text["missing"],
+            })
+            continue
 
-    favorable = list(translated["positive"])
-    challenges = list(translated["negative"])
+        dignity = _localized_dignity(position.get("dignity"), language)
+        facts = []
+        if position.get("retrograde") is True:
+            facts.append(text["retrograde"])
+        if position.get("combust") is True:
+            facts.append(text["combust"])
 
-    house_theme = None
+        period_planets.append({
+            "level": level,
+            "level_name": level_names[language][level],
+            "key": lord,
+            "name": PLANET_DATA[lord][language]["name"],
+            "available": True,
+            "house": _valid_house(position.get("house")),
+            "sign_index": position.get("sign_index"),
+            "longitude": position.get("longitude"),
+            "dignity": dignity,
+            "retrograde": position.get("retrograde") is True,
+            "combust": position.get("combust") is True,
+            "facts": facts,
+        })
 
-    if house:
-        house_theme = HOUSE_THEMES[house].get(language)
+    main = next(
+        (item for item in period_planets if item["level"] == "mahadasha"),
+        None,
+    )
+    if not main or not main.get("available"):
+        return {"success": False, "error": labels["not_available"]}
 
-        if language == "ne":
-            favorable.append(
-                f"दशानाथ {house} भावमा भएकाले "
-                f"{house_theme} सम्बन्धी विषय सक्रिय हुन सक्छन्।"
-            )
-        elif language == "hi":
-            favorable.append(
-                f"दशानाथ {house}वें भाव में होने से "
-                f"{house_theme} से जुड़े विषय सक्रिय हो सकते हैं।"
-            )
-        elif language == "en":
-            favorable.append(
-                f"With the Dasha lord in house {house}, "
-                f"matters related to {house_theme} may become more prominent."
-            )
-        else:
-            favorable.append(
-                f"{house}मे भावे स्थितः दशानाथः "
-                f"{house_theme} विषयान् सक्रियान् कर्तुमर्हति।"
-            )
-
-    conditions = _get_planet_condition(position, labels)
-
-    if position.get("combust") is True:
-        if language == "ne":
-            challenges.append("अस्त अवस्थाले ग्रहसम्बन्धी विषयमा दबाब वा अवरोध देखाउन सक्छ।")
-        elif language == "hi":
-            challenges.append("अस्त अवस्था ग्रह से जुड़े विषयों में दबाव या बाधा दिखा सकती है।")
-        elif language == "en":
-            challenges.append("Combustion may indicate pressure or complications in the planet's themes.")
-        else:
-            challenges.append("अस्तत्वेन ग्रहसम्बद्धविषयेषु बाधा सम्भवति।")
-
-    if position.get("retrograde") is True:
-        if language == "ne":
-            challenges.append("वक्री अवस्थालाई परम्परामा पुनर्विचार, ढिलाइ वा असामान्य अनुभवसँग जोडिन्छ।")
-        elif language == "hi":
-            challenges.append("वक्री अवस्था परंपरा में पुनर्विचार, विलंब या असामान्य अनुभव से जोड़ी जाती है।")
-        elif language == "en":
-            challenges.append("Retrogression is traditionally associated with review, delay or unusual experiences.")
-        else:
-            challenges.append("वक्रत्वं पुनर्विचारस्य विलम्बस्य च सूचकं मन्यते।")
-
-    mantra = content["mantra"]
-
-    method = translated["method"]
-    meaning = translated["meaning"]
-
-    result = {
+    return {
         "success": True,
-
         "language": language,
-
-        "title": labels["title"],
-
+        "title": text["title"],
         "period": {
             "mahadasha": mahadasha_lord,
             "antardasha": antardasha_lord,
             "pratyantardasha": pratyantardasha_lord,
         },
-
         "planet": {
-            "key": planet,
-            "name": translated["name"],
-            "house": house,
-            "sign_index": position.get("sign_index"),
-            "longitude": position.get("longitude"),
-            "retrograde": position.get("retrograde", False),
-            "combust": position.get("combust", False),
-            "dignity": _localized_dignity(position.get("dignity"), language),
+            "key": main["key"],
+            "name": main["name"],
+            "house": main.get("house"),
+            "sign_index": main.get("sign_index"),
+            "longitude": main.get("longitude"),
+            "dignity": main.get("dignity"),
+            "retrograde": main.get("retrograde", False),
+            "combust": main.get("combust", False),
         },
-
-        "house_theme": house_theme,
-
-        "conditions": conditions,
-
-        "favorable": favorable,
-
-        "challenges": challenges,
-
-        "remedy": {
-            "mantra_sanskrit": mantra,
-            "meaning": meaning,
-            "method": method,
-            "weekday": WEEKDAY_TRANSLATIONS[language][planet],
-        },
-
-        "caution": labels["caution_text"],
+        "period_planets": period_planets,
+        "conditions": main.get("facts", []),
+        "favorable": [],
+        "challenges": [],
+        "remedy": {},
+        "interpretation_status": "verification_pending",
+        "interpretation_message": text["no_prediction"],
+        "caution": text["status"],
     }
-
-    # Include other period lords as context.
-    # Their detailed combined interpretation will be added
-    # after the actual frontend/API data contract is verified.
-
-    if antardasha_lord:
-        result["antardasha_context"] = {
-            "planet": antardasha_lord,
-            "name": PLANET_DATA[antardasha_lord][language]["name"],
-        }
-
-    if pratyantardasha_lord:
-        result["pratyantardasha_context"] = {
-            "planet": pratyantardasha_lord,
-            "name": PLANET_DATA[pratyantardasha_lord][language]["name"],
-        }
-
-    return result
