@@ -1611,6 +1611,134 @@ The scope of `वा` and the force of `तु विशेषेण` still requ
 
 No executable marriage rule or deterministic prediction is authorized by this page-image confirmation alone. The rule remains unregistered pending further verification.
 
+
+### 25.11 Comparative syntactic assessment — BPHS 18.1 and 18.6
+
+#### Purpose and scope
+
+This section compares the printed reading of BPHS 18.6 with the internal
+wording of BPHS 18.1 and with available digital grammatical and translation
+resources. It assesses the three proposed readings of `स्वोच्चगे` without
+claiming that a modern translation constitutes an authoritative classical
+commentary.
+
+The verified Santhanam printed reading of 18.6 remains:
+
+`मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।
+स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥`
+
+#### A. `स्वोच्चगे` related to the implied seventh lord
+
+BPHS 18.1 reads:
+
+`जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् ॥१॥`
+
+In 18.1, `जायाधिपे` is locative masculine singular. The following
+`स्वभे` and `स्वोच्चे` express the own-sign and exaltation conditions
+associated with the seventh lord in the received wording and in the
+consulted translations.
+
+In 18.6, `जायाधीशे` and `स्वोच्चगे` are likewise locative masculine
+singular. The internal parallel therefore supports reading `स्वोच्चगे`
+as referring to the same seventh lord, with an understood or continuing
+subject.
+
+The consulted digital word analysis also explicitly relates `स्वोच्चगे`
+to the implied `जायाधीशे`. This is supporting grammatical evidence, not
+an independent manuscript witness or a traditional commentary.
+
+Assessment: A is the best-supported reading among the three proposals.
+
+#### B. `स्वोच्चगे` as a separate locative condition
+
+A separate locative phrase is not impossible merely because `स्वोच्चगे`
+is masculine locative singular. The particle `तु` can mark contrast,
+emphasis, or transition, and `विशेषेण` can function adverbially as
+"especially" or "particularly".
+
+However, neither the case ending nor `तु विशेषेण` alone proves that
+exaltation is a wholly independent rule unrelated to the seventh lord
+condition expressed immediately before it.
+
+The internal parallel in 18.1 and the consulted translation tradition
+favour continuity of the seventh-lord subject.
+
+Assessment: B remains grammatically conceivable as a broad syntactic
+description, but a wholly independent condition is not established.
+
+#### C. All expressions as separate, independent alternatives
+
+The proposal that `मन्दभे`, `शुक्रगेहे`, `जायाधीशे शुभेक्षिते`, and
+`स्वोच्चगे` are four independent alternatives is not adequately
+supported.
+
+The conjunction of the locative forms and the placement of `वा` do not
+by themselves establish four separate result-producing rules. The
+consulted translations more commonly understand the first two
+expressions as alternative sign placements associated with the seventh
+lord, with benefic aspect as a further qualification, and exaltation
+as a particularly emphasized condition.
+
+The precise syntactic scope of `वा` should nevertheless not be declared
+finally settled solely from those translations.
+
+Assessment: C, if it means four fully independent alternatives, is
+unsupported and should not be adopted as the working interpretation.
+
+#### Comparative result
+
+| Proposal | Assessment | Evidentiary basis |
+|---|---|---|
+| A: `स्वोच्चगे` refers to the seventh lord | Preferred | Internal parallel in 18.1; matching masculine locative; consulted word analysis and translations |
+| B: exaltation is a wholly independent condition | Not established | `तु विशेषेण` permits emphasis or contrast but does not prove an unrelated subject or rule |
+| C: all four expressions are independent alternatives | Unsupported | Does not adequately account for the phrase grouping and the consulted translation pattern |
+
+#### Provisional anvaya
+
+The most defensible working reading is that the verse concerns the
+seventh lord; the Saturn-sign and Venus-sign expressions describe
+alternative placements, the benefic-aspect expression qualifies the
+seventh-lord condition, and exaltation is emphasized as a particularly
+significant condition of that same lord.
+
+This is a provisional syntactic reading, not a claim that every
+dependency or the exact scope of `वा` has been conclusively established.
+
+#### Source hierarchy and limitations
+
+1. Santhanam, Brihat Parashara Hora Shastra, Volume I, printed p. 161:
+   direct evidence for the wording in that examined edition only.
+2. BPHS 18.1: internal textual parallel.
+3. Digital Sanskrit text and word analysis:
+   secondary grammatical aid, not a manuscript witness.
+4. Modern translations:
+   evidence of interpretive reception, not proof of original syntax.
+5. No verified traditional commentary resolving every dependency has
+   yet been established in this audit.
+
+Consulted digital resources:
+
+- BPHS Chapter 18 text:
+  https://karmasakha.com/texts/brihat-parashara-hora-shastra/18
+- BPHS 18.1 word analysis:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-1/
+- BPHS 18.6 word analysis:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-18/verse-6/
+- BPHS 18.6 translation:
+  https://www.siva.sh/brihat-parashara-hora-shastra/18/6
+
+#### Rule-registration decision
+
+This comparison supports a preferred reading but does not by itself
+authorize a deterministic marriage-count prediction or a software rule.
+The exact scope of `वा`, the force of `तु`, the relevant textual
+tradition, and the historical meaning and application of `बहुभार्यः`
+require further source-critical review.
+
+`CLASSICAL_RULES` must remain empty. No executable marriage rule is
+approved by this section alone.
+
+
 ## 26. Santhanam PDF Text-Extraction Discrepancy — Verse 18.6
 
 ### 26.1 Common Digital Reading
