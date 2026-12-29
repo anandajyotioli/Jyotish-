@@ -2024,3 +2024,65 @@ Not established:
 5. Whether an authoritative classical commentary confirms this complete anvaya.
 
 No executable marriage rule is approved by this grammatical analysis. `CLASSICAL_RULES` must remain empty.
+
+## 29. Khemraj and Giridhara Edition Cross-Check
+
+### 29.1 Khemraj OCR Evidence
+
+The Khemraj DjVuTXT contains a verse numbered 156 in the seventh-house
+chapter, with wording beginning:
+
+`परमोच्चगते मन्दाधिनाथे मन्दराशौ शुभखेचरेण दृष्टे`
+
+The OCR continues with a reference to `मृगुसदने` (possibly `भृगुसदने`) (the exact reading
+requires printed-page verification).
+
+The page-number metadata maps scan leaf 156 to printed page 121
+(confidence 100; pageProb 97). This is metadata-supported page mapping,
+not direct visual verification of the printed page.
+
+The Hindi commentary OCR around lines 7766–7770 explains the passage
+through the strength of the seventh-house lord and a Saturn-related
+condition, and says that the same yoga is also examined from Venus.
+These are the commentator's explanations as represented by OCR.
+
+### 29.2 Giridhara OCR Evidence
+
+The Giridhara DjVuTXT places a similar-looking verse in the seventh-house
+chapter, between the OCR passages numbered 155 and 157. The relevant
+text occurs around lines 6389–6390.
+
+The verse number is corrupted in OCR (`१९६६४`) and cannot be established
+from that transcription alone.
+
+The page-number metadata maps scan leaf 109 to printed page 21, but its
+confidence is zero. Therefore page 21 is not accepted as a verified
+printed page number.
+
+The searches and excerpt examined so far did not identify a clear Hindi
+commentary for this verse. This limited OCR search does not prove that
+the edition contains no commentary.
+
+### 29.3 Comparative Evidentiary Assessment
+
+1. Khemraj and Giridhara OCR contain substantially similar wording for
+   a verse concerning multiple wives.
+2. OCR corruption prevents either transcription from being treated as
+   a fully verified diplomatic reading.
+3. Similarity between these two printed editions does not establish
+   independent manuscript witnesses or the original archetypal reading.
+4. Khemraj's Hindi explanation is commentary evidence, not by itself
+   proof of the verse's syntax or universally applicable rule.
+5. Giridhara's commentary status remains unresolved; absence from the
+   searched OCR terms is not proof of absence from the edition.
+
+### 29.4 Current Decision
+
+These materials strengthen the evidence that a multiple-wife verse
+circulated in the consulted editions. They do not resolve the
+grammatical scope questions recorded in Section 28, nor do they
+independently establish a complete executable astrological rule.
+
+No rule is approved for `CLASSICAL_RULES`. Further rule implementation
+requires a verified printed reading and a defensible interpretation
+of its conditions.
