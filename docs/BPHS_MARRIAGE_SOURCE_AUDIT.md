@@ -1582,6 +1582,35 @@ Accordingly, the digital reading `विशेषेण` and the OCR reading `�
 
 No executable marriage rule or marriage-count prediction is approved. `CLASSICAL_RULES` must remain empty.
 
+### 25.10 Direct visual verification — Santhanam Vol. I, printed p. 161
+
+The supplied Santhanam Volume I PDF was inspected at page-image level. The relevant passage is on printed page 161 (PDF page 160), Chapter 18, verse 6.
+
+The printed text reads:
+
+मन्दभे शुक्रगेहे वा जायाधीशे शुभेक्षिते ।
+स्वोच्चगे तु विशेषेण बहुभार्यो नरो भवेत् ॥६॥
+
+The following readings are visually confirmed in this particular printed edition:
+
+| Form | Finding |
+|---|---|
+| `जायाधीशे` | Printed locative form; earlier OCR variant `जायाधीशो` is not the printed reading. |
+| `शुभेक्षिते` | Printed form; earlier OCR variant `शुभेक्षितः` is not the printed reading. |
+| `विशेषेण` | Printed form; earlier OCR output `विशेषण` is an OCR error. |
+
+This confirms the wording of the examined Santhanam edition only. It does not establish the reading of every manuscript or the original BPHS archetype. Earlier OCR results remain preserved as historical audit evidence, not as independent textual witnesses.
+
+#### Grammatical and interpretive limits
+
+The corrected printed forms improve the basis for grammatical analysis but do not settle the syntactic scope of `स्वोच्चगे`.
+
+`जायाधीशे शुभेक्षिते` is a plausible locative construction. `स्वोच्चगे` is also locative masculine singular and may relate to the implied seventh lord, but inflectional compatibility alone does not establish its syntactic attachment.
+
+The scope of `वा` and the force of `तु विशेषेण` still require adequate grammatical and classical-source analysis. This visual check does not establish whether exaltation is an independent alternative or qualifies the preceding condition.
+
+No executable marriage rule or deterministic prediction is authorized by this page-image confirmation alone. The rule remains unregistered pending further verification.
+
 ## 26. Santhanam PDF Text-Extraction Discrepancy — Verse 18.6
 
 ### 26.1 Common Digital Reading
