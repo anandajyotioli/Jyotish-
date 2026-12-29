@@ -2246,3 +2246,17 @@ Until that evidence is available, the Sanskrit text, its grammar,
 and the commentator's application remain distinct evidentiary
 layers. No marriage prediction rule is to be implemented from
 these OCR excerpts alone.
+
+
+### Additional Giridhara OCR boundary check
+
+<!-- GIRIDHARA_OCR_LINES_6279_6391 -->
+
+The newly retrieved OCR excerpts require the following distinctions:
+
+- Lines 6279–6292 concern progeny-related material. They are not evidence for the marriage rules under review.
+- Lines 6383–6391 contain the marriage-related passage corresponding broadly to verses 152–156. The OCR has damaged Sanskrit words and verse numbering, including forms such as `१५२३`, `१९५`, and `१९६६४`. These are retained as OCR artifacts, not silently corrected.
+- The fragments around verses 155–156 resemble the Khemraj OCR passage, but this similarity does not establish an exact reading or independent manuscript witnesses.
+- Lines 14669–14682 belong to a different topic and are excluded from this marriage audit.
+
+No diplomatic Sanskrit transcription or executable marriage rule is approved from these OCR excerpts. Printed-page verification remains necessary. `CLASSICAL_RULES` remains unchanged.
