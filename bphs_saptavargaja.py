@@ -178,9 +178,14 @@ def calculate_saptavargaja(varga_charts):
     The D1 compound relationship to each divisional sign lord
     determines friend/neutral/enemy dignity in that varga.
 
-    Moolatrikona degree bands are applied to each divisional
-    placement's degree_in_sign. This is an explicit calculation
-    policy and still requires independent benchmark validation.
+    D1 uses natal Moolatrikona degree boundaries. Divisional
+    charts use the occupied Moolatrikona sign without applying
+    natal degree bands to transformed divisional degrees.
+
+    This divisional-chart classification is a provisional
+    implementation policy, not an independently verified
+    interpretation of BPHS. Independent source and benchmark
+    validation remain pending.
     """
     _validate_chart(varga_charts)
 

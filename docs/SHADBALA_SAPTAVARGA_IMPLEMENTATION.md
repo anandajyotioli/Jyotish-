@@ -44,13 +44,21 @@ For D2, D3, D7, D9, D12 and D30, the occupied divisional sign is
 checked against the planet's Moolatrikona sign. Transformed
 divisional degrees are not treated as natal zodiac degrees.
 
-BPHS Chapter 27's commentary in the Santhanam edition says the
-compound relationship table is to be consulted from the Rasi chart,
-not recalculated from each divisional chart. This implementation
-therefore resolves compound relationships from D1.
+The current implementation resolves compound relationships
+from D1 and applies them to the lords of occupied divisional signs.
+This follows the interpretation recorded during the project's
+source review; it must not be treated as independently validated
+until the relevant printed commentary and its context are checked
+against the source page images.
 
-These interpretation choices still require independent benchmark
-validation before full Shadbala integration.
+The D1 degree-based and divisional sign-only Moolatrikona
+classification is also a provisional implementation policy.
+The tests currently verify that this policy is implemented
+consistently; they do not independently establish that it is the
+correct BPHS interpretation.
+
+Both interpretation choices require source-level review and an
+independent numerical benchmark before full Shadbala integration.
 
 ## Safety boundary
 
