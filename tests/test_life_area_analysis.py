@@ -584,3 +584,90 @@ class LifeAreaD1D9ConsistencyTests(unittest.TestCase):
         self.assertEqual(item["facts"]["sign"], "कर्क")
         self.assertEqual(item["facts"]["house"], 4)
         self.assertEqual(result["areas"][0]["applied_rules"], [])
+
+
+from app import build_vargas
+from divisional_analysis import build_varga_analysis
+
+
+class RealVargaLifeAreaIntegrationTests(unittest.TestCase):
+    def setUp(self):
+        self.positions = {
+            "Sun": {"longitude": 10.0},
+            "Moon": {"longitude": 45.0},
+            "Mars": {"longitude": 75.0},
+            "Mercury": {"longitude": 100.0},
+            "Jupiter": {"longitude": 130.0},
+            "Venus": {"longitude": 160.0},
+            "Saturn": {"longitude": 190.0},
+            "Rahu": {"longitude": 220.0},
+            "Ketu": {"longitude": 40.0},
+        }
+
+        self.vargas = build_vargas(
+            self.positions,
+            ascendant_longitude=75.0,
+        )
+        self.varga_analysis = build_varga_analysis(self.vargas)
+
+    def test_real_varga_builder_provides_d1_and_d9_planet_evidence(self):
+        for division in ("D1", "D9"):
+            with self.subTest(division=division):
+                chart = self.varga_analysis[division]
+                self.assertTrue(chart["available"])
+                self.assertIsInstance(chart["planet_analysis"], list)
+
+                mars = [
+                    item for item in chart["planet_analysis"]
+                    if item["planet"] == "Mars"
+                ]
+                self.assertEqual(len(mars), 1)
+
+    def test_real_varga_output_is_consumed_by_life_area_analysis(self):
+        d1_mars = next(
+            item
+            for item in self.varga_analysis["D1"]["planet_analysis"]
+            if item["planet"] == "Mars"
+        )
+
+        bhava = {
+            "houses": [{
+                "house": 1,
+                "sign": d1_mars["sign"],
+                "lord": "Mars",
+                "lord_state": {
+                    "available": True,
+                    "planet": "Mars",
+                    "sign": d1_mars["sign"],
+                    "house": d1_mars["house"],
+                },
+                "occupants": [],
+                "aspects": [],
+                "conjunctions": [],
+            }]
+        }
+
+        result = build_life_area_analysis(
+            bhava,
+            self.varga_analysis,
+        )
+
+        area = result["areas"][0]
+        d1_evidence = area["lord_analysis"]["d1_chart_evidence"]
+        d9_evidence = area["d9_evidence"]
+
+        self.assertEqual(
+            d1_evidence["consistency"]["status"],
+            "consistent",
+        )
+        self.assertTrue(d9_evidence["available"])
+
+        mars_d9 = [
+            item for item in d9_evidence["planets"]
+            if item["planet"] == "Mars"
+        ]
+        self.assertEqual(len(mars_d9), 1)
+        self.assertTrue(mars_d9[0]["available"])
+        self.assertEqual(mars_d9[0]["status"], "identity_match")
+
+        self.assertEqual(area["applied_rules"], [])
