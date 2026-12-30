@@ -39,10 +39,18 @@ The resulting compound relationship between a planet and the
 lord of its occupied divisional sign is used for the divisional
 friend/neutral/enemy classification.
 
-The degree-based Moolatrikona bands from Chapter 3 are applied
-to each divisional placement's `degree_in_sign`. This is an
-explicit operational interpretation, not an independently
-validated benchmark result.
+D1 uses the natal Moolatrikona degree boundaries from Chapter 3.
+For D2, D3, D7, D9, D12 and D30, the occupied divisional sign is
+checked against the planet's Moolatrikona sign. Transformed
+divisional degrees are not treated as natal zodiac degrees.
+
+BPHS Chapter 27's commentary in the Santhanam edition says the
+compound relationship table is to be consulted from the Rasi chart,
+not recalculated from each divisional chart. This implementation
+therefore resolves compound relationships from D1.
+
+These interpretation choices still require independent benchmark
+validation before full Shadbala integration.
 
 ## Safety boundary
 

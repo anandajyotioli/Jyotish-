@@ -42,17 +42,34 @@ def test_seven_varga_charts_are_calculated():
     assert len(result["vargas"]) == 7
 
 
-def test_own_signs_score_thirty_in_all_seven_vargas():
+def test_own_and_moolatrikona_signs_are_distinguished():
     result = calculate_saptavargaja(make_charts())
+
+    moolatrikona_signs = {
+        "Sun": 4,
+        "Moon": 1,
+        "Mars": 0,
+        "Mercury": 5,
+        "Jupiter": 8,
+        "Venus": 6,
+        "Saturn": 10,
+    }
 
     for planet in PLANETS:
         item = result["planets"][planet]
-        assert set(item["dignity_by_varga"].values()) == {"own"}
-        assert all(
-            row["virupas"] == 30
-            for row in item["per_varga"].values()
+        expected = (
+            "moolatrikona"
+            if OWN_SIGNS[planet] == moolatrikona_signs[planet]
+            else "own"
         )
-        assert item["bala"]["total_virupas"] == 210
+
+        # D1 fixture uses 25 degrees, outside each applicable
+        # Moolatrikona degree band.
+        assert item["dignity_by_varga"]["rasi"] == "own"
+
+        for name in ("hora", "drekkana", "saptamsa", "navamsa",
+                     "dwadasamsa", "trimsamsa"):
+            assert item["dignity_by_varga"][name] == expected
 
 
 def test_sun_moolatrikona_degree_boundary():
@@ -72,7 +89,7 @@ def test_sun_moolatrikona_degree_boundary():
     assert result["planets"]["Sun"]["bala"]["total_virupas"] == 315
 
 
-def test_sun_at_twenty_degrees_is_own_not_moolatrikona():
+def test_sun_at_twenty_degrees_is_own_in_d1():
     charts = make_charts()
 
     for division in VARGA_DIVISIONS.values():
@@ -83,10 +100,23 @@ def test_sun_at_twenty_degrees_is_own_not_moolatrikona():
 
     result = calculate_saptavargaja(charts)
 
-    assert all(
-        row["dignity"] == "own"
-        for row in result["planets"]["Sun"]["per_varga"].values()
-    )
+    assert result["planets"]["Sun"]["per_varga"]["rasi"]["dignity"] == "own"
+
+    for name in ("hora", "drekkana", "saptamsa", "navamsa",
+                 "dwadasamsa", "trimsamsa"):
+        assert result["planets"]["Sun"]["per_varga"][name]["dignity"] == "moolatrikona"
+
+
+def test_d30_moolatrikona_does_not_use_remapped_degree_band():
+    charts = make_charts()
+    charts["D30"]["Sun"] = {
+        "sign_index": 4,
+        "degree_in_sign": 29.9,
+    }
+
+    result = calculate_saptavargaja(charts)
+
+    assert result["planets"]["Sun"]["per_varga"]["trimsamsa"]["dignity"] == "moolatrikona"
 
 
 def test_mercury_moolatrikona_is_only_fifteen_to_twenty():

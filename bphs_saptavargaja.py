@@ -133,14 +133,23 @@ def _classify_dignity(
     sign_index,
     degree_in_sign,
     compound_relationships,
+    division,
 ):
-    # Degree-based Moolatrikona takes precedence.
-    if _is_moolatrikona(
-        planet, sign_index, degree_in_sign
-    ):
+    # D1 uses the actual natal longitude and BPHS Ch.3
+    # Moolatrikona degree boundaries.
+    if division == 1:
+        if _is_moolatrikona(
+            planet, sign_index, degree_in_sign
+        ):
+            return "moolatrikona"
+
+    # In divisional charts, classify the occupied sign itself.
+    # Do not apply D30's remapped degree as a natal zodiac degree.
+    elif sign_index == MOOLATRIKONA_RANGES[planet][0]:
         return "moolatrikona"
 
-    # Own-sign dignity applies outside the Moolatrikona segment.
+    # Own-sign dignity applies outside the applicable
+    # Moolatrikona condition.
     if sign_index in OWN_SIGNS[planet]:
         return "own"
 
@@ -206,6 +215,7 @@ def calculate_saptavargaja(varga_charts):
                 sign_index,
                 degree,
                 compound_relationships,
+                division,
             )
 
             dignity_by_varga[varga_name] = dignity
@@ -255,7 +265,7 @@ def calculate_saptavargaja(varga_charts):
         "limitations": [
             "This is Saptavargaja Bala only, not complete Shadbala.",
             "D1 compound relationships are used for divisional sign lords.",
-            "Moolatrikona degree bands are applied to each varga placement.",
+            "D1 uses natal Moolatrikona degree bands; divisional charts use sign placement.",
             "Independent 42-value BPHS benchmark validation is pending.",
         ],
     }
