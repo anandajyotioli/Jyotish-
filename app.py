@@ -476,6 +476,35 @@ def varga_sign(longitude, division):
     )
 
 
+def _varga_degree_in_sign(longitude, division):
+    """Calculate degree within the divisional sign."""
+    normalized = normalize(longitude)
+    rashi = int(normalized // 30)
+    degree = normalized % 30.0
+
+    if division == 30:
+        if rashi % 2 == 0:
+            sections = (
+                (5.0, 0), (10.0, 10), (18.0, 8),
+                (25.0, 2), (30.0, 6),
+            )
+        else:
+            sections = (
+                (5.0, 1), (12.0, 5), (20.0, 11),
+                (25.0, 9), (30.0, 7),
+            )
+
+        lower = 0.0
+        for upper, _target in sections:
+            if degree < upper:
+                return (degree - lower) * 30.0 / (upper - lower)
+            lower = upper
+
+        return 0.0
+
+    return (degree * division) % 30.0
+
+
 def build_vargas(positions, ascendant_longitude=None):
 
     if not isinstance(positions, dict):
@@ -512,10 +541,26 @@ def build_vargas(positions, ascendant_longitude=None):
                 division
             )
 
+            normalized_longitude = normalize(planet["longitude"])
+            degree_in_rasi = normalized_longitude % 30.0
+
+            # D30 uses unequal Parashari segments.
+            degree_in_varga = _varga_degree_in_sign(
+                normalized_longitude, division
+            )
+
+            varga_longitude = (
+                target_sign * 30.0 + degree_in_varga
+            ) % 360.0
+
             chart[name] = {
                 "sign": SIGNS[target_sign],
                 "sign_en": ENGLISH_SIGNS[target_sign],
                 "sign_index": target_sign,
+                "longitude": round(varga_longitude, 9),
+                "degree_in_sign": round(degree_in_varga, 9),
+                "source_longitude": round(normalized_longitude, 9),
+                "source_degree_in_sign": round(degree_in_rasi, 9),
             }
 
         result[f"D{division}"] = chart
