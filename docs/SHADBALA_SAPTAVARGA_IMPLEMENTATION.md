@@ -19,9 +19,9 @@ It does not certify a complete Shadbala engine and does not create an API route.
     Navamsa, Dwadasamsa and Trimsamsa.
 - BPHS Chapter 3, verses 51-54:
   - Sun: Leo 0-20 degrees
-  - Moon: Taurus 3-30 degrees
+  - Moon: Taurus 4-30 degrees
   - Mars: Aries 0-12 degrees
-  - Mercury: Virgo 15-20 degrees
+  - Mercury: Virgo 16-20 degrees
   - Jupiter: Sagittarius 0-10 degrees
   - Venus: Libra 0-15 degrees
   - Saturn: Aquarius 0-20 degrees

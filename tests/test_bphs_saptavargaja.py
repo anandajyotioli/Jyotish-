@@ -119,7 +119,79 @@ def test_d30_moolatrikona_does_not_use_remapped_degree_band():
     assert result["planets"]["Sun"]["per_varga"]["trimsamsa"]["dignity"] == "moolatrikona"
 
 
-def test_mercury_moolatrikona_is_only_fifteen_to_twenty():
+@pytest.mark.parametrize(
+    "planet,sign,degree,expected_moola",
+    [
+        ("Moon", 1, 2.999, False),
+        ("Moon", 1, 3.0, False),
+        ("Moon", 1, 3.999, False),
+        ("Moon", 1, 4.0, True),
+        ("Mercury", 5, 14.999, False),
+        ("Mercury", 5, 15.0, False),
+        ("Mercury", 5, 15.999, False),
+        ("Mercury", 5, 16.0, True),
+        ("Mercury", 5, 19.999, True),
+        ("Mercury", 5, 20.0, False),
+    ],
+)
+def test_moon_and_mercury_d1_moolatrikona_boundaries(
+    planet, sign, degree, expected_moola
+):
+    charts = make_charts()
+    charts["D1"][planet] = {
+        "sign_index": sign,
+        "degree_in_sign": degree,
+    }
+
+    result = calculate_saptavargaja(charts)
+    actual = (
+        result["planets"][planet]["per_varga"]["rasi"]["dignity"]
+        == "moolatrikona"
+    )
+
+    assert actual is expected_moola
+
+
+def test_mercury_at_twenty_degrees_is_own_in_d1():
+    charts = make_charts()
+    charts["D1"]["Mercury"] = {
+        "sign_index": 5,
+        "degree_in_sign": 20.0,
+    }
+
+    result = calculate_saptavargaja(charts)
+
+    assert (
+        result["planets"]["Mercury"]["per_varga"]["rasi"]["dignity"]
+        == "own"
+    )
+
+
+def test_divisional_moolatrikona_uses_sign_not_transformed_degree():
+    charts = make_charts()
+
+    charts["D2"]["Moon"] = {
+        "sign_index": 1,
+        "degree_in_sign": 1.0,
+    }
+    charts["D2"]["Mercury"] = {
+        "sign_index": 5,
+        "degree_in_sign": 1.0,
+    }
+
+    result = calculate_saptavargaja(charts)
+
+    assert (
+        result["planets"]["Moon"]["per_varga"]["hora"]["dignity"]
+        == "moolatrikona"
+    )
+    assert (
+        result["planets"]["Mercury"]["per_varga"]["hora"]["dignity"]
+        == "moolatrikona"
+    )
+
+
+def test_mercury_moolatrikona_is_retained_in_divisional_signs():
     charts = make_charts()
 
     for division in VARGA_DIVISIONS.values():

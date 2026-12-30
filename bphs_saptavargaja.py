@@ -44,9 +44,9 @@ OWN_SIGNS = {
 # Ranges are lower-inclusive and upper-exclusive.
 MOOLATRIKONA_RANGES = {
     "Sun": (4, 0.0, 20.0),
-    "Moon": (1, 3.0, 30.0),
+    "Moon": (1, 4.0, 30.0),
     "Mars": (0, 0.0, 12.0),
-    "Mercury": (5, 15.0, 20.0),
+    "Mercury": (5, 16.0, 20.0),
     "Jupiter": (8, 0.0, 10.0),
     "Venus": (6, 0.0, 15.0),
     "Saturn": (10, 0.0, 20.0),
