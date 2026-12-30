@@ -159,6 +159,23 @@ def test_real_swiss_ephemeris_to_saptavargaja_end_to_end(
     assert "total_shadbala" not in result
 
 
+def test_d1_moolatrikona_uses_exact_natal_degree_near_boundary():
+    positions = _real_sidereal_positions(2000, 1, 1)
+    positions["Moon"]["longitude"] = 30.0 + 3.999999999999
+
+    charts = app.build_vargas(positions)
+    moon_d1 = charts["D1"]["Moon"]
+
+    assert moon_d1["sign_index"] == 1
+    assert moon_d1["source_degree_in_sign_exact"] < 4.0
+    assert moon_d1["source_degree_in_sign"] == pytest.approx(4.0)
+
+    result = calculate_saptavargaja(charts)
+    assert result["planets"]["Moon"]["dignity_by_varga"]["rasi"] != (
+        "moolatrikona"
+    )
+
+
 def test_real_ephemeris_epochs_are_distinct():
     """Guard against accidentally reusing one static planetary fixture."""
     snapshots = []

@@ -29,6 +29,23 @@ def test_varga_degree_metadata(division, expected_degree):
     assert planet["source_degree_in_sign"] == pytest.approx(10.25)
 
 
+def test_varga_metadata_preserves_exact_source_degree_near_boundary():
+    longitude = 30.0 + 3.999999999999
+    planet = build_vargas({
+        "Moon": {"longitude": longitude},
+    })["D1"]["Moon"]
+
+    # Existing rounded API fields remain unchanged.
+    assert planet["source_degree_in_sign"] == pytest.approx(4.0)
+    assert planet["degree_in_sign"] == pytest.approx(4.0)
+
+    # Exact metadata preserves the correct side of the boundary.
+    assert planet["source_degree_in_sign_exact"] < 4.0
+    assert planet["source_degree_in_sign_exact"] == pytest.approx(
+        3.999999999999
+    )
+
+
 def test_varga_metadata_preserves_existing_sign_fields():
     result = build_vargas({
         "Sun": {"longitude": 10.25},

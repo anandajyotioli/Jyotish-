@@ -118,6 +118,20 @@ def _validate_chart(varga_charts):
                     f"{chart_name}.{planet} has invalid degree_in_sign"
                 )
 
+            # Optional exact natal degree; legacy fixtures remain supported.
+            if chart_name == "D1" and "source_degree_in_sign_exact" in placement:
+                exact_degree = placement["source_degree_in_sign_exact"]
+                if (
+                    isinstance(exact_degree, bool)
+                    or not isinstance(exact_degree, (int, float))
+                    or not math.isfinite(exact_degree)
+                    or not 0 <= exact_degree < 30
+                ):
+                    raise ValueError(
+                        f"{chart_name}.{planet} has invalid "
+                        "source_degree_in_sign_exact"
+                    )
+
 
 def _is_moolatrikona(planet, sign_index, degree_in_sign):
     moola_sign, lower, upper = MOOLATRIKONA_RANGES[planet]
@@ -212,7 +226,15 @@ def calculate_saptavargaja(varga_charts):
             placement = varga_charts[chart_name][planet]
 
             sign_index = placement["sign_index"]
-            degree = float(placement["degree_in_sign"])
+            if division == 1:
+                degree = float(
+                    placement.get(
+                        "source_degree_in_sign_exact",
+                        placement["degree_in_sign"],
+                    )
+                )
+            else:
+                degree = float(placement["degree_in_sign"])
             sign_lord = SIGN_LORDS[sign_index]
 
             dignity = _classify_dignity(

@@ -561,6 +561,7 @@ def build_vargas(positions, ascendant_longitude=None):
                 "degree_in_sign": round(degree_in_varga, 9),
                 "source_longitude": round(normalized_longitude, 9),
                 "source_degree_in_sign": round(degree_in_rasi, 9),
+                "source_degree_in_sign_exact": degree_in_rasi,
             }
 
         result[f"D{division}"] = chart
@@ -748,7 +749,7 @@ def calculate_planets(jd):
             "dignity": planet_dignity(
                 name,
                 details["sign_index"],
-                details["degree_in_sign"]
+                longitude % 30.0
             ),
         }
 
