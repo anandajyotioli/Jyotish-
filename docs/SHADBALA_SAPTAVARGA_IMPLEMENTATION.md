@@ -71,7 +71,197 @@ independent numerical benchmark before full Shadbala integration.
 
 ## Verification required next
 
-1. Validate D1-D30 placements against independent varga fixtures.
-2. Compare all seven Saptavargaja component values against a
-   reliable independent BPHS implementation/reference.
-3. Resolve any disagreement before API integration.
+### Scope and benchmark size
+
+This verification concerns BPHS Saptavargaja Bala only:
+seven classical planets across seven BPHS vargas.
+
+This focused benchmark does not replace the separate D1-D30
+varga-placement validation requirement. Record that broader
+placement validation as a separate work item; do not imply that
+the seven Saptavarga divisions certify every division through D30.
+
+- Planets: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn.
+- Vargas: D1/Rasi, D2/Hora, D3/Drekkana, D7/Saptamsa,
+  D9/Navamsa, D12/Dwadasamsa and D30/Trimsamsa.
+- Required detailed comparison: 7 planets x 7 vargas = 49
+  per-varga dignity and Virupa values.
+- Also compare the seven per-planet aggregate totals as a
+  secondary arithmetic check.
+
+This 49-value Saptavargaja benchmark is distinct from the
+42-value full-Shadbala comparison (7 planets x 6 Bala components).
+Neither comparison substitutes for the other.
+
+### A. Required benchmark inputs
+
+Each complete reference chart must preserve:
+
+1. Chart identity and provenance:
+   - stable fixture/chart identifier;
+   - source publication or independent software name and version;
+   - source edition, page/table or calculation profile;
+   - calculation settings and any stated conventions.
+
+2. Planetary input:
+   - all seven classical planets;
+   - unrounded D1 sidereal longitude and degree for each planet;
+   - ayanamsa and ephemeris settings where astronomical positions
+     are used to derive the placements.
+
+3. Varga placements:
+   - independently established occupied sign for every planet
+     in D1, D2, D3, D7, D9, D12 and D30;
+   - sufficient source precision to reproduce and inspect
+     sign-boundary cases;
+   - no Rahu or Ketu score in this seven-planet benchmark.
+
+4. Relationship and dignity evidence:
+   - D1 natural relationship;
+   - D1 temporary relationship;
+   - resulting compound relationship, with its rule/source;
+   - occupied sign and sign lord for each of the 49 entries;
+   - Moolatrikona/own/friendship classification and the rule
+     used to reach it.
+
+5. Expected outputs:
+   - one independently documented expected dignity per planet
+     per varga;
+   - one expected Virupa value for each of the 49 entries;
+   - seven independently calculated aggregate totals.
+
+A reference containing only final totals, rounded chart positions,
+or seven aggregate values is insufficient for detailed acceptance.
+
+### B. Independent reference acceptance
+
+Acceptable evidence must be independent of this repository's
+Saptavargaja implementation.
+
+Preferred evidence:
+
+1. A complete published BPHS worked example with enough inputs
+   and outputs to reconstruct all 49 per-varga values; or
+2. A separately implemented BPHS calculator whose version,
+   settings, formula tables and per-varga outputs can be inspected; or
+3. A documented manual calculation independently performed
+   from the selected BPHS source and its stated conventions.
+
+A complete published BPHS worked example is preferred when one
+actually provides sufficient inputs and intermediate results.
+Do not assume such a complete 49-entry example exists. If none
+can be established, use a documented independent manual
+calculation or inspectable independent implementation.
+
+A complete chart is the core numerical benchmark. Add separate
+coverage fixtures where needed to exercise dignity categories,
+Moolatrikona degree boundaries, sign boundaries and relationship
+categories not represented in that chart. Label these as
+COVERAGE_FIXTURES, not as additional independent chart references,
+unless their inputs and expected results have independent provenance.
+
+For every reference, record the exact edition/software version,
+page or calculation method, input chart and any interpretation
+or rounding convention.
+
+Do not treat this project's own output, a copied output from
+another script using the same implementation, or an unexplained
+aggregate total as an independent reference.
+
+Keep original Sanskrit verses distinct from translator/editor
+commentary. In particular, a commentary-based convention must
+not be described as an explicit Sanskrit rule unless the verse
+itself supports that reading.
+
+### C. Provisional policies that must remain visible
+
+The following implementation choices must remain explicit and
+must not be silently treated as proven:
+
+1. Moolatrikona: D1 uses natal Moolatrikona degree bands, while
+   divisional charts currently use occupied-sign Moolatrikona
+   classification without transforming the natal degree bands.
+   The divisional-chart treatment remains UNRESOLVED unless a
+   primary-source passage establishes the convention.
+
+2. Compound relationships: the implementation uses D1 compound
+   relationships for divisional sign lords. Santhanam's commentary
+   provides support for considering relationship lordship in the
+   Rasi chart, but this is commentary evidence and must not be
+   represented as an explicit Sanskrit verse rule. Record the
+   edition and page, and keep the verse/commentary distinction.
+
+For each policy, preserve the supporting source passage, record
+competing readings and state whether the evidence is from the
+Sanskrit verse, translation or commentary.
+
+A benchmark cannot certify a policy merely by using the same
+policy to generate its expected values. If the independent
+reference follows a different convention, record the difference
+and resolve the source question before accepting the result.
+
+### D. Comparison procedure
+
+For each reference chart:
+
+1. Validate the seven planets and seven required varga placements.
+2. Compare all 49 occupied-sign placements against the independent
+   placement record.
+3. Compare the sign lord and relationship evidence for every entry.
+4. Compare all 49 dignity classifications.
+5. Compare all 49 per-varga Virupa values.
+6. Independently sum the seven per-planet totals and compare them
+   with the reference totals.
+7. Preserve a machine-readable result showing expected value,
+   actual value, match status and evidence for every entry.
+
+Because the BPHS dignity weights are discrete integer Virupas,
+the acceptance comparison for each per-varga score is exact:
+no tolerance may be used to conceal a differing score.
+
+If a reference publishes rounded astronomical positions, document
+its precision and resolve placement-boundary effects separately.
+Do not silently round input longitudes to force a match.
+
+### E. Pass/fail criteria
+
+A complete benchmark chart passes only when:
+
+- all 49 required placements match the independent placement data;
+- all 49 dignity classifications match the accepted rule profile;
+- all 49 Virupa values match exactly;
+- all seven aggregate totals match the sum of their seven
+  per-varga values and the independent reference;
+- every source, convention and rounding difference is explained;
+- no unresolved mismatch is hidden or waived.
+
+A single unexplained mismatch means NOT ACCEPTED.
+
+Use separate statuses for:
+- PLACEMENT_VALIDATION;
+- SOURCE_POLICY_VALIDATION;
+- PER_VARGA_SCORE_VALIDATION;
+- AGGREGATE_TOTAL_VALIDATION.
+
+Passing internal unit tests or Swiss Ephemeris integration tests
+does not count as independent BPHS benchmark validation.
+
+### F. Work order before API integration
+
+1. Collect and inspect a complete independent seven-planet,
+   seven-varga reference chart.
+2. Verify the source and calculation conventions for all 49 entries.
+3. Resolve or explicitly isolate the provisional Moolatrikona
+   and compound-relationship policies.
+4. Build a versioned machine-readable 49-entry reference fixture
+   with provenance and intermediate evidence.
+5. Add an independent comparison tool that does not generate
+   expected values from the production implementation.
+6. Run the comparison, investigate every mismatch and retain
+   the complete report.
+7. Only after acceptance may Saptavargaja be considered
+   independently benchmark-validated.
+
+Until these requirements pass, keep the current provisional
+status. Do not claim full Shadbala validation, add a Shadbala API,
+or expose unverified strength values.
