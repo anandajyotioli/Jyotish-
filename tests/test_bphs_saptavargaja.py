@@ -1,0 +1,182 @@
+import pytest
+
+from bphs_relationships import PLANETS
+from bphs_saptavargaja import (
+    VARGA_DIVISIONS,
+    STATUS,
+    calculate_saptavargaja,
+)
+
+
+OWN_SIGNS = {
+    "Sun": 4,
+    "Moon": 3,
+    "Mars": 0,
+    "Mercury": 2,
+    "Jupiter": 8,
+    "Venus": 1,
+    "Saturn": 9,
+}
+
+
+def make_charts():
+    charts = {}
+
+    for division in VARGA_DIVISIONS.values():
+        chart = {}
+        for planet in PLANETS:
+            chart[planet] = {
+                "sign_index": OWN_SIGNS[planet],
+                "degree_in_sign": 25.0,
+            }
+        charts[f"D{division}"] = chart
+
+    return charts
+
+
+def test_seven_varga_charts_are_calculated():
+    result = calculate_saptavargaja(make_charts())
+
+    assert result["status"] == STATUS
+    assert set(result["planets"]) == set(PLANETS)
+    assert len(result["vargas"]) == 7
+
+
+def test_own_signs_score_thirty_in_all_seven_vargas():
+    result = calculate_saptavargaja(make_charts())
+
+    for planet in PLANETS:
+        item = result["planets"][planet]
+        assert set(item["dignity_by_varga"].values()) == {"own"}
+        assert all(
+            row["virupas"] == 30
+            for row in item["per_varga"].values()
+        )
+        assert item["bala"]["total_virupas"] == 210
+
+
+def test_sun_moolatrikona_degree_boundary():
+    charts = make_charts()
+
+    for division in VARGA_DIVISIONS.values():
+        charts[f"D{division}"]["Sun"] = {
+            "sign_index": 4,
+            "degree_in_sign": 19.999,
+        }
+
+    result = calculate_saptavargaja(charts)
+    assert all(
+        row["dignity"] == "moolatrikona"
+        for row in result["planets"]["Sun"]["per_varga"].values()
+    )
+    assert result["planets"]["Sun"]["bala"]["total_virupas"] == 315
+
+
+def test_sun_at_twenty_degrees_is_own_not_moolatrikona():
+    charts = make_charts()
+
+    for division in VARGA_DIVISIONS.values():
+        charts[f"D{division}"]["Sun"] = {
+            "sign_index": 4,
+            "degree_in_sign": 20.0,
+        }
+
+    result = calculate_saptavargaja(charts)
+
+    assert all(
+        row["dignity"] == "own"
+        for row in result["planets"]["Sun"]["per_varga"].values()
+    )
+
+
+def test_mercury_moolatrikona_is_only_fifteen_to_twenty():
+    charts = make_charts()
+
+    for division in VARGA_DIVISIONS.values():
+        charts[f"D{division}"]["Mercury"] = {
+            "sign_index": 5,
+            "degree_in_sign": 17.0,
+        }
+
+    result = calculate_saptavargaja(charts)
+
+    assert all(
+        row["dignity"] == "moolatrikona"
+        for row in result["planets"]["Mercury"]["per_varga"].values()
+    )
+
+
+def test_divisional_sign_lord_relationship_is_used():
+    charts = make_charts()
+
+    # D1 positions: Sun in Aries, Venus in Libra.
+    # Natural and temporary Sun-Venus relationship is enemy.
+    charts["D1"]["Sun"] = {
+        "sign_index": 0,
+        "degree_in_sign": 10.0,
+    }
+    charts["D1"]["Venus"] = {
+        "sign_index": 6,
+        "degree_in_sign": 20.0,
+    }
+
+    # In D2, Sun occupies Taurus, whose lord is Venus.
+    charts["D2"]["Sun"] = {
+        "sign_index": 1,
+        "degree_in_sign": 10.0,
+    }
+
+    result = calculate_saptavargaja(charts)
+    sun_d2 = result["planets"]["Sun"]["per_varga"]["hora"]
+
+    assert sun_d2["sign_lord"] == "Venus"
+    assert sun_d2["relationship_to_sign_lord"] == "extreme_enemy"
+    assert sun_d2["dignity"] == "extreme_enemy"
+    assert sun_d2["virupas"] == 2
+
+
+def test_d30_is_included():
+    result = calculate_saptavargaja(make_charts())
+
+    assert "trimsamsa" in result["planets"]["Sun"]["per_varga"]
+    assert result["planets"]["Sun"]["per_varga"]["trimsamsa"]["division"] == 30
+
+
+def test_missing_varga_is_rejected():
+    charts = make_charts()
+    del charts["D30"]
+
+    with pytest.raises(ValueError, match="Missing required varga"):
+        calculate_saptavargaja(charts)
+
+
+def test_missing_planet_is_rejected():
+    charts = make_charts()
+    del charts["D9"]["Saturn"]
+
+    with pytest.raises(ValueError, match="missing classical planet"):
+        calculate_saptavargaja(charts)
+
+
+@pytest.mark.parametrize(
+    "bad_sign",
+    [-1, 12, 2.5, True, "3"],
+)
+def test_invalid_sign_is_rejected(bad_sign):
+    charts = make_charts()
+    charts["D1"]["Sun"]["sign_index"] = bad_sign
+
+    with pytest.raises(ValueError, match="invalid sign_index"):
+        calculate_saptavargaja(charts)
+
+
+@pytest.mark.parametrize(
+    "bad_degree",
+    [-0.1, 30, float("nan"), float("inf"), True, "12"],
+)
+def test_invalid_degree_is_rejected(bad_degree):
+    charts = make_charts()
+    charts["D1"]["Sun"]["degree_in_sign"] = bad_degree
+
+    with pytest.raises(ValueError, match="invalid degree_in_sign"):
+        calculate_saptavargaja(charts)

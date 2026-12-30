@@ -1,0 +1,261 @@
+"""
+BPHS Chapter 27.2-4: Saptavargaja Bala component.
+
+Input is the output of app.build_vargas().
+This module calculates only Saptavargaja Bala.
+It does not calculate or certify complete Shadbala.
+
+Sign indexes: Aries=0 ... Pisces=11.
+"""
+
+import math
+
+from bphs_relationships import (
+    PLANETS,
+    SIGN_LORDS,
+    resolve_bphs_relationships,
+)
+from shadbala_bphs import saptavargaja_bala
+
+
+VARGA_DIVISIONS = {
+    "rasi": 1,
+    "hora": 2,
+    "drekkana": 3,
+    "saptamsa": 7,
+    "navamsa": 9,
+    "dwadasamsa": 12,
+    "trimsamsa": 30,
+}
+
+VARGA_KEYS = tuple(VARGA_DIVISIONS)
+
+OWN_SIGNS = {
+    "Sun": (4,),
+    "Moon": (3,),
+    "Mars": (0, 7),
+    "Mercury": (2, 5),
+    "Jupiter": (8, 11),
+    "Venus": (1, 6),
+    "Saturn": (9, 10),
+}
+
+# BPHS Chapter 3.51-54.
+# Ranges are lower-inclusive and upper-exclusive.
+MOOLATRIKONA_RANGES = {
+    "Sun": (4, 0.0, 20.0),
+    "Moon": (1, 3.0, 30.0),
+    "Mars": (0, 0.0, 12.0),
+    "Mercury": (5, 15.0, 20.0),
+    "Jupiter": (8, 0.0, 10.0),
+    "Venus": (6, 0.0, 15.0),
+    "Saturn": (10, 0.0, 20.0),
+}
+
+RELATIONSHIP_TO_DIGNITY = {
+    "extreme_friend": "extreme_friend",
+    "friend": "friend",
+    "neutral": "neutral",
+    "enemy": "enemy",
+    "extreme_enemy": "extreme_enemy",
+}
+
+STATUS = "SAPTAVARGAJA_COMPONENT_ONLY_NOT_FULL_SHADBALA"
+
+
+def _validate_chart(varga_charts):
+    if not isinstance(varga_charts, dict):
+        raise ValueError("varga_charts must be a dictionary")
+
+    required_chart_names = {
+        f"D{division}" for division in VARGA_DIVISIONS.values()
+    }
+
+    missing_charts = sorted(required_chart_names - set(varga_charts))
+    if missing_charts:
+        raise ValueError(
+            f"Missing required varga charts: {missing_charts}"
+        )
+
+    for division in VARGA_DIVISIONS.values():
+        chart_name = f"D{division}"
+        chart = varga_charts[chart_name]
+
+        if not isinstance(chart, dict):
+            raise ValueError(f"{chart_name} must be a dictionary")
+
+        for planet in PLANETS:
+            if planet not in chart:
+                raise ValueError(
+                    f"{chart_name} missing classical planet: {planet}"
+                )
+
+            placement = chart[planet]
+            if not isinstance(placement, dict):
+                raise ValueError(
+                    f"{chart_name}.{planet} placement must be a dictionary"
+                )
+
+            sign = placement.get("sign_index")
+            degree = placement.get("degree_in_sign")
+
+            if (
+                isinstance(sign, bool)
+                or not isinstance(sign, int)
+                or not 0 <= sign <= 11
+            ):
+                raise ValueError(
+                    f"{chart_name}.{planet} has invalid sign_index"
+                )
+
+            if (
+                isinstance(degree, bool)
+                or not isinstance(degree, (int, float))
+                or not math.isfinite(degree)
+                or not 0 <= degree < 30
+            ):
+                raise ValueError(
+                    f"{chart_name}.{planet} has invalid degree_in_sign"
+                )
+
+
+def _is_moolatrikona(planet, sign_index, degree_in_sign):
+    moola_sign, lower, upper = MOOLATRIKONA_RANGES[planet]
+
+    return (
+        sign_index == moola_sign
+        and lower <= degree_in_sign < upper
+    )
+
+
+def _classify_dignity(
+    planet,
+    sign_index,
+    degree_in_sign,
+    compound_relationships,
+):
+    # Degree-based Moolatrikona takes precedence.
+    if _is_moolatrikona(
+        planet, sign_index, degree_in_sign
+    ):
+        return "moolatrikona"
+
+    # Own-sign dignity applies outside the Moolatrikona segment.
+    if sign_index in OWN_SIGNS[planet]:
+        return "own"
+
+    sign_lord = SIGN_LORDS[sign_index]
+
+    # A planet cannot be its own friend/enemy.
+    if sign_lord == planet:
+        return "own"
+
+    relationship = compound_relationships[planet].get(sign_lord)
+
+    if relationship not in RELATIONSHIP_TO_DIGNITY:
+        raise ValueError(
+            f"Unresolved compound relationship: "
+            f"{planet} -> {sign_lord}"
+        )
+
+    return RELATIONSHIP_TO_DIGNITY[relationship]
+
+
+def calculate_saptavargaja(varga_charts):
+    """
+    Calculate Saptavargaja Bala from build_vargas() output.
+
+    Natural and temporary relationships are resolved from D1.
+    The D1 compound relationship to each divisional sign lord
+    determines friend/neutral/enemy dignity in that varga.
+
+    Moolatrikona degree bands are applied to each divisional
+    placement's degree_in_sign. This is an explicit calculation
+    policy and still requires independent benchmark validation.
+    """
+    _validate_chart(varga_charts)
+
+    d1_signs = {
+        planet: varga_charts["D1"][planet]["sign_index"]
+        for planet in PLANETS
+    }
+
+    relationship_matrix = resolve_bphs_relationships(d1_signs)
+
+    compound_relationships = {
+        planet: relationship_matrix[planet]["compound"]
+        for planet in PLANETS
+    }
+
+    results = {}
+
+    for planet in PLANETS:
+        dignity_by_varga = {}
+        per_varga = {}
+
+        for varga_name, division in VARGA_DIVISIONS.items():
+            chart_name = f"D{division}"
+            placement = varga_charts[chart_name][planet]
+
+            sign_index = placement["sign_index"]
+            degree = float(placement["degree_in_sign"])
+            sign_lord = SIGN_LORDS[sign_index]
+
+            dignity = _classify_dignity(
+                planet,
+                sign_index,
+                degree,
+                compound_relationships,
+            )
+
+            dignity_by_varga[varga_name] = dignity
+
+            per_varga[varga_name] = {
+                "division": division,
+                "sign_index": sign_index,
+                "degree_in_sign": degree,
+                "sign_lord": sign_lord,
+                "relationship_to_sign_lord": (
+                    "own"
+                    if sign_lord == planet
+                    else compound_relationships[planet][sign_lord]
+                ),
+                "dignity": dignity,
+            }
+
+        bala = saptavargaja_bala(
+            planet,
+            dignity_by_varga,
+        )
+
+        for varga_name in VARGA_KEYS:
+            per_varga[varga_name]["virupas"] = {
+                "moolatrikona": 45,
+                "own": 30,
+                "extreme_friend": 20,
+                "friend": 15,
+                "neutral": 10,
+                "enemy": 4,
+                "extreme_enemy": 2,
+            }[dignity_by_varga[varga_name]]
+
+        results[planet] = {
+            "status": STATUS,
+            "dignity_by_varga": dignity_by_varga,
+            "per_varga": per_varga,
+            "bala": bala,
+        }
+
+    return {
+        "status": STATUS,
+        "source": "BPHS Chapter 27.2-4",
+        "relationship_source": "BPHS Chapter 3.51-58",
+        "vargas": list(VARGA_KEYS),
+        "planets": results,
+        "limitations": [
+            "This is Saptavargaja Bala only, not complete Shadbala.",
+            "D1 compound relationships are used for divisional sign lords.",
+            "Moolatrikona degree bands are applied to each varga placement.",
+            "Independent 42-value BPHS benchmark validation is pending.",
+        ],
+    }
