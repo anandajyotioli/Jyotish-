@@ -173,6 +173,99 @@ commentary. In particular, a commentary-based convention must
 not be described as an explicit Sanskrit rule unless the verse
 itself supports that reading.
 
+### B.1. PyJHora comparative implementation record
+
+An inspectable third-party implementation was examined as a
+comparative software reference. It is not accepted as an independent
+BPHS numerical benchmark.
+
+Source provenance:
+- Package: PyJHora, version 5.0.8.5.
+- Project URL: https://github.com/naturalstupid/pyjhora
+- Retrieved source archive:
+  `pyjhora-5.0.8.5.tar.gz`.
+- SHA256:
+  `79bcfd6e9e1dfdf34e080fd64e0098bcb802ea746fd18dfaadc2a5386553bfe5`.
+- Inspected source files:
+  `src/jhora/const.py`,
+  `src/jhora/horoscope/chart/charts.py`,
+  `src/jhora/horoscope/chart/strength.py`,
+  and related chart/relationship helpers.
+- This was source inspection; the package was not installed or
+  executed as an independent benchmark.
+
+Public Shadbala call path observed in the inspected source:
+
+1. `shad_bala(jd, place)` calls `_sthana_bala(jd, place)`.
+2. `_sthana_bala` calls `_sapthavargaja_bala1(jd, place)`.
+3. `_sapthavargaja_bala1` obtains the D1 chart and derives compound
+   relationships using
+   `house._get_compound_relationships_of_planets(h_to_p)`.
+4. It evaluates the seven factors listed in
+   `const.sapthavargaja_factors`:
+   `[1, 2, 3, 7, 9, 12, 30]`.
+5. It uses `_sapthavargaja_bala_2` for the per-varga scores and
+   rounds the per-planet aggregate to two decimal places.
+
+The chart methods used by this public Shadbala path are:
+
+| Varga | Method used |
+|---|---|
+| D1 | Rasi chart; no divisional transformation |
+| D2 | Explicit method 2: `TRADITIONA_PARASARA_WITH_Le_Cn_ONLY` |
+| D3 | Function default: `PARASARA_UMA_SHAMBU` |
+| D7 | Function default: `PARASARA_EVEN_START_7TH_GO_FORWARD` |
+| D9 | Function default: `PARASARA_TRADITIONAL` |
+| D12 | Function default: `TRADITIONAL_PARASARA` |
+| D30 | Function default: `TRADITIONAL_PARASARA` |
+
+The D2 method is explicitly passed as method 2 by the Shadbala
+routine. It is not the general D2 default
+`PARASARA_UMA_SHAMBU_VARIATION`. For D3, D7, D9, D12 and D30,
+the Shadbala routine passes no explicit method, so the corresponding
+function defaults apply.
+
+Observed scoring weights differ from the BPHS Chapter 27.2–4
+weights recorded in this document:
+
+| Dignity | BPHS source weights | PyJHora public Shadbala path |
+|---|---:|---:|
+| Moolatrikona | 45 | 45 |
+| Own sign | 30 | 30 |
+| Extreme friend | 20 | 22.5 |
+| Friend | 15 | 15 |
+| Neutral | 10 | 7.5 |
+| Enemy | 4 | 3.75 |
+| Extreme enemy | 2 | 1.875 |
+
+This is a documented implementation difference, not by itself proof
+that either implementation is erroneous. Do not rescale, normalize
+or silently substitute one table for the other.
+
+The inspected public Shadbala path uses D1 compound relationships
+for divisional sign lords. Its source constructs those relationships
+from natural and temporary relationship data. This is a software
+implementation observation; it does not independently establish the
+BPHS source interpretation. Santhanam's commentary concerning
+Rasi-chart relationships remains commentary evidence, as stated
+in Section C.
+
+The source also contains a separate `_sapthavargaja_bala` path using
+`_sapthavargaja_bala_1`; the public Shadbala path described above
+uses `_sapthavargaja_bala1` and `_sapthavargaja_bala_2`. These
+paths must not be conflated.
+
+Acceptance boundary:
+- PyJHora is useful for identifying an independently written
+  implementation, chart-method choices and possible comparison cases.
+- Its observed scoring weights differ from the BPHS weights.
+- Therefore, agreement with PyJHora cannot certify BPHS scores.
+- Any future numerical comparison must preserve the exact package
+  version, source hash, call path, chart methods and scoring table.
+- Do not use PyJHora outputs as expected BPHS values unless the
+  relevant source-policy differences have first been resolved and
+  independently justified.
+
 ### C. Provisional policies that must remain visible
 
 The following implementation choices must remain explicit and
