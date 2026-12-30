@@ -621,6 +621,22 @@ def calculate_planets(jd):
         try:
             values, retflag = swe.calc_ut(jd, planet_id, FLAGS)
 
+            # Equatorial coordinates are calculated separately.
+            # FLG_SIDEREAL is intentionally omitted: declination
+            # is referred to the celestial equator, not the sidereal
+            # ecliptic longitude used by the chart.
+            equatorial_flags = (
+                (FLAGS & ~swe.FLG_SIDEREAL)
+                | swe.FLG_EQUATORIAL
+            )
+            equatorial_values, equatorial_retflag = swe.calc_ut(
+                jd, planet_id, equatorial_flags
+            )
+            if not (equatorial_retflag & swe.FLG_SWIEPH):
+                raise RuntimeError(
+                    f"{name}: equatorial calculation did not use Swiss Ephemeris"
+                )
+
         except Exception:
             app.logger.exception(
                 "Swiss Ephemeris calculation exception: "
@@ -663,6 +679,9 @@ def calculate_planets(jd):
         positions[name] = {
             "longitude": longitude,
             "latitude": round(values[1], 6),
+            "equatorial_declination_degrees": round(
+                float(equatorial_values[1]), 6
+            ),
             "distance": round(values[2], 6),
             "speed": round(speed, 6),
             "retrograde": speed < 0,
@@ -701,6 +720,9 @@ def calculate_planets(jd):
     positions["Ketu"] = {
         "longitude": ketu_longitude,
         "latitude": 0,
+        "equatorial_declination_degrees": round(
+            -float(rahu["equatorial_declination_degrees"]), 6
+        ),
         "distance": 0,
         "speed": ketu_speed,
         "retrograde": ketu_speed < 0,
