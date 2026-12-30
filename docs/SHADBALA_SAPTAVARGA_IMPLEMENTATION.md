@@ -66,7 +66,7 @@ independent numerical benchmark before full Shadbala integration.
 - No unsupported missing value is silently replaced.
 - This module does not calculate Drik Bala or total Shadbala.
 - No `/api/shadbala` route is added.
-- The independent 42-value BPHS reference comparison remains pending.
+- An independent Saptavargaja benchmark comparing all 49 per-varga values (7 planets x 7 vargas) remains pending. This is distinct from the 42-value full-Shadbala comparison.
 - Full-engine status remains CORE_SUBCOMPONENTS_ONLY_NOT_ACCEPTED_ENGINE.
 
 ## Verification required next

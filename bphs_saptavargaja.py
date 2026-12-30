@@ -271,6 +271,6 @@ def calculate_saptavargaja(varga_charts):
             "This is Saptavargaja Bala only, not complete Shadbala.",
             "D1 compound relationships are used for divisional sign lords.",
             "D1 uses natal Moolatrikona degree bands; divisional charts use sign placement.",
-            "Independent 42-value BPHS benchmark validation is pending.",
+            "Independent Saptavargaja benchmark validation of all 49 per-varga values (7 planets x 7 vargas) is pending.",
         ],
     }
