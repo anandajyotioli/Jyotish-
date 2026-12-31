@@ -60,9 +60,11 @@ classification remains a provisional implementation policy.
 Tests verify implementation consistency, not the correctness of
 this divisional-chart interpretation.
 
-Both the commentary-supported relationship convention and the
-unresolved Moolatrikona policy require independent numerical
-benchmark testing before full Shadbala integration.
+The manual 49-value Saptavargaja benchmark has been completed
+under the declared AllVargas policy. It checks the implementation
+against a separately reconstructed reference, but does not resolve
+the source ambiguity around divisional Moolatrikona classification.
+Resolve that policy explicitly before full Shadbala integration.
 
 ## Safety boundary
 
@@ -70,7 +72,7 @@ benchmark testing before full Shadbala integration.
 - No unsupported missing value is silently replaced.
 - This module does not calculate Drik Bala or total Shadbala.
 - No `/api/shadbala` route is added.
-- An independent Saptavargaja benchmark comparing all 49 per-varga values (7 planets x 7 vargas) remains pending. This is distinct from the 42-value full-Shadbala comparison.
+- The manual Saptavargaja benchmark covering all 49 per-varga values (7 planets x 7 vargas) and seven totals is recorded in `docs/SAPTAVARGAJA_BENCHMARK_RESEARCH.md`; it passes under the declared AllVargas policy. Divisional Moolatrikona remains unresolved. The separate 42-value full-Shadbala comparison is still pending.
 - Full-engine status remains CORE_SUBCOMPONENTS_ONLY_NOT_ACCEPTED_ENGINE.
 
 ## Verification required next

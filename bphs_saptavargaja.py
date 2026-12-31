@@ -198,8 +198,9 @@ def calculate_saptavargaja(varga_charts):
 
     This divisional-chart classification is a provisional
     implementation policy, not an independently verified
-    interpretation of BPHS. Independent source and benchmark
-    validation remain pending.
+    interpretation of BPHS. The manual 49-value benchmark
+    validates calculations under the declared AllVargas policy;
+    it does not resolve the divisional Moolatrikona source question.
     """
     _validate_chart(varga_charts)
 
@@ -293,6 +294,6 @@ def calculate_saptavargaja(varga_charts):
             "This is Saptavargaja Bala only, not complete Shadbala.",
             "D1 compound relationships are used for divisional sign lords.",
             "D1 uses natal Moolatrikona degree bands; divisional charts use sign placement.",
-            "Independent Saptavargaja benchmark validation of all 49 per-varga values (7 planets x 7 vargas) is pending.",
+            "A manual 49-value Saptavargaja benchmark passes under the declared AllVargas policy; divisional Moolatrikona interpretation remains unresolved.",
         ],
     }
