@@ -1091,3 +1091,183 @@ Continue to:
 Until these checks are complete, the addition is supported only
 as the page-258 simple experimental procedure, while the
 60-Virupa cap remains unverified.
+
+## Section 34 — Sanskrit Cross-Text Reconciliation of BPHS 26.9–12
+
+### 34.1 Scope and evidence boundary
+
+This section records a comparison between the Sanskrit readings available
+in digital transcriptions and the English rendering on printed page 256
+of the R. Santhanam edition.
+
+The local printed-page image
+`ch26_special_rules_p256/printed_p256_600dpi.png`
+has not been visually inspected by the assistant. The available local OCR
+outputs (`psm3.txt`, `psm6.txt`, `psm11.txt`, and `pdf_text.txt`) primarily
+recover the English translation; they do not provide a reliable Sanskrit
+transcription.
+
+Digital Sanskrit pages are useful textual comparison aids, not independent
+manuscript witnesses. Agreement among websites does not establish manuscript
+independence or settle the printed-edition reading.
+
+### 34.2 Digital Sanskrit witnesses and transcription variants
+
+The following online transcriptions were compared:
+
+- Sanskrit Wikisource, BPHS Chapter 26:
+  https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२६_(ग्रहस्फुटदृष्टिकथनाध्ययाः)
+- Enjoy Learning Sanskrit, Chapter 26 verses 9–12:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
+- Siva.sh, Chapter 26 verses 11–12:
+  https://www.siva.sh/brihat-parashara-hora-shastra/26/11-15
+- KALKAISA, Chapter 26:
+  https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/26
+- Karma Sakha, Chapter 26:
+  https://karmasakha.com/texts/brihat-parashara-hora-shastra/26
+
+These are digital textual resources. Their agreement is not counted as
+multiple independent manuscript witnesses.
+
+A material variant occurs in verse 26.10:
+- Wikisource and several transcriptions read:
+  `भागा भुक्ता भोग्या द्विसंगुणाः`
+- KALKAISA displays a different arrangement/reading:
+  `भागा युक्ता द्विगुणाः द्विभे`
+
+This difference must remain recorded rather than silently harmonized.
+
+### 34.3 Saturn — verses 26.9–10
+
+The commonly displayed Sanskrit text is:
+
+`रूपाधिके विना राशिं भागा द्वयाप्ताश्च दृग् भवेत् ।
+एवं राश्यादिके शेषे शनौ द्रष्टरि भो द्विज ॥`
+
+`एकभे नवभे भागा भुक्ता भोग्या द्विसंगुणाः ।
+द्विभेंऽशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः ॥`
+
+Textual observations:
+1. Verse 26.9 contains `रूपाधिके`, `विना राशिं`, and `द्वयाप्ताः`.
+   The digital grammatical aid interprets the residual degrees as divided
+   by two, but the full operational scope still requires reconciliation
+   with verses 6–8 and the printed edition.
+2. Verse 26.10 contains the locative expressions `एकभे`, `नवभे`,
+   `द्विभे`, and `अष्टभे`.
+3. `भुक्ता` and `भोग्या` are represented in some digital readings as
+   elapsed and remaining degrees. This interpretation is plausible but
+   must not be substituted for direct printed-text verification.
+4. The compound `खाग्नियुग्` has not been assigned a production numeric
+   value. Digital explanations do not provide a sufficiently stable,
+   independently verified interpretation for this audit.
+5. Santhanam's English phrases "above 1 sign", "above nine signs",
+   "above 2 signs", and "exceeds 8 signs" are not automatically equivalent
+   to the Sanskrit locatives in verse 26.10.
+
+Decision: Saturn's detailed special procedure remains unresolved.
+No precedence or executable branch ordering is authorized.
+
+### 34.4 Mars — verse 26.11
+
+Common digital Sanskrit reading:
+
+`त्रिसप्तभे तु भौमस्य षष्टिरत्र लवोनिता ।
+सार्धांशास्तिथिसंयुक्ता द्विभे रूपं सदाऽङ्गभे ॥`
+
+Textual observations:
+1. `त्रिसप्तभे` identifies the third and seventh signs.
+2. `षष्टिः` and `लवोनिता` indicate a sixty-based quantity reduced
+   by lavas/degrees; the exact operational unit must follow the
+   chapter's measurement conventions.
+3. `तिथि` has the conventional numerical value fifteen.
+   `सार्धांशास्तिथिसंयुक्ताः` therefore supports a half-degree
+   component joined with fifteen in the context of `द्विभे`.
+4. `द्विभे` identifies the second sign.
+5. The phrase `रूपं सदाऽङ्गभे` is not settled. Digital explanations
+   differ over whether `अङ्गभे` identifies the first/body sign or
+   encodes a six-sign condition. The Santhanam English rendering
+   ("If the sum is 6 signs, one Rupa is the value") and some modern
+   lexical explanations do not agree.
+6. The local OCR disagreement `15` versus `135` is materially clarified
+   by the Sanskrit word `तिथि`, which supports fifteen rather than
+   one hundred thirty-five. This is a cross-text inference, not direct
+   visual confirmation of the printed numeral.
+
+Decision: the value fifteen has stronger textual support than OCR's
+`135`, but the complete Mars branch conditions and `अङ्गभे` remain
+unresolved. No production rule is authorized.
+
+### 34.5 Jupiter — verse 26.12
+
+Common digital Sanskrit reading:
+
+`त्रिसप्तभे तु जीवस्य भागार्धं शरवेदयुक् ।
+द्विगुणैस्तु लवैश्चोनाः खरसाश्चतुरष्टभे ॥`
+
+Textual observations:
+1. `त्रिसप्तभे` identifies the third and seventh signs.
+2. `भागार्धम्` denotes half a degree/part.
+3. `शरवेदयुक्` encodes forty-five: `शर` = five and `वेद` = four.
+   This supports the forty-five reading in the Santhanam English
+   rendering and conflicts with the fifteen in the Siva.sh English
+   translation.
+4. `द्विगुणैः` explicitly carries the sense of doubled/twofold.
+5. `लवैः ... ऊन्नाः खरसाः` supports sixty diminished by doubled
+   lavas in the fourth and eighth signs.
+6. Santhanam's English translation says that degrees are subtracted
+   from sixty but does not explicitly preserve the Sanskrit
+   `द्विगुणैः` (double) qualification.
+
+Decision: the Sanskrit supports the presence of a doubling operation
+for the fourth/eighth-sign Jupiter condition. The exact unit conversion,
+endpoint behavior, and relation to the page-258 simple increment
+procedure remain unverified.
+
+### 34.6 Comparison with the page-258 simple increments
+
+The page-256 Sanskrit procedures and the page-258 simple additions
+must not be assumed to be interchangeable.
+
+The page-256 verses describe planet-specific procedures in terms of
+sign positions, residual degrees/lavas, and special numerical operations.
+The page-258 English procedure describes adding planet-specific
+increments to a speculum value over stated angular ranges.
+
+No source passage examined so far establishes whether page 258:
+- summarizes the detailed procedures;
+- supplements the detailed procedures;
+- replaces them for a separate calculation;
+- or presents a distinct simplified method.
+
+Do not add both procedures together, select one as a universal replacement,
+or combine their conditions without further source evidence.
+
+### 34.7 Implementation boundary
+
+No production code or test change is authorized by this section.
+
+Continue to:
+- retain `quantitative_drishti()` as experimental;
+- retain `drik_bala_aggregation="not_calculated"`;
+- leave `CLASSICAL_RULES` empty;
+- avoid deterministic Drik Bala output;
+- keep the 60-Virupa cap unverified;
+- preserve the page-256/page-258 reconciliation as open work.
+
+### 34.8 Required next verification
+
+1. Obtain a reliable visual reading of the printed page 256, especially
+   the Sanskrit lines for verses 9–12.
+2. Resolve the verse 26.10 reading and the numeric meaning of
+   `खाग्नियुग्`.
+3. Resolve the meaning of `अङ्गभे` in verse 26.11, including the
+   first-sign versus six-sign interpretation.
+4. Verify the Sanskrit number words and unit conventions against
+   the edition's explanatory notes and relevant surrounding verses.
+5. Reconcile the detailed rules with the page-258 simple increments
+   without assuming they are additive or interchangeable.
+6. Only after source stabilization, construct hand-calculated test
+   vectors independently of the existing implementation.
+
+Until these checks are complete, verses 26.9–12 remain a textual and
+mathematical research item, not an executable production specification.
