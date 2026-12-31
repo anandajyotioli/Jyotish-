@@ -2574,3 +2574,138 @@ Do not change:
 The reference supports the general grammatical possibility
 of an omitted copula in a locative absolute. It does not
 constitute a direct commentary on BPHS 26.9.
+
+## Section 44 — Separation of Exact Drishti Calculation and Drik Bala
+
+### 44.1 Why the opening question requires a chapter-boundary check
+
+BPHS 26.1 asks:
+
+`भगवान् कतिधा दृष्टिर्बलं कतिविधं तथा ।`
+
+The question mentions both the kinds of `दृष्टि` and the kinds of `बल`.
+
+The chapter heading, however, is:
+
+`अथ ग्रहस्फुटदृष्टिकथनाध्ययाः`
+
+The chapter's verses 2–13 discuss sign-based and exact planetary aspects, the aspect intervals, and the special rules for Saturn, Mars and Jupiter.
+
+Verse 26.13 concludes:
+
+`एवं रव्यादिखेटानां स्फुटा दृष्टिः प्रजायते ।
+तद्वशादेव भावानां जातकस्य फलं वदेत् ॥`
+
+This conclusion concerns the production and application of exact planetary aspects. It does not itself state the complete sixfold planetary-strength calculation.
+
+### 44.2 The following chapter explicitly introduces planetary strength
+
+The next chapter is headed:
+
+`अथ स्पष्टबलाध्यायः ॥ २७ ॥`
+
+Its opening verse begins:
+
+`अथ स्पष्टबलं वक्ष्ये स्थानकालादिसम्भवम् ।`
+
+This is a clear chapter-level transition from the exact-aspect discussion in Chapter 26 to the calculation of planetary strength in Chapter 27.
+
+### 44.3 Chapter 27.19: aspectual contribution to planetary strength
+
+The Sanskrit text of verse 27.19 is:
+
+`पापदृक्पादहीनं तच्छुभदृक्पादयुक् तथा ।
+बलैक्यं ज्ञेज्यदृक्युक्तमेवं खेटबलं भवेत् ॥`
+
+The verse describes the aspectual contribution to planetary strength:
+
+- A quarter associated with malefic aspect is deducted.
+- A quarter associated with benefic aspect is added.
+- The aspect of Mercury and Jupiter is additionally mentioned in the resulting planetary-strength calculation.
+
+The exact operational interpretation still requires careful examination of the syntax, the antecedent of `तत्`, the scope of `ज्ञेज्यदृक्`, the aspect quantities being used, and the unit conventions.
+
+This verse is direct textual evidence that aspect contributes to planetary strength. It is not sufficient by itself to settle every implementation detail.
+
+### 44.4 Chapter 27.25 identifies the six kinds of planetary strength
+
+Verse 27.25 states:
+
+`भागीकृतं त्रिभिर्भक्तं लब्धं चेष्टाबलं त्विति ।
+स्थानदिक्कालदृक्चेष्टानिसर्गोत्थं च षड्विधम् ॥`
+
+The six sources named are:
+
+1. `स्थान` — positional strength.
+2. `दिक्` — directional strength.
+3. `काल` — temporal strength.
+4. `दृक्` — aspectual strength.
+5. `चेष्टा` — motional strength.
+6. `निसर्ग` — natural strength.
+
+Thus, the text explicitly places `दृक्` within the sixfold planetary-strength scheme.
+
+### 44.5 Do not conflate planetary Drik Bala and Bhava Bala
+
+Verses 27.28–29 discuss the calculation of `भावबल`, or house strength.
+
+Verse 27.28 includes:
+
+`सद्दृष्टिपादयुक्पापपापदृष्टिपादविवर्जितम्`
+
+Verse 27.29 continues:
+
+`ज्ञेज्यदृष्टियुतं तच्च स्वस्वस्वामिबलान्वितम्`
+
+These verses concern the aspectual contribution to house strength. They must not be treated as interchangeable with verse 27.19's planetary-strength calculation.
+
+The following distinctions must be retained:
+
+- Chapter 26: exact planetary aspect calculation.
+- Chapter 27.19 and 27.25: aspectual contribution to planetary strength and its place within Shadbala.
+- Chapter 27.28–29: aspectual contribution to Bhava Bala.
+
+### 44.6 Source limitations
+
+The Sanskrit text consulted for Chapter 26 is the Wikisource digital transcription. The Chapter 27 Sanskrit text is also available in the Sanskrit Documents digital transcription.
+
+VedicPupil provides a modern verse-by-verse presentation and translation of Chapter 27, including verses 19 and 25. These online presentations are useful for locating and comparing readings, but they are not independent manuscript witnesses merely because they are hosted on different websites.
+
+The following source distinctions remain important:
+
+- A digital Sanskrit transcription is not automatically a critical edition.
+- An English translation is not a substitute for grammatical analysis.
+- A modern explanatory summary cannot independently establish a traditional textual reading.
+- No executable formula should be inferred from a translation without checking the Sanskrit and the relevant calculation conventions.
+
+### 44.7 Implementation boundary
+
+This chapter-boundary clarification does not authorize implementation of Drik Bala.
+
+Before any implementation, separately verify:
+
+- The exact Sanskrit construction and scope of verse 27.19.
+- The meaning and computational scope of `पाद` in this context.
+- The aspect values to which the quarter adjustments apply.
+- The treatment of benefic and malefic aspects.
+- The role of Mercury and Jupiter in the final expression.
+- The unit and normalization conventions.
+- Whether the calculation is intended for all seven visible planets and how other bodies are treated.
+- The relationship between the aspect values in Chapter 26 and the strength calculation in Chapter 27.
+
+Keep the existing implementation boundaries:
+
+- `CLASSICAL_RULES = {}`
+- `drik_bala_aggregation = "not_calculated"`
+- Quantitative Drishti and Drik Bala remain experimental and unimplemented.
+
+### 44.8 References
+
+- BPHS Chapter 26, Sanskrit digital transcription:
+  https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२६_(ग्रहस्फुटदृष्टिकथनाध्ययाः)
+- BPHS Chapters 21–30, Sanskrit digital transcription; Chapter 27 verses 19 and 25–29:
+  https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par2130.html
+- BPHS Chapter 27, modern verse-by-verse presentation:
+  https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-27
+
+The evidence supports a clear separation between exact aspect calculation and the later planetary-strength calculation. It does not yet authorize a Drik Bala implementation.
