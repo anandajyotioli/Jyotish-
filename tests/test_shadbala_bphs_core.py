@@ -131,3 +131,25 @@ def test_core_calculator_rejects_missing_planet_fields():
     del c["planets"]["Saturn"]["cusps"]
     with pytest.raises(ValueError,match="Saturn missing inputs"):
         calculate_bphs_core(c)
+
+def test_saptavargaja_each_dignity_has_exact_bphs_weight():
+    expected_weights = {
+        "moolatrikona": 45,
+        "own": 30,
+        "extreme_friend": 20,
+        "friend": 15,
+        "neutral": 10,
+        "enemy": 4,
+        "extreme_enemy": 2,
+    }
+
+    for dignity, expected_weight in expected_weights.items():
+        result = saptavargaja_bala(
+            "Sun",
+            {varga: dignity for varga in VARGAS},
+        )
+
+        assert result["parts_virupas"] == {
+            varga: expected_weight for varga in VARGAS
+        }
+        assert result["total_virupas"] == expected_weight * 7
