@@ -2315,3 +2315,165 @@ or boundary rule is introduced.
 
 These are digital access and translation sources, not a set of
 independent manuscript witnesses.
+
+## Section 42 — BPHS 26.9–13: Planet-Specific Scope and Grammatical Continuity
+
+### 42.1 Scope of the passage
+
+The digital Sanskrit chapter presents the following sequence:
+
+- Verse 26.9 ends with `शनौ द्रष्टरि`.
+- Verse 26.10 gives additional positional rules without repeating
+  the name of the aspecting planet.
+- Verse 26.11 explicitly introduces `भौमस्य`.
+- Verse 26.12 explicitly introduces `जीवस्य`.
+- Verse 26.13 concludes with `रव्यादिखेटानाम्`.
+
+This sequence must be read as a continuous passage rather than
+as five unrelated computational instructions.
+
+### 42.2 Grammatical construction in verse 26.9
+
+The relevant ending is:
+
+`एवं राश्यादिके शेषे शनौ द्रष्टरि भो द्विज`
+
+The expressions `शनौ` and `द्रष्टरि` are both locative
+singular forms.
+
+The construction identifies Saturn as the aspecting planet
+in the stated remainder-based calculation.
+
+The phrase therefore provides the planetary context for the
+following special rules. It is not merely an isolated mention
+of Saturn.
+
+The exact syntactic classification may be described cautiously
+as a locative construction; the available grammatical evidence
+does not require introducing an unsupported alternative reading.
+
+### 42.3 Verse 26.10 inherits Saturn as the aspecting planet
+
+Verse 26.10 begins:
+
+`एकभे नवभे भागा भुक्ता भोग्या द्विसंगुणाः`
+
+It does not independently name a planet.
+
+Its position immediately after the Saturn qualification in
+verse 26.9, together with the translations consulted, supports
+reading verse 26.10 as the continuation of Saturn's special
+aspect rules.
+
+This is a contextual and grammatical scope conclusion.
+It does not settle the disputed lexical or numerical meaning
+of `खाग्नियुग्`.
+
+### 42.4 Explicit transition to Mars in verse 26.11
+
+Verse 26.11 begins:
+
+`त्रिसप्तभे तु भौमस्य`
+
+The genitive form `भौमस्य` explicitly identifies Mars.
+
+The particle `तु` marks a transition or contrast in the
+continuing exposition.
+
+Accordingly, verse 26.11 introduces the Mars-specific
+calculation rather than continuing Saturn's rule.
+
+### 42.5 Explicit transition to Jupiter in verse 26.12
+
+Verse 26.12 begins:
+
+`त्रिसप्तभे तु जीवस्य`
+
+The genitive form `जीवस्य` identifies Jupiter.
+
+The repeated construction with `तु` and the explicit
+planetary name confirms a further transition in the sequence.
+
+Verse 26.12 therefore gives Jupiter-specific rules.
+
+### 42.6 General conclusion in verse 26.13
+
+The concluding expression is:
+
+`एवं रव्यादिखेटानां स्फुटा दृष्टिः प्रजायते`
+
+`रव्यादिखेटानाम्` refers broadly to the planets beginning
+with the Sun.
+
+This concluding verse summarizes the exact planetary
+aspect calculation described in the preceding passage.
+
+It does not, by itself, supply missing numerical units,
+boundary conventions, or a new computational formula.
+
+### 42.7 Evidence comparison
+
+The following sources support the contextual reading:
+
+1. Sanskrit Wikisource displays the continuous sequence
+   of verses 26.9–13.
+2. VedicPupil explicitly labels verse 26.10 as Saturn's
+   continuation and verses 26.11 and 26.12 as Mars and Jupiter.
+3. Nithin Palal independently presents the same planetary
+   sequence and explicitly marks the working of the numerical
+   rules as uncertain.
+4. Enjoy Learning Sanskrit identifies `शनौ` and `द्रष्टरि`
+   as locative singular forms in its grammatical analysis.
+
+These are digital textual and explanatory sources.
+They are not independent manuscript witnesses or a critical
+edition.
+
+### 42.8 Established scope and unresolved calculation
+
+The evidence supports this limited classification:
+
+- Verse 26.9: Saturn is the aspecting planet.
+- Verse 26.10: continuation of Saturn's special rules.
+- Verse 26.11: Mars-specific rules.
+- Verse 26.12: Jupiter-specific rules.
+- Verse 26.13: general conclusion for the planets.
+
+This classification does not establish:
+
+- the exact derivation of `खाग्नियुग्`;
+- the metrological value of `लव`;
+- the unit represented by the numerical expressions;
+- exact continuous angular boundaries;
+- inclusion or exclusion of boundary points;
+- normalization or upper-cap conventions.
+
+No numerical formula is authorized by this section.
+
+### 42.9 Implementation boundary
+
+Do not change:
+
+- `CLASSICAL_RULES = {}`
+- `drik_bala_aggregation = "not_calculated"`
+- the experimental status of quantitative Drishti.
+
+This section documents planetary scope and grammatical
+continuity only. It introduces no executable rule.
+
+### 42.10 Digital references
+
+- Sanskrit Wikisource, BPHS Chapter 26:
+  https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२६_(ग्रहस्फुटदृष्टिकथनाध्ययाः)
+
+- VedicPupil, BPHS Chapter 26:
+  https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-26
+
+- Nithin Palal, BPHS Chapter 26:
+  https://nithinpalal.com/granthalaya/horashastra/26
+
+- Enjoy Learning Sanskrit, BPHS Chapter 26, verse 9:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/verse-9/
+
+These references support the contextual and grammatical
+classification, not a final numerical implementation.
