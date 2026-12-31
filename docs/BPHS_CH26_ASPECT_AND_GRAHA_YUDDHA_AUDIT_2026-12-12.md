@@ -567,3 +567,154 @@ are resolved:
 
 No production calculation or deterministic interpretation
 is authorized by this corrective audit.
+
+## Section 29 — Verse 26.6 Directional Convention Audit
+
+### 29.1 Purpose
+
+This section isolates the directional convention used to calculate
+the longitude difference for quantitative Drishti in BPHS Chapter 26.
+It does not authorize a code change. The Sanskrit wording, the
+Santhanam English prose, and the existing experimental helper must
+be evaluated separately.
+
+### 29.2 Sanskrit wording and grammatical reading
+
+Verse 26.6 is transcribed in the consulted digital Sanskrit text as:
+
+`दृश्याद् विशोध्य द्रष्टारं षड्राशिभ्योऽधिकान्तरम् ।
+दिगभ्यः संशोध्य तद्भागा द्विभक्ता दृक् स्फुटा भवेत् ॥`
+
+The expression `दृश्यात्` is an ablative form, while `द्रष्टारम्`
+is the accusative object of `विशोध्य`. On the ordinary grammatical
+reading, the subtraction is therefore:
+
+`longitude of the seen/aspected body − longitude of the seeing/aspecting body`
+
+In this context, that reading corresponds to:
+
+`aspected_longitude - aspector_longitude`
+
+The grammatical reading is evidence about the Sanskrit sentence;
+it does not, by itself, settle whether the printed table or its
+accompanying English explanation follows the same direction.
+
+### 29.3 Translation and edition-level conflict
+
+The consulted Enjoy Learning Sanskrit rendering of verse 26.6
+describes subtracting the aspecting planet's longitude from the
+aspected planet's longitude. This agrees with the grammatical
+reading above.
+
+The Santhanam English explanatory prose associated with the
+printed Chapter 26 discussion has been read as directing the
+opposite subtraction: subtract the aspected planet's longitude
+from the aspecting planet's longitude.
+
+The Siva.sh English rendering also reflects the opposite direction
+in its translation of verse 26.6. This agreement between English
+renderings does not resolve the Sanskrit grammar, and the online
+transcriptions are not independent manuscript witnesses.
+
+Accordingly, the available evidence contains a genuine directional
+conflict. It must not be silently normalized into one convention.
+
+### 29.4 Existing helper behavior
+
+The current experimental implementation in `bphs_aspects.py` is:
+
+`drishti_angle(aspector_longitude, aspected_longitude)`
+
+It validates both longitudes and returns:
+
+`(aspector_longitude - aspected_longitude) % 360.0`
+
+Its docstring explicitly calls this the aspector-minus-aspected
+direction. `quantitative_drishti()` passes that result directly
+to `_base_speculum()` and then applies the experimental named-planet
+increments.
+
+The current implementation therefore follows the opposite
+direction from the ordinary grammatical reading of the Sanskrit
+phrase. It is consistent with the direction attributed above to
+the Santhanam English explanatory prose.
+
+The repository inspection found no separate production call-site
+for `drishti_angle()` beyond its use inside `quantitative_drishti()`.
+The existing test checks that the result remains experimental and
+that Drik Bala aggregation is not calculated; it does not assert
+the directional convention or a reference-validated numerical
+speculum result.
+
+### 29.5 Why reversing the helper is not yet authorized
+
+Changing the subtraction direction changes the directed angle.
+Since the speculum is piecewise and the special planetary
+increments are angle-range dependent, reversing the direction
+can change both the base Virupas and the applicable special
+increment.
+
+A direction change must therefore not be treated as a harmless
+sign correction. Before any implementation change, the following
+must be reconciled against the printed edition:
+
+- the exact Sanskrit reading and its grammatical construction;
+- the Santhanam English prose defining the longitude subtraction;
+- the direction and angle convention implicit in the computerized
+  speculum table on printed pages 258–263;
+- the detailed special rules and their sign-count interpretation;
+- boundary behavior at 0°, 30°, 60°, 90°, 120°, 150°, 180°,
+  210°, 240°, 270° and 300°;
+- numerical test cases whose expected values are independently
+  derived from the selected printed convention.
+
+The table's 30°–299°30′ rows must not be used to infer a direction
+without first establishing how the table's angle is defined.
+
+### 29.6 Current decision
+
+No code or test change is authorized by this section.
+
+- Keep `drishti_angle()` unchanged for now.
+- Keep `quantitative_drishti()` marked experimental.
+- Keep `drik_bala_aggregation` as `not_calculated`.
+- Keep production Drik Bala blocked.
+- Keep `CLASSICAL_RULES` empty.
+- Do not describe the existing helper's direction as conclusively
+  established by the Sanskrit verse.
+- Record the Sanskrit-versus-English directional conflict as
+  unresolved until the printed table and prose are reconciled.
+
+### 29.7 Sources and evidence status
+
+- BPHS, Chapter 26, verse 6: Sanskrit wording as transcribed in
+  the consulted Wikisource chapter.
+- Enjoy Learning Sanskrit, BPHS Chapter 26, verse 6: grammatical
+  and translation aid; secondary digital source.
+- R. Santhanam, BPHS Vol. I, Chapter 26: printed English
+  explanatory prose and computerized speculum table; primary
+  edition under audit.
+- Siva.sh, BPHS Chapter 26: digital transcription and English
+  translation; secondary digital source.
+
+These digital sources are not independent manuscript witnesses.
+The printed Santhanam page remains the edition-level evidence
+to be checked against the Sanskrit text. No claim of manuscript
+consensus is made here.
+
+### 29.8 Next verification tasks
+
+1. Reinspect the printed page containing verse 26.6 and its
+   English explanatory paragraph together.
+2. Establish the exact table heading, angle definition, and
+   direction used to generate the computerized speculum.
+3. Compare one or more asymmetric longitude pairs in both
+   directions against the printed table.
+4. Reconcile the general direction with the Mars, Jupiter,
+   and Saturn special-rule ranges.
+5. Only after that reconciliation, decide whether the helper
+   or its documentation and tests require modification.
+
+Until these checks are complete, the directional convention
+remains unresolved and no production Drishti calculation is
+authorized.
