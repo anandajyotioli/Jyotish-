@@ -499,3 +499,153 @@ Do not convert its fractional scores into BPHS scores and
 present the result as the author's published table.
 Do not change production calculations on the basis of this
 source cross-check alone.
+
+### 8.9. BPHS manual 49-entry reference — 2027-01-01
+
+Status:
+`MANUAL_REFERENCE_READY_FOR_REPOSITORY_COMPARISON`.
+This is a reproducible manual reference fixture, not a published
+BPHS worked horoscope. It must not be described as a published
+Parashari example.
+
+#### 8.9.1. Input chart and provenance
+
+The fixture uses seven synthetic D1 longitudes:
+
+| Planet | Absolute longitude | D1 placement |
+|---|---:|---|
+| Sun | 126.0° | Leo 6° |
+| Moon | 32.0° | Taurus 2° |
+| Mars | 5.5° | Aries 5°30′ |
+| Mercury | 62.0° | Gemini 2° |
+| Jupiter | 245.0° | Sagittarius 5° |
+| Venus | 100.0° | Cancer 10° |
+| Saturn | 190.0° | Libra 10° |
+
+These are calculation inputs only. They are not an astronomical
+ephemeris result, a published BPHS horoscope, or evidence for a
+prediction.
+
+The same synthetic longitude vector is present in the
+`friendship_chart` test fixture in the independently developed
+Vedaksha source. Only the D1 longitude inputs are reused here.
+None of that implementation's D30 placements or score outputs
+is adopted as BPHS expected data.
+
+#### 8.9.2. Independently reconstructed BPHS varga placements
+
+The expected sign indexes are independently reconstructed from
+the D1 longitudes and the BPHS divisional conventions. Indexes
+are zero-based: Aries=0 through Pisces=11.
+
+| Planet | D1 | D2 | D3 | D7 | D9 | D12 | D30 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Sun | 4 | 4 | 4 | 5 | 1 | 6 | 10 |
+| Moon | 1 | 3 | 1 | 7 | 9 | 1 | 1 |
+| Mars | 0 | 4 | 0 | 1 | 1 | 2 | 10 |
+| Mercury | 2 | 4 | 2 | 2 | 6 | 2 | 0 |
+| Jupiter | 8 | 4 | 8 | 9 | 1 | 10 | 10 |
+| Venus | 3 | 3 | 7 | 11 | 6 | 7 | 5 |
+| Saturn | 6 | 4 | 10 | 8 | 9 | 10 | 8 |
+
+D30 is taken from the BPHS Chapter 6 odd/even Trimsamsa table,
+not from a competing software default:
+
+- Odd signs: Aries 0–5°, Aquarius 5–10°, Sagittarius 10–18°,
+  Gemini 18–25°, Libra 25–30°.
+- Even signs: Taurus 0–5°, Virgo 5–12°, Pisces 12–20°,
+  Capricorn 20–25°, Scorpio 25–30°.
+
+This distinction is material. The inspected Vedaksha v9.1.1
+hand-worked test assigns Libra D30 to Moon at Taurus 2° and
+Gemini D30 to Venus at Cancer 10°. The BPHS Chapter 6 table
+instead gives Taurus and Virgo respectively. The sign lord is
+unchanged for Venus, but the Moon's D30 Moolatrikona classification
+changes. Therefore Vedaksha's complete test-chart result is not
+accepted as the BPHS D30 reference.
+
+#### 8.9.3. BPHS dignity and score reference
+
+The 49 expected values use the BPHS Chapter 27.2–4 ladder:
+
+| Dignity | Virupas |
+|---|---:|
+| Moolatrikona | 45 |
+| Own sign | 30 |
+| Extreme friend | 20 |
+| Friend | 15 |
+| Neutral | 10 |
+| Enemy | 4 |
+| Extreme enemy | 2 |
+
+D1 compound relationships are derived from the D1 chart.
+Santhanam's Notes to BPHS Volume I, Chapter 27, printed page 265,
+explicitly direct the reader to use compound relationships in the
+Rasi chart, not the concerned divisional chart.
+
+| Planet | D1 | D2 | D3 | D7 | D9 | D12 | D30 | Aggregate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Sun | 45 | 45 | 45 | 15 | 10 | 10 | 10 | **180** |
+| Moon | 15 | 30 | 45 | 15 | 4 | 45 | 45 | **199** |
+| Mars | 45 | 10 | 45 | 15 | 15 | 10 | 4 | **144** |
+| Mercury | 30 | 20 | 30 | 30 | 20 | 30 | 15 | **175** |
+| Jupiter | 45 | 10 | 45 | 15 | 2 | 15 | 15 | **147** |
+| Venus | 10 | 10 | 15 | 4 | 45 | 15 | 20 | **119** |
+| Saturn | 20 | 10 | 45 | 15 | 30 | 45 | 15 | **180** |
+
+The machine-readable expected signs, sign lords, relationship
+categories, dignities, all 49 Virupa values and seven totals are
+stored in:
+`tests/test_bphs_saptavargaja_reference_benchmark.py`.
+
+#### 8.9.4. Divisional Moolatrikona remains a separate policy question
+
+The fixture above tests the current implementation's
+sign-based Moolatrikona classification in divisional charts.
+It does not independently settle whether the 45-Virupa
+Moolatrikona grade applies to a Moolatrikona sign in every
+divisional chart.
+
+The alternative Rasi-only totals for this same fixture are:
+
+| Planet | All-varga Moolatrikona policy | Rasi-only policy |
+|---|---:|---:|
+| Sun | 180 | 150 |
+| Moon | 199 | 109 |
+| Mars | 144 | 129 |
+| Mercury | 175 | 175 |
+| Jupiter | 147 | 132 |
+| Venus | 119 | 104 |
+| Saturn | 180 | 150 |
+
+The BPHS wording says the values recur in the other six
+divisional occupations, but the exact divisional Moolatrikona
+test remains a source-policy question. Vedaksha documents the
+same distinction as an unresolved parameter. Do not treat
+agreement with its default as primary-source proof.
+
+The current project also has a separate boundary-source question:
+the Santhanam Chapter 3.51–54 translation describes the Moon's
+first 3 degrees in Taurus as exaltation and Mercury's first
+15 degrees in Virgo as exaltation. The current project ranges
+begin at 4° and 16° respectively. This synthetic fixture does
+not exercise either boundary, so this benchmark does not validate
+those boundary choices. Preserve that issue for source audit;
+do not silently alter production constants here.
+
+#### 8.9.5. Independent comparison decision
+
+This fixture provides a full manually reconstructed 49-entry
+reference and seven independently summed totals under the
+declared AllVargas policy.
+
+It becomes a passing repository benchmark only if the focused
+test compares all 49 signs, sign lords, relationship categories,
+dignities and Virupa values exactly, and all seven totals exactly.
+
+Passing this fixture does not resolve the divisional
+Moolatrikona source policy, validate every varga through D60,
+or certify the complete Shadbala engine.
+
+Do not use Sripatipaddhati fractional-Rupa values or convert
+them into BPHS Virupas.

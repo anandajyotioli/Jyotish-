@@ -373,3 +373,46 @@ does not count as independent BPHS benchmark validation.
 Until these requirements pass, keep the current provisional
 status. Do not claim full Shadbala validation, add a Shadbala API,
 or expose unverified strength values.
+
+### G. Manual BPHS 49-entry reference fixture
+
+A synthetic seven-planet longitude fixture and a manually
+reconstructed BPHS reference have been added in
+`tests/test_bphs_saptavargaja_reference_benchmark.py`.
+
+The fixture compares, for all seven planets and all seven BPHS
+vargas:
+
+- occupied sign index;
+- sign lord;
+- D1 compound relationship to that sign lord;
+- dignity classification;
+- exact integer Virupa value;
+- seven per-planet aggregate totals.
+
+The reference uses the BPHS Chapter 6 D30 odd/even Trimsamsa
+table and the BPHS Chapter 27.2–4 weights. It does not adopt
+Sripatipaddhati's fractional-Rupa scale.
+
+The D1 compound-relationship convention is supported by
+Santhanam's explanatory Notes to BPHS Volume I, Chapter 27,
+printed page 265. Divisional Moolatrikona sign-only treatment
+remains provisional and must not be described as source-resolved.
+
+Vedaksha v9.1.1 is retained only as a software comparator.
+Its hand-worked test chart uses a different D30 mapping for
+even signs; its Moon total therefore differs from the BPHS
+Chapter 6 reconstruction. It is not accepted as a complete
+BPHS 49-entry reference.
+
+The fixture deliberately avoids the Moon Taurus and Mercury
+Virgo Moolatrikona boundary intervals. Those source-boundary
+questions remain separate from this 49-entry score comparison.
+
+Acceptance status:
+`MANUAL_REFERENCE_FIXTURE_ADDED_PENDING_TEST_EXECUTION`.
+
+A passing test validates the repository's 49 score calculations
+and seven sums for this fixture under the declared policy only.
+It does not resolve the Moolatrikona policy or certify complete
+Shadbala.
