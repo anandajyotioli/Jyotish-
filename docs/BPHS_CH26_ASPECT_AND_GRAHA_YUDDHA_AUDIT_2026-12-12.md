@@ -2377,8 +2377,10 @@ Verse 26.11 begins:
 
 The genitive form `भौमस्य` explicitly identifies Mars.
 
-The particle `तु` marks a transition or contrast in the
-continuing exposition.
+The particle `तु` can carry a contrastive or continuative
+force. The planetary transition, however, is established here
+primarily by the explicit genitive `भौमस्य` and the sequence
+of the verses, not by the particle alone.
 
 Accordingly, verse 26.11 introduces the Mars-specific
 calculation rather than continuing Saturn's rule.
@@ -2419,7 +2421,7 @@ The following sources support the contextual reading:
    of verses 26.9–13.
 2. VedicPupil explicitly labels verse 26.10 as Saturn's
    continuation and verses 26.11 and 26.12 as Mars and Jupiter.
-3. Nithin Palal independently presents the same planetary
+3. Nithin Palal also presents the same planetary
    sequence and explicitly marks the working of the numerical
    rules as uncertain.
 4. Enjoy Learning Sanskrit identifies `शनौ` and `द्रष्टरि`
@@ -2477,3 +2479,98 @@ continuity only. It introduces no executable rule.
 
 These references support the contextual and grammatical
 classification, not a final numerical implementation.
+
+## Section 43 — Refinement of the Locative Construction in BPHS 26.9
+
+### 43.1 The expression under review
+
+The relevant expression is:
+
+`शनौ द्रष्टरि`
+
+Both forms are locative singular:
+
+- `शनौ`: locative singular of `शनि`.
+- `द्रष्टरि`: locative singular of the agent noun `द्रष्टृ`,
+  meaning a seer, beholder, or aspecting agent in this context.
+
+The morphology identifies the case forms. It does not, by
+itself, determine the full syntactic construction.
+
+### 43.2 Possible omitted copula
+
+Whitney's Sanskrit Grammar, Section 303, discusses the locative
+as a case of condition or accompanying circumstance and its
+development into an absolute construction.
+
+Section 303(d) specifically notes that the participle may be
+omitted, with a copula such as `सति` understood.
+
+On that grammatical basis, `शनौ द्रष्टरि` can plausibly be
+understood as a nominal locative absolute with an omitted
+copula:
+
+`शनौ द्रष्टरि [सति]`
+
+A cautious contextual rendering is:
+
+"When Saturn is the aspecting planet."
+
+This is a grammatical interpretation, not an explicit
+additional word in the transmitted verse.
+
+### 43.3 Limits of the grammatical conclusion
+
+The proposed expansion with `[सति]` is explanatory and must
+not be inserted into the Sanskrit text.
+
+The two locative forms support the proposed construction,
+but the grammar reference does not specifically discuss this
+BPHS expression.
+
+Therefore, the classification is plausible rather than
+demonstrated by a direct traditional commentary on this verse.
+
+The contextual interpretation is also supported by the
+following verse sequence:
+
+- Verse 26.10 continues without naming another planet.
+- Verse 26.11 explicitly names `भौमस्य`.
+- Verse 26.12 explicitly names `जीवस्य`.
+
+The explicit planetary names and verse sequence provide
+stronger evidence for the scope transitions than the particle
+`तु` considered by itself.
+
+### 43.4 Correction to the evidence description in Section 42
+
+The phrase "Nithin Palal independently presents" has been
+revised to "Nithin Palal also presents".
+
+The latter describes another digital presentation without
+implying an independent manuscript witness or independent
+textual recension.
+
+Digital presentations and translations must not be counted
+as independent manuscript witnesses without evidence of
+their textual genealogy.
+
+### 43.5 Implementation boundary
+
+This grammatical refinement does not authorize any numerical
+Drishti formula.
+
+Do not change:
+
+- `CLASSICAL_RULES = {}`
+- `drik_bala_aggregation = "not_calculated"`
+- the experimental status of quantitative Drishti.
+
+### 43.6 Grammar reference
+
+- William Dwight Whitney, Sanskrit Grammar, Section 303(b-d):
+  https://en.wikisource.org/wiki/Sanskrit_Grammar/Chapter_IV
+
+The reference supports the general grammatical possibility
+of an omitted copula in a locative absolute. It does not
+constitute a direct commentary on BPHS 26.9.
