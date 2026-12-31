@@ -282,3 +282,61 @@ def test_invalid_degree_is_rejected(bad_degree):
 
     with pytest.raises(ValueError, match="invalid degree_in_sign"):
         calculate_saptavargaja(charts)
+
+
+@pytest.mark.parametrize(
+    "planet,sign,degree,expected_moola",
+    [
+        # Sun: Leo 0°–20°
+        ("Sun", 4, 0.0, True),
+        ("Sun", 4, 19.999, True),
+        ("Sun", 4, 20.0, False),
+
+        # Moon: Taurus 4°–30°
+        ("Moon", 1, 3.999, False),
+        ("Moon", 1, 4.0, True),
+        ("Moon", 1, 29.999, True),
+
+        # Mars: Aries 0°–12°
+        ("Mars", 0, 0.0, True),
+        ("Mars", 0, 11.999, True),
+        ("Mars", 0, 12.0, False),
+
+        # Mercury: Virgo 16°–20°
+        ("Mercury", 5, 15.999, False),
+        ("Mercury", 5, 16.0, True),
+        ("Mercury", 5, 19.999, True),
+        ("Mercury", 5, 20.0, False),
+
+        # Jupiter: Sagittarius 0°–10°
+        ("Jupiter", 8, 0.0, True),
+        ("Jupiter", 8, 9.999, True),
+        ("Jupiter", 8, 10.0, False),
+
+        # Venus: Libra 0°–15°
+        ("Venus", 6, 0.0, True),
+        ("Venus", 6, 14.999, True),
+        ("Venus", 6, 15.0, False),
+
+        # Saturn: Aquarius 0°–20°
+        ("Saturn", 10, 0.0, True),
+        ("Saturn", 10, 19.999, True),
+        ("Saturn", 10, 20.0, False),
+    ],
+)
+def test_all_seven_planets_d1_moolatrikona_degree_boundaries(
+    planet, sign, degree, expected_moola
+):
+    charts = make_charts()
+    charts["D1"][planet] = {
+        "sign_index": sign,
+        "degree_in_sign": degree,
+    }
+
+    result = calculate_saptavargaja(charts)
+    actual = (
+        result["planets"][planet]["per_varga"]["rasi"]["dignity"]
+        == "moolatrikona"
+    )
+
+    assert actual is expected_moola
