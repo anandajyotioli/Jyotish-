@@ -2709,3 +2709,236 @@ Keep the existing implementation boundaries:
   https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-27
 
 The evidence supports a clear separation between exact aspect calculation and the later planetary-strength calculation. It does not yet authorize a Drik Bala implementation.
+## Section 45: BPHS 27.19 — Pada, Tat, Balaikya, and Jñejya-dṛk
+
+### 45.1 Sanskrit text and digital reading
+
+The verse is transcribed in the consulted digital sources as:
+
+`पापदृक्पादहीनं तच्छुभदृक्पादयुक् तथा ।
+बलैक्यं ज्ञेज्यदृक्युक्तमेवं खेटबलं भवेत् ॥`
+
+The same or substantially identical reading appears in Wikisource,
+Sanskrit Documents, Enjoy Learning Sanskrit, and other modern
+digital presentations. These are useful transcription comparisons,
+not independent manuscript witnesses.
+
+### 45.2 Preliminary padaccheda
+
+A conservative segmentation is:
+
+- `पाप-दृक्-पाद-हीनम्`
+- `तत्`
+- `शुभ-दृक्-पाद-युक्`
+- `तथा`
+- `बल-ऐक्यम्`
+- `ज्ञ-इज्य-दृक्-युक्तम्`
+- `एवम्`
+- `खेट-बलम्`
+- `भवेत्`
+
+The segmentation identifies likely compound members but does
+not, by itself, settle every compound relation or the antecedent
+of `तत्`.
+
+### 45.3 The lexical range of pāda
+
+Monier-Williams records `पाद` with meanings including a foot,
+a quarter or fourth part, and a part in general.
+
+Therefore, the quarter interpretation in 27.19 is lexically
+well supported. More importantly, the printed Santhanam
+translation, under its heading "19. DRIG BALA (ASPECTUAL
+STRENGTH)", explicitly identifies the base as the Drishti Pinda:
+one fourth is deducted for malefic aspects and one fourth is
+added for benefic aspects.
+
+This is direct evidence for the translated computational base.
+It is stronger than an inference from the dictionary meaning
+alone. However, the Sanskrit wording and the precise aggregation
+of multiple aspects still require grammatical and procedural
+verification.
+
+The translation does not by itself settle every unit,
+normalization, or limiting convention.
+
+### 45.4 Internal comparison with Bhava Bala verses 27.28–29
+
+The same chapter uses the expressions:
+
+`सद्दृष्टिपादयुक्पापपापदृष्टिपादविवर्जितम्`
+
+and:
+
+`ज्ञेज्यदृष्टियुतं तच्च स्वस्वस्वामिबलान्वितम्`
+
+These occur in the Bhava Bala discussion, not in the planetary
+Drik Bala verse 27.19.
+
+Their use supports an association between `पाद` and an
+aspectual contribution. It does not prove that the computational
+scope, inputs, or aggregation procedure of Bhava Bala and
+planetary Drik Bala are identical.
+
+The two procedures must remain separate.
+
+### 45.5 The demonstrative tat
+
+The form `तत्` is neuter singular and may refer to a previously
+mentioned or contextually understood strength quantity.
+
+Enjoy Learning Sanskrit parses the phrase as `tat` and translates
+it as “that [strength]”. This is a useful modern grammatical aid,
+not an independent traditional commentary.
+
+The precise antecedent remains unresolved. In particular, the
+textual sequence does not by itself establish whether `तत्`
+refers to:
+- a previously calculated total;
+- the aspectual quantity under adjustment; or
+- a broader strength aggregate.
+
+An implementation must not silently choose one antecedent.
+
+### 45.6 Bala-aikya
+
+The compound `बलैक्यम्` can be read as `बल + ऐक्यम्`.
+
+Sanskrit dictionary evidence gives `ऐक्य` meanings including
+oneness, unity, aggregate, and sum. Thus “aggregate of strength”
+or “total strength” is lexically plausible.
+
+The same chapter supplies useful internal parallels.
+Verse 27.33 uses `रव्यादीनां बलैक्यश्चेत्`, in the context
+of the combined strength of the Sun and other planets.
+Verse 27.37 uses `एवं कृत्वा बलैक्यम्`, after the preceding
+strength calculations and before considering results.
+
+The Indike digital presentation translates 27.33 as the sum
+of the strength of the Sun and the other planets. The Siva.sh
+presentation translates 27.37 as gathering the various sources
+of strength together. These are modern translation aids, not
+independent manuscript witnesses.
+
+This internal usage supports reading `बलैक्यम्` in 27.19 as
+an aggregate or total-strength expression, rather than relying
+only on the dictionary range of `ऐक्य`.
+
+However, these parallel occurrences do not establish exactly
+which components are included at the point of 27.19, nor whether
+`बलैक्यम्` names an intermediate quantity or the final result
+of that verse. The compound is not a complete computational
+specification.
+
+### 45.7 Jñejya-dṛk
+
+The compound `ज्ञेज्यदृक्` is commonly interpreted as referring
+to the aspects of Mercury (`ज्ञ`) and Jupiter (`इज्य`).
+
+The printed Santhanam translation explicitly states:
+"Super add the entire aspect of Mercury and Jupiter to get the
+net strength of a planet." This supports the conventional
+interpretation that the Mercury and Jupiter aspect contributions
+are added in full.
+
+The Sanskrit compound itself identifies the planets and their
+aspect; the explicit scope "entire" is supplied by the translator's
+interpretation. The distinction between the Sanskrit wording and
+the printed translation must be retained.
+
+Accordingly, the full-contribution reading is supported by the
+consulted printed translation. What remains open is independent
+commentarial confirmation and the precise Sanskrit syntactic
+relation, not whether Santhanam's translation says "entire".
+
+### 45.8 Translation and commentary limitations
+
+Enjoy Learning Sanskrit supplies separated compounds, an
+anvaya-oriented presentation, and a modern translation. It is a
+secondary grammatical aid.
+
+The searchable digital text of the Santhanam printed translation
+contains a clear Chapter 27, item 19 explanation under the heading
+"DRIG BALA (ASPECTUAL STRENGTH)". It specifies the Drishti Pinda
+as the base for the quarter adjustments and says to add the entire
+Mercury and Jupiter aspect.
+
+This is evidence from a printed translation, not an independent
+Sanskrit manuscript witness or a critical edition. Its explicit
+translation must nevertheless be recorded rather than dismissed
+as merely a repeated modern website explanation.
+
+Other digital translations are corroborative aids, not independent
+manuscript witnesses merely because they appear on separate sites.
+
+### 45.9 Conservative interpretation
+
+The verse supports the following limited conclusions:
+
+- Malefic aspect is associated with a reduction expressed using
+  `पाद`.
+- Benefic aspect is associated with an addition expressed using
+  `पाद`.
+- Mercury and Jupiter aspects are explicitly mentioned.
+- The verse concerns the planetary-strength calculation in
+  Chapter 27.
+
+The following remain unresolved:
+
+- The exact antecedent and syntactic role of `तत्`.
+- The precise compound relation and computational scope of
+  `बलैक्यम्`.
+- The exact Sanskrit grammatical relation that yields the
+  translated Drishti Pinda base.
+- Whether the full Mercury/Jupiter contribution stated by the
+  Santhanam translation is independently confirmed by a
+  traditional Sanskrit commentary or another printed edition.
+- The treatment and aggregation of multiple benefic and malefic
+  aspects.
+- The interaction with Chapter 26 aspect values and their units.
+- The order of aggregation and any normalization or limiting rule.
+
+### 45.10 Implementation boundary
+
+This analysis does not authorize a Drik Bala formula.
+
+Keep:
+
+- `CLASSICAL_RULES = {}`
+- `drik_bala_aggregation = "not_calculated"`
+- Quantitative Drishti and Drik Bala experimental and unimplemented.
+
+No executable condition, numeric coefficient, aggregation order,
+or normalization rule may be inferred solely from a modern
+translation.
+
+### 45.11 References
+
+- BPHS Chapter 27, Wikisource Sanskrit transcription:
+  https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२७_(स्पष्टबलाध्यायः)
+- BPHS Chapters 21–30, Sanskrit Documents, verses 27.19 and
+  27.28–29:
+  https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par2130.html
+- Enjoy Learning Sanskrit, Chapter 27, verse 19, separated
+  compounds and modern translation:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-27/
+- Monier-Williams dictionary entry for `पाद`:
+  https://tripura.io/word/pada/
+- Sanskrit dictionary entry for `ऐक्यम्`:
+  https://sanskritdictionary.com/?q=aikyam
+- R. Santhanam, *Brihat Parasara Hora Sastra*, Vol. I,
+  Chapter 27, printed page 269, item 19, "DRIG BALA
+  (ASPECTUAL STRENGTH)", Ranjan Publications. Searchable
+  digital copy of the printed translation:
+  https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
+- BPHS 27.33, digital Sanskrit text and English translation
+  (used only as a modern translation aid):
+  https://indike.org/pramana/in.astro.hora.yavana.brhatparasara.27
+- BPHS 27.37, digital Sanskrit text and English translation
+  (used only as a modern translation aid):
+  https://www.siva.sh/brihat-parashara-hora-shastra/27/37
+
+The evidence supports a quarter-related aspect adjustment and
+the inclusion of Mercury and Jupiter aspects. It does not yet
+establish the complete numerical procedure or authorize
+implementation.
