@@ -968,3 +968,126 @@ Evidence recorded for this section:
 The OCR passes and PDF text extraction are transcription aids, not independent editions or independent manuscript witnesses. Direct visual confirmation of the printed page remains outstanding in this audit record.
 
 Decision: retain the existing experimental Jupiter and Saturn increment logic without claiming that its endpoint convention has been established. Keep `quantitative_drishti()` experimental, keep `drik_bala_aggregation` as `not_calculated`, and do not promote these calculations into production Drik Bala or `CLASSICAL_RULES`.
+
+## Section 33 — Special Increment Addition and the 60-Virupa Cap
+
+### 33.1 Question under review
+
+The experimental `quantitative_drishti()` helper calculates the
+ordinary speculum value, adds a planet-specific special increment,
+and then applies a maximum of 60 Virupas:
+
+`min(60.0, base_virupas + increment)`
+
+This section distinguishes the textual support for addition from
+the separate question of whether a 60-Virupa cap is authorized.
+
+### 33.2 Evidence for adding the special increment
+
+The Santhanam/Ranjan English edition, Volume I, Chapter 26,
+printed page 258, describes the simple special planetary values
+as additions to the value obtained from the speculum.
+
+The source-audit transcription recorded in Sections 30 and 32
+identifies these increments:
+
+- Mars: add 15 Virupas in the stated special angular ranges.
+- Jupiter: add 30 Virupas in the stated special angular ranges.
+- Saturn: add 45 Virupas in the stated special angular ranges.
+
+The OCR passes and PDF text extraction are transcription aids
+from the same printed edition, not independent textual witnesses.
+Direct visual confirmation of the printed page remains outstanding.
+
+At the level of this simple page-258 procedure, adding the
+planet-specific increment to the ordinary speculum value is
+supported by the recorded English text.
+
+### 33.3 Relationship to the detailed rules on printed page 256
+
+The detailed planetary procedures on printed page 256 are not
+demonstrated to be interchangeable with the simple additions
+on printed page 258.
+
+The Sanskrit cross-text comparison and textual-variant audit
+in earlier sections record unresolved readings and differences
+in the Saturn, Mars and Jupiter procedures. In particular,
+the detailed procedures refer to sign positions and residual
+degrees, while the page-258 simple formulas are expressed as
+angular ranges and fixed additions.
+
+No complete reconciliation has yet established whether the
+simple additions replace, supplement, or serve a different
+computational purpose from every detailed procedure.
+
+Accordingly, the page-258 addition must not be treated as proof
+that the complete planetary quantitative algorithm has been
+reconstructed.
+
+### 33.4 The 60-Virupa cap is not established
+
+The source passages reviewed in this audit state the special
+increments but do not establish a general instruction to cap
+the resulting sum at 60 Virupas.
+
+The fact that 60 Virupas constitute one Rupa does not, by itself,
+prove that every combined speculum value must be limited to
+one Rupa. A unit conversion or named magnitude is not sufficient
+evidence for a universal maximum.
+
+No verified source passage has been identified in the material
+reviewed here that directs the calculator to apply:
+
+`min(60.0, base_virupas + increment)`
+
+Therefore:
+
+- The addition of the page-258 special increment has textual
+  support in the Santhanam English rendering.
+- The universal 60-Virupa cap remains unsupported by the
+  evidence recorded in this audit.
+- The current cap is an implementation choice, not an
+  established BPHS rule.
+- No claim is made that the cap is necessarily wrong; its
+  source basis remains to be investigated.
+
+### 33.5 Test status
+
+The focused test command completed successfully:
+
+`python -m pytest --import-mode=importlib -q tests/test_bphs_aspects.py`
+
+Result: 34 passed.
+
+This verifies the current focused test suite only. It does not
+independently validate the source interpretation, special-rule
+precedence, interval endpoints, or the 60-Virupa cap.
+
+### 33.6 Implementation decision
+
+No code or test change is authorized by this audit entry.
+
+Continue to:
+
+- retain `quantitative_drishti()` as experimental;
+- retain `drik_bala_aggregation="not_calculated"`;
+- do not promote the calculation into production Drik Bala;
+- leave `CLASSICAL_RULES` empty;
+- do not describe the 60-Virupa cap as source-verified; and
+- keep the page-256 detailed-rule reconciliation open.
+
+### 33.7 Required next verification
+
+1. Inspect the printed page-258 image directly at readable resolution.
+2. Verify the exact wording that relates each special increment to
+   the speculum value.
+3. Search the relevant BPHS chapter and other explicitly identified
+   source passages for any general maximum or capping instruction.
+4. Keep the cap question separate from the fact that 60 Virupas
+   constitute one Rupa.
+5. Reconcile the page-256 detailed procedures with the page-258
+   simple additions before proposing a complete algorithm.
+
+Until these checks are complete, the addition is supported only
+as the page-258 simple experimental procedure, while the
+60-Virupa cap remains unverified.
