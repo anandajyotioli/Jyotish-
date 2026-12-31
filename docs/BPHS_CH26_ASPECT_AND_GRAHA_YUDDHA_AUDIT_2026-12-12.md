@@ -1823,3 +1823,159 @@ Keep `CLASSICAL_RULES={}`.
 - R. Santhanam, *Brihat Parasara Hora Sastra*, Vol. I,
   Chapter 26, printed page 256:
   https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
+
+## Section 38 — BPHS 26.10: Digital Text Comparison and Khemraj Variant Lead
+
+### 38.1 Purpose and evidence boundary
+
+This section compares accessible digital Sanskrit transcriptions of
+BPHS Chapter 26, verse 10. It records transmitted readings and
+reported edition relationships.
+
+A website transcription is not automatically an independent
+manuscript witness. A source's statement that it consulted a printed
+edition is not equivalent to direct inspection of that edition.
+
+### 38.2 Common reading in the digital transcriptions examined
+
+The following sources display the first pāda as:
+
+`एकभे नवभे भागा भुक्ता भोग्या द्विसंगुणाः`
+
+The second pāda is displayed as:
+
+`द्विभेंऽशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः`
+
+Sources examined include:
+
+- Sanskrit Wikisource, BPHS Chapter 26.
+- TransLiteral Foundations, BPHS Chapter 26.
+- SanskritDocuments, BPHS Chapters 21–30.
+- Pramāṇa, Bṛhatparāśarahorāśāstra 26.
+- Enjoy Learning Sanskrit, Chapter 26.
+- Siva.sh, Chapter 26.
+- Karma Sakha, Chapter 26.
+- Arshavela, Chapter 26.
+
+These sources provide evidence for the circulation of this digital
+reading. Their textual independence and underlying printed or
+manuscript sources have not been established.
+
+### 38.3 KALKAISA report of the Khemraj Shrikrishnadas edition
+
+KALKAISA states that its Sanskrit base text and chapter-verse
+numbering were checked against R. Santhanam's edition (Ranjan
+Publications, Volume I), and that the Khemraj Shrikrishnadas edition
+(1989) places the corresponding passage in the earlier section,
+Chapter 15.
+
+Its displayed first pāda is:
+
+`एकभे नवभे भागा युक्ता द्विगुणाः द्विभे`
+
+Its displayed second pāda is:
+
+`अंशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः`
+
+This differs from the common digital first-pāda reading recorded in
+Section 38.2. The final expression `खाग्नियुग् लवाः` is nevertheless
+retained in the displayed second pāda.
+
+KALKAISA also states that the printed text of verses 9–12 is unclear
+in some places and that textual checking is ongoing.
+
+### 38.4 Status of the reported variant
+
+The KALKAISA presentation is a useful lead to a possible
+edition-level variant in the first pāda of verse 26.10.
+
+However, the page does not provide a page image, a page number for
+the Khemraj edition, a diplomatic transcription protocol, or a
+manuscript apparatus for this verse.
+
+Therefore:
+
+1. The displayed first-pāda difference is recorded as a reported digital variant.
+2. It is not yet verified against the printed Khemraj edition.
+3. It does not establish a variant in the final expression
+   `खाग्नियुग्`.
+4. It does not establish the numerical value or grammatical
+   derivation of `खाग्नियुग्`.
+
+The KALKAISA statement that it checked the Santhanam and Khemraj
+editions is attributed to that website; it is not treated here as
+direct independent verification.
+
+### 38.5 Commentary and independent-witness search
+
+The searches conducted for this section did not locate an
+independent Sanskrit commentary that explicitly explains the
+compound `खाग्नियुग्` or derives its numerical value.
+
+The accessible sources mainly provide the verse, a transcription,
+or a modern translation. Repetition of the same reading across
+digital websites cannot establish independent manuscript agreement.
+
+No commentary-based derivation is therefore available for
+implementation.
+
+### 38.6 Evidence required to advance the textual question
+
+1. Direct inspection of the relevant printed Santhanam page.
+2. Direct inspection of the corresponding Khemraj Shrikrishnadas
+   1989 printed page.
+3. Exact page and chapter mapping for both editions.
+4. Identification of the source edition used by each digital
+   transcription, where possible.
+5. An independently sourced Sanskrit commentary or manuscript
+   reading that explains `खाग्नियुग्`.
+
+### 38.7 Current conclusion and implementation boundary
+
+A reported first-pāda variant has been identified in the KALKAISA
+presentation. The final expression `खाग्नियुग्` remains unchanged
+in the displayed readings examined for this section.
+
+The Khemraj edition variant remains unverified against its printed
+source. No independent Sanskrit commentary explaining
+`खाग्नियुग्` has been located in this search.
+
+The meaning and numerical value of `खाग्नियुग्` remain unresolved.
+
+Do not use this reported variant to derive a numerical value.
+Do not emend the transmitted final expression.
+Do not implement a numerical value or conversion from this evidence.
+
+Keep quantitative Drishti experimental.
+Keep `drik_bala_aggregation` as `not_calculated`.
+Keep `CLASSICAL_RULES={}`.
+
+### 38.8 References
+
+- KALKAISA, BPHS Chapter 26, including its stated comparison with
+  the Santhanam and Khemraj Shrikrishnadas editions:
+  https://kalkaisa.com/hi/shodh/granth/brihat-parashara-hora/26
+
+- Sanskrit Wikisource, BPHS Chapter 26:
+  https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२६_(ग्रहस्फुटदृष्टिकथनाध्ययाः)
+
+- SanskritDocuments, BPHS Chapters 21–30:
+  https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par2130.html
+
+- TransLiteral Foundations, BPHS Chapter 26:
+  https://www.transliteral.org/pages/z110720153702/view
+
+- Pramāṇa, Bṛhatparāśarahorāśāstra 26:
+  https://indike.org/pramana/in.astro.hora.yavana.brhatparasara.26
+
+- Enjoy Learning Sanskrit, BPHS Chapter 26:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
+
+- Siva.sh, BPHS Chapter 26:
+  https://www.siva.sh/brihat-parashara-hora-shastra/26/10
+
+- Karma Sakha, BPHS Chapter 26:
+  https://karmasakha.com/texts/brihat-parashara-hora-shastra/26
+
+- Arshavela, BPHS Chapter 26:
+  https://arshavela.com/text/j-bphs/26
