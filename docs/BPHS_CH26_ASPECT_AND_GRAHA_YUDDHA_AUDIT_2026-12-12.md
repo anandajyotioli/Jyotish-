@@ -5,14 +5,14 @@
 Primary edition: R. Santhanam, *Brihat Parasara Hora Sastra*, Vol. I, Ranjan Publications, 1984. Online PDF:
 https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
 
-Chapter 26, printed pp.254–258:
+Chapter 26 prose and rule discussion, printed pp.254–258; computerized speculum table, printed pp.258–263:
 - All planets have full 7th aspect.
 - Ordinary graded aspects: 3rd/10th = 1/4; 5th/9th = 1/2; 4th/8th = 3/4.
 - Special aspects: Saturn 3rd/10th; Jupiter 5th/9th; Mars 4th/8th.
 - The chapter gives longitude-based Drishti Kona and a computerized speculum, plus separate special adjustments for Saturn, Mars and Jupiter.
 - Bhava aspect calculations use the bhava cusp as the target longitude.
 
-Implementation boundary: ordinary sign-count fractions are encoded in `bphs_aspects.py`. The quantitative helper remains experimental. OCR review of the Santhanam printed pages 256–258 confirms several prose rules and simple angular increments, but does not resolve the longitude-direction instruction, overlapping special-rule conditions, or complete table-level validation. The helper must not be treated as a complete BPHS quantitative Drishti implementation or used to calculate production Drik Bala from chart longitudes. Drik Bala aggregation from chart-derived aspects remains unimplemented.
+Implementation boundary: ordinary sign-count fractions are encoded in `bphs_aspects.py`. The quantitative helper remains experimental. OCR review of the Santhanam printed pages 256–258 confirms several prose rules and simple angular increments. A separate OCR cross-check of the computerized speculum table on printed pp.258–263 now provides substantial corroboration of the ordinary formula values. This does not resolve the longitude-direction instruction, overlapping special-rule conditions, OCR-ambiguous cells, or exact endpoint semantics. The helper must not be treated as a complete BPHS quantitative Drishti implementation or used to calculate production Drik Bala from chart longitudes. Drik Bala aggregation from chart-derived aspects remains unimplemented.
 
 ## Graha Yuddha source findings
 
@@ -45,7 +45,7 @@ Edition/commentary caveat: Santhanam's commentary p.125 also records a lower-lon
 ## Not complete
 - BPHS full Shadbala engine: not implemented.
 - Sripati Shadbala engine: not implemented.
-- Full BPHS quantitative Drik Bala and speculum table validation: pending.
+- Computerized ordinary speculum table/formula cross-check: substantial OCR corroboration recorded; image-level checks of ambiguous cells and endpoint semantics remain pending. Full BPHS quantitative Drik Bala validation remains pending.
 - Shadbala-based Yuddha strength transfer integration: pending until validated Shadbala totals exist.
 - 42/42 BPHS and 42/42 Sripati reference comparisons: not run.
 - No API integration; `strength.py` unchanged.
@@ -163,6 +163,55 @@ procedures, especially at shared endpoints and overlapping
 conditions, must be reconciled before a complete planetary
 quantitative algorithm is accepted.
 
+### Computerized speculum table: printed pp.258–263
+
+The computerized table headed "Speculum of Aspectual Values
+(Computerized)" continues across printed pp.258–263. The corresponding
+PDF pages are:
+
+- PDF p.257 = printed p.258
+- PDF p.258 = printed p.259
+- PDF p.259 = printed p.260
+- PDF p.260 = printed p.261
+- PDF p.261 = printed p.262
+- PDF p.262 = printed p.263
+
+The table begins at 30° and proceeds in 0.5° increments. Its final
+printed entry is 299°30′ = 0.25. Printed p.263 then proceeds to
+Chapter 27. There is no printed 300° row. A value of zero at 300°
+is the mathematical result of the ordinary expression, not a
+transcribed table entry.
+
+OCR passes using Tesseract PSM 3, 6 and 11, together with extracted
+PDF text and 300-dpi page scans, provide substantial corroboration
+that the computerized table follows the six ordinary speculum
+expressions already documented above. Representative transition
+values recovered from the table include:
+
+- 60° = 15
+- 90° = 45
+- 120° = 30
+- 150° = 0
+- 180° = 60
+- 270° = 15
+- 299°30′ = 0.25
+
+The half-degree entries across the table are consistent with the
+piecewise formula progression: the ordinary values rise or fall at
+the rates specified in the six formula intervals. The table therefore
+provides useful same-edition corroboration of the ordinary formula
+transcription.
+
+This is not an independent textual witness: all OCR passes and
+extracted text derive from the same Santhanam edition. OCR artifacts
+remain possible, and ambiguous cells still require direct image
+inspection before being treated as exact readings. The table cross-check
+does not settle the longitude-direction translation, the detailed
+planetary procedures on printed p.256, the precedence of overlapping
+special conditions, or the complete Drik Bala algorithm. Continuity
+of the ordinary table values at shared boundaries does not by itself
+establish the endpoint conventions for every special planetary rule.
+
 ### Current code comparison
 
 `bphs_aspects.py` currently:
@@ -190,8 +239,7 @@ implemented or reconciled.
    is resolved from adequate source evidence.
 4. Do not implement the overlapping detailed special conditions by
    assumption.
-5. Validate the computerized speculum table and exact interval
-   boundaries independently.
+5. Inspect OCR-ambiguous table cells directly in the page images and verify exact interval endpoint semantics; the ordinary table/formula cross-check is now documented.
 6. Reconcile the detailed p.256 procedures with the p.258 simple
    increments before accepting a complete algorithm.
 7. Keep the Chapter 27 Drik Bala aggregation dependency blocked until
