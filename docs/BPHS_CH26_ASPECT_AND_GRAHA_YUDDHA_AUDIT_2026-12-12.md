@@ -790,3 +790,119 @@ No production calculation change is authorized by this section. Keep `quantitati
 Primary source examined: Bṛhat Parāśara Horā Śāstra, Santhanam/Ranjan English edition, Volume I, Chapter 26, printed page 257 (source PDF page 256). Local source file: `BPHS-Santhanam-Vol-1.pdf`. Extraction method: `pdftotext -layout`.
 
 The source is an edition-level printed witness for its English explanatory prose. It does not, by itself, establish that the English directional instruction correctly represents the Sanskrit verse.
+
+
+## Section 31 — Printed Speculum Table: Final Rows and Endpoint Evidence
+
+### 31.1 Scope
+
+This section records the final rows of the computerized speculum table in the Santhanam/Ranjan Volume I edition. It checks the printed 249°–250° rows on printed page 262 and the final available rows on printed page 263.
+
+The purpose is to establish what the table actually prints. It does not infer an unprinted row, resolve the Sanskrit-versus-English directional conflict, or authorize a production calculation change.
+
+### 31.2 Source pages and extraction
+
+The source examined is the local Santhanam/Ranjan Volume I PDF, `BPHS-Santhanam-Vol-1.pdf`.
+
+- PDF page 261 corresponds to printed page 262.
+- PDF page 262 corresponds to printed page 263.
+
+The printed page images were rendered from the source PDF. The images were OCR-processed using Tesseract page segmentation modes 6 and 11. The PDF text was also extracted with `pdftotext -layout`.
+
+OCR and text extraction are supporting transcription aids. The printed page images remain the visual source for the table.
+
+### 31.3 Printed page 262: 249°–250° values
+
+The two OCR passes on printed page 262 agree on these rows:
+
+| Printed angle | Printed Virupas |
+|---|---:|
+| 248°00′ | 26.00 |
+| 248°30′ | 25.75 |
+| 249°00′ | 25.50 |
+| 249°30′ | 25.25 |
+| 250°00′ | 25.00 |
+| 250°30′ | 24.75 |
+
+The 249°00′, 249°30′, and 250°00′ entries are supported by both OCR passes and are consistent with the extracted PDF text.
+
+These are base computerized-table values. They do not include any separate Mars, Jupiter, or Saturn special-planet addition.
+
+### 31.4 Printed page 263: final available rows
+
+The printed page 263 table continues through these final entries:
+
+| Printed angle | Printed Virupas |
+|---|---:|
+| 298°00′ | 1.00 |
+| 298°30′ | 0.75 |
+| 299°00′ | 0.50 |
+| 299°30′ | 0.25 |
+
+Both OCR passes identify 299°00′ = 0.50 and 299°30′ = 0.25. The page's table ends after the 299°30′ entry. No 300°00′ row is printed on this page. The PDF text extraction independently reaches the same last angle and value.
+
+The next printed page begins Chapter 27, rather than continuing the Chapter 26 computerized speculum table.
+
+This establishes the final printed table entry as 299°30′. It does not establish a separately tabulated value at 300°.
+
+### 31.5 Comparison with the existing base-speculum branch
+
+The existing implementation contains:
+
+```python
+if 180.0 < angle < 300.0:
+    return (300.0 - angle) / 2.0
+```
+
+For the final printed rows, the formula gives:
+
+- 299°00′ → 0.50 Virupas.
+- 299°30′ → 0.25 Virupas.
+
+These values agree with the printed table.
+
+The implementation returns zero outside its defined piecewise intervals. The absence of a 300° row is consistent with the printed prose that gives no aspectual value between 300° and 30°, but the table does not itself supply a 300° endpoint row. No additional endpoint convention should be claimed from an absent row.
+
+### 31.6 Mars 249° endpoint: unresolved precision
+
+Printed page 257 describes the Mars addition using the integer endpoint 249° for the second angular interval. The computerized base table, however, prints half-degree entries, including 249°00′ and 249°30′, followed by 250°00′.
+
+The base table values do not identify whether the separate Mars addition continues through 249°30′. The integer wording 210°–249° does not by itself establish whether the upper endpoint means:
+
+- only through exactly 249°00′;
+- through the end of the integer degree, 249°59′; or
+- another convention defined by the source's calculation procedure.
+
+No such convention is established by the base-table rows alone. Consequently, the existing implementation's condition `210.0 <= angle < 250.0` remains an unverified interpretation of the integer endpoint. It must not be described as conclusively validated for half-degree or continuous angles.
+
+### 31.7 Evidence-based implementation decision
+
+The following findings are supported:
+
+- The printed base table gives 249°00′ = 25.50, 249°30′ = 25.25, and 250°00′ = 25.00.
+- The last printed table row is 299°30′ = 0.25.
+- The existing base-speculum formula for angles above 180° and below 300° agrees with the checked final rows.
+- The table does not settle the exact upper endpoint of the separate Mars addition.
+- The table's numerical rows do not independently settle the Sanskrit-versus-English subtraction-direction conflict documented in Section 29.
+
+No production code or test change is authorized by this evidence alone. Continue to:
+
+- keep `quantitative_drishti()` experimental;
+- keep `drik_bala_aggregation="not_calculated"`;
+- block production Drik Bala aggregation;
+- leave `CLASSICAL_RULES` unchanged; and
+- avoid claiming that the Mars 249° endpoint is validated for half-degree or continuous inputs.
+
+### 31.8 Source and evidence record
+
+Primary edition: Bṛhat Parāśara Horā Śāstra, Santhanam/Ranjan English edition, Volume I, Chapter 26, printed pages 262–263.
+
+Local source: `BPHS-Santhanam-Vol-1.pdf`.
+
+Evidence methods:
+
+- rendered printed page images;
+- Tesseract OCR, PSM 6 and PSM 11; and
+- `pdftotext -layout` extraction.
+
+The OCR passes agree on the key 249°–250° values and on the final 299°–299°30′ entries. OCR remains a transcription aid and is not represented as an independent printed witness.
