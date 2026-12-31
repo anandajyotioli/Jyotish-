@@ -63,3 +63,74 @@ Important limitations before using it as the BPHS 42/42 acceptance test:
 - The displayed components are rounded to 0.1 Virupa; displayed component sums differ from the published totals by up to 0.3 Virupa. The raw values and residuals are preserved in the fixture; do not silently normalize them.
 
 Therefore this is a **candidate external benchmark**, not an accepted independent reference yet. It must not be used to announce 42/42.
+
+## Benchmark lane decision — 2027-01-01
+
+The two available 42-value fixtures represent different evidence lanes.
+Their equal value count does not make them interchangeable or establish
+a BPHS full-engine comparison.
+
+### Lane A — BPHS / Acharane external candidate
+
+`tests/fixtures/acharane_1985_reference_candidate.json` preserves
+seven planets and six displayed components per planet from Acharane's
+published 1985 chart.
+
+Status: `EXTERNAL_CANDIDATE_NOT_ACCEPTED`.
+
+Reasons acceptance is withheld:
+
+- The site's claim of cross-validation against Jagannatha Hora has
+  not been independently verified by this project.
+- The published component values are rounded to 0.1 Virupa.
+  Displayed component sums differ from published totals by up to
+  0.3 Virupa; original values and residuals must remain unchanged.
+- Complete intermediate astronomical inputs are not published.
+- Its Sun/Moon convention assigns no additional Cheshta when
+  Ayana/Paksha are already counted in Kala. The alternative BPHS
+  totals printed by the site differ and require source-level resolution.
+
+This candidate may support a documented comparative investigation.
+It cannot currently establish 42/42 BPHS engine accuracy.
+
+### Lane B — Sripati 1937 in-book worked example
+
+`tests/fixtures/sripati_1937_baladhyaya_reference.json` preserves
+seven planets and six grouped values per planet from the Sripati
+worked example and its printed Shadbala table.
+
+Status: `SOURCE_TRANSCRIBED_REFERENCE_NOT_INDEPENDENT_SOFTWARE_VALIDATION`.
+
+Important boundaries:
+
+- This is Sripati's own worked example, not an independent software
+  output and not a BPHS worked example.
+- The six-component fixture grouping combines the separately printed
+  Ayana and Cheshta rows into `cheshta_including_ayana`, following
+  the prose description. The original table's separate rows remain
+  preserved in `source_rows`.
+- The Jupiter 0.001 Rupa residual is retained as a source-rounding
+  difference; it must not be silently normalized.
+- The original raster page-image verification remains incomplete.
+- Its fractional-Rupa values and method must not be merged with the
+  BPHS Virupa rules or used to certify the BPHS implementation.
+
+The fixture tests establish transcription shape and arithmetic
+reconciliation only. They do not validate a calculation engine.
+
+### Current full-Shadbala acceptance decision
+
+- BPHS core subcomponents: implemented, with explicit limitations.
+- BPHS full engine: `NOT ACCEPTED`.
+- BPHS 42-value independent comparison: `NOT RUN`.
+- Acharane: external candidate only; not accepted as the independent
+  BPHS reference.
+- Sripati: separate historical worked-example record; not a BPHS
+  benchmark.
+- API integration: not started.
+
+Next acceptance work must first establish a source-compatible,
+independently reproducible BPHS chart with sufficient inputs and
+intermediate values for all six Bala components of all seven planets.
+Until then, do not claim a 42/42 result, calculate a certified full
+Shadbala total, or expose full-engine output through the API.
