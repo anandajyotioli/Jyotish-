@@ -2074,3 +2074,121 @@ Until the printed pages and the complete computational procedure are verified:
   https://archive.org/details/SxHs_brihat-parashara-hora-shastram-of-pt.-tara-chandra-shastri-with-hindi-tika-by-pt
 - Local OCR extraction examined: `khemaraja_hocr_searchtext.txt`, title matter lines 1–12; Drishti calculation passage lines 5823–5825; Hindi commentary on special increments line 5836. These are OCR line references, not printed-page line numbers.
 - Earlier Santhanam evidence: Section 33 of this audit, concerning the simple special-increment procedure on printed page 258.
+
+## Section 40 — Parallel Subodhini Commentary Evidence for Special Drishti Increments
+
+### 40.1 Scope and source identity
+
+A publicly accessible Wikisource transcription of
+*Śrīmad Bṛhatpārāśarāhorāśāstram (Subodhinīṭīkāsahitam)*
+contains Sanskrit commentary and Hindi explanation concerning the
+special Drishti increments associated with Saturn, Jupiter, and Mars.
+
+This is a parallel published edition/commentarial witness. It is
+not the same bibliographical edition as the Khemraj Shrikrishnadas
+1989 edition attributed to Pt. Tara Chandra Shastri with Hindi
+commentary by Pt. Kamakhya Prasad Sharma.
+
+It must not be represented as direct visual confirmation of the
+Khemraj printed page or as an independent manuscript witness.
+
+### 40.2 Sanskrit commentary evidence
+
+The Wikisource digital transcription records the following readings:
+
+- `शरवेदाः ४५` associated with Saturn.
+- `खरामाः ३०` associated with Jupiter.
+- `तिथयः १५` associated with Mars.
+
+The surrounding commentary associates these increments with:
+
+- Saturn: third and tenth places.
+- Jupiter: fifth and ninth places.
+- Mars: fourth and eighth places.
+
+The transcription contains imperfect or uncertain characters.
+The readings are recorded as digital evidence, not silently
+normalized into a new diplomatic transcription.
+
+### 40.3 Hindi commentary evidence
+
+The same digital page contains Hindi explanatory commentary
+describing the special increments for Saturn, Jupiter, and Mars.
+Its recoverable text supports adding 45, 30, and 15 respectively
+to the previously described ordinary Drishti calculation.
+
+This is parallel commentary evidence. It does not establish
+identical wording or editorial history in the Khemraj edition.
+
+### 40.4 Relationship to Khemraj 1989
+
+Section 39 records the Khemraj archive OCR commentary:
+
+- Saturn: +45 for the third and tenth places.
+- Jupiter: +30 for the fifth and ninth places.
+- Mars: +15 for the fourth and eighth places.
+
+The Subodhini transcription provides a separate published
+commentarial parallel for this pattern.
+
+The Khemraj record remains OCR-derived evidence. The Subodhini
+record remains a digital transcription. Neither should be
+misrepresented as a newly verified manuscript collation.
+
+### 40.5 Evidentiary conclusion
+
+The recorded evidence now includes:
+
+1. Santhanam/Ranjan Vol. I digital text and its recorded English
+   explanation.
+2. Khemraj 1989 archive OCR of the Hindi commentary, documented
+   in Section 39.
+3. The parallel Subodhini commentary transcription on Wikisource.
+
+Together these sources strengthen the evidence for the simple
+planet-specific increment pattern:
+
+- Saturn: +45.
+- Jupiter: +30.
+- Mars: +15.
+
+They do not resolve every computational detail of the procedure.
+
+### 40.6 Unresolved computational questions
+
+This evidence does not authorize assumptions about:
+
+- inclusion or exclusion of interval endpoints;
+- continuous angular boundary conventions;
+- normalization or wraparound;
+- upper caps or clipping;
+- conversion between degrees, kalā, virūpa, or other units;
+- the interpretation or numerical derivation of `खाग्नियुग्`;
+- equivalence between the simple increment procedure and every
+  detailed rule elsewhere in the chapter.
+
+No unresolved value or boundary is inferred from this
+commentarial agreement.
+
+### 40.7 Implementation boundary
+
+No executable Drishti rule is added by this section.
+
+Preserve the existing safeguards:
+
+- `CLASSICAL_RULES = {}`
+- `drik_bala_aggregation = "not_calculated"`
+- quantitative Drishti remains experimental;
+- no unverified endpoint, unit, normalization, or cap is implemented.
+
+### 40.8 Source reference
+
+Wikisource, *Śrīmadbṛhatpārāśarahorāśāstram
+(Subodhinīṭīkāsahitam)*, digital transcription, commentary around
+the special Drishti discussion and verse 6.
+
+https://sa.wikisource.org/wiki/श्रीमद्बृहत्पाराशरहोराशास्त्रम्_(सुबोधिनीटीकासहितम्)
+
+This is a secondary digital access point. Its edition identity
+must remain distinct from the Khemraj 1989 edition discussed
+in Section 39.
