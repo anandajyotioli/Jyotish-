@@ -1668,3 +1668,158 @@ References:
   https://www.siva.sh/brihat-parashara-hora-shastra/26/11
 - Vedic Pupil, BPHS Chapter 26:
   https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-26
+
+## Section 37 — खाग्नियुग्: Conservative Text and Grammar Assessment
+
+### 37.1 Transmitted reading
+
+The commonly available digital Sanskrit reading is:
+
+`खाग्नियुग् लवाः`
+
+The corresponding transliteration is:
+
+`khāgniyug lavāḥ`
+
+This audit retains the transmitted reading as found in the
+available digital text. It does not silently change `ग्` to `क्`.
+
+Direct visual confirmation of the Sanskrit printed on Santhanam
+page 256 remains outstanding.
+
+### 37.2 Lexical distinction: युग and युज्
+
+The following possibilities must be kept distinct:
+
+1. `युग` is a nominal form with meanings including yoke, pair
+   and age. Some Bhūtasaṃkhyā lists also assign it the value four.
+2. `युज्` is a verbal root meaning to join or yoke. Its forms
+   and compound-final behavior are governed by Sanskrit grammar.
+
+The existence of both lexical entries does not establish that
+the final element of `खाग्नियुग्` is derived from either one.
+
+### 37.3 What the grammatical example actually establishes
+
+Pāṇini 7.1.71, `युजेरसमासे`, distinguishes the behavior of
+`युज्` outside a compound from its behavior inside a compound.
+
+The Kāśikā explanation gives the compound forms:
+
+`अश्वयुक्, अश्वयुजौ, अश्वयुजः`
+
+The first form is particularly relevant: the compound-final
+form is `युक्`, with `क्`, not `युग्`, with `ग्`.
+
+This is positive evidence for the actual grammatical form
+illustrated by the cited rule. It does not support treating
+the transmitted `युग्` in `खाग्नियुग्` as automatically
+equivalent to compound-final `युक्`.
+
+No emendation from `युग्` to `युक्` is authorized by this
+comparison.
+
+### 37.4 Reassessment of the proposed युज् interpretation
+
+A previous hypothesis proposed segmenting the expression as
+`ख-अग्नि-युज्`, treating `ख` and `अग्नि` as numerical words
+and the final element as a joining expression.
+
+That hypothesis is not established.
+
+The grammatical example `अश्वयुक्` shows that the expected
+compound-final form cited for `युज्` is `युक्`, not the
+transmitted `युग्`.
+
+Without a documented textual variant, a specific grammatical
+derivation, or an independent commentary explaining this
+reading, the proposed `युज्` analysis cannot be used to derive
+the number 30.
+
+It is therefore classified as an unsupported alternative,
+not as a plausible established explanation.
+
+### 37.5 Bhūtasaṃkhyā evidence does not settle the compound
+
+The Pañcasiddhāntikā study records `ख` among words for zero,
+`अग्नि` among words for three, and `युग` among words for four.
+
+These lexical attestations show that the words can carry
+numerical values in appropriate Bhūtasaṃkhyā contexts.
+
+They do not prove that `खाग्नियुग्` is a sequence of three
+independent numerical words, nor do they establish the
+syntactic relationship among its elements.
+
+The convention `अङ्कानां वामतो गतिः` must not be applied
+until the numerical-word analysis itself is established.
+
+### 37.6 Comparison with Santhanam's English explanation
+
+The digital text extraction of Santhanam's English explanation
+for the Saturn rule on printed page 256 reports an addition
+of 30 to the degrees etc. when the stated sign-difference
+condition is met.
+
+This English explanation is relevant contextual evidence.
+
+It does not, by itself, prove that the Sanskrit compound
+`खाग्नियुग्` encodes 30, or establish a grammatical derivation
+for that value.
+
+The extracted PDF text is not a substitute for direct
+inspection of the printed Sanskrit and English page.
+
+### 37.7 Evidence still required
+
+1. Direct visual confirmation of the Sanskrit reading on
+   Santhanam printed page 256.
+2. Confirmation whether the printed reading is `युग्`,
+   `युक्`, or another form.
+3. An independently attested textual variant, if one exists.
+4. A grammatical derivation that accounts for the actual
+   transmitted consonants.
+5. An independent Sanskrit commentary explaining the compound
+   and its numerical significance.
+6. Reconciliation of the Sanskrit explanation with Santhanam's
+   English rendering.
+
+### 37.8 Current conclusion and implementation boundary
+
+The proposed `ख-अग्नि-युज्` derivation is unsupported by the
+grammatical example presently examined. It must not be used
+to establish the value 30.
+
+The Bhūtasaṃkhyā reading involving `युग` is also unproven
+for this compound.
+
+The exact meaning and numerical value of `खाग्नियुग्` remain
+unresolved.
+
+Do not emend the transmitted reading.
+Do not assign 30, 43, or another numerical value from this
+section.
+Do not implement a numerical value or conversion from this
+unresolved passage.
+
+Keep quantitative Drishti experimental.
+Keep `drik_bala_aggregation` as `not_calculated`.
+Keep `CLASSICAL_RULES={}`.
+
+### 37.9 References
+
+- Pāṇini 7.1.71, `युजेरसमासे`, with Kāśikā explanation
+  showing `अश्वयुक्, अश्वयुजौ, अश्वयुजः`:
+  https://sanskritvidya.com/panini/7/1/71
+
+- Alternate presentation of Pāṇini 7.1.71 and its
+  compound forms:
+  https://www.ashtadhyayi.com/vasu_english/26
+
+- Neugebauer and Pingree, *The Pañcasiddhāntikā of Varāhamihira*,
+  Part I, Bhūtasaṃkhyā discussion:
+  https://publ.royalacademy.dk/backend/web/uploads/2019-07-23/AFL%202/SH_6_00_00_1970-1973_6473/SH_6_01_01_1970_742.pdf
+
+- R. Santhanam, *Brihat Parasara Hora Sastra*, Vol. I,
+  Chapter 26, printed page 256:
+  https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
