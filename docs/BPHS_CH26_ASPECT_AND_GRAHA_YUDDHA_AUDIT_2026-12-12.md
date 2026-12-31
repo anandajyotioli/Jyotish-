@@ -2192,3 +2192,126 @@ https://sa.wikisource.org/wiki/श्रीमद्बृहत्पारा�
 This is a secondary digital access point. Its edition identity
 must remain distinct from the Khemraj 1989 edition discussed
 in Section 39.
+
+## Section 41 — BPHS 26.10: Digital Translation Disagreement and the Unresolved Reading of Khāgniyug
+
+### 41.1 Common digital Sanskrit reading
+
+The following reading is displayed by multiple digital sources:
+
+`एकभे नवभे भागा भुक्ता भोग्या द्विसंगुणाः ।
+द्विभेंऽशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः ॥ १०॥`
+
+The Wikisource chapter transcription and Enjoy Learning Sanskrit
+display this reading. Their agreement establishes a common digital
+reading, not independent manuscript agreement.
+
+### 41.2 Translation assigning thirty
+
+Enjoy Learning Sanskrit translates the eighth-sign expression as
+thirty minutes being applicable.
+
+Siva.sh also gives an English explanation that adds a figure of
+thirty in the eighth-sign condition.
+
+These are modern translations of the same Sanskrit passage.
+They do not independently establish the lexical derivation of
+`खाग्नियुग्`, nor do they establish the historical unit intended
+by `लवाः`.
+
+### 41.3 Conflicting digital interpretation assigning forty-three
+
+Eternal Evals presents the eighth-sign expression as forty-three
+parts.
+
+The accessible page does not provide a textual apparatus,
+manuscript reading, commentary citation, or derivation supporting
+this interpretation.
+
+Therefore, forty-three is recorded as a conflicting modern
+digital interpretation only. It is not accepted as an established
+reading or numerical rule.
+
+### 41.4 Additional digital textual variant
+
+KALKAISA displays a variant first pāda:
+
+`एकभे नवभे भागा युक्ता द्विगुणाः द्विभे`
+
+Its second pāda retains:
+
+`अंशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः`
+
+This is a reported digital variant. It has not been verified
+against a printed page or an independently collated manuscript.
+
+It must not be silently substituted for the common digital
+reading recorded in Section 38 and this section.
+
+### 41.5 Translation and grammatical limitations
+
+The expression `खाग्नियुग्` remains unresolved.
+
+The available digital translations do not demonstrate:
+
+- a defensible compound analysis of `खाग्नियुग्`;
+- a source-based derivation of thirty or forty-three;
+- the precise metrological meaning of `लवाः`;
+- whether the translated numerical value is expressed in degrees,
+  minutes, kalā, virūpa, or another unit;
+- whether the eighth-sign instruction is an additive operation
+  on the same quantity described in the preceding pāda.
+
+The phrase `द्विभेंऽशार्धोनिताः षष्टि` also requires careful
+grammatical and computational analysis. A modern translation
+alone cannot settle the exact operation or unit.
+
+### 41.6 Evidence classification
+
+The current evidence should be classified as follows:
+
+1. Common digital Sanskrit transcription: established as a
+   frequently reproduced digital reading, not as a critical edition.
+2. Thirty interpretation: present in modern digital translations.
+3. Forty-three interpretation: present in one located modern
+   digital presentation, without a displayed derivation.
+4. KALKAISA first-pāda variant: a digital variant report awaiting
+   printed-source verification.
+5. Exact lexical and metrological derivation: unresolved.
+
+No source located in this comparison supplies a sufficient
+critical apparatus to settle these disagreements.
+
+### 41.7 Implementation boundary
+
+Neither thirty nor forty-three is authorized as an executable
+value by this section.
+
+Do not change:
+
+- `CLASSICAL_RULES = {}`
+- `drik_bala_aggregation = "not_calculated"`
+- the experimental status of quantitative Drishti.
+
+No unit conversion, numerical substitution, compound emendation,
+or boundary rule is introduced.
+
+### 41.8 Digital source references
+
+- Sanskrit Wikisource, BPHS Chapter 26, verse 10:
+  https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२६_(ग्रहस्फुटदृष्टिकथनाध्ययाः)
+
+- Enjoy Learning Sanskrit, Chapter 26:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
+
+- Siva.sh, BPHS 26.10:
+  https://www.siva.sh/brihat-parashara-hora-shastra/26/10
+
+- Eternal Evals, BPHS 26.10:
+  https://eternalevals.com/texts/bphs/26.10
+
+- KALKAISA, BPHS Chapter 26:
+  https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/26
+
+These are digital access and translation sources, not a set of
+independent manuscript witnesses.
