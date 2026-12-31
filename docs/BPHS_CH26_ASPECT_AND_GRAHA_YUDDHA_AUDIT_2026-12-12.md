@@ -906,3 +906,65 @@ Evidence methods:
 - `pdftotext -layout` extraction.
 
 The OCR passes agree on the key 249°–250° values and on the final 299°–299°30′ entries. OCR remains a transcription aid and is not represented as an independent printed witness.
+
+## Section 32 — Printed Page 258: Jupiter and Saturn Special Drishti Increments
+
+### 32.1 Source passage
+
+Santhanam/Ranjan, BPHS Volume I, Chapter 26, printed page 258, describes these special additions to the speculum value:
+
+- Jupiter: aspect angle 120°–150° or 240°–270°; add 30 Virupas.
+- Saturn: aspect angle 60°–90° or 270°–300°; add 45 Virupas.
+
+These additions are separate from the base computerized speculum table.
+
+### 32.2 Transcription evidence
+
+The source PDF page was rendered to:
+
+`$HOME/tmp/bphs_source_check/ch26_special_ranges_20270101/printed_page_258.png`
+
+Two Tesseract OCR passes were run on that same image:
+
+- PSM 6 reads Jupiter's intervals as 120–150° and 240–270°, with 30 Virupas added.
+- PSM 11 reproduces the same Jupiter intervals and increment.
+- PSM 6 reads Saturn's intervals as 60–90° and 270–300°, with 45 Virupas added.
+- PSM 11 reproduces the same Saturn intervals and increment.
+
+The `pdftotext -layout` extraction is also consistent with these readings, although it contains recognition and layout defects.
+
+These are multiple transcription methods applied to one printed page, not independent textual witnesses. The OCR agreement supports the transcription but does not replace direct examination of the printed page image.
+
+### 32.3 Comparison with current implementation
+
+The current `bphs_aspects.py` implementation uses half-open intervals:
+
+- Jupiter: `[120°, 150°)` and `[240°, 270°)`; increment 30 Virupas.
+- Saturn: `[60°, 90°)` and `[270°, 300°)`; increment 45 Virupas.
+
+At the level of the stated degree ranges and increment magnitudes, the current implementation agrees with the OCR and PDF text extraction of printed page 258.
+
+### 32.4 Endpoint limitation
+
+The printed ranges identify degree intervals, but the evidence recorded here does not establish whether their endpoints are inclusive or exclusive, nor does it establish a continuous interpolation convention for fractional-degree values.
+
+The current half-open Python intervals are implementation conventions. They must not be described as proven endpoint semantics from the printed source.
+
+### 32.5 Tests and implementation decision
+
+The existing quantitative-drishti test confirms that the calculation remains marked experimental and that Drik Bala aggregation is not calculated. The currently reviewed test does not independently validate every Jupiter and Saturn interval endpoint.
+
+No production code or test change is made by this source-audit entry. The special increments remain part of the experimental calculation only.
+
+### 32.6 Evidence record and boundary
+
+Evidence recorded for this section:
+
+- Santhanam/Ranjan, BPHS Volume I, Chapter 26, printed page 258.
+- Rendered page image: `ch26_special_ranges_20270101/printed_page_258.png`.
+- Tesseract OCR passes using PSM 6 and PSM 11 on the same rendered image.
+- `pdftotext -layout` extraction of the corresponding PDF page.
+
+The OCR passes and PDF text extraction are transcription aids, not independent editions or independent manuscript witnesses. Direct visual confirmation of the printed page remains outstanding in this audit record.
+
+Decision: retain the existing experimental Jupiter and Saturn increment logic without claiming that its endpoint convention has been established. Keep `quantitative_drishti()` experimental, keep `drik_bala_aggregation` as `not_calculated`, and do not promote these calculations into production Drik Bala or `CLASSICAL_RULES`.
