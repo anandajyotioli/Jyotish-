@@ -649,3 +649,117 @@ or certify the complete Shadbala engine.
 
 Do not use Sripatipaddhati fractional-Rupa values or convert
 them into BPHS Virupas.
+
+
+### 8.10. Primary-source audit of divisional Moolatrikona — 2027-01-01
+
+Status: `SOURCE_POLICY_UNRESOLVED_NO_PRODUCTION_CHANGE`.
+
+#### 8.10.1. BPHS Chapter 27.2–4 — scope of the dignity scale
+
+The Sanskrit passage begins the dignity sequence with
+`स्वत्रिकोणस्वगेहाधिमित्रमित्रसमारिषु` and gives the ordered
+Virupa values in verses 2–3. Verse 4 then names Hora, Drekkana,
+Saptamsa, Navamsa, Dwadasamsa and Trimsamsa and describes their
+combined strength as arising from the seven Vargas.
+
+The passage establishes that the dignity scale is used across
+the seven Saptavarga occupations. It does not, by itself, state
+whether the Moolatrikona test in each divisional occupation is:
+
+1. sign-only (the occupied divisional sign equals the planet's
+   Moolatrikona sign); or
+2. degree-sensitive (a divisional longitude must also fall
+   within the planet's Chapter 3 Moolatrikona degree interval).
+
+The English rendering "Moolatrikona Rasi" is an interpretive
+translation. It must not be treated as an explicit Sanskrit
+instruction to discard the degree intervals in every varga.
+
+Primary text and translation:
+- Santhanam, BPHS Vol. I, Chapter 27, printed page 265:
+  https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
+- Sanskrit text and machine translation, BPHS 27:
+  https://indike.org/pramana/in.astro.hora.yavana.brhatparasara.27
+
+#### 8.10.2. BPHS Chapter 3.51–54 — natal dignity intervals
+
+Chapter 3.51–54 defines the planets' Moolatrikona portions
+within their respective signs. The Moon's Taurus Moolatrikona
+begins after the first three degrees; Mercury's Virgo
+Moolatrikona occupies the five degrees following the first
+fifteen exaltation degrees. Other planets' intervals are also
+specified in these verses.
+
+These passages establish sign-and-degree dignity definitions
+in the zodiac. They do not explicitly prescribe transforming
+those degree intervals into D2, D3, D7, D9, D12 or D30
+coordinates, nor do they explicitly say that divisional
+Moolatrikona must be sign-only.
+
+References:
+- Enjoy Learning Sanskrit, BPHS Chapter 3:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-3/
+- Indike Sanskrit text and translation, BPHS Chapter 3:
+  https://indike.org/pramana/in.astro.hora.yavana.brhatparasara.3
+
+#### 8.10.3. Santhanam commentary — what it does and does not resolve
+
+Santhanam's Notes to Chapter 27, printed page 265, direct the
+reader to determine compound relationships in the Rasi chart,
+not in the concerned divisional chart. This is commentary
+evidence supporting the project's D1 compound-relationship
+convention.
+
+The note does not explicitly define the Moolatrikona test for
+the occupied sign in each divisional chart. Its relationship
+instruction must not be extended into a Moolatrikona rule.
+
+#### 8.10.4. Software policies are comparators, not primary evidence
+
+The inspected JyotiPy Saptavargaja documentation explicitly
+describes its choice to apply Moolatrikona to D1 only and
+acknowledges disagreement among its consulted sources. Its
+published dignity weights use a halving progression and differ
+from the BPHS integer Virupa ladder. It is therefore evidence
+that a Rasi-only implementation policy exists, not an
+independent BPHS scoring authority.
+
+Reference:
+https://jyotipy.readthedocs.io/en/latest/_modules/jyotipy/saptavargaja.html
+
+The previously inspected Vedaksha implementation documents an
+AllVargas option and a RashiOnly alternative. Its default
+selection is a software policy, not proof of the Sanskrit
+scope. Its D30 convention also differs from the BPHS Chapter 6
+table for some even-sign placements; its complete output must
+not be adopted as a BPHS expected chart.
+
+#### 8.10.5. Evidence decision and implementation boundary
+
+The available evidence supports these separate conclusions:
+
+- BPHS Chapter 27 applies the dignity scale across the seven
+  Saptavarga occupations.
+- BPHS Chapter 3 supplies sign-specific Moolatrikona degree
+  intervals.
+- Santhanam's Chapter 27 commentary supports using D1 compound
+  relationships for divisional sign lords.
+- The consulted passages do not explicitly settle whether
+  divisional Moolatrikona is sign-only or degree-sensitive.
+
+Therefore neither AllVargas nor RashiOnly is promoted to a
+verified universal BPHS rule by this audit.
+
+Production behavior remains unchanged. The current AllVargas
+classification is a provisional, declared implementation
+policy only. The 49-entry benchmark validates arithmetic and
+classification consistency under that declared policy; it
+does not independently validate the policy itself.
+
+Do not change `MOOLATRIKONA_RANGES`, `_is_moolatrikona`,
+`_classify_dignity`, or expected benchmark values on the basis
+of this audit alone. Keep the separate Moon and Mercury
+boundary discrepancy open. Do not populate `CLASSICAL_RULES`
+or integrate this component into full Shadbala as an accepted
+source-verified engine until the policy question is resolved.
