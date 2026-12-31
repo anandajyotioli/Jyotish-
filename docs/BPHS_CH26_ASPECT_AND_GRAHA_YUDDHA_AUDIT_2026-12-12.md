@@ -718,3 +718,75 @@ consensus is made here.
 Until these checks are complete, the directional convention
 remains unresolved and no production Drishti calculation is
 authorized.
+
+## Section 30 — Printed Page 257: Directional Prose and Rule 1–6 Cross-check
+
+### 30.1 Source and page identification
+
+The Santhanam/Ranjan Volume I source PDF was extracted with `pdftotext -f 256 -l 256 -layout`. PDF page 256 corresponds to printed page 257. The extracted page heading identifies Chapter 26; the printed page number itself is imperfectly encoded in the text extraction.
+
+This section records the page-level evidence separately from the Sanskrit grammatical analysis in Section 29. The extracted text is useful evidence, but spacing and character recognition/encoding defects mean that it must not be treated as a diplomatic transcription.
+
+### 30.2 Explicit direction in the printed English explanation
+
+The printed explanation identifies the aspecting planet as the aspector and the planet receiving the aspect as the aspected. Its decisive instruction is:
+
+> “The longitude of 'the aspected' is to be deducted from that of the aspector.”
+
+The following sentence instructs the reader to add 360 degrees to the aspected longitude when it is less than the aspector longitude, so that the subtraction can be performed.
+
+Accordingly, the direction explicitly described by this English prose is:
+
+`(aspector_longitude - aspected_longitude) mod 360`
+
+This is not an inference from the computerized table. It is stated directly in the explanatory prose on printed page 257.
+
+### 30.3 Printed Rules 1–6 and base-speculum comparison
+
+The same page describes the following base transformations. The formulas below express the prose algebraically; they are not a new independent Sanskrit rule.
+
+| Printed rule | Printed angular interval | Algebraic expression for the stated value |
+|---|---:|---|
+| Rule 1 | 30°–60° | `(angle - 30) / 2` |
+| Rule 2 | above 60° and below 90° | `angle - 45` |
+| Rule 3 | above 90° and below 120° | `(120 - angle) / 2 + 30` |
+| Rule 4 | 120°–150° | `150 - angle` |
+| Rule 5 | 150°–180° | `(angle - 150) * 2` |
+| Rule 6 | above 180° and below 300° | `(300 - angle) / 2` |
+
+The prose also states that there is no aspectual value for angles between 300° and 30°.
+
+These six transformations agree algebraically with the corresponding branches of the existing `_base_speculum()` helper. The printed interval wording uses terms such as “between”, “above” and “below”; exact endpoint semantics should continue to be checked against the computerized table rather than silently generalized from prose alone.
+
+### 30.4 Special-planet additions visible on this page
+
+The extracted page begins the special additions section and states for Mars that 15 Virupas are added when the aspect angle is 90°–120° or 210°–249°.
+
+This is consistent with the existing Mars special-rule range in broad terms. The printed integer endpoint `249°` must not, without further evidence, be treated as proof of a particular half-degree or continuous-interval endpoint convention.
+
+The Jupiter and Saturn additions are continued on the following printed page and remain documented in the earlier source audit. This section does not replace that evidence.
+
+### 30.5 Relationship to the computerized table
+
+The computerized speculum table on printed pages 258–263 supplies tabulated values, but its rows do not independently label which planet's longitude is subtracted from which. The directional convention on printed page 257 therefore comes from the explanatory prose, not from the table heading or numerical rows alone.
+
+The table and the six printed transformations can be compared for numerical consistency, but neither removes the conflict between the English direction on page 257 and the ordinary grammatical reading of Sanskrit verse 26.6 discussed in Section 29.
+
+### 30.6 Evidence status and implementation boundary
+
+The page-level finding is now explicit:
+
+- Santhanam's printed English prose specifies `aspector - aspected`.
+- The existing `drishti_angle()` helper uses that same direction.
+- The printed Rules 1–6 algebraically support the existing base-speculum transformations.
+- The Sanskrit verse 26.6 still presents a contrary ordinary grammatical reading.
+- The computerized table does not independently resolve that directional conflict.
+- The exact interpretation of interval endpoints, especially the Mars 249° endpoint, remains subject to further source/table verification.
+
+No production calculation change is authorized by this section. Keep `quantitative_drishti()` experimental, keep `drik_bala_aggregation="not_calculated"`, do not enable production Drik Bala aggregation, and leave `CLASSICAL_RULES` unchanged.
+
+### 30.7 Source record
+
+Primary source examined: Bṛhat Parāśara Horā Śāstra, Santhanam/Ranjan English edition, Volume I, Chapter 26, printed page 257 (source PDF page 256). Local source file: `BPHS-Santhanam-Vol-1.pdf`. Extraction method: `pdftotext -layout`.
+
+The source is an edition-level printed witness for its English explanatory prose. It does not, by itself, establish that the English directional instruction correctly represents the Sanskrit verse.
