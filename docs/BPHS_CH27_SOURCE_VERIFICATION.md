@@ -42,7 +42,7 @@ The scan title page identifies Volume I, English translation/commentary/annotati
 3. Nathonnatha's apparent-time/Nata convention must be connected to a verified local apparent-time routine.
 4. Ayana declination frame/epoch and the precise 23°27′ constant are edition-specific. The module's linear formula is source-transcribed but needs comparison against the printed table and independent chart.
 5. BPHS Chapter 26 quantitative Drishti Pinda and its special rules/table boundaries must be completed before Drik Bala is calculated from chart longitudes. The present function only aggregates already validated inputs.
-6. Kala/Ayana/Cheshta presentation has an edition-level accounting ambiguity: Ayana is inside Kala, while Sun Cheshta is also stated to equal Ayana; do not sum both blindly. The code does not emit a final Shadbala total.
+6. Kala/Ayana/Cheshta accounting must distinguish source identity from total aggregation. BPHS 27.18 identifies Sun Cheshta with Sun Ayana and Moon Cheshta with Moon Paksha. The core currently exposes Ayana/Paksha under Kala subcomponents and the corresponding values again under `cheshta_bala_virupas`; these are overlapping display representations, not independent quantities to add blindly. This identity alone does not settle the edition-specific six-bala accounting convention. No final Shadbala total is emitted until that convention is resolved and tested.
 7. Graha Yuddha winner determination and strength transfer are not applied.
 8. No independent BPHS raw-chart reference with complete unrounded inputs has been accepted. No 42/42 claim is made.
 

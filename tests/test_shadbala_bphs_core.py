@@ -126,6 +126,27 @@ def test_core_calculator_returns_subcomponents_not_fake_total():
     assert r["planets"]["Sun"]["drik_bala"].startswith("not_calculated")
 
 
+def test_core_sun_moon_cheshta_identity_does_not_create_total():
+    result = calculate_bphs_core(_minimal_complete_core_input())
+
+    sun = result["planets"]["Sun"]
+    moon = result["planets"]["Moon"]
+
+    # BPHS 27.18 identity: Sun Cheshta equals Ayana;
+    # Moon Cheshta equals her Paksha Bala.
+    assert sun["cheshta_bala_virupas"] == pytest.approx(
+        sun["kala_subcomponents_virupas"]["ayana"]
+    )
+    assert moon["cheshta_bala_virupas"] == pytest.approx(
+        moon["kala_subcomponents_virupas"]["paksha"]
+    )
+
+    # These are separate display fields, not permission to sum
+    # the same underlying strength twice.
+    assert sun["total_shadbala"].startswith("not_calculated")
+    assert moon["total_shadbala"].startswith("not_calculated")
+
+
 def test_core_calculator_rejects_missing_planet_fields():
     c=_minimal_complete_core_input()
     del c["planets"]["Saturn"]["cusps"]
