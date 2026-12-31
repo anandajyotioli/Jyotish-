@@ -340,3 +340,48 @@ def test_all_seven_planets_d1_moolatrikona_degree_boundaries(
     )
 
     assert actual is expected_moola
+
+@pytest.mark.parametrize(
+    "relationship_planet,d1_sign,divisional_sign,expected,virupas",
+    [
+        ("Moon", 1, 3, "extreme_friend", 20),
+        ("Mercury", 1, 2, "friend", 15),
+        ("Moon", 6, 3, "neutral", 10),
+        ("Mercury", 4, 2, "enemy", 4),
+        ("Venus", 6, 1, "extreme_enemy", 2),
+    ],
+)
+def test_divisional_sign_lord_all_compound_categories(
+    relationship_planet,
+    d1_sign,
+    divisional_sign,
+    expected,
+    virupas,
+):
+    charts = make_charts()
+
+    # Sun is in Aries in D1.
+    charts["D1"]["Sun"] = {
+        "sign_index": 0,
+        "degree_in_sign": 10.0,
+    }
+
+    # Set the D1 position of the divisional sign lord.
+    charts["D1"][relationship_planet] = {
+        "sign_index": d1_sign,
+        "degree_in_sign": 10.0,
+    }
+
+    # Sun occupies a sign ruled by the selected planet in D2.
+    charts["D2"]["Sun"] = {
+        "sign_index": divisional_sign,
+        "degree_in_sign": 10.0,
+    }
+
+    result = calculate_saptavargaja(charts)
+    sun_d2 = result["planets"]["Sun"]["per_varga"]["hora"]
+
+    assert sun_d2["sign_lord"] == relationship_planet
+    assert sun_d2["relationship_to_sign_lord"] == expected
+    assert sun_d2["dignity"] == expected
+    assert sun_d2["virupas"] == virupas
