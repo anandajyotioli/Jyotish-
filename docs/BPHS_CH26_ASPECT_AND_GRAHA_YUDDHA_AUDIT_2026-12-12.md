@@ -1425,3 +1425,246 @@ Therefore:
 
 Until then, `खाग्नियुग्` remains unresolved and is not an
 executable numerical specification.
+
+## Section 36 — BPHS 26.10 `लवाः`: Lexical Range and Unit Identification
+
+### 36.1 Scope
+
+This section investigates the meaning and possible angular unit of `लवाः`
+in BPHS 26.10. It distinguishes lexical possibilities from a contextually
+verified technical meaning.
+
+The central question is not whether Sanskrit sources ever use `lava`
+as an angular measure. They do. The question is whether that meaning,
+and a specific magnitude, can be established for this exact BPHS passage.
+
+No executable rule or numerical interpretation is authorized by this section.
+
+### 36.2 BPHS 26.10 textual context
+
+The commonly available digital Sanskrit reading is:
+
+`एकभे नवभे भागा भुक्ता भोग्या द्विसंगुणाः ।
+द्विभेंऽशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः ॥`
+
+The final expression contains `लवाः`, but its precise syntactic and
+quantitative relationship to `खाग्नियुग्` remains unresolved.
+
+Digital transcriptions are comparison aids, not independent manuscript
+witnesses. The printed Sanskrit page 256 of the Santhanam edition has
+not yet received direct visual confirmation in this audit.
+
+Reference:
+- Enjoy Learning Sanskrit, BPHS 26.10:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
+- Karma Sakha, BPHS Chapter 26:
+  https://karmasakha.com/texts/brihat-parashara-hora-shastra/26
+
+### 36.3 Lexical evidence: more than one meaning of `lava`
+
+The Apte and Monier-Williams dictionary material available through
+Kosha lists several meanings of `लव`:
+
+- a small portion, fragment or particle;
+- a minute division of time;
+- a degree in astronomy.
+
+The astronomical meaning is therefore lexically attested. However,
+the same dictionary entry also preserves non-angular meanings. A
+dictionary entry establishes semantic possibility, not the intended
+meaning in every occurrence.
+
+Reference:
+https://kosha.sanskrit.today/word/sa/%E0%A4%B2%E0%A4%B5
+
+The dictionary evidence does not establish that BPHS 26.10 uses
+`लव` as a degree, minute, second, Virupa or Shashtiamsa.
+
+### 36.4 Angular usage in a later astronomical source
+
+The CBSE textbook *Knowledge Traditions & Practices of India* reproduces
+an angular-measurement convention from Śaṅkara Varman's
+*Sadratnamālā*:
+
+- 60 liptikās = 1 lava;
+- 1 lava is identified with 1 bhāga (degree);
+- 30 lavas = 1 rāśi.
+
+This is useful evidence that `lava` can denote a degree in an
+astronomical context.
+
+It is not direct evidence for the exact unit intended in BPHS 26.10.
+The source is a later astronomical work and its convention must not
+silently be projected onto the BPHS passage.
+
+Reference:
+https://cbseacademic.nic.in/web_material/Circulars/2012/68_KTPI/Module_1.pdf
+
+### 36.5 Distinguishing `lava` from `Virupa`
+
+Santhanam's commentary on printed page 257 states:
+
+`Virupa` denotes `Shashtiamsas` or `Kalas`, and 60 such units make
+one `Rupa`.
+
+This is an explicit statement about `Virupa`.
+
+It does not state that `lava` and `Virupa` are interchangeable.
+Nor does it establish that every occurrence of `लव` in Chapter 26
+must be converted into a Virupa quantity.
+
+The simple special-aspect additions on printed page 258 separately
+use the English term `Virupas`. This terminology must remain distinct
+from the Sanskrit `लवाः` in verse 26.10 until a source explicitly
+connects them.
+
+Primary edition reference:
+R. Santhanam, *Brihat Parasara Hora Sastra*, Vol. I,
+Ranjan Publications, Chapter 26, printed pp. 256–258.
+Available PDF:
+https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
+
+### 36.6 Internal Chapter 26 comparison: verse 26.11
+
+The digital reading of verse 26.11 contains:
+
+`षष्टिरत्र लवोनिता`
+
+The compound `लवोनिता` is relevant because it appears in another
+quantitative rule in the same chapter.
+
+However, available English renderings differ in their treatment of
+the quantity and its unit. Santhanam's printed English rendering
+uses the broader expression "degrees etc." in the Mars rule, while
+some modern digital translations render the expression using
+minutes.
+
+This disagreement prevents verse 26.11 from serving as an
+unambiguous conversion key for `लवाः` in verse 26.10.
+
+A shared chapter context is useful evidence, but it does not by
+itself prove that every occurrence has an identical technical
+magnitude or grammatical function.
+
+### 36.7 Evidence assessment
+
+Established:
+
+1. `lava` has an attested astronomical meaning of degree in
+   Sanskrit lexicographical material.
+2. A later astronomical convention explicitly equates one lava
+   with one bhāga (degree).
+3. Santhanam explicitly defines `Virupa` as Shashtiamsa or Kala
+   and gives 60 such units per Rupa.
+4. The available Santhanam commentary does not explicitly equate
+   `lava` with `Virupa`.
+5. BPHS 26.10's final expression remains textually and
+   quantitatively unresolved.
+
+Not established:
+
+1. That BPHS 26.10 uses `लवाः` specifically as degrees.
+2. That `लवाः` means minutes or seconds in this verse.
+3. That `लवाः` and `Virupa` are equivalent.
+4. That the later Sadratnamālā degree convention applies unchanged
+   to this BPHS passage.
+5. That a particular numerical conversion can be used in code.
+
+### 36.8 Open verification questions
+
+1. What is the exact printed Sanskrit reading on Santhanam page 256?
+2. Does the edition provide a commentary or note specifically
+   identifying the unit `लव` in verse 26.10?
+3. Can an earlier or independent commentary identify the unit
+   without relying on a modern English translation?
+4. Does the grammatical construction connect `खाग्नियुग्` directly
+   with `लवाः`, and what quantity does that construction describe?
+5. Can the same unit be independently established from the
+   relevant Sanskrit astronomical tradition used by this passage?
+
+### 36.9 Implementation boundary
+
+No unit conversion is authorized.
+
+Do not equate `लवाः` with degrees, minutes, Kalas, Shashtiamsas
+or Virupas in production code on the basis of this section.
+
+Keep the quantitative Drishti implementation experimental.
+Keep `drik_bala_aggregation` as `not_calculated`.
+Keep `CLASSICAL_RULES={}`.
+
+The next source task is to establish the exact printed reading,
+commentarial explanation and grammatical relationship of
+`खाग्नियुग् लवाः` before assigning a numerical value.
+
+### 36.10 Cross-source angular-unit relationship: lava, liptikā and kalā
+
+A more specific later-source comparison is available in the CBSE
+textbook *Knowledge Traditions & Practices of India*, in its account
+of Śaṅkara Varman's *Sadratnamālā* 2.4.
+
+The published unit sequence is:
+
+- 60 pratatparās = 1 tatparā;
+- 60 tatparās = 1 viliptikā;
+- 60 viliptikās = 1 liptikā (also called kalā);
+- 60 liptikās = 1 lava (also called bhāga, a degree);
+- 30 lavas = 1 rāśi.
+
+This is explicit evidence that in the cited Sadratnamālā angular
+system, one lava is one degree and one liptikā/kalā is one sixtieth
+of a degree.
+
+The same textbook identifies Śaṅkara Varman as a late eighteenth-
+century astronomer and attributes the sequence to Sadratnamālā 2.4.
+This is a later astronomical convention, not a BPHS commentary.
+
+A conditional cross-source comparison is possible:
+
+- Sadratnamālā: 1 lava = 60 liptikās; liptikā is also called kalā.
+- Santhanam's BPHS commentary, printed page 257: Virupa is described
+  as Shashtiamsa or Kala, with 60 such units making one Rupa.
+
+If the word `kalā` is being used with the same angular-unit meaning
+in both passages, the two descriptions would make one Sadratnamālā
+lava equal to 60 Santhanam Virupas.
+
+That is a comparison between two source conventions. It does not
+prove that BPHS 26.10 uses `lava` in this exact sense, nor that the
+BPHS verse intends the same conversion.
+
+The conditional relationship must therefore not be implemented as
+a BPHS conversion rule.
+
+Source:
+CBSE, *Knowledge Traditions & Practices of India*, Module 1,
+“Astronomy in India”, section quoting Śaṅkara Varman,
+*Sadratnamālā* 2.4:
+https://cbseacademic.nic.in/web_material/Circulars/2012/68_KTPI/Module_1.pdf
+
+### 36.11 Verse 26.11 does not independently settle the unit
+
+The phrase `षष्टिरत्र लवोनिता` in BPHS 26.11 is an important
+internal comparison, but its translations are not uniform.
+
+For example:
+- Enjoy Learning Sanskrit renders the relevant quantity using
+  “minutes” in its English translation.
+- Siva.sh uses “degrees etc.” in its English rendering.
+- Vedic Pupil presents its own translation of the Sanskrit rule.
+
+These are modern translations of the same textual tradition, not
+independent manuscript witnesses. Their disagreement cannot decide
+the unit by vote.
+
+The dictionary evidence and the later Sadratnamālā convention make
+an angular reading of `lava` plausible. The exact BPHS usage still
+requires grammatical and source-context verification.
+
+References:
+- Enjoy Learning Sanskrit, BPHS 26.11:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
+- Siva.sh, BPHS 26.11:
+  https://www.siva.sh/brihat-parashara-hora-shastra/26/11
+- Vedic Pupil, BPHS Chapter 26:
+  https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-26
