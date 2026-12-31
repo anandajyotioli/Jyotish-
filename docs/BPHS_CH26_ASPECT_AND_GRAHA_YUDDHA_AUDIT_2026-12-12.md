@@ -387,3 +387,183 @@ Before any implementation proposal:
 
 Until those checks are complete, the special rules remain
 source-audit evidence only and are not production-validated.
+
+
+## Corrective Textual Variant Audit — Verses 9–12
+
+### Purpose
+
+This section supplements the provisional comparison above. It records
+additional disagreements between Sanskrit digital transcriptions,
+their translations, and the Santhanam English rendering extracted
+from printed page 256.
+
+The earlier provisional interpretations must not be treated as
+settled where this section records a textual or translation conflict.
+
+### 1. Verse 26.9 — `द्वयाप्ताः`
+
+The Sanskrit reading available in the consulted digital witnesses is:
+
+`रूपाधिके विना राशिं भागा द्वयाप्ताश्च दृग् भवेत्`
+
+Nithin Palal translates the relevant expression as degrees divided
+by two. The Santhanam page-256 OCR English rendering instead says
+that the degrees are multiplied by two.
+
+This is a material arithmetic reversal, not a stylistic difference.
+
+The preceding verse 26.6–8 establishes a directional calculation
+from the aspected planet and aspecting planet, with special treatment
+when the separation exceeds six signs. However, that context alone
+does not authorize silently changing the Santhanam translation.
+
+Status: unresolved translation conflict. No executable multiplier
+or divisor is approved for Saturn from this verse.
+
+### 2. Verse 26.10 — Saturn textual variant
+
+Two digital readings have been encountered:
+
+A. `भागा भुक्ता भोग्या द्विसंगुणाः`
+
+B. `भागा युक्ता द्विगुणाः`
+
+Reading A explicitly contains the paired terms `भुक्ता` and `भोग्या`,
+which Nithin Palal interprets as degrees already traversed and
+degrees yet to be traversed.
+
+Reading B, shown by KALKAISA, has `युक्ता द्विगुणाः` and does not
+contain that same explicit paired wording.
+
+The readings therefore cannot be merged into one normalized
+transcription without consulting the printed witness.
+
+The shared portions include:
+- `एकभे नवभे` — first and ninth sign positions;
+- `द्विभे` — second sign position;
+- `अष्टभे` — eighth sign position.
+
+The precise first/ninth rule is not considered settled until the
+printed Sanskrit is visually transcribed and the relevant degrees
+are mapped to the directional separation defined by the preceding
+verses.
+
+The second-sign reading is commonly translated as 60 less half
+the residual degrees. The eighth-sign expression is commonly
+translated as degrees plus 30, but the number-word and its exact
+application still require source-level verification.
+
+### 3. Verse 26.11 — Mars and `अङ्गभे`
+
+The Sanskrit reading includes:
+
+`त्रिसप्तभे तु भौमस्य षष्टिरत्र लवोनिता ।
+सार्धांशास्तिथिसंयुक्ता द्विभे रूपं सदाऽङ्गभे ॥`
+
+The consulted translations from Nithin Palal and KALKAISA identify:
+- `त्रिसप्तभे` as third and seventh sign positions;
+- `द्विभे` as the second sign position;
+- `अङ्गभे` as the sixth sign position.
+
+The Enjoy Learning Sanskrit English rendering has an apparent
+translation error where it says "first (body) house" for `अङ्गभे`.
+That rendering conflicts with the sixth-sign interpretation in the
+other consulted sources and must not be adopted as the rule.
+
+The +15 expression is represented by `तिथि` in
+`सार्धांशास्तिथिसंयुक्ता`; Santhanam PSM 11 OCR independently reads
+"15", while PSM 3/6 produce the OCR artifact "I35".
+
+The sixth-sign rule is commonly translated as one full Rupa,
+i.e. 60 Virupas. This remains a textual interpretation pending
+direct visual confirmation of the printed Sanskrit.
+
+### 4. Verse 26.12 — Jupiter
+
+The consulted Sanskrit readings substantially agree on:
+
+`त्रिसप्तभे तु जीवस्य भागार्धं शरवेदयुक् ।
+द्विगुणैस्तु लवैश्चोनाः खरसाश्चतुरष्टभे ॥`
+
+The common interpretation is:
+- third/seventh sign positions: half the residual degrees plus 45;
+- fourth/eighth sign positions: 60 less twice the residual degrees.
+
+Santhanam's page-256 English translation agrees with +45 and
+the doubled subtraction. The conflicting +15 English rendering
+found on one digital page is not accepted as a reliable translation
+of this verse.
+
+The exact number-word interpretation and the printed reading
+still require direct verification.
+
+### 5. Direction and sign-count framework
+
+Chapter 26 verse 6 states the subtraction order as the aspected
+planet minus the aspecting planet. For a separation greater than
+six signs, it describes reduction from ten signs and halving
+the degrees.
+
+Verses 7–9 then describe further intervals and transformations.
+This context is important: the special rules in verses 10–12
+must be applied to the residual degrees in the correct directional
+framework, not to an arbitrary absolute longitude difference.
+
+However, a complete mapping of every verse 9–12 case to the
+printed speculum table has not yet been independently established.
+
+No interval implementation should be inferred merely from
+English phrases such as "above two signs" where the Sanskrit
+uses ordinal sign expressions.
+
+### 6. Source comparison register
+
+- Santhanam Vol. I, printed page 256: primary edition under audit;
+  current evidence includes PDF text extraction and 300-dpi OCR.
+- Nithin Palal, Chapter 26: Sanskrit transcription and translation;
+  explicitly marks some working as uncertain.
+- KALKAISA, Chapter 26: Sanskrit checked by its editor against
+  the Santhanam edition according to its own note; it also says
+  printed readings of verses 9–12 are unclear in places.
+- Karma Sakha, Chapter 26: digital Sanskrit transcription.
+- Enjoy Learning Sanskrit, Chapter 26: useful lexical and
+  morphological aid, but its English rendering of `अङ्गभे`
+  conflicts with the sixth-sign readings.
+- Siva.sh, Chapter 26: digital transcription and translation;
+  its English rendering of verse 10 does not preserve all
+  the Sanskrit distinctions visible in other transcriptions.
+
+These websites are not independent manuscript witnesses.
+Their agreement is corroborative digital evidence, not proof
+of the Santhanam printed reading.
+
+### 7. Revised implementation boundary
+
+Until the printed page is visually transcribed and the variants
+are resolved:
+
+- Do not implement the Saturn verse 26.9 multiplier/divisor.
+- Do not select one verse 26.10 reading silently.
+- Do not interpret `अङ्गभे` as the first sign.
+- Do not enable Mars or Jupiter special rules in production.
+- Do not infer the special rules solely from the simple increments
+  in the computerized speculum table.
+- Keep the experimental aspect helper unchanged.
+- Keep production Drik Bala blocked.
+- Keep `CLASSICAL_RULES` empty.
+
+### 8. Next verification tasks
+
+1. Inspect the 600-dpi printed page 256 image.
+2. Transcribe the complete Sanskrit text of verses 9–12,
+   preserving conjuncts, visarga, anusvara and word boundaries.
+3. Compare the exact printed readings of `द्वयाप्ताः`,
+   `भुक्ता भोग्या` / `युक्ता`, and `अङ्गभे`.
+4. Verify the number-words and residual-degree units.
+5. Map each rule against verses 6–8 and the printed speculum table.
+6. Construct independent numerical examples only after the
+   textual and directional interpretation is stable.
+
+No production calculation or deterministic interpretation
+is authorized by this corrective audit.
