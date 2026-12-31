@@ -44,21 +44,25 @@ For D2, D3, D7, D9, D12 and D30, the occupied divisional sign is
 checked against the planet's Moolatrikona sign. Transformed
 divisional degrees are not treated as natal zodiac degrees.
 
-The current implementation resolves compound relationships
-from D1 and applies them to the lords of occupied divisional signs.
-This follows the interpretation recorded during the project's
-source review; it must not be treated as independently validated
-until the relevant printed commentary and its context are checked
-against the source page images.
+The D1 compound-relationship convention used for divisional sign
+lords has direct support in Santhanam's explanatory Notes to
+BPHS Volume I, Chapter 27, printed page 265 (Ranjan Publications,
+1984). The Notes state that compound relationships are to be
+considered in the Rasi chart only, not in the concerned divisional
+chart, before finding Saptavargaja strength for each division.
+
+This is translator/editor commentary evidence. It does not mean
+that Sanskrit verses 3.55-58 or 27.2-4 explicitly state this
+divisional-chart application. Preserve that distinction.
 
 The D1 degree-based and divisional sign-only Moolatrikona
-classification is also a provisional implementation policy.
-The tests currently verify that this policy is implemented
-consistently; they do not independently establish that it is the
-correct BPHS interpretation.
+classification remains a provisional implementation policy.
+Tests verify implementation consistency, not the correctness of
+this divisional-chart interpretation.
 
-Both interpretation choices require source-level review and an
-independent numerical benchmark before full Shadbala integration.
+Both the commentary-supported relationship convention and the
+unresolved Moolatrikona policy require independent numerical
+benchmark testing before full Shadbala integration.
 
 ## Safety boundary
 
@@ -243,12 +247,15 @@ that either implementation is erroneous. Do not rescale, normalize
 or silently substitute one table for the other.
 
 The inspected public Shadbala path uses D1 compound relationships
-for divisional sign lords. Its source constructs those relationships
-from natural and temporary relationship data. This is a software
-implementation observation; it does not independently establish the
-BPHS source interpretation. Santhanam's commentary concerning
-Rasi-chart relationships remains commentary evidence, as stated
-in Section C.
+for divisional sign lords, constructing them from natural and
+temporary relationship data. This is a software implementation
+observation, not primary-source evidence.
+
+Separately, Santhanam's Notes to BPHS Volume I, Chapter 27,
+printed page 265 (Ranjan Publications, 1984), support considering
+compound relationships in the Rasi chart only, not in the
+concerned divisional chart. This is translator/editor commentary
+evidence, not an explicit Sanskrit-verse statement.
 
 The source also contains a separate `_sapthavargaja_bala` path using
 `_sapthavargaja_bala_1`; the public Shadbala path described above
@@ -266,27 +273,32 @@ Acceptance boundary:
   relevant source-policy differences have first been resolved and
   independently justified.
 
-### C. Provisional policies that must remain visible
+### C. Source-supported convention and unresolved policy
 
-The following implementation choices must remain explicit and
-must not be silently treated as proven:
+#### C.1. D1 compound relationships for divisional sign lords
 
-1. Moolatrikona: D1 uses natal Moolatrikona degree bands, while
-   divisional charts currently use occupied-sign Moolatrikona
-   classification without transforming the natal degree bands.
-   The divisional-chart treatment remains UNRESOLVED unless a
-   primary-source passage establishes the convention.
+The implementation uses D1 compound relationships when
+classifying the relationship to each occupied divisional sign
+lord. This convention is supported by Santhanam's Notes to
+BPHS Volume I, Chapter 27, printed page 265 (Ranjan Publications,
+1984).
 
-2. Compound relationships: the implementation uses D1 compound
-   relationships for divisional sign lords. Santhanam's commentary
-   provides support for considering relationship lordship in the
-   Rasi chart, but this is commentary evidence and must not be
-   represented as an explicit Sanskrit verse rule. Record the
-   edition and page, and keep the verse/commentary distinction.
+The commentary says that compound relationships are to be seen
+in the Rasi chart only, not in the concerned divisional chart.
+This is translator/editor commentary evidence. It must not be
+misrepresented as an explicit Sanskrit-verse instruction.
 
-For each policy, preserve the supporting source passage, record
-competing readings and state whether the evidence is from the
-Sanskrit verse, translation or commentary.
+#### C.2. Divisional Moolatrikona classification — UNRESOLVED
+
+D1 uses natal Moolatrikona degree bands, while divisional charts
+currently use occupied-sign Moolatrikona classification without
+transforming the natal degree bands. The divisional-chart
+treatment remains UNRESOLVED unless a primary-source passage
+establishes the convention.
+
+Preserve the supporting source passage and competing readings
+for this unresolved policy. Clearly identify whether evidence
+comes from a Sanskrit verse, translation or commentary.
 
 A benchmark cannot certify a policy merely by using the same
 policy to generate its expected values. If the independent
@@ -344,8 +356,11 @@ does not count as independent BPHS benchmark validation.
 1. Collect and inspect a complete independent seven-planet,
    seven-varga reference chart.
 2. Verify the source and calculation conventions for all 49 entries.
-3. Resolve or explicitly isolate the provisional Moolatrikona
-   and compound-relationship policies.
+3. Resolve or explicitly isolate the unresolved divisional
+   Moolatrikona policy. The D1 compound-relationship convention
+   has Santhanam commentary support; independently benchmark its
+   implementation rather than treating source support as
+   numerical validation.
 4. Build a versioned machine-readable 49-entry reference fixture
    with provenance and intermediate evidence.
 5. Add an independent comparison tool that does not generate
