@@ -247,3 +247,143 @@ implemented or reconciled.
 
 No executable astrology rule or production calculation is authorized
 by this documentation update.
+
+
+## Provisional Sanskrit Cross-Text Comparison — Special Rules
+
+### Scope and status
+
+This addendum records a provisional comparison of the special planetary
+aspect rules in Chapter 26, verses 9–12, with particular attention to the
+Santhanam Vol. I printed page 256 translation and the computerized
+speculum table on printed pages 258–263.
+
+This is a source-comparison note, not an implementation approval.
+The printed page image still requires direct visual inspection at
+sufficient resolution. No executable rule is authorized by this addendum.
+
+### 1. Saturn — verses 9–10
+
+The parallel Sanskrit readings include:
+
+- `एकभे नवभे` — first and ninth sign positions.
+- `द्विभे` — second sign position.
+- `अष्टभे` — eighth sign position.
+- `भागा भुक्ता भोग्या द्विसंगुणाः` — the elapsed and remaining
+  portions are doubled.
+
+The consulted parallel translations interpret these as:
+- first/ninth sign positions: elapsed or remaining degrees doubled;
+- second sign position: 60 less half the degrees;
+- eighth sign position: degrees plus 30.
+
+This differs materially from the Santhanam English rendering, whose
+phrasing uses threshold-like expressions such as "above 1 sign",
+"above 9 signs", "above 2 signs", and "exceeds 8 signs".
+
+The Sanskrit ordinal expressions should not silently be converted into
+those overlapping numerical thresholds. The precise relationship
+between elapsed/remaining degrees, direction of separation, and the
+base speculum calculation remains unresolved.
+
+### 2. Mars — verse 11
+
+The parallel Sanskrit reading includes:
+
+- `त्रिसप्तभे` — third and seventh sign positions;
+- `द्विभे` — second sign position;
+- `अङ्गभे` — sixth sign position.
+
+The commonly corroborated interpretation is:
+- third/seventh: 60 minus the degrees;
+- second: one and a half times the degrees, plus 15;
+- sixth: one full Rupa (60 Virupas).
+
+The Santhanam English wording "above 2 Rasis" does not transparently
+match the discrete `द्विभे` reading. The ordinal reading is a strong
+textual lead, but the printed witness and the exact computational
+reference frame still require inspection.
+
+### 3. Jupiter — verse 12
+
+The parallel Sanskrit reading includes:
+
+- `त्रिसप्तभे` — third and seventh sign positions;
+- `चतुरष्टभे` — fourth and eighth sign positions;
+- `भागार्धं शरवेदयुक्` — half the degrees plus the
+  number encoded by `शरवेद`;
+- `द्विगुणैस्तु लवैश्चोनाः` — subtract twice the degrees.
+
+The KALKAISA and Vedic Pupil translations interpret the third/seventh
+positions as half the degrees plus 45, and the fourth/eighth positions
+as 60 minus twice the degrees.
+
+A conflicting Siva.sh English translation gives +15 for the
+third/seventh case. This is not adopted: the Sanskrit expression
+`शरवेद` and the other consulted translations support 45, but the
+printed Santhanam page must still be checked directly.
+
+### 4. Cross-text evidence and limitations
+
+Consulted references:
+
+1. Santhanam, Brihat Parashara Hora Shastra, Vol. I, Chapter 26,
+   printed page 256, together with the same chapter's printed
+   speculum table on pages 258–263. The PDF text extraction and
+   page OCR are not equivalent to a verified visual transcription.
+2. KALKAISA, Chapter 26, verses 9–12:
+   https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/26
+   The site states that its Sanskrit and verse numbering were checked
+   against the Santhanam edition, while also warning that some printed
+   readings in verses 9–12 remain unclear.
+3. Vedic Pupil, Chapter 26:
+   https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-26
+4. Enjoy Learning Sanskrit, Chapter 26:
+   https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
+5. Siva.sh, Chapter 26, verses 11–12:
+   https://www.siva.sh/brihat-parashara-hora-shastra/26/11
+   https://www.siva.sh/brihat-parashara-hora-shastra/26/12
+
+These are digital transcriptions and translations, not independent
+manuscript witnesses. Agreement among websites does not establish
+independent textual authority.
+
+### 5. Relationship to the printed speculum table
+
+The special rules on printed page 256 and the computerized speculum
+table on printed pages 258–263 must be reconciled before implementation.
+
+The table's ordinary increments and the special planetary procedures
+must not be assumed to be interchangeable merely because some
+numerical adjustments appear similar. In particular, the Saturn
+elapsed/remaining-degree wording needs an explicit mapping to the
+table's angle convention.
+
+No new formula, endpoint, sign interval, or aggregation behavior is
+approved here.
+
+### 6. Implementation boundary
+
+- Keep the existing experimental aspect helper unchanged.
+- Do not enable production Drik Bala from this addendum.
+- Do not infer threshold intervals from the Santhanam English wording.
+- Do not silently resolve the Jupiter +45/+15 translation conflict.
+- Do not populate `CLASSICAL_RULES`.
+- Do not add deterministic chart interpretation or prediction rules.
+
+### 7. Required next verification
+
+Before any implementation proposal:
+
+1. Inspect the 600-dpi or higher scan of Santhanam printed page 256.
+2. Transcribe the Sanskrit lines directly from the printed image.
+3. Compare the printed reading with the parallel digital readings,
+   recording every variant rather than silently normalizing it.
+4. Establish the exact angular direction and whether the verse's
+   sign positions count completed signs plus the residual degrees.
+5. Reconcile each special rule with the printed speculum table,
+   including boundaries and endpoint behavior.
+6. Only then prepare independent hand-calculated test vectors.
+
+Until those checks are complete, the special rules remain
+source-audit evidence only and are not production-validated.
