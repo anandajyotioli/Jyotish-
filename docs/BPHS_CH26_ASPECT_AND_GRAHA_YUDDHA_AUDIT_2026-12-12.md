@@ -1979,3 +1979,98 @@ Keep `CLASSICAL_RULES={}`.
 
 - Arshavela, BPHS Chapter 26:
   https://arshavela.com/text/j-bphs/26
+
+## Section 39 — Khemraj 1989: Special Drishti Increments in Uttara Khanda Chapter 6
+
+### 39.1 Edition identification and limits of the available copy
+
+The archive OCR search-text file identifies the edition as:
+
+- Title: *Bṛhatpārāśarahorāśāstram*.
+- Text attribution in the OCR: Paṇḍit Tārā Chandra Śāstrī.
+- Hindi commentary attribution: Paṇḍit Kāmākhyā Prasād Śarmā.
+- Publisher: Khemraj Shrikrishnadas Prakashan, Bombay.
+- Edition statement: 1989 CE / Vikrama Saṃvat 2046.
+
+These details appear in the OCR title matter. The archive item is catalogued at:
+
+https://archive.org/details/SxHs_brihat-parashara-hora-shastram-of-pt.-tara-chandra-shastri-with-hindi-tika-by-pt
+
+The text examined for this section is the archive's OCR search-text extraction, not a direct visual reading of the printed leaves. The title-page and relevant body-page images have not been independently inspected here. OCR errors, line segmentation, and uncertain character recognition therefore remain possible.
+
+The OCR pagination around the relevant passage includes printed page numbers 546–548. The chapter heading identifies the passage as Uttara Khanda, Chapter 6 (`उत्तरखण्डे षष्ठोऽध्यायः`), under the topic of planetary strength.
+
+### 39.2 Sanskrit passage and the accompanying Hindi explanation
+
+The OCR at lines 5823–5825 contains Sanskrit verses 3–7 of the chapter's Drishti calculation passage. The OCR reading of verse 7 includes:
+
+`शनिदेबेज्यभौमानामादौ दष्टिःस्फुटा भवेत्`
+
+The forms `देबेज्य` and `दष्टिः` are retained here only as OCR output; they may represent recognition errors. They are not silently emended into a critical Sanskrit text.
+
+The Hindi commentary at OCR line 5836 explicitly explains the special additions. Its operative wording is:
+
+- For Saturn, add 45 to the obtained Drishti for the third and tenth positions.
+- For Jupiter, add 30 for the fifth and ninth positions.
+- For Mars, add 15 for the fourth and eighth positions.
+
+The OCR wording reads:
+
+`शनि, गरु, मंगल की दृष्टि का विशेष प्रकार कहा जाता है। पहने कटी हई रीति से यदि शनि की दष्ट सिद्ध करनाहो तो शणनिसे ३ ओर दसवें भाव की प्राप्त टष्टिमे ४५ ओौर मिलाना। गुर से पंचम, नवम भाव की दृष्टिहो तो ३० ओर मिलाना। मंगल से चौथे, आयवे भावकीदष्टिहो तो १५ ओर मिलाना तो स्पष्ट दृष्टि होती है।।`
+
+This is a Hindi-commentary statement in the scanned edition's OCR. It is not a claim that the Sanskrit verse 7, as currently OCR-read, independently spells out all three numerical increments.
+
+### 39.3 Comparison with the Santhanam simple-increment procedure
+
+The increments recorded in this Khemraj edition's Hindi commentary agree in substance with the simple special-increment procedure previously documented from Santhanam's printed page 258:
+
+| Planet | Special positions stated in the commentary | Addition |
+|---|---|---:|
+| Saturn | Third and tenth | 45 |
+| Jupiter | Fifth and ninth | 30 |
+| Mars | Fourth and eighth | 15 |
+
+This agreement is useful corroborative evidence that the three planet-specific increments occur in both edition-level evidence streams examined in this audit.
+
+The evidential qualifications remain important:
+
+1. The present Khemraj evidence is OCR-derived; direct visual inspection of the printed pages remains outstanding.
+2. The Hindi commentary is not itself an independent Sanskrit manuscript witness.
+3. Agreement on the three increments does not establish every detail of the underlying calculation, including interval endpoints, inclusive boundaries, normalization, or any upper cap.
+4. This passage belongs to Uttara Khanda Chapter 6 in the identified Khemraj edition. It must not be conflated with the edition's separate Pūrva Khanda Chapter 4 discussion of general Drishti distinctions.
+5. This passage does not identify or explain the compound `खाग्नियुग्` in BPHS 26.10.
+
+### 39.4 Relationship to `खाग्नियुग् लवाः`
+
+The Khemraj OCR passage supports the existence of the special additions 45, 30, and 15 in the Hindi commentary's explanation of planetary Drishti calculation.
+
+It does not establish:
+
+- a grammatical segmentation or numerical decoding of `खाग्नियुग्`;
+- that `खाग्नियुग्` means 30, 43, or any other number;
+- the metrological value of `लव`;
+- a conversion between `लव`, virūpa, ṣaṣṭy-aṃśa, or another unit;
+- that the special additions in this commentary are the same textual or computational quantity as the unresolved expression in BPHS 26.10.
+
+The unresolved textual and unit questions in Sections 35–38 therefore remain unresolved.
+
+### 39.5 Implementation boundary
+
+This evidence strengthens the documentation for the three planet-specific special increments, but it does not authorize a broader implementation change.
+
+Until the printed pages and the complete computational procedure are verified:
+
+- Do not infer unresolved interval endpoints or boundary inclusivity.
+- Do not infer a 60-virūpa cap from this passage.
+- Do not derive a value or unit for `खाग्नियुग् लवाः` from these increments.
+- Keep quantitative Drishti experimental.
+- Keep `drik_bala_aggregation` as `not_calculated`.
+- Keep `CLASSICAL_RULES={}`.
+- No executable code change is made by this section.
+
+### 39.6 References and evidence locations
+
+- Internet Archive item, *Bṛhatpārāśarahorāśāstram* with Hindi commentary, attributed in the OCR to Tārā Chandra Śāstrī and Kamākhyā Prasād Śarmā; Khemraj Shrikrishnadas Prakashan, Bombay; edition statement 1989 / Vikrama Saṃvat 2046:
+  https://archive.org/details/SxHs_brihat-parashara-hora-shastram-of-pt.-tara-chandra-shastri-with-hindi-tika-by-pt
+- Local OCR extraction examined: `khemaraja_hocr_searchtext.txt`, title matter lines 1–12; Drishti calculation passage lines 5823–5825; Hindi commentary on special increments line 5836. These are OCR line references, not printed-page line numbers.
+- Earlier Santhanam evidence: Section 33 of this audit, concerning the simple special-increment procedure on printed page 258.
