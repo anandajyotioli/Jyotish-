@@ -1271,3 +1271,157 @@ Continue to:
 
 Until these checks are complete, verses 26.9–12 remain a textual and
 mathematical research item, not an executable production specification.
+
+## Section 35 — `खाग्नियुग्` and the Bhūtasaṃkhyā Hypothesis
+
+### 35.1 Scope
+
+This section examines whether the expression `खाग्नियुग्` in BPHS
+26.10 can safely be assigned a numerical value through the
+Bhūtasaṃkhyā word-numeral system.
+
+The purpose is to test the hypothesis, not to force a numerical
+interpretation. No value is authorized for production use.
+
+### 35.2 The BPHS reading under examination
+
+The digital Sanskrit transcriptions examined in Section 34 display:
+
+`द्विभेंऽशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः ॥`
+
+The expression occurs in the eighth-sign clause. The word `लवाः`
+follows `खाग्नियुग्`, but this sequence alone does not establish
+whether the preceding expression is a place-value numeral, a
+different numerical construction, or another grammatical expression.
+
+The printed Sanskrit on Santhanam's page 256 has not yet been
+visually verified. Digital transcriptions remain secondary textual
+comparison aids.
+
+### 35.3 Relevant word-numeral evidence
+
+O. Neugebauer and D. Pingree's edition of the
+*Pañcasiddhāntikā* includes a Bhūtasaṃkhyā list on printed
+page 185. In that particular list:
+
+- `kha` is listed for zero;
+- `agni` is listed for three;
+- `yuga` is listed for four.
+
+These entries establish conventional associations in that
+specific astronomical word-numeral list. They do not by
+themselves establish that every occurrence of a similar-looking
+word in another text carries the same numerical function.
+
+Sreeramula Rajeswara Sarma's 2009 study discusses `yuj` as
+a word numeral for two in its account of symbolic number words
+used in Piṅgala's *Chandaḥsūtra*. This is a different textual
+context from the Bhūtasaṃkhyā list in the
+*Pañcasiddhāntikā*.
+
+Sarma also notes that a `yuga` occurring in Yajus recension 25
+of the *Vedāṅgajyotiṣa* denotes a five-year period, not the
+number twelve sometimes assigned to it in earlier literature.
+This is a further warning that lexical form and context matter.
+
+Accordingly, the forms `yuj`, `yuga`, and BPHS `युग्` must not
+be silently treated as interchangeable. Neither study directly
+decodes the BPHS compound `खाग्नियुग्`.
+
+Sources:
+
+- O. Neugebauer and D. Pingree, *The Pañcasiddhāntikā of
+  Varāhamihira*, Part I (1970), section 4, printed page 185:
+  https://publ.royalacademy.dk/backend/web/uploads/2019-07-23/AFL%202/SH_6_00_00_1970-1973_6473/SH_6_01_01_1970_742.pdf
+
+- Sreeramula Rajeswara Sarma, “On the Rationale of the Maxim
+  Aṅkānāṃ Vāmato Gatiḥ,” *Gaṇita Bhāratī* 31 (2009),
+  especially the discussion of Piṅgala's word numerals and
+  the Yajus recension:
+  https://srsarma.in/pdf/articles/2009_On_the_Rationale.pdf
+
+### 35.4 Why a direct numerical decoding is not yet justified
+
+The available evidence raises, but does not resolve, several
+questions:
+
+1. Can the BPHS form `युग्` be established grammatically and
+   textually as the Bhūtasaṃkhyā word `yuga` listed as four
+   in the *Pañcasiddhāntikā*?
+2. Is the distinct `yuj` listed in Sarma's discussion of
+   Piṅgala's *Chandaḥsūtra* relevant at all to the BPHS form,
+   or is the similarity only superficial?
+3. Is `खाग्नियुग्` intended as a place-value sequence at all?
+4. If it is a place-value sequence, is the right-to-left
+   convention applicable to this exact compound and context?
+5. What is the precise grammatical relationship between
+   `खाग्नियुग्` and `लवाः`?
+6. What angular unit does `लव` carry in this particular
+   procedure? The term and its conversion must be established
+   from the relevant textual context, not borrowed from an
+   unrelated metrological system.
+
+A hypothetical digit sequence must not be promoted into a result
+until the lexical identity, compound structure, place-value
+convention, and unit are independently established.
+
+### 35.5 Modern translation differences
+
+The currently located digital translations do not agree:
+
+- Enjoy Learning Sanskrit renders the eighth-sign clause as
+  thirty minutes being applicable.
+- Siva.sh renders it as adding a figure of thirty to the degrees
+  or related quantity.
+- Eternal Evals renders the expression as forty-three parts.
+
+These are modern translations or explanations, not independent
+Sanskrit manuscript witnesses. Their disagreement is evidence that
+the numerical interpretation is unsettled; it is not proof for
+any one value.
+
+References:
+
+- https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
+- https://www.siva.sh/brihat-parashara-hora-shastra/26/10
+- https://eternalevals.com/texts/bphs/26.10
+
+### 35.6 Provisional decision
+
+The word-numeral hypothesis is worth investigating, because
+`kha` and `agni` have established numerical associations and
+astronomical Sanskrit literature uses Bhūtasaṃkhyā.
+
+However, the available evidence does not establish the exact
+reading or numerical function of `युग्` in this BPHS compound.
+It also does not establish the intended unit or the complete
+eighth-sign operation.
+
+Therefore:
+
+- Do not assign `खाग्नियुग्` the value 30, 43, 230, or 430.
+- Do not infer a Saturn eighth-sign formula from a modern
+  translation alone.
+- Do not change `_base_speculum()` or any quantitative Drishti
+  implementation on this evidence.
+- Keep `quantitative_drishti()` experimental.
+- Keep `drik_bala_aggregation="not_calculated"`.
+- Keep `CLASSICAL_RULES` empty.
+
+### 35.7 Required next verification
+
+1. Verify the exact printed Sanskrit reading on Santhanam's
+   page 256, including the final compound and its sandhi.
+2. Check whether the relevant edition supplies a commentary,
+   footnote, or glossary explaining `खाग्नियुग्`.
+3. Establish the lexical and grammatical identity of `युग्`
+   in this compound before assigning a number.
+4. Establish the angular meaning of `लव` in the same textual
+   procedure.
+5. Compare any proposed reading against the complete Saturn
+   procedure and its surrounding verses.
+6. Only after these checks, test a numerical interpretation
+   against independently calculated examples.
+
+Until then, `खाग्नियुग्` remains unresolved and is not an
+executable numerical specification.
