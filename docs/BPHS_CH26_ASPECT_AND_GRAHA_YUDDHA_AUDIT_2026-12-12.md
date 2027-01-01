@@ -3916,3 +3916,80 @@ No numerical Drik Bala implementation is authorized by this OCR comparison. `CLA
 - Peterfreund-hosted Maharishi University of Management PDF: https://peterffreund.com/freeservers/jyotish/parashara_hora_shastra.pdf
 - Official Tesseract `tessdata_best` Sanskrit model: https://github.com/tesseract-ocr/tessdata_best/blob/main/san.traineddata
 - Official Tesseract `tessdata_best` Devanagari script model: https://github.com/tesseract-ocr/tessdata_best/blob/main/script/Devanagari.traineddata
+
+
+## 51. Khemraj 1923 — Ishta-Kashta Chapter: Drishti and Bala as Phala Adjustments
+
+### 51.1 Source and scan identification
+
+The Khemraj Shrikrishnadas 1923 archive candidate was examined through its DjVu text layer and OCR file, `bphs_1923_djvu.txt`. The relevant sequence is scans 0530–0535, corresponding to printed-page headers 499–504 in the OCR text.
+
+The chapter heading at scan 0530 identifies the passage as the Uttarakhanda Ishta-Kashta chapter 3. The sequence continues through scans 0531–0534, and scan 0535 begins the following chapter.
+
+This identification is based on the available DjVu OCR/text layer. The printed page images have not been independently verified visually for this passage. OCR readings below must therefore remain labelled as OCR evidence, not as a diplomatic transcription of the printed page.
+
+### 51.2 Verse 14: OCR reading and textual comparison
+
+Scan 0532 contains the following OCR reading for verse 14:
+
+`शुभपापफलाभ्यां च हन्याद् दृष्टिं बलं तथा ।`
+
+`दृष्टी ते शुभपापाख्ये बले स्यातां तदाह्वये ॥`
+
+The OCR contains possible recognition and spacing errors. The wording is compared with the Sanskrit Wikisource transcription of BPHS chapter 28, verse 14, which gives the same reading:
+
+`शुभपापफलाभ्यां च हन्याद् दृष्टिं बलं तथा ।`
+
+`दृष्टी ते शुभपापाख्ये बले स्यातां तदाह्वये ॥`
+
+The Arshavela chapter transcription also preserves this verse in the same textual context. These online transcriptions are useful comparison witnesses, but their agreement does not by itself establish independent manuscript ancestry or prove the exact printed reading in the Khemraj copy.
+
+### 51.3 Context of verses 15–17
+
+The surrounding passage is important for interpretation:
+
+- Verse 14 refers to the benefic/malefic results associated with `दृष्टि` and `बल`.
+- Verse 15 moves to the results of houses and their lords.
+- Scans 0533–0534 continue the discussion of benefic and malefic outcomes and the application of those results in the Ishta-Kashta context.
+- Scan 0535 begins the next chapter, identified in the OCR as the Rashmi Phala chapter.
+
+The location and sequence therefore place verse 14 inside an Ishta-Kashta discussion. The passage concerns the application or combination of benefic/malefic aspect and strength results in the assessment of outcomes. It does not, on the evidence currently available, provide a standalone procedure for calculating the magnitude of Drik Bala.
+
+### 51.4 Distinction from the Khemraj Shadbala and Bhava Bala passages
+
+The earlier Khemraj scans 0511–0515 must be kept separate from this Ishta-Kashta passage:
+
+1. **Planetary Shadbala — scans 0511–0512:** the OCR and commentary describe the aspect-related quarter adjustment in the context of the five previously discussed planetary strengths and the sixfold strength assessment. The commentary identifies the discussion as `ग्रहाणां षड्बळविचारः`.
+2. **Bhava Bala — scans 0513–0515:** the commentary begins the Bhava Bala calculation and discusses the strength of the house lord and aspect-related adjustments to the house. Its additional special corrections belong to the Bhava Bala discussion and must not be transferred to planetary Drik Bala.
+3. **Ishta-Kashta — scans 0530–0534:** verse 14 and its surrounding verses discuss the use of aspect and strength results in the Ishta-Kashta chapter. This is a phala-application context, not an independently established aspect-strength calculation algorithm.
+
+These three contexts are related but are not interchangeable. In particular, the special Bhava Bala corrections must not be treated as general planetary Drik Bala rules.
+
+### 51.5 Evidence assessment
+
+The Khemraj 1923 OCR sequence provides useful contextual evidence that BPHS chapter 28 discusses `दृष्टि` and `बल` while explaining Ishta-Kashta results. The digital Sanskrit comparison supports the identification of the verse 14 reading, subject to the limitations of OCR and the absence of direct visual verification of the Khemraj printed page.
+
+The evidence does **not** establish:
+
+- an independent numerical Drik Bala formula in this passage;
+- an aspect-magnitude calculation method;
+- a complete aggregation rule for converting aspects into planetary strength;
+- permission to transfer Bhava Bala-specific corrections to planetary Drik Bala;
+- a deterministic implementation rule suitable for `CLASSICAL_RULES`.
+
+The earlier Shadbala and Bhava Bala evidence remains separately classified. No formula should be inferred merely because the words `दृष्टि` and `बल` occur together.
+
+### 51.6 Implementation boundary
+
+No new executable rule is authorized by this source comparison.
+
+- `CLASSICAL_RULES` must remain empty.
+- `drik_bala_aggregation` must remain `not_calculated`.
+- Planetary Shadbala, Bhava Bala, and Ishta-Kashta phala application must remain separate analytical categories.
+- The Khemraj OCR evidence must not be promoted to a verified printed reading until the scan image is independently checked.
+
+### 51.7 References
+
+- Sanskrit Wikisource, Brihat Parashara Hora Shastra, chapter 28: https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२८
+- Arshavela, Brihat Parashara Hora Shastra, chapter 28: https://arshavela.com/vedic-astrology/brihat-parashara-hora-shastra/chapter-28/
+- Khemraj Shrikrishnadas 1923 archive candidate, local DjVu OCR: `bphs_1923_djvu.txt`, scans 0530–0535; printed-page headers 499–504 as recognized in the OCR text layer.
