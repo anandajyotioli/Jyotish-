@@ -3769,3 +3769,90 @@ The next investigation should:
 5. Keep the planetary Drik Bala formula separate from the
    Bhava Bala formula until each has independent textual and
    computational support.\n
+## 49. Maharishi Archive Scan — Chapter 27, Printed Page 84
+
+### 49.1 Scan identification
+
+The Internet Archive item `parashara_hora_shastra_202103` supplied
+BookReader JPEG scans downloaded from its JP2 archive.
+
+The two downloaded files were:
+
+- `target_scan_pages/scan_0082`: OCR identifies printed page 83;
+  the visible text corresponds to Chapter 27, verses 4–14.
+- `target_scan_pages/scan_0083`: OCR identifies printed page 84;
+  the visible text corresponds to Chapter 27, verses 15–24.
+
+The second file is therefore the relevant scan for verse 19.
+The scan sequence number and printed page number must not be conflated.
+
+### 49.2 OCR runs on the downloaded scans
+
+Tesseract was available with `eng`, `hin`, and `nep`; no Sanskrit
+(`san`) traineddata was installed. The scans were processed with both
+`nep` and `hin`, using page segmentation modes 6 and 11.
+
+For `scan_0083` (printed page 84), the relevant OCR outputs were:
+
+- `nep`, PSM 6: `बलैक्यं जज्यदृग्युक्तमेर्व`
+- `nep`, PSM 11: `बलैक्यं जज्यदृग्युक्तमेर्व`
+- `hin`, PSM 6: `बलैक्यं ज्ञेज्यद्ग्यूक्तमेवं`
+- `hin`, PSM 11: `बलैक्यं ज्ञेज्यद्ग्यूक्तमेवं`
+
+The Hindi OCR runs converge on a reading beginning `ज्ञेज्य...`,
+while the Nepali OCR runs do not reliably preserve the same characters.
+These are OCR outputs, not diplomatic transcriptions of the printed page.
+The OCR engines are not Sanskrit-specific.
+
+### 49.3 Comparison with the DjVu OCR and PDF text layer
+
+The previously extracted DjVu OCR for the corresponding chapter passage
+contains the degraded reading:
+
+`नबलेक्यं ज्ञेज्यदुग्युक्तमेवं`
+
+The Maharishi PDF text layer gives:
+
+`बलैक्यं ज्ञेयदृक्युतमेवं`
+
+A separate text-layer passage at verse 27.29 gives
+`जैवदृष्टियुतम्`; the corresponding DjVu OCR instead has the degraded
+reading `ज्ञेज्यदष्टियुतम्`.
+
+The newly run Hindi OCR on the downloaded page 84 scan is more consistent
+with the `ज्ञेज्य...` family than with the PDF text-layer reading
+`ज्ञेयदृक्...`. This is useful corroboration of the DjVu OCR family,
+but it does not establish every akṣara of the printed reading.
+
+### 49.4 Evidence classification and limits
+
+The evidence must remain separated into these classes:
+
+1. Downloaded scan: primary visual source, but its relevant words have
+   not yet been manually transcribed from the image in this audit.
+2. Tesseract `nep`/`hin` outputs: machine OCR, not independent printed
+   witnesses and not Sanskrit-trained recognition.
+3. DjVu OCR: machine-generated transcription associated with the same
+   Archive item; not an independent manuscript or edition.
+4. PDF text layer: a separate digital text representation whose
+   `ज्ञेयदृक्...` and `जैवदृष्टि...` readings are not confirmed by the
+   OCR runs on the downloaded scan.
+
+Accordingly, the current evidence favours a `ज्ञेज्य...` reading in the
+scan/DjVu OCR family over the PDF text-layer `ज्ञेयदृक्...` reading,
+but the exact printed wording remains unresolved. OCR agreement cannot
+replace direct palaeographic verification, and OCR disagreement cannot
+by itself establish a recension or an editorial emendation.
+
+The Archive item date is not a demonstrated print-publication date.
+The scan sequence number is not itself a printed page number.
+
+### 49.5 Implementation boundary
+
+No executable Drik Bala rule is established by this scan/OCR comparison.
+The verse's exact reading, grammatical construction, and quantitative
+interpretation remain separate questions.
+
+Keep `CLASSICAL_RULES = {}` empty and
+`drik_bala_aggregation = "not_calculated"`. Do not calculate or infer
+planetary aspect-strength contributions from these OCR readings.
