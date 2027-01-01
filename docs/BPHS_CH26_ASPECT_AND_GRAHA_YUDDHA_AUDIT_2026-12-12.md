@@ -4185,3 +4185,126 @@ Therefore:
 - Nithin Palal, Bṛhat Parāśara Horāśāstra 27.19.
 - KALKAISA, BPHS chapter 27, verse 19.
 - Sanskrit Wikisource, BPHS chapter 27, verse 19.
+
+## 54. BPHS 3.11 and 26.6–13 — Mercury Classification and Aspect-Measurement Direction Audit
+
+### 54.1 Mercury's natural benefic/malefic classification
+
+BPHS 3.11 reads:
+
+`तत्रार्कशनिभूपुत्राः क्षीणेन्दुराहुकेतवः ।`
+`क्रूराः शेषग्रहा सौम्याः क्रूरः क्रूरयुतो बुधः ॥`
+
+The accessible Sanskrit transcription and translation identify the Sun, Saturn, Mars, waning Moon, Rahu and Ketu as krura; the remaining planets are saumya. Mercury becomes krura when joined with a krura planet.
+
+This does not support treating Mercury as unconditionally benefic in every context.
+
+### 54.2 Mercury in BPHS 27.19
+
+BPHS 27.19 separately names `ज्ञ` (Mercury) and `इज्य` (Jupiter) in the Drik Bala clause.
+
+The compared translations interpret this as adding the entire or whole aspect of Mercury and Jupiter after the quarter-based malefic and benefic adjustments.
+
+The text therefore presents two questions which must not be silently collapsed:
+
+- Mercury's natural classification can change through association with a malefic.
+- The Drik Bala verse separately names Mercury's aspect as an additional contribution.
+
+The available translations do not, by themselves, settle whether the Mercury contribution is always algebraically positive when Mercury is classified as krura, or how a conditional Mercury classification interacts with the ordinary quarter adjustment.
+
+No sign convention for this interaction is authorized yet.
+
+### 54.3 BPHS 26.3–5: general aspect proportions
+
+The chapter describes general planetary aspects by sign distance:
+
+- 3rd and 10th: one quarter.
+- 5th and 9th: one half.
+- 4th and 8th: three quarters.
+- 7th: full.
+
+All planets fully aspect the 7th. Saturn has special full aspects to the 3rd and 10th; Jupiter to the 5th and 9th; Mars to the 4th and 8th.
+
+These are the general sign-distance proportions. They are not, by themselves, the complete degree-based aspect calculation required for Drik Bala.
+
+### 54.4 BPHS 26.6–9: ordinary degree-based aspect calculation
+
+Verses 26.6–9 describe a finer calculation using the exact longitudes of the aspecting and aspected bodies.
+
+The accessible ParasharaHora transcription gives the verse 26.6 reading:
+
+`दृश्याद् विशोध्य द्रष्टारं षड्राशिभ्योऽधिकान्तरम् ।`
+`दिग्भ्यः संशोध्य तद्‌भागा द्विभक्ता दृक्‌ स्फुटा भवेत् ॥`
+
+Its accompanying translation says to subtract the aspecting planet from the aspected planet, then apply the stated sign-distance and halving procedure.
+
+However, the Santhanam translation and its explanatory note do not agree internally on the subtraction direction.
+
+### 54.5 Santhanam internal direction conflict
+
+R. Santhanam, Vol. I, Chapter 26, printed pages 255–257:
+
+- The translation of verses 6–8 says to deduct the longitude of the aspected planet from that of the aspecting planet.
+- The explanatory note later says the longitude of the aspected planet is to be deducted from that of the aspector.
+- The same note explains adding 360 degrees to the aspected longitude when needed to facilitate deduction.
+
+The translation and explanatory note therefore agree with each other on one direction, while the accessible ParasharaHora translation of the Sanskrit verse gives the opposite direction.
+
+This is a material unresolved discrepancy. The PDF text extraction is evidence of the printed translation, but the scan image has not been visually verified in this audit step.
+
+No direction is selected for implementation until the Sanskrit reading, printed page and mathematical examples are reconciled.
+
+### 54.6 Special degree-based aspect rules
+
+BPHS 26.10–12 gives separate procedures for Saturn, Mars and Jupiter.
+
+The accessible Santhanam text records:
+- Saturn-specific calculations for several sign-distance intervals.
+- Mars-specific calculations, including a full value through the interval described in verse 26.11.
+- Jupiter-specific calculations for the intervals described in verse 26.12.
+
+These special procedures must not be replaced by the general aspect table or by a single generic interpolation formula without verifying each verse and boundary.
+
+### 54.7 Units and normalization
+
+Santhanam's note in Chapter 26 states that Virupa denotes Shashtiamsa or Kala, and that 60 such units make one Rupa.
+
+The same edition's explanatory material describes the aspect value in the 0–60 Virupa scale.
+
+This establishes a useful unit convention for that translation, but does not independently settle every calculation boundary, direction or special-aspect case.
+
+### 54.8 Evidence assessment and implementation boundary
+
+Current supported conclusions:
+
+- BPHS 3.11 does not treat Mercury as unconditionally benefic.
+- BPHS 27.19 separately names Mercury and Jupiter in the Drik Bala clause.
+- BPHS 26 distinguishes general sign-based proportions from finer degree-based aspects.
+- Saturn, Mars and Jupiter have additional degree-based procedures.
+- The accessible translations contain a material disagreement about longitude-subtraction direction.
+- The unit convention of 60 Virupas per Rupa is documented in Santhanam's explanatory note.
+
+Still unresolved:
+
+- The exact sign of Mercury's additional Drik Bala contribution when Mercury is krura.
+- The subtraction direction in BPHS 26.6–8.
+- The exact Sanskrit reading and printed-page verification for the relevant calculation verses.
+- Boundary handling and all special-aspect intervals.
+- Reconciliation of the general aspect values with the degree-based formula at every interval.
+
+Implementation boundary:
+
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+- No aspect-angle or Drik Bala formula is to be activated from this section alone.
+- No Bhava Bala correction is to be imported into planetary Drik Bala.
+
+### 54.9 References
+
+- BPHS, Chapter 3, verse 11, VedicPupil Sanskrit transcription and translation:
+  https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-3
+- BPHS, Chapter 26, verses 1–13, ParasharaHora Sanskrit transcription and translation:
+  https://www.parasharahora.app/learn/bphs/read/26
+- R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Ranjan Publications, Chapter 26, printed pages 255–257; PDF text extraction.
+- BPHS, Chapter 27, verse 19, KALKAISA translation:
+  https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/27
