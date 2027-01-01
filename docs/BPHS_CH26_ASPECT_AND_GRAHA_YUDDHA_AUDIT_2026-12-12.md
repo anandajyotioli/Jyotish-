@@ -3856,3 +3856,63 @@ interpretation remain separate questions.
 Keep `CLASSICAL_RULES = {}` empty and
 `drik_bala_aggregation = "not_calculated"`. Do not calculate or infer
 planetary aspect-strength contributions from these OCR readings.
+
+## 50. Maharishi Archive Scan — Improved OCR Comparison and Verse Number
+
+### 50.1 Test environment
+
+The scan image `target_scan_pages/scan_0083` was reprocessed using Tesseract 5.5.5 and two separately downloaded models from the official `tessdata_best` repository:
+
+- `san.traineddata`
+- `script/Devanagari.traineddata`
+
+The models were kept in a separate test directory; the system-installed language data was not modified.
+
+### 50.2 OCR readings
+
+The Sanskrit model produced:
+
+- PSM 6: `बलैक्यं ज्ञेज्यदृग्ुक्तमेवं खेटबलं भवेत्`
+- PSM 11: `बलैक्यं ज्ञेज्यदृग्ुक्तमेवं खेटबलं भवेत्`
+
+The Devanagari script model produced:
+
+- PSM 6: `बलैक्यं ज्ञेज्यदृग्युक्तमेवं खेटबलं भवेत्`
+- PSM 11: `बलैक्यं ज्ञेज्यदृग्युक्तमेवं खेटबलं भवेत्`
+
+The Devanagari model preserves the conjunct sequence more fully in this test. Both models support the `ज्ञेज्यदृक्...` reading family on this scan. These are outputs from two models using the same OCR engine and the same image; they are not independent manuscript or print witnesses.
+
+### 50.3 Textual comparison
+
+The readings currently available for comparison include:
+
+- Maharishi archive scan OCR: `ज्ञेज्यदृग्युक्तमेवं` (Devanagari model).
+- Sanskrit Wikisource: `ज्ञेज्यदृक्‌युक्तमेवं`.
+- Karma Sakha: `ज्ञेज्यदृग्युक्तमेवं`.
+- Maharishi PDF text layer: `ज्ञेयदृक्युतमेवं`.
+
+The scan OCR therefore adds support for the `ज्ञेज्य` reading family, while the Maharishi PDF text layer preserves a different `ज्ञेय` reading. OCR output alone does not establish the exact printed conjuncts. The difference remains unresolved pending direct print-image verification or a reliable independent printed witness.
+
+### 50.4 Verse-number discrepancy
+
+The OCR outputs on the scan read the ending numeral as `१६`. This is inconsistent with the surrounding verse sequence and with the consulted digital chapter texts:
+
+- The preceding verse is numbered 18.
+- The verse beginning `पापदृक्पादहीनं...` is numbered 19.
+- The following verse beginning `अथ तारग्रहाणां...` is numbered 20.
+
+The Sanskrit Wikisource chapter, Karma Sakha transcription, and the Peterfreund-hosted PDF text layer identify this passage as verse 27.19. The OCR reading `१६` is therefore treated as a probable OCR numeral error, not as evidence for an alternative verse sequence. This conclusion is contextual and textual; it is not a claim that the scan's printed numeral has been visually verified.
+
+### 50.5 Evidence boundary
+
+The improved OCR comparison strengthens the documentation of the `ज्ञेज्यदृक्...` reading family but does not resolve the `ज्ञेज्य` versus `ज्ञेय` textual difference. The numeral `१६` is not adopted as the verse number.
+
+No numerical Drik Bala implementation is authorized by this OCR comparison. `CLASSICAL_RULES` must remain empty, and `drik_bala_aggregation` must remain `not_calculated`.
+
+### 50.6 References
+
+- Sanskrit Wikisource, BPHS Chapter 27: https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२७_(स्पष्टबलाध्यायः)
+- Karma Sakha, BPHS Chapter 27: https://karmasakha.com/texts/brihat-parashara-hora-shastra/27
+- Peterfreund-hosted Maharishi University of Management PDF: https://peterffreund.com/freeservers/jyotish/parashara_hora_shastra.pdf
+- Official Tesseract `tessdata_best` Sanskrit model: https://github.com/tesseract-ocr/tessdata_best/blob/main/san.traineddata
+- Official Tesseract `tessdata_best` Devanagari script model: https://github.com/tesseract-ocr/tessdata_best/blob/main/script/Devanagari.traineddata
