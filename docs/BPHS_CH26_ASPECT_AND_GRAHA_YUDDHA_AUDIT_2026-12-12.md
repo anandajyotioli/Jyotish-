@@ -4240,19 +4240,33 @@ Its accompanying translation says to subtract the aspecting planet from the aspe
 
 However, the Santhanam translation and its explanatory note do not agree internally on the subtraction direction.
 
-### 54.5 Santhanam internal direction conflict
+### 54.5 Cross-witness direction disagreement
 
-R. Santhanam, Vol. I, Chapter 26, printed pages 255–257:
+The earlier description of an internal contradiction within the Santhanam edition was incorrect and is corrected here.
+
+R. Santhanam, Vol. I, Chapter 26:
 
 - The translation of verses 6–8 says to deduct the longitude of the aspected planet from that of the aspecting planet.
-- The explanatory note later says the longitude of the aspected planet is to be deducted from that of the aspector.
-- The same note explains adding 360 degrees to the aspected longitude when needed to facilitate deduction.
+- The explanatory note on printed page 257 gives the same direction: deduct the aspected longitude from the aspector's longitude.
+- The note further says to add 360 degrees to the aspected longitude when it is smaller, to facilitate the subtraction.
 
-The translation and explanatory note therefore agree with each other on one direction, while the accessible ParasharaHora translation of the Sanskrit verse gives the opposite direction.
+Thus, Santhanam's translation and explanatory note agree with each other. The PDF text extraction confirms this wording at printed pages 255 and 257.
 
-This is a material unresolved discrepancy. The PDF text extraction is evidence of the printed translation, but the scan image has not been visually verified in this audit step.
+The disagreement is between this Santhanam reading and the Sanskrit construction as represented by the accessible Sanskrit transcription and its grammatical analysis:
 
-No direction is selected for implementation until the Sanskrit reading, printed page and mathematical examples are reconciled.
+`दृश्याद् विशोध्य द्रष्टारम्`
+
+- `दृश्यात्` is analysed as ablative: from the aspected/seen planet.
+- `द्रष्टारम्` is analysed as accusative: the aspecting planet.
+- On this grammatical construction, the aspecting planet is subtracted from the aspected planet.
+
+Enjoy Learning Sanskrit translates the verse in this same direction: subtract the aspecting planet's longitude from the aspected planet's longitude.
+
+Therefore, the actual unresolved disagreement is not internal to Santhanam. It is between the Sanskrit construction and the Enjoy Learning Sanskrit rendering on one side, and Santhanam's English translation and explanatory note on the other.
+
+The Santhanam PDF text extraction is direct evidence of its printed wording, but the relevant page image has not been visually verified in this audit step.
+
+No computational direction is authorized until the Sanskrit syntax, edition readings, and worked numerical examples are reconciled.
 
 ### 54.6 Special degree-based aspect rules
 
@@ -4308,3 +4322,65 @@ Implementation boundary:
 - R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Ranjan Publications, Chapter 26, printed pages 255–257; PDF text extraction.
 - BPHS, Chapter 27, verse 19, KALKAISA translation:
   https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/27
+
+## 55. Correction Record — BPHS 26.6 Longitude Direction
+
+### 55.1 Earlier statement corrected
+
+Section 54.5 previously described the Santhanam translation and its explanatory note as internally contradictory.
+
+That description was mistaken. The two Santhanam passages give the same subtraction direction.
+
+This correction preserves the audit trail rather than silently erasing the earlier error.
+
+### 55.2 Verified Santhanam wording
+
+The searchable PDF text of R. Santhanam, Vol. I, gives:
+
+- Printed page 255, verses 6–8 translation: deduct the longitude of the aspected planet from that of the aspecting planet.
+- Printed page 257, explanatory note: the longitude of the aspected planet is to be deducted from that of the aspector; add 360 degrees to the aspected longitude when it is smaller.
+
+These passages agree with each other.
+
+The same PDF text gives explicit special calculations in verses 26.11 and 26.12 by deducting Mars or Jupiter from the planet aspected by them. These special verses are relevant corroborating context, but they do not independently settle the general verse 26.6 syntax.
+
+### 55.3 Sanskrit grammatical evidence
+
+The transmitted reading is:
+
+`दृश्याद् विशोध्य द्रष्टारं षड्राशिभ्योऽधिकान्तरम् ।`
+
+The accessible grammatical analysis identifies:
+
+- `दृश्यात्` as ablative, referring to the aspected/seen planet.
+- `द्रष्टारम्` as accusative, referring to the aspecting planet.
+- `विशोध्य` as an absolutive meaning having subtracted.
+
+This construction supports subtracting the aspector from the aspected position.
+
+The Enjoy Learning Sanskrit translation follows this interpretation. Santhanam's English translation and note instead specify subtracting the aspected position from the aspector.
+
+### 55.4 Revised evidence assessment
+
+The actual evidence state is:
+
+1. Santhanam translation and Santhanam explanatory note: internally consistent.
+2. Sanskrit grammatical construction and Enjoy Learning Sanskrit translation: support the opposite direction.
+3. The disagreement is therefore cross-witness/cross-interpretation, not an internal contradiction in Santhanam.
+4. The printed scan image has not yet been visually inspected here; searchable PDF text extraction alone is not equivalent to visual page verification.
+5. The precise mathematical convention and any edition-specific textual variant still require reconciliation.
+
+### 55.5 Implementation boundary
+
+- Do not implement either subtraction direction solely from this comparison.
+- Verify the relevant printed Sanskrit verse and worked numerical examples.
+- Keep general aspect calculation separate from the special Saturn, Mars and Jupiter procedures.
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+
+### 55.6 References
+
+- R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Chapter 26, printed pages 255–257; searchable PDF text extraction.
+- Enjoy Learning Sanskrit, BPHS Chapter 26, verse 6, Sanskrit text, translation and grammatical analysis.
+- Siva.sh, BPHS Chapter 26, verses 6–10, Sanskrit text and translation.
+- VedicPupil, BPHS Chapter 26, verse 7 and Chapter 26 overview.
