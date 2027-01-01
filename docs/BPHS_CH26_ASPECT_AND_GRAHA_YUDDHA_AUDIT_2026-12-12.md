@@ -2004,9 +2004,9 @@ The OCR pagination around the relevant passage includes printed page numbers 546
 
 The OCR at lines 5823–5825 contains Sanskrit verses 3–7 of the chapter's Drishti calculation passage. The OCR reading of verse 7 includes:
 
-`शनिदेबेज्यभौमानामादौ दष्टिःस्फुटा भवेत्`
+`शनिदेबेज्यभौमानामादौ दृष्टिःस्फुटा भवेत्`
 
-The forms `देबेज्य` and `दष्टिः` are retained here only as OCR output; they may represent recognition errors. They are not silently emended into a critical Sanskrit text.
+The forms `देबेज्य` and `दृष्टिः` are retained here only as OCR output; they may represent recognition errors. They are not silently emended into a critical Sanskrit text.
 
 The Hindi commentary at OCR line 5836 explicitly explains the special additions. Its operative wording is:
 
@@ -2016,7 +2016,7 @@ The Hindi commentary at OCR line 5836 explicitly explains the special additions.
 
 The OCR wording reads:
 
-`शनि, गरु, मंगल की दृष्टि का विशेष प्रकार कहा जाता है। पहने कटी हई रीति से यदि शनि की दष्ट सिद्ध करनाहो तो शणनिसे ३ ओर दसवें भाव की प्राप्त टष्टिमे ४५ ओौर मिलाना। गुर से पंचम, नवम भाव की दृष्टिहो तो ३० ओर मिलाना। मंगल से चौथे, आयवे भावकीदष्टिहो तो १५ ओर मिलाना तो स्पष्ट दृष्टि होती है।।`
+`शनि, गरु, मंगल की दृष्टि का विशेष प्रकार कहा जाता है। पहने कटी हई रीति से यदि शनि की दष्ट सिद्ध करनाहो तो शणनिसे ३ ओर दसवें भाव की प्राप्त टष्टिमे ४५ ओौर मिलाना। गुर से पंचम, नवम भाव की दृष्टिहो तो ३० ओर मिलाना। मंगल से चौथे, आयवे भावकीदृष्टिहो तो १५ ओर मिलाना तो स्पष्ट दृष्टि होती है।।`
 
 This is a Hindi-commentary statement in the scanned edition's OCR. It is not a claim that the Sanskrit verse 7, as currently OCR-read, independently spells out all three numerical increments.
 
@@ -3817,7 +3817,7 @@ The Maharishi PDF text layer gives:
 
 A separate text-layer passage at verse 27.29 gives
 `जैवदृष्टियुतम्`; the corresponding DjVu OCR instead has the degraded
-reading `ज्ञेज्यदष्टियुतम्`.
+reading `ज्ञेज्यदृष्टियुतम्`.
 
 The newly run Hindi OCR on the downloaded page 84 scan is more consistent
 with the `ज्ञेज्य...` family than with the PDF text-layer reading
@@ -3993,3 +3993,116 @@ No new executable rule is authorized by this source comparison.
 - Sanskrit Wikisource, Brihat Parashara Hora Shastra, chapter 28: https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२८
 - Arshavela, Brihat Parashara Hora Shastra, chapter 28: https://arshavela.com/vedic-astrology/brihat-parashara-hora-shastra/chapter-28/
 - Khemraj Shrikrishnadas 1923 archive candidate, local DjVu OCR: `bphs_1923_djvu.txt`, scans 0530–0535; printed-page headers 499–504 as recognized in the OCR text layer.
+## 52. BPHS 27.19 — Direct Sanskrit Evidence for Planetary Drik Bala
+
+### 52.1 Source identification
+
+The BPHS chapter titled `अथ स्पष्टबलाध्यायः` (chapter 27 in the recension examined here) contains a distinct verse on aspectual strength at verse 19.
+
+The Sanskrit Wikisource transcription gives:
+
+`पापदृक्‌पादहीनं तच्छुभदृक्‌पादयुक्‌ तथा।`
+`बलैक्यं ज्ञेज्यदृक्‌युक्तमेवं खेटबलं भवेत्‌॥ १९॥`
+
+The same core reading is found in the Siva.sh, SanskritDocuments, VedicPupil and other digital transcriptions examined. Agreement among digital transcriptions supports the stability of this reading in the accessible online text tradition, but does not establish independent manuscript ancestry.
+
+### 52.2 Immediate chapter context
+
+The verse occurs after the discussion of the Sun's and Moon's motional strength in verse 18 and before the planetary-war rule in verse 20.
+
+Verse 25 explicitly enumerates the six kinds of planetary strength:
+
+`स्थानदिक्कालदृक्‌चेष्टानिसर्गोत्थं च षड्‌विधम्‌॥`
+
+The sequence identifies `दृक्` as one of the six components of planetary strength. This is direct textual evidence that Drik Bala belongs to the planetary Shadbala framework, rather than being only an Ishta-Kashta result adjustment or a Bhava Bala correction.
+
+### 52.3 Rule stated by verse 27.19
+
+The verse states the following operations:
+
+1. Reduce a quarter of the malefic aspect contribution.
+2. Add a quarter of the benefic aspect contribution.
+3. Join the result with the aspect of Mercury and Jupiter.
+4. The resulting planetary strength is described as `खेटबल`.
+
+Santhanam/Ranjan's English translation under the heading `DRIG BALA (ASPECTUAL STRENGTH)` gives the same broad interpretation: deduct one fourth of the Drishti Pinda for malefic aspects, add one fourth for benefic aspects, and superadd the entire aspect of Mercury and Jupiter.
+
+This translation is useful secondary evidence. The Sanskrit verse remains the primary textual basis.
+
+### 52.4 Relation to chapter 26
+
+Chapter 26 is the preceding discussion of planetary aspects and their calculation. Its aspect values are relevant to the application of the quarter and full-aspect operations in verse 27.19.
+
+The present evidence therefore supports a two-stage textual structure:
+
+- Chapter 26: determine planetary aspect values.
+- Chapter 27.19: use benefic and malefic aspect values, with the stated quarter adjustments and the Mercury-Jupiter clause, in planetary strength.
+
+The exact computational treatment must still respect the chapter 26 source and edition-specific readings already documented in this audit. No unverified modern aspect curve or software convention is authorized merely by this verse.
+
+### 52.5 Unresolved Mercury-Jupiter clause
+
+The expression `ज्ञेज्यदृक्‌युक्तम्` directs that the aspect of Mercury and Jupiter be joined to the result.
+
+The verse does not explicitly settle whether:
+
+- Mercury's and Jupiter's full aspects are added in addition to any quarter contribution already counted under the benefic/malefic clause; or
+- their full aspects replace the ordinary quarter treatment for those two planets.
+
+The English phrase "super add the entire aspect" supports an additional full contribution as a translation, but does not by itself resolve every possible grammatical and computational reading of the Sanskrit.
+
+This ambiguity must remain explicit. No implementation should silently select one interpretation and label it certain.
+
+### 52.6 Benefic and malefic classification
+
+Verse 27.19 uses the categories `पाप` and `शुभ`, but the verse itself does not restate the complete classification procedure.
+
+Any executable classification would require a separately verified rule and its scope, including the treatment of Mercury and any conditional benefic/malefic status. That classification must not be invented from the Drik Bala verse alone.
+
+### 52.7 Edition and witness limitations
+
+The Sanskrit Wikisource, Siva.sh, SanskritDocuments and VedicPupil pages are digital text witnesses or transcriptions. Their agreement is useful, but they are not automatically independent manuscript witnesses.
+
+The Santhanam/Ranjan Vol. I scan has a printed Drig Bala heading and an English translation on printed page 284. The extracted Sanskrit OCR in this region is badly corrupted. It must not be silently repaired and presented as a verified diplomatic transcription.
+
+The Khemraj 1923 OCR material previously examined does not replace direct verification of the Santhanam printed page or establish the exact Sanskrit reading in that edition.
+
+### 52.8 Evidence assessment
+
+The evidence now establishes the following at the textual-rule level:
+
+- Drik Bala is explicitly included among the six planetary strengths.
+- Verse 27.19 specifies a quarter reduction for malefic aspects.
+- Verse 27.19 specifies a quarter addition for benefic aspects.
+- Verse 27.19 separately names the aspects of Mercury and Jupiter.
+- The aspect values needed by the rule belong to the planetary-aspect discussion in chapter 26.
+
+The evidence does not yet settle:
+
+- whether Mercury and Jupiter receive their full aspect in addition to their quarter contribution or instead of it;
+- every classification detail for benefic and malefic aspectors;
+- all edition-dependent readings and special-aspect conventions;
+- whether any particular modern implementation's caps, clamps or defaults are authorized by the Sanskrit.
+
+### 52.9 Implementation boundary
+
+This is stronger evidence than the earlier isolated references to `दृष्टि` and `बल`: BPHS 27.19 directly states a planetary aspect-strength rule.
+
+However, the unresolved Mercury-Jupiter interpretation and classification details prevent treating every implementation choice as fully verified.
+
+Therefore:
+
+- `CLASSICAL_RULES` remains empty until the remaining parameters are verified.
+- `drik_bala_aggregation` remains `not_calculated`.
+- The quarter-aspect rule may be documented as a directly attested textual rule, not yet as a fully authorized executable implementation.
+- Bhava Bala corrections and Ishta-Kashta phala applications remain separate.
+- Chapter 26 aspect calculation evidence must be retained as a separate prerequisite.
+
+### 52.10 References
+
+- Sanskrit Wikisource, BPHS chapter 27, `स्पष्टबलाध्यायः`, verses 18–25.
+- Siva.sh, BPHS chapter 27, verse 19.
+- SanskritDocuments, BPHS chapters 21–30, verse 27.19.
+- VedicPupil, BPHS chapter 27, verses 19 and 25.
+- R. Santhanam, Brihat Parashara Hora Shastra, Vol. I, Ranjan Publications, printed page 284, section `DRIG BALA (ASPECTUAL STRENGTH)`; OCR limitations noted above.
+- Existing chapter 26 source and aspect audit sections in this document.
