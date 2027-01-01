@@ -4474,3 +4474,129 @@ The distinction between a lexical numerical value and the contextual interpretat
 - Nithin Palal, BPHS Chapter 26, verses 6–8.
 - Sanskrit dictionary entries for `दिक्`, including its Bhūta-saṅkhyā value ten.
 - BPHS 26.3, graded sign-based aspects, used only as a numerical consistency check.
+
+## 57. BPHS 26.6–9 — General Degree-Based Aspect Function and Verse 26.7 Translation Audit
+
+### 57.1 Scope and direction convention
+
+This section reconstructs the ordinary degree-based aspect function from BPHS 26.6–9. It does not include the special Saturn, Mars, or Jupiter procedures in verses 26.10–12.
+
+For this working reconstruction, define:
+
+`d = (aspected_longitude - aspector_longitude) mod 360°`
+
+The direction is the one supported by the grammatical reading `दृश्याद् विशोध्य द्रष्टारम्` and the Sanskrit transcription represented by Enjoy Learning Sanskrit and Indike.
+
+The result is an aspect value on the 0–60 Virupa scale. The reconstruction is for source analysis and numerical checking, not authorization to implement the complete Shadbala calculation.
+
+### 57.2 Piecewise ordinary aspect reconstruction
+
+Let `d` be the forward cyclic separation in degrees, from 0° through 360°.
+
+| Forward separation `d` | Ordinary aspect value | Source operation |
+|---|---:|---|
+| 0° to below 30° | 0 | No ordinary aspect in this interval |
+| 30° to below 60° | `(d - 30°) / 2` | Verse 26.9: remainder after one sign divided by two |
+| 60° to below 90° | `d - 45°` | Verse 26.8: remainder after two signs plus 15 |
+| 90° to below 120° | `30° + (120° - d) / 2` | Verse 26.8: subtract from four signs, halve, add 30 |
+| 120° to below 150° | `150° - d` | Verse 26.7: subtract from five signs |
+| 150° to below 180° | `2 × (d - 150°)` | Verse 26.7: double the degrees beyond five signs |
+| 180° to 300° | `(300° - d) / 2` | Verse 26.6: subtract from ten signs and halve |
+| Above 300° to below 360° | 0 for the ordinary aspect curve | No positive result from the ten-sign construction |
+
+The exact 180-degree point is assigned 60 Virupas by the full seventh-house aspect in BPHS 26.3–4. The neighbouring formula limits approach the same value.
+
+The exact boundary points at 30°, 60°, 90°, 120°, 150°, 180°, and 300° must be tested explicitly. The table expresses the continuous mathematical reconstruction; strict wording such as `adhike` (“in excess of”) does not always state equality cases independently.
+
+### 57.3 Worked checks
+
+These checks use the ordinary aspect curve only:
+
+- `d = 30°`: 0 Virupa.
+- `d = 45°`: `(45 - 30) / 2 = 7.5` Virupas.
+- `d = 60°`: 15 Virupas.
+- `d = 75°`: `75 - 45 = 30` Virupas.
+- `d = 90°`: `30 + (120 - 90) / 2 = 45` Virupas.
+- `d = 120°`: 30 Virupas.
+- `d = 135°`: 15 Virupas.
+- `d = 150°`: 0 Virupa.
+- `d = 165°`: `2 × (165 - 150) = 30` Virupas.
+- `d = 180°`: 60 Virupas by the full seventh-house aspect.
+- `d = 210°`: `(300 - 210) / 2 = 45` Virupas.
+- `d = 240°`: 30 Virupas.
+- `d = 270°`: 15 Virupas.
+- `d = 300°`: 0 Virupa.
+
+These checks show why the subtraction direction and the ten-sign complement cannot be treated as interchangeable details.
+
+### 57.4 Verse 26.7: `द्विघ्न` is multiplication, not division
+
+The relevant reading is:
+
+`पञ्चाधिके विना राशिं भागाद्विघ्नाश्च दृक् स्फुटा ।`
+
+The compound `द्विघ्न` denotes multiplication by two. In the interval greater than five signs and below six signs, the degrees remaining after removing five complete signs are doubled.
+
+This is supported by:
+- Indike's Chapter 26 translation, which says the degrees are doubled.
+- VedicPupil's verse 26.7 translation, which also says to multiply the degrees by two.
+- Siva.sh's Chapter 26 translation, which gives the same multiplication operation.
+
+The full-chapter English rendering at Enjoy Learning Sanskrit describes this operation as division by two. That English wording conflicts with the Sanskrit `द्विघ्न` and with the parallel translations above. It must not be used as the computational reading of this clause without further textual evidence.
+
+### 57.5 Distinguish `द्विघ्न` from `द्वयाप्त`
+
+Verse 26.7 uses `द्विघ्न` for doubling.
+
+Verse 26.9 uses `द्वयाप्त` in the expression:
+
+`रूपाधिके विना राशिं भागा द्वयाप्ताश्च दृग् भवेत्`
+
+The latter is interpreted as division by two for the degrees remaining after one complete sign.
+
+These are different operations in different intervals. They must not be normalized to a single multiplier.
+
+### 57.6 Relationship to the sign-based quarter progression
+
+BPHS 26.3 describes the general sign-based progression:
+- Third and tenth: one quarter.
+- Fifth and ninth: one half.
+- Fourth and eighth: three quarters.
+- Seventh: full.
+
+The degree-based reconstruction in verses 26.6–9 varies continuously with exact longitude separation. Its values at key separations are consistent with the quarter progression:
+- 60°: 15 Virupas.
+- 90°: 45 Virupas.
+- 120°: 30 Virupas.
+- 180°: 60 Virupas.
+- 240°: 30 Virupas.
+- 270°: 15 Virupas.
+
+This comparison is a consistency check, not proof that every special aspect or boundary has been resolved.
+
+### 57.7 Remaining source questions
+
+1. The printed Sanskrit page in the Santhanam edition still needs visual collation.
+2. The direction disagreement between grammatical Sanskrit and Santhanam's verbal translation remains documented in Sections 54–56.
+3. Exact equality treatment at every interval boundary needs confirmation from a printed witness or worked example.
+4. The ordinary curve must remain separate from Saturn, Mars, and Jupiter special aspect procedures in verses 26.10–12.
+5. The meaning and scope of the ten-sign limit must be checked against the complete Sanskrit and commentary context.
+6. This reconstruction does not determine how Mercury's conditional benefic/malefic classification is applied in Drik Bala.
+
+### 57.8 Implementation boundary
+
+- This section is a mathematical reconstruction for audit purposes only.
+- Do not transfer this ordinary aspect curve into a production Shadbala result until the source and boundary audit is complete.
+- Do not combine the special aspect procedures of verses 26.10–12 with the ordinary curve without a separately verified rule.
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+
+### 57.9 References
+
+- BPHS 26.3–4: ordinary sign-based quarter progression and special full aspects.
+- BPHS 26.6–9: degree-based aspect calculation.
+- Enjoy Learning Sanskrit, BPHS Chapter 26, verses 6–9, Sanskrit transcription, word analysis, and translation.
+- Indike Pramāṇa, BPHS Chapter 26, verses 6–9.
+- VedicPupil, BPHS Chapter 26, verses 6–9.
+- Siva.sh, BPHS Chapter 26, verses 6–10.
+- R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Chapter 26, printed pages 254–257.
