@@ -4600,3 +4600,165 @@ This comparison is a consistency check, not proof that every special aspect or b
 - VedicPupil, BPHS Chapter 26, verses 6–9.
 - Siva.sh, BPHS Chapter 26, verses 6–10.
 - R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Chapter 26, printed pages 254–257.
+
+## 58. BPHS 26.10–12 — Special Aspect Rules: Text, Translation, and Internal Consistency Audit
+
+### 58.1 Scope
+
+This section audits the special degree-based aspect passages for Saturn, Mars, and Jupiter in BPHS 26.10–12.
+
+It keeps three separate questions distinct:
+
+1. The special sign-based aspects stated in BPHS 26.4.
+2. The degree-based procedures in BPHS 26.10–12.
+3. The translation and operational interpretation of those procedures.
+
+No special-aspect formula is approved for production implementation by this section.
+
+### 58.2 Sanskrit text represented across digital witnesses
+
+The following readings are represented in Sanskrit Wikisource, SanskritDocuments, Enjoy Learning Sanskrit, VedicPupil, and other digital transcriptions:
+
+**26.10 — Saturn**
+
+`एकभे नवभे भागा भुक्ता भोग्या द्विसंगुणाः ।`
+`द्विभेंऽशार्धोनिताः षष्टिरष्टभे खाग्नियुग् लवाः ॥`
+
+**26.11 — Mars**
+
+`त्रिसप्तभे तु भौमस्य षष्टिरत्र लवोनिता ।`
+`सार्धांशास्तिथिसंयुक्ता द्विभे रूपं सदाऽङ्गभे ॥`
+
+**26.12 — Jupiter**
+
+`त्रिसप्तभे तु जीवस्य भागार्धं शरवेदयुक् ।`
+`द्विगुणैस्तु लवैश्चोनाः खरसाश्चतुरष्टभे ॥`
+
+Agreement among websites reproducing the same digital text is not proof of independent manuscript agreement. These readings still require collation against printed or manuscript witnesses.
+
+### 58.3 Saturn — verse 26.10 and its operational ambiguity
+
+The digital translations commonly explain verse 26.10 as follows:
+
+- In the first and ninth sign, elapsed or remaining degrees are doubled.
+- In the second sign, the value is sixty minus half the degrees.
+- In the eighth sign, thirty is added to the degrees.
+
+This is the interpretation represented by Enjoy Learning Sanskrit and VedicPupil.
+
+The Santhanam Vol. I commentary on printed page 256 gives a different operational exposition for Saturn:
+
+- Above one sign, double the degrees after ignoring the sign.
+- Above nine signs, double the degrees to elapse.
+- Above two signs, halve the degrees and deduct them from sixty.
+- Above eight signs, add thirty to the degrees.
+- Other cases are processed by the preceding general rules.
+
+The Santhanam commentary therefore cannot simply be treated as a word-for-word restatement of the short Sanskrit verse. Its operational conditions and the digital translations must be compared clause by clause.
+
+Santhanam's later note on printed page 257 gives a simplified special-aspect addition:
+- Saturn: add 45 Virupas for aspect angles from 60° to 90° and from 270° to 300°.
+
+That simplified addition is a commentary-level operational statement. It must not be silently substituted for the Sanskrit verse or treated as independently established by it.
+
+The ordinary aspect curve in Section 57 and this Saturn-specific addition also require a separate numerical consistency analysis. A mechanical addition must not be assumed to remain within the 0–60 Virupa range.
+
+**Current status:** Saturn's special degree procedure remains unresolved. The Sanskrit wording, translation, Santhanam commentary, and simplified note have not yet been reconciled into one verified algorithm.
+
+### 58.4 Mars — verse 26.11 and the sixth-sign issue
+
+The verse contains three important expressions:
+
+- `त्रिसप्तभे` — third and seventh signs.
+- `सार्धांशास्तिथिसंयुक्ता द्विभे` — a degree-related expression associated with the second sign and the number fifteen.
+- `रूपं सदाऽङ्गभे` — a full Rupa associated with `अङ्गभे`.
+
+The digital translations generally explain the verse as:
+
+- Third and seventh: sixty minus the degrees.
+- Second: one and a half times the degrees, plus fifteen.
+- Sixth: always one full Rupa.
+
+Santhanam's commentary gives a related operational explanation:
+
+- At three or seven signs, subtract the degrees from sixty.
+- Above two signs, add half the degrees and fifteen.
+- At six signs, the value is one Rupa.
+
+A separate internal comparison is necessary: BPHS 26.4 identifies Mars's special full aspects with the fourth and eighth positions, whereas the commonly published reading and translation of 26.11 associate `अङ्गभे` with the sixth sign.
+
+This discrepancy must not be silently corrected by changing `अङ्गभे`, replacing the sign number, or assuming that the two passages use an identical counting convention.
+
+**Current status:** The second-sign expression, the sixth-sign full-Rupa clause, and their relationship to the fourth/eighth special aspects in 26.4 require textual and contextual verification.
+
+### 58.5 Jupiter — verse 26.12 and the fifth/ninth issue
+
+The verse contains:
+
+- `त्रिसप्तभे` — third and seventh signs.
+- `भागार्धं शरवेदयुक्` — half the degrees with a numerical addition.
+- `द्विगुणैस्तु लवैः` — a doubled degree/minute quantity.
+- `चतुरष्टभे` — fourth and eighth signs.
+
+The commonly published translations explain the operations as:
+
+- Third and seventh: half the degrees plus forty-five.
+- Fourth and eighth: sixty minus twice the degrees.
+
+Santhanam's commentary gives the same broad operational interpretation for these two intervals.
+
+However, BPHS 26.4 identifies Jupiter's special full aspects with the fifth and ninth positions. Verse 26.12's third/seventh and fourth/eighth expressions therefore cannot be relabelled as the fifth/ninth special aspects without a separate textual argument.
+
+The verse's exact degree arithmetic, sign-count convention, and relation to the general curve remain to be checked.
+
+**Current status:** The translation is reasonably consistent across the consulted digital sources, but a complete operational interpretation and reconciliation with 26.4 are not established.
+
+### 58.6 Do not merge the three special procedures
+
+The three special passages are not interchangeable:
+
+- Saturn has its own wording in 26.10 and continuation from 26.9.
+- Mars has its own clauses in 26.11.
+- Jupiter has its own clauses in 26.12.
+
+The general aspect curve from 26.6–9 must not be modified by an assumed universal bonus or a single generic special-aspect function.
+
+The following must remain distinct during further research:
+
+1. The ordinary aspect value.
+2. The planet-specific special-aspect calculation.
+3. The sign-based full-aspect statement in 26.4.
+4. Any commentary-derived shortcut or correction.
+
+A numerical shortcut in a modern commentary is not automatically a literal Sanskrit rule.
+
+### 58.7 Source quality and remaining verification
+
+1. Sanskrit Wikisource and SanskritDocuments provide useful digital text references, but their agreement does not establish independent manuscript witnesses.
+2. Enjoy Learning Sanskrit and VedicPupil provide modern translations and transcriptions, not independent printed editions.
+3. Siva.sh reproduces Sanskrit and English commentary material; it must not be counted as an independent manuscript witness.
+4. The Santhanam PDF searchable text contains the relevant commentary on printed pages 256–257. Its printed Sanskrit and commentary still require direct visual collation.
+5. The exact reading and interpretation of `अङ्गभे` in 26.11 require special attention.
+6. The relationship between 26.4 and the special procedures in 26.10–12 remains unresolved.
+7. The angle direction must remain consistent with the separately documented direction audit in Sections 54–56; a translation's subtraction wording must not silently override the Sanskrit grammar.
+8. Boundary cases and the treatment of exact sign beginnings/endings require separate tests after the textual interpretation is settled.
+
+### 58.8 Implementation boundary
+
+- This section is a source and interpretation audit, not an implementation specification.
+- Do not add Saturn, Mars, or Jupiter special-aspect formulas to production code from these translations alone.
+- Do not silently alter the ordinary aspect curve in Section 57.
+- Do not infer a correction to the Sanskrit text from the expected traditional full-aspect positions.
+- Do not combine special aspects with the Drik Bala quarter adjustment until their source and arithmetic are independently verified.
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+
+### 58.9 References
+
+- BPHS 26.4 and 26.9–12: general special-aspect context and the three special procedures.
+- R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Chapter 26, printed pages 256–257.
+- Sanskrit Wikisource, BPHS Chapter 26, verses 9–13.
+- SanskritDocuments, BPHS Chapter 26.
+- Enjoy Learning Sanskrit, BPHS Chapter 26, verses 10–12.
+- VedicPupil, BPHS Chapter 26, verses 10–12.
+- Siva.sh, BPHS Chapter 26, verses 10–12.
