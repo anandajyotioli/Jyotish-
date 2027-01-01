@@ -3001,11 +3001,67 @@ The OCR preserves:
 - `एवं सर्वत्र नेयम्`
 - `इति ग्रहाणां षड्बलविचारः`
 
-The exact Sanskrit wording and numerical example still require
-direct image verification. The available evidence supports a
-quarter-related aspect adjustment in the planetary Shadbala
-discussion, but does not establish a complete formula, units,
-normalisation, caps, or aggregation order.
+#### Numerical detail recovered from the Khemraj DJVU text layer
+
+A targeted extraction of the downloaded 1923 edition's DJVU text
+layer (lines 21323–21350) provides a more detailed, but still
+provisional, record of the worked Sun example.
+
+The OCR appears to preserve the following sequence:
+
+- Five-strength aggregate: `९।४०।९`.
+- Aspect-related amount: `०।४।२२`.
+- Amount identified by the commentary OCR as its quarter:
+  `०।१।५`.
+- Resulting Sun Shadbala: `९।४१।१४`.
+
+The displayed addition is internally consistent in sexagesimal
+notation:
+
+`९।४०।९ + ०।१।५ = ९।४१।१४`
+
+This is an arithmetic check of the OCR readings, not independent
+verification of every printed numeral. The OCR of the individual
+five-strength components on lines 21333–21335 is visibly unstable;
+those component values are therefore not transcribed as established
+readings.
+
+A fractional discrepancy remains. If the OCR reading
+`०।४।२२` is exact and the fields are sexagesimal, its mathematical
+quarter is `०।१।५.५`, whereas the OCR gives `०।१।५`. The available
+text layer does not establish whether this difference is due to
+OCR error, a printed numeral that has been misread, truncation,
+rounding, or another convention. No rounding or truncation rule is
+inferred from this single example.
+
+The surrounding commentary OCR describes the five prior strengths,
+benefic and malefic aspect contributions, and a quarter-related
+adjustment according to their relative contribution. This is
+consistent in broad outline with the parallel quarter-aspect
+explanations documented in Section 47. It does not, by itself,
+prove that `०।४।२२` is specifically the net benefic-minus-malefic
+aspect total.
+
+Evidence status:
+
+- The line-numbered DJVU text layer is an OCR/searchable-text
+  observation, not a diplomatic transcription.
+- The displayed aggregate, quarter amount, and final total are
+  provisional OCR readings.
+- The arithmetic addition is reproducible from those readings.
+- The individual component values, the exact interpretation of
+  the aspect amount, and the fractional convention remain unresolved.
+
+This numerical example does not identify the antecedent or full
+computational scope of `ज्ञेज्यदृक्` in BPHS 27.19. It also does not
+resolve whether Mercury/Jupiter aspects are added in full, replace
+a quarter adjustment, or have another role in that verse.
+
+The exact Sanskrit wording and all numerical readings still require
+direct verification against the printed image. The available
+evidence supports a quarter-related aspect adjustment in the
+planetary Shadbala discussion, but does not establish a complete
+formula, units, normalisation, caps, or aggregation order.
 
 ### 46.4 Verse 33: Bhava Bala
 
