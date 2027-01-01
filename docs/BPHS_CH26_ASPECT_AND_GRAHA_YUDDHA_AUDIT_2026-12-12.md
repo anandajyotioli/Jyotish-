@@ -4106,3 +4106,82 @@ Therefore:
 - VedicPupil, BPHS chapter 27, verses 19 and 25.
 - R. Santhanam, Brihat Parashara Hora Shastra, Vol. I, Ranjan Publications, printed page 284, section `DRIG BALA (ASPECTUAL STRENGTH)`; OCR limitations noted above.
 - Existing chapter 26 source and aspect audit sections in this document.
+## 53. BPHS 27.19 — Comparative Translation of the Mercury-Jupiter Clause
+
+### 53.1 Question revisited
+
+Section 52.5 recorded an unresolved question: does the Mercury-Jupiter aspect clause add their full aspects after the ordinary quarter adjustments, or replace their ordinary quarter treatment?
+
+A further comparison of accessible translations provides stronger evidence for the additive reading.
+
+### 53.2 Sanskrit construction
+
+The verse reads:
+
+`पापदृक्पादहीनं तच्छुभदृक्पादयुक् तथा ।`
+`बलैक्यं ज्ञेज्यदृक्युक्तमेवं खेटबलं भवेत् ॥`
+
+The first line specifies reduction by a quarter of malefic aspect and addition by a quarter of benefic aspect.
+
+The second line describes the resulting `बलैक्य` as joined with `ज्ञेज्यदृक्`, the aspect of Mercury and Jupiter.
+
+The sequence supports reading the Mercury-Jupiter clause as an additional operation after the quarter-based adjustment. The Sanskrit does not explicitly use the adjective `पूर्ण` in this clause, so the exact sense of "entire aspect" is partly established through translation and contextual interpretation.
+
+### 53.3 Comparative translation evidence
+
+The following accessible translations explicitly support adding the entire or full Mercury-Jupiter aspect:
+
+1. Siva.sh, BPHS 27.19: "Super add the entire Drishti of Budh and Guru".
+2. VedicPupil, BPHS 27.19: the quarter adjustment is followed by adding Mercury's and Jupiter's aspects.
+3. R. Santhanam, Vol. I, printed page 284: "Super add the entire aspect of Mercury and Jupiter".
+4. Nithin Palal, BPHS 27.19: take the quarter adjustments and add the whole aspect of Mercury and Jupiter.
+5. KALKAISA, BPHS 27.19: its translation likewise says to add the whole aspect of Mercury and Jupiter.
+
+These are translation and digital-text witnesses, not five independent manuscript witnesses. Their agreement supports a common interpretive reading, not independent textual ancestry.
+
+### 53.4 Revised interpretation
+
+The best-supported working interpretation is:
+
+- Apply the quarter reduction for malefic aspects.
+- Apply the quarter addition for benefic aspects.
+- Add the entire Mercury-Jupiter aspect as a further contribution.
+
+The replacement interpretation is not equally supported by the compared translations.
+
+However, because the Sanskrit does not explicitly say `पूर्णदृष्टि`, the phrase "entire aspect" should remain identified as the established translation interpretation rather than a word-for-word quotation.
+
+### 53.5 Remaining unresolved parameters
+
+This clarification does not resolve:
+
+- how Mercury is classified when its benefic or malefic status is conditional;
+- the exact classification scope of `शुभ` and `पाप`;
+- the precise aspect values and measurement procedure to be imported from chapter 26;
+- the units and normalization required for the aspect contribution;
+- whether any edition-specific reading changes the operation.
+
+These questions require separate textual and computational verification.
+
+### 53.6 Evidence assessment and implementation boundary
+
+The additive full-aspect reading for Mercury and Jupiter is now the strongest supported interpretation of BPHS 27.19.
+
+This does not authorize a complete executable Drik Bala algorithm. The remaining classification, aspect-measurement and unit questions must be resolved first.
+
+Therefore:
+
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+- The full Mercury-Jupiter contribution is documented as the best-supported translation reading.
+- Chapter 26 aspect calculation and the classification of aspecting planets remain separate prerequisites.
+- No Bhava Bala correction is to be imported into planetary Drik Bala.
+
+### 53.7 References
+
+- Siva.sh, BPHS chapter 27, verse 19.
+- VedicPupil, BPHS chapter 27, verse 19.
+- R. Santhanam, Brihat Parashara Hora Shastra, Vol. I, Ranjan Publications, printed page 284.
+- Nithin Palal, Bṛhat Parāśara Horāśāstra 27.19.
+- KALKAISA, BPHS chapter 27, verse 19.
+- Sanskrit Wikisource, BPHS chapter 27, verse 19.
