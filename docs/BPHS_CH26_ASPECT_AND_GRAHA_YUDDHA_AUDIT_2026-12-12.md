@@ -3305,3 +3305,327 @@ The next investigation should:
    without importing the Bhava Bala rule from Sripati.
 4. Keep the planetary Shadbala, Bhava Bala, and planetary-war
    adjustments as separate computational topics.
+
+
+## 48. Lexical and contextual analysis of ज्ञेज्यदृक् in BPHS 27.19
+
+### 48.1 Digital Sanskrit passages examined
+
+The present investigation examined the Sanskrit text of Chapter 27 in
+the following searchable digital transcriptions:
+
+1. Wikisource, *Bṛhatpārāśarahorāśāstram*, Chapter 27,
+   verses 11, 17, 19, 29 and 30. The page records an older revision
+   dated 22 July 2016 and identifies its source revision.
+2. TransLiteral, Chapter 27, Sanskrit text, last-updated date shown
+   as 20 July 2011.
+3. Enjoy Learning Sanskrit, Chapter 27, with Devanagari, IAST,
+   separated-sandhi display and an explanatory translation.
+4. Pramāṇa, Chapter 27, IAST Sanskrit text and English machine
+   translation.
+5. VedicPupil, Chapter 27, Devanagari text and explanatory English.
+
+These are useful parallel digital transcriptions. They are not,
+merely by being separate websites, independent manuscript witnesses
+or proof of separate printed recensions. Their shared readings must
+not be counted as multiple independent textual witnesses.
+
+**Verse-numbering caution:** The verse numbers used in this section
+(27.11, 27.17, 27.19, 27.29 and 27.30) follow the Santhanam-based
+numbering used in the working audit. The searchable Wikisource text
+as reproduced by Arshavela numbers the corresponding passages
+27.12, 27.18, 27.20, 27.30 and 27.31 respectively. These references
+must therefore be treated as edition- or transcription-specific
+numbering, not as universally stable verse identifiers. Future
+collation should identify passages by their opening words as well
+as by chapter and verse number.
+
+Digital references:
+
+- Wikisource:
+  https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्/अध्यायः_२७_(स्पष्टबलाध्यायः)
+- TransLiteral:
+  https://www.transliteral.org/pages/z110720153749/view
+- Enjoy Learning Sanskrit:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-27/
+- Pramāṇa:
+  https://indike.org/pramana/in.astro.hora.yavana.brhatparasara.27
+- VedicPupil:
+  https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-27
+
+### 48.2 Internal lexical evidence in Chapter 27
+
+The reading of `ज्ञेज्य` as a reference to Mercury and Jupiter is
+supported by several passages within the same chapter.
+
+**Verse 27.11** contains the planetary sequence:
+
+`इन्दुज्ञशुक्रेज्यानाम्`
+
+The sequence names Moon, `ज्ञ`, Venus and `इज्य` in a list of
+planets receiving the relevant Paksha Bala treatment. The context
+is a planetary list, not a grammatical use of `ज्ञ` meaning
+"knower" or `इज्य` meaning an act of worship.
+
+**Verse 27.17** contains:
+
+`तथाऽरार्केज्यशुक्राणां व्यस्तं ज्ञस्य सदा धनम्`
+
+Here `इज्य` occurs among the named planets Mars, Sun, Jupiter and
+Venus, while `ज्ञ` is separately named in the following genitive
+expression. This is further internal evidence that the two elements
+are planetary designations.
+
+**Verse 27.30** contains:
+
+`बुधेज्ययुक्तभावस्य बलमेकेन संयुतम्`
+
+The expression `बुध-इज्य` explicitly places Budha and Ijya together
+in the rule concerning a house associated with those planets.
+This passage supports the identification of `इज्य` as Jupiter
+in the chapter's own terminology.
+
+The internal evidence is consistent with the dictionary evidence:
+
+- Monier-Williams records `ज्ञ (jña)` as a name of the planet
+  Mercury.
+- Apte and other dictionary entries record `इज्य (ijya)` as an
+  epithet of Bṛhaspati, the teacher of the gods, and as a name
+  of Jupiter.
+
+Dictionary references:
+
+- Monier-Williams, `ज्ञ`:
+  https://sanskrit.uohyd.ac.in/SKT/MW/97.html
+- Sanskrit dictionary, `इज्य`:
+  https://kosha.sanskrit.today/word/sa/ijya
+
+**Lexical conclusion:** In the context of BPHS Chapter 27,
+`ज्ञ` denotes Mercury and `इज्य` denotes Jupiter. This identification
+is supported by the chapter's own planetary lists and by the
+dictionary entries.
+
+### 48.3 Sandhi and word division
+
+The searchable separated-sandhi display for verse 27.19 gives:
+
+`jña-ijya-dṛk-yuktam`
+
+The relevant vowel combination is:
+
+`ज्ञ + इज्य → ज्ञेज्य`
+
+This is consistent with Guna Sandhi: a final `अ` followed by
+initial `इ` is represented by `ए`. The cited grammar explains
+the rule under Pāṇini 6.1.87, `आद्गुणः`.
+
+Grammar reference:
+
+https://www.arshavidyacenter.org/wp-content/uploads/Sanskrit/SanskritGrammar2Sandhi.pdf
+
+The proposed segmentation is therefore:
+
+- `ज्ञ` — Mercury;
+- `इज्य` — Jupiter;
+- `दृक्` — aspect or aspectual influence;
+- `युक्तम्` — joined or accompanied by.
+
+The digital reading `ज्ञेज्यदृक्युक्तम्` can be segmented
+provisionally as `ज्ञेज्य-दृक्-युक्तम्`: Mercury-Jupiter + aspect
++ joined with. This is a contextual compound analysis, not a
+manuscript-verified word division.
+
+A digital reading with `दृग्युक्तम्` has also appeared in the
+working transcription. The currently checked Arshavela/Wikisource
+and Eternal Evals texts read `दृक्युक्तम्`. Until printed witnesses
+are collated, record this as a digital transcription variant;
+do not silently normalize one form into the other.
+
+### 48.4 The syntax and immediate context of BPHS 27.19
+
+The searchable Sanskrit reading is:
+
+`पापदृक्पादहीनं तच्छुभदृक्पादयुक् तथा ।
+बलैक्यं ज्ञेज्यदृक्युक्तमेवं खेटबलं भवेत् ॥ १९ ॥`
+
+The verse contains three distinguishable operations or descriptions:
+
+1. `पापदृक्पादहीनम्` — reduced by a quarter associated with
+   malefic aspect.
+2. `शुभदृक्पादयुक्` — accompanied by a quarter associated with
+   benefic aspect.
+3. `बलैक्यं ज्ञेज्यदृक्युक्तम्` — in the checked digital reading,
+   the aggregate or combined strength is accompanied by the aspect
+   of Mercury and Jupiter.
+
+The first two expressions explicitly contain `पाद`. The third expression, `ज्ञेज्यदृक्युक्तम्`, contains no
+explicit `पाद` term.
+This observation concerns the displayed digital reading; the
+precise wording still requires printed-edition collation.
+
+This difference supports distinguishing the quarter adjustment
+for benefic and malefic aspects from the separately stated
+Mercury-Jupiter aspect contribution. It does not, by itself,
+establish the exact numerical unit, aspect aggregation convention,
+or normalization of the third contribution.
+
+### 48.5 The parallel expression in BPHS 27.29
+
+Verse 27.29 reads:
+
+`ज्ञेज्यदृष्टियुतं तच्च स्वस्वस्वामिबलान्वितम् ।
+इति भावबलं स्पष्टं सामान्यं च पुरोदितम् ॥ २९ ॥`
+
+This verse occurs after the chapter explicitly transitions from
+planetary strength to house strength in verse 27.26.
+
+The repeated expression `ज्ञेज्यदृष्टि` in the Bhava Bala passage
+supports the same lexical identification: Mercury and Jupiter
+are the planets whose aspects are being referred to.
+
+The object and computational context are nevertheless different:
+
+- Verse 27.19 concludes the planetary-strength discussion and
+  refers to `खेटबल`.
+- Verses 27.26–29 discuss `भावबल`.
+- Verse 27.29 additionally refers to the strength of the respective
+  house lord.
+
+Therefore, verse 27.29 is strong internal evidence for the identity
+of the two planets in `ज्ञेज्य`, but it must not be imported as a
+complete planetary Shadbala formula.
+
+### 48.6 The additional confirmation in BPHS 27.30
+
+Verse 27.30 reads:
+
+`बुधेज्ययुक्तभावस्य बलमेकेन संयुतम् ।
+मन्दाररवियुक्तस्य बलमेकेन वर्जितम् ॥ ३० ॥`
+
+The expression `बुधेज्य` again places Mercury and Jupiter together.
+The verse concerns a house associated with specified planets and
+a one-unit adjustment.
+
+This confirms the identity of Budha and Ijya in the chapter.
+It does not establish that the one-unit house-occupation adjustment
+is the same operation as the aspect adjustment in verse 27.19.
+
+Association or occupation in verse 27.30, aspect in verses 27.19
+and 27.29, and the quarter-aspect adjustment must remain distinct.
+
+### 48.7 How far does the expression `ज्ञेज्यदृक्युक्तम्` establish the full aspect?
+
+Santhanam's English explanation of BPHS 27.19 states that the
+entire aspect of Mercury and Jupiter is superadded to obtain the
+net planetary strength.
+
+That translation is consistent with the contrast in the Sanskrit
+verse: quarter-related terms are expressly attached to the
+malefic and benefic aspect clauses, while the Mercury-Jupiter
+aspect is stated without an accompanying `पाद`.
+
+However, the Sanskrit expression itself does not explicitly contain
+a word meaning "entire", nor does it specify a numerical unit or
+normalization in this line.
+
+The following conclusions must therefore be kept separate:
+
+**Strongly supported:**
+
+- `ज्ञ` refers to Mercury.
+- `इज्य` refers to Jupiter.
+- The digital compound `ज्ञेज्यदृक्युक्तम्` refers contextually to a combination with the aspect of Mercury and Jupiter.
+- The Mercury-Jupiter aspect is expressed separately from the
+  explicitly quarter-qualified benefic and malefic aspect clauses.
+
+**Explicitly stated in Santhanam's English translation:**
+
+- The entire aspect of Mercury and Jupiter is to be superadded
+  when obtaining the net planetary strength.
+
+This is direct evidence for the translator's interpretation.
+The Sanskrit line itself does not contain an explicit equivalent
+of the English word `entire`. The translation therefore establishes
+the Santhanam interpretation, not by itself the exact numerical
+implementation or the reading of every printed recension.
+
+**Still unresolved:**
+
+- The exact aspect-value unit to be added.
+- The exact conversion of the entire Mercury-Jupiter aspect
+  into the numerical unit used in the planetary strength total.
+- Whether the aspect value is the same Drishti Pinda described
+  elsewhere in the chapter.
+- Whether any scaling, cap, normalization or aggregation order
+  applies before the final planetary strength is obtained.
+- Whether all printed editions preserve the same reading and
+  interpretive scope.
+
+Santhanam reference already used in this audit:
+
+https://vedic-astro.s3.amazonaws.com/books/bhrihat_parasara_hora_shastra.pdf
+
+### 48.8 The 1923 Khemraj candidate and limits of OCR evidence
+
+The previously examined 1923 Khemraj candidate did not yield a
+reliable OCR match for `ज्ञेज्य`, `ज्ञेज्यदृक्` or the complete
+Santhanam verse 27.19 wording in the searched text.
+
+This is a report about the current OCR/search result only.
+
+It does not prove that the expression is absent from the printed
+book. OCR can omit, merge or misrecognize Sanskrit compounds,
+especially in damaged or low-resolution scans. The candidate's
+different chapter/verse sequence also requires careful comparison
+before any recension-level conclusion is made.
+
+The 1923 candidate must therefore remain a separate textual
+candidate. No claim of a distinct recension, omission, or
+transmission history is established by OCR non-detection.
+
+### 48.9 Evidence classification and implementation boundary
+
+**Established to a strong contextual level:**
+
+- The lexical identity of `ज्ञ` as Mercury.
+- The lexical identity of `इज्य` as Jupiter.
+- The contextual reading of `ज्ञेज्यदृक्युक्तम्` as referring to the aspect of Mercury and Jupiter.
+- The internal parallel between verses 27.19 and 27.29.
+- The distinction between planetary strength, house strength,
+  and the separate house-association rule in verse 27.30.
+
+**Not established sufficiently for executable calculation:**
+
+- A fully specified numerical rule for the Mercury-Jupiter
+  contribution in planetary Drik Bala.
+- The exact value and unit to be added.
+- The complete Drishti Pinda aggregation and normalization method.
+- The correct order of all adjustments.
+- A complete, independently collated printed Sanskrit witness
+  for the precise verse reading.
+
+**Implementation decision unchanged:**
+
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation = "not_calculated"`.
+- No quantitative Drik Bala implementation is authorized by
+  this lexical and contextual analysis alone.
+- Planetary Shadbala and Bhava Bala remain separate topics.
+
+### 48.10 Next source-critical work
+
+The next investigation should:
+
+1. Locate and compare printed Sanskrit editions of BPHS Chapter 27,
+   with publication details and page images, rather than relying
+   only on searchable digital transcriptions.
+2. Collate the readings of verses 27.11, 27.17, 27.19, 27.29
+   and 27.30 across those printed editions.
+3. Revisit the 1923 Khemraj scan images directly; OCR non-detection
+   must not be treated as proof of absence.
+4. Trace the meaning and units of `दृष्टिपिण्ड` in the relevant
+   preceding aspect chapter and its relation to the unqualified
+   `ज्ञेज्यदृक्` contribution.
+5. Keep the planetary Drik Bala formula separate from the
+   Bhava Bala formula until each has independent textual and
+   computational support.\n
