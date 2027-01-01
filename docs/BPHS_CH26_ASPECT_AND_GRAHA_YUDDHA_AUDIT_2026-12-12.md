@@ -3380,6 +3380,7 @@ the following searchable digital transcriptions:
 4. Pramāṇa, Chapter 27, IAST Sanskrit text and English machine
    translation.
 5. VedicPupil, Chapter 27, Devanagari text and explanatory English.
+6. Viśvāsa, Chapter 27, with a separate `मूलम्` display.
 
 These are useful parallel digital transcriptions. They are not,
 merely by being separate websites, independent manuscript witnesses
@@ -3491,11 +3492,24 @@ provisionally as `ज्ञेज्य-दृक्-युक्तम्`: Mer
 + joined with. This is a contextual compound analysis, not a
 manuscript-verified word division.
 
-A digital reading with `दृग्युक्तम्` has also appeared in the
-working transcription. The currently checked Arshavela/Wikisource
-and Eternal Evals texts read `दृक्युक्तम्`. Until printed witnesses
-are collated, record this as a digital transcription variant;
-do not silently normalize one form into the other.
+The checked digital transcriptions display both `दृक्युक्तम्`
+(Arshavela/Wikisource and Eternal Evals) and `दृग्युक्तम्`
+(Viśvāsa and VedicPupil).
+
+This difference should not automatically be treated as a substantive
+lexical variant. The underlying segmentation is plausibly
+`दृक् + युक्तम्`. Since `य्` is voiced, consonant sandhi can voice
+the preceding final `क्` to `ग्`, producing `दृग्युक्तम्`.
+The two displayed forms may therefore represent different
+sandhi-writing practices rather than different underlying words.
+The Cambridge Introduction to Sanskrit describes the general
+voicing of a word-final voiceless consonant before a voiced sound,
+including `k` becoming `g`.
+
+For textual collation, preserve each website's displayed spelling
+as a transcription fact; record the proposed sandhi explanation
+separately. This grammatical explanation does not establish which
+spelling appears in any printed BPHS edition.
 
 ### 48.4 The syntax and immediate context of BPHS 27.19
 
@@ -3635,9 +3649,20 @@ especially in damaged or low-resolution scans. The candidate's
 different chapter/verse sequence also requires careful comparison
 before any recension-level conclusion is made.
 
-The 1923 candidate must therefore remain a separate textual
-candidate. No claim of a distinct recension, omission, or
-transmission history is established by OCR non-detection.
+The 1923 candidate must therefore remain a separately documented
+textual candidate. No claim of omission or transmission history
+is established by OCR non-detection.
+
+A secondary edition guide, AstroKendra, describes the public-domain
+1923 Bombay Khemraj Shrikrishnadas edition with Subodhini commentary
+as a shorter recension and states that it uses that print for six
+chapters where the corresponding Wikisource pages repeat a
+neighbouring chapter. This is a bibliographic characterization
+reported by that guide; it is not a critical-edition finding and
+must not be presented as a conclusion derived from the OCR search
+of the present archive candidate. The identity of the precise
+archive scan and the guide's described print should be checked
+against their publication metadata before making a stronger claim.
 
 ### 48.9 Evidence classification and implementation boundary
 
