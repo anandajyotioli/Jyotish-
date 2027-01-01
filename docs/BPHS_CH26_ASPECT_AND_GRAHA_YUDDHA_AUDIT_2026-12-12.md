@@ -3381,6 +3381,9 @@ the following searchable digital transcriptions:
    translation.
 5. VedicPupil, Chapter 27, Devanagari text and explanatory English.
 6. Viśvāsa, Chapter 27, with a separate `मूलम्` display.
+7. Maharishi University of Management, Vedic Literature Collection,
+   *Bṛhat Pārāśara Horā Śāstram* PDF text layer, printed page labels
+   83–85; PDF copies hosted by Peter Freund and Parul University.
 
 These are useful parallel digital transcriptions. They are not,
 merely by being separate websites, independent manuscript witnesses
@@ -3664,13 +3667,63 @@ of the present archive candidate. The identity of the precise
 archive scan and the guide's described print should be checked
 against their publication metadata before making a stronger claim.
 
+### 48.8.1 Maharishi University PDF text-layer variants
+
+A further digital source was located in a PDF headed
+`MAHARISHI UNIVERSITY OF MANAGEMENT — VEDIC LITERATURE COLLECTION`.
+The searchable text layer gives the following readings:
+
+- Verse 27.11: `पञ्चजं बलमिन्दुशुक्रेज्यानां तु षष्टितः`,
+  omitting `ज्ञ` from the corresponding planetary sequence in the
+  Santhanam-based digital text.
+- Verse 27.17: `तथार्केन्दुशुक्राणां व्यस्तं यस्य सदा धनम्`,
+  differing from the `...अर्केज्यशुक्राणां... ज्ञस्य...` reading
+  examined above.
+- Verse 27.19:
+  `पापदृक्पादहीनं तच्छुभदृक्पादयुक्त तथा ।
+  बलैक्यं ज्ञेयदृक्युतमेवं खेटबलं भवेत् ॥`
+- Verse 27.29: `जैवदृष्टियुतं तच्च स्वस्वस्वामिबलान्वितम्`,
+  rather than the `ज्ञेज्यदृष्टियुतम्` reading in the other
+  digital transcription family.
+
+The PDF copies located at Peter Freund and Parul University carry
+the same Maharishi University collection heading and substantially
+the same searchable text. They are treated here as copies of one
+digital source, not as independent witnesses.
+
+**Source limitation:** The searchable PDF text layer has not been
+verified against the corresponding page images. Its title page and
+bibliographic metadata have not yet established the printed edition,
+editor, publisher or publication year. Therefore these readings
+must be recorded as PDF text-layer readings, not as verified
+printed readings or manuscript variants.
+
+The difference is broader than the `दृक्युक्तम्` / `दृग्युक्तम्`
+sandhi-writing discussed in 48.3. The variants at 27.11, 27.17,
+27.19 and 27.29 require a separate source-family comparison.
+In particular, `ज्ञेयदृक्` must not be silently emended to
+`ज्ञेज्यदृक्`, nor interpreted as Mercury-Jupiter, without
+independent textual and grammatical evidence.
+
+PDF references:
+
+- Peter Freund-hosted copy:
+  https://peterffreund.com/freeservers/jyotish/parashara_hora_shastra.pdf
+- Parul University-hosted copy:
+  https://www.paruluniversity.ac.in/wp-content/uploads/2025/12/Parashara_Hora_Shastra.pdf
+
 ### 48.9 Evidence classification and implementation boundary
 
 **Established to a strong contextual level:**
 
-- The lexical identity of `ज्ञ` as Mercury.
-- The lexical identity of `इज्य` as Jupiter.
-- The contextual reading of `ज्ञेज्यदृक्युक्तम्` as referring to the aspect of Mercury and Jupiter.
+- In the Santhanam-based digital transcription family examined
+  above, the internal Chapter 27 parallels strongly support reading
+  `ज्ञ` as Mercury and `इज्य` as Jupiter.
+- In that same digital text family, `ज्ञेज्यदृक्युक्तम्` is
+  contextually read as referring to Mercury-Jupiter aspects.
+- This reading is not established as universal across the
+  Maharishi University PDF text layer, which instead reads
+  `ज्ञेयदृक्युतम्` at 27.19 and `जैवदृष्टियुतम्` at 27.29.
 - The internal parallel between verses 27.19 and 27.29.
 - The distinction between planetary strength, house strength,
   and the separate house-association rule in verse 27.30.
@@ -3684,6 +3737,12 @@ against their publication metadata before making a stronger claim.
 - The correct order of all adjustments.
 - A complete, independently collated printed Sanskrit witness
   for the precise verse reading.
+- The printed source, edition, editor, publisher and year behind
+  the Maharishi University PDF text layer.
+- Whether its readings `ज्ञेयदृक्` and `जैवदृष्टि` are faithful
+  to the printed page or are text-layer/OCR errors.
+- Whether the Maharishi PDF represents a separate recension,
+  a reprint, or a corrupted digital transcription.
 
 **Implementation decision unchanged:**
 
