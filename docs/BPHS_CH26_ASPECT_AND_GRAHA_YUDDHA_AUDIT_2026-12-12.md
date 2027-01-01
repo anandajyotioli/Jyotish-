@@ -4240,33 +4240,35 @@ Its accompanying translation says to subtract the aspecting planet from the aspe
 
 However, the Santhanam translation and its explanatory note do not agree internally on the subtraction direction.
 
-### 54.5 Cross-witness direction disagreement
+### 54.5 Cross-witness and internal commentary direction conflict
 
-The earlier description of an internal contradiction within the Santhanam edition was incorrect and is corrected here.
+The previous correction in Section 55 was itself incomplete. It incorrectly stated that Santhanam's translation and explanatory note agree in their subtraction direction.
 
-R. Santhanam, Vol. I, Chapter 26:
+The searchable Santhanam Vol. I PDF gives three relevant statements:
 
-- The translation of verses 6–8 says to deduct the longitude of the aspected planet from that of the aspecting planet.
-- The explanatory note on printed page 257 gives the same direction: deduct the aspected longitude from the aspector's longitude.
-- The note further says to add 360 degrees to the aspected longitude when it is smaller, to facilitate the subtraction.
+1. The translation of verses 6–8 says to deduct the aspected longitude from the aspecting longitude.
+2. The first sentence of the explanatory note on printed page 257 repeats that same verbal direction.
+3. The next operational sentence says that when the aspected longitude is smaller than the aspector's longitude, 360 degrees must be added to the aspected longitude to facilitate subtraction.
 
-Thus, Santhanam's translation and explanatory note agree with each other. The PDF text extraction confirms this wording at printed pages 255 and 257.
+The third instruction is not operationally consistent with the first two statements. Adding 360 degrees to the aspected longitude when it is smaller is the ordinary way to calculate the positive cyclic difference:
 
-The disagreement is between this Santhanam reading and the Sanskrit construction as represented by the accessible Sanskrit transcription and its grammatical analysis:
+`(aspected_longitude + 360°) - aspector_longitude`
+
+That operation is target-minus-aspector modulo 360 degrees, not aspector-minus-target.
+
+Therefore, the Santhanam note contains a genuine internal direction conflict between its verbal subtraction statement and its operational 360-degree instruction. The translation repeats the verbal direction, but the operational instruction points the other way.
+
+The Sanskrit construction:
 
 `दृश्याद् विशोध्य द्रष्टारम्`
 
-- `दृश्यात्` is analysed as ablative: from the aspected/seen planet.
-- `द्रष्टारम्` is analysed as accusative: the aspecting planet.
-- On this grammatical construction, the aspecting planet is subtracted from the aspected planet.
+is grammatically analysed as subtracting the aspector (`द्रष्टारम्`, accusative) from the aspected point (`दृश्यात्`, ablative). Enjoy Learning Sanskrit gives the same direction.
 
-Enjoy Learning Sanskrit translates the verse in this same direction: subtract the aspecting planet's longitude from the aspected planet's longitude.
+A numerical consistency check also supports this operational direction. At a 90-degree forward separation from aspector to aspected point, the ordinary aspect table gives 45 Virupas, corresponding to the three-quarter aspect described for the fourth position in BPHS 26.3. Reversing the direction produces a different value.
 
-Therefore, the actual unresolved disagreement is not internal to Santhanam. It is between the Sanskrit construction and the Enjoy Learning Sanskrit rendering on one side, and Santhanam's English translation and explanatory note on the other.
+The relevant Santhanam PDF text extraction has been inspected, but the printed page image has not been visually verified in this audit.
 
-The Santhanam PDF text extraction is direct evidence of its printed wording, but the relevant page image has not been visually verified in this audit step.
-
-No computational direction is authorized until the Sanskrit syntax, edition readings, and worked numerical examples are reconciled.
+The best-supported working interpretation is therefore target-minus-aspector modulo 360 degrees, followed by the chapter's piecewise aspect-value rules. This remains a source-based assessment, not authorization to implement the complete Drik Bala algorithm.
 
 ### 54.6 Special degree-based aspect rules
 
@@ -4384,3 +4386,91 @@ The actual evidence state is:
 - Enjoy Learning Sanskrit, BPHS Chapter 26, verse 6, Sanskrit text, translation and grammatical analysis.
 - Siva.sh, BPHS Chapter 26, verses 6–10, Sanskrit text and translation.
 - VedicPupil, BPHS Chapter 26, verse 7 and Chapter 26 overview.
+
+## 56. Second Correction — Santhanam 26.6 Direction and the 360-Degree Instruction
+
+### 56.1 Why Section 55 needed correction
+
+Section 55 correctly withdrew the claim that the Santhanam translation and note were internally contradictory, but it then went too far by declaring that the translation and note agreed.
+
+That conclusion overlooked the operational meaning of the note's 360-degree instruction. This section supersedes that conclusion.
+
+### 56.2 Three Santhanam statements
+
+The searchable PDF text of R. Santhanam, Vol. I, Chapter 26, gives:
+
+- Printed page 255, verses 6–8 translation: deduct the aspected longitude from the aspecting longitude.
+- Printed page 257, explanatory note: the aspected longitude is to be deducted from the aspector's longitude.
+- The same note: if the aspected longitude is smaller than the aspector's longitude, increase the aspected longitude by 360 degrees to facilitate deduction.
+
+The first two are verbally consistent. The third is not operationally consistent with them.
+
+For example, let the aspector be at 200 degrees and the aspected point at 100 degrees:
+
+- Verbal aspector-minus-aspected operation: 200 - 100 = 100 degrees.
+- The note's 360-degree instruction: (100 + 360) - 200 = 260 degrees.
+
+The second operation is aspected-minus-aspector modulo 360 degrees.
+
+### 56.3 Sanskrit grammar
+
+The verse reads:
+
+`दृश्याद् विशोध्य द्रष्टारं षड्राशिभ्योऽधिकान्तरम् ।`
+
+The grammatical analysis identifies:
+
+- `दृश्यात्`: ablative, from the aspected/seen point.
+- `द्रष्टारम्`: accusative, the aspecting planet.
+- `विशोध्य`: absolutive, having subtracted.
+
+This supports subtracting the aspector from the aspected point. Enjoy Learning Sanskrit's translation follows that reading.
+
+### 56.4 Numerical consistency with the graded aspects
+
+BPHS 26.3 describes the ordinary graded aspects:
+
+- Third/tenth position: one quarter.
+- Fifth/ninth position: one half.
+- Fourth/eighth position: three quarters.
+- Seventh position: full.
+
+For a 90-degree forward separation from aspector to aspected point, the piecewise degree table gives 45 Virupas, or three quarters of 60. Reversing the direction gives a different result.
+
+This consistency check supports the target-minus-aspector direction. It does not by itself establish every boundary, special-planet correction, or textual variant.
+
+### 56.5 The term `दिग्भ्यः`
+
+The verse uses the reading `दिगभ्यः` / `दिग्भ्यः` in available transcriptions. Sanskrit lexicographic sources record `दिक्` both as direction and as the number ten in Bhūta-saṅkhyā usage.
+
+This supports the traditional interpretation of ten (signs), or 300 degrees, in this computational context. The 360-degree interpretation found in one modern translation is not supported by the numerical value of `दिक्` as ten.
+
+The distinction between a lexical numerical value and the contextual interpretation of the verse is retained: the full printed Sanskrit witness still requires visual collation.
+
+### 56.6 Revised evidence assessment
+
+1. Santhanam's translation and the first sentence of its note verbally specify aspector-minus-aspected.
+2. Santhanam's 360-degree operational instruction instead specifies the positive cyclic difference, target-minus-aspector modulo 360 degrees.
+3. Sanskrit grammar and Enjoy Learning Sanskrit support target-minus-aspector.
+4. The 90-degree test agrees with the three-quarter aspect in BPHS 26.3 when target-minus-aspector is used.
+5. `दिक्` has the numerical value ten in Bhūta-saṅkhyā usage, supporting 300 degrees rather than 360 degrees in this context.
+6. The printed page image has not been visually inspected; the current Santhanam evidence is searchable PDF text extraction.
+7. The Sanskrit scan, edition variants, all piecewise boundaries, and special aspects still require a complete source audit.
+
+### 56.7 Implementation boundary
+
+- Do not implement Drik Bala from this partial resolution alone.
+- Preserve target-minus-aspector modulo 360 degrees as the best-supported working interpretation for further verification.
+- Keep the general aspect curve separate from Saturn, Mars, and Jupiter special procedures.
+- Do not infer Mercury's benefic/malefic treatment from this direction audit.
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+
+### 56.8 References
+
+- R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Chapter 26, printed pages 255–257; searchable PDF text extraction.
+- Enjoy Learning Sanskrit, BPHS Chapter 26, verse 6, Sanskrit text, translation, and grammatical analysis.
+- Indike Pramāṇa, BPHS Chapter 26, verses 6–8.
+- Nithin Palal, BPHS Chapter 26, verses 6–8.
+- Sanskrit dictionary entries for `दिक्`, including its Bhūta-saṅkhyā value ten.
+- BPHS 26.3, graded sign-based aspects, used only as a numerical consistency check.
