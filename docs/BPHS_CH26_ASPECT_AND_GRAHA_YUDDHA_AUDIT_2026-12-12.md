@@ -3088,3 +3088,220 @@ No code or rule registry change follows from this inspection.
 Quantitative Drishti and Drik Bala remain unimplemented pending
 resolution of the primary-text reading, grammatical scope, units,
 aggregation sequence, and calculation conventions.
+## 47. Cross-textual comparison: Sripati 3.20 and Keshava's Drik Bala commentary
+
+### 47.1 Sources examined
+
+Two additional printed textual sources were examined for the quarter-aspect
+adjustment associated with planetary strength:
+
+1. **Sripatipaddhati**, Chapter III, *Baladhyaya*, Sloka 20, printed
+   page 51, in the 1937 revised and enlarged English edition translated
+   and annotated by V. Subrahmanya Sastri.
+   The translator states in the preface that the Benares edition of the
+   text and Ballalakrishna Daivagna's commentary were his principal
+   textual bases. He also acknowledges assistance from Diwakara
+   Daivagna's commentary on Kesava Daivagna's Jataka Paddhati.
+
+2. **Jataka Paddhati**, attributed on its title page to
+   Sri Kesavadeva, with Sanskrit explanation and Hindi commentary,
+   edited by Acharya Chandrama Pandeya and published by Varanaseya
+   Sanskrit Sansthan. The relevant discussion occurs in the
+   *Yuddhadibala* section, printed pages 117–119.
+
+Digital source copies:
+
+- Sripatipaddhati:
+  https://www.ebharatisampat.in/pdfs/ebharati-pdf-1621321809Sripatipadhati.pdf
+- Jataka Paddhati / Kesaviya Jataka Paddhati:
+  https://sanskrit.nic.in/DigitalBook/K/KeshviyaJatakpadhti.pdf
+
+The searchable text layer is useful for locating passages, but it is not
+a substitute for a diplomatic transcription checked against the printed
+page image. The readings below are therefore attributed to the editions
+and their searchable text, with uncertain OCR not promoted to verified
+Sanskrit.
+
+### 47.2 Sripatipaddhati, Chapter III, Sloka 20
+
+The searchable text layer gives the following Sanskrit verse after
+its discussion and table of Naisargika Bala. The reading remains
+provisional until checked against the printed page image:
+
+`सौम्यैर्दृष्टे घटितांशांशयुक्तं वीर्यं पापालोकिते तद्विहीनम् ।`
+
+The searchable text continues the verse on the same page. Its English
+translation identifies the operation as follows:
+
+- Add one fourth of the benefic aspect to the five previously
+  enumerated planetary strengths.
+- Deduct one fourth of the malefic aspect from their aggregate.
+- The resulting strength is called Virya or Shadbala.
+
+The five strengths explicitly named in the translation are
+Sthana, Dig, Kala, Cheshta and Naisargika Bala. The printed table on
+page 52 separately displays the quarter-benefic-aspect and
+quarter-malefic-aspect adjustments and the resulting Shadbala totals.
+
+This is direct evidence that a quarter-of-aspect adjustment to the
+five-strength aggregate is present in the Sripati text's exposition.
+It is a parallel textual rule, not by itself proof of the exact wording
+or scope of BPHS 27.19.
+
+### 47.3 A separate Parashara attribution in the Sripati edition
+
+Immediately after the explanation of Sloka 20, the edition introduces
+another verse with the label `Cf. पराशरः`:
+
+`शुभपापग्रहदृष्ट्यंशयुक्तहीनानि तानि च ।
+षड्बलानि ग्रहाणां स्युर्वीर्यमेकैकजातानि तु ॥`
+
+The accompanying English translation explains that the five planetary
+strengths are aggregated, augmented by one fourth of benefic aspect,
+and diminished by one fourth of malefic aspect; the net result is
+Shadbala.
+
+Important source limitation:
+
+- The edition labels this as a comparison with Parashara.
+- The passage, as located here, does not provide a BPHS chapter-and-verse
+  reference.
+- Its wording is not identical to the Santhanam BPHS 27.19 reading
+  documented in this audit.
+- The attribution is useful comparative evidence, but it does not
+  establish the precise textual location, recension, or transmission
+  history of the quoted verse.
+
+The Sanskrit searchable-text reading should be checked against the
+printed image before being treated as a diplomatic transcription.
+
+### 47.4 Kesava's commentary: quarter-aspect calculation
+
+In the *Yuddhadibala* discussion, the Sanskrit commentary explains the
+aspect adjustment separately from the planetary-war calculation.
+
+The searchable text at printed page 118 states, in substance, that the
+previously obtained strength is to be increased by one fourth of the
+benefic-aspect aggregate and decreased by one fourth of the
+malefic-aspect aggregate.
+
+It then gives the proportional expression:
+
+`(1 × दृष्टियोग) / 4`
+
+The commentary explains the rationale by treating four full benefic
+aspects as the equivalent of one Rupa of positive strength, and four
+full malefic aspects as the equivalent of one Rupa of negative strength.
+The result is therefore the quarter of the relevant aspect aggregate.
+
+The same commentary identifies the benefic planets as Moon, Jupiter
+and Venus, and the malefics as Sun, Mars and Saturn. Mercury's
+classification is described as dependent on association with benefic
+or malefic planets. This classification belongs to the explanatory
+framework of this source and must not be silently generalized to every
+BPHS passage.
+
+### 47.5 Kesava's Hindi commentary and the six-strength aggregate
+
+The Hindi commentary on printed page 119 states that the planetary
+Shadbala aggregate includes:
+
+- Sthana Bala
+- Dig Bala
+- Kala Bala
+- Naisargika Bala
+- Cheshta Bala
+- Drik Bala
+
+It also describes adding the quarter of the benefic-aspect aggregate
+and subtracting the quarter of the malefic-aspect aggregate.
+
+This is significant because the source explicitly connects the
+quarter-aspect adjustment with a six-strength aggregate that includes
+Drik Bala. However, the Hindi commentary is explanatory evidence;
+it is not a substitute for establishing every Sanskrit reading,
+calculation convention, or unit in the underlying text.
+
+### 47.6 Comparison with BPHS 27.19
+
+The Santhanam reading of BPHS 27.19 already documented in this audit
+contains the expressions:
+
+- `पापदृक् ... पादहीनम्`
+- `शुभदृक् ... पादयुक्`
+- `बलैक्यम्`
+- `ज्ञेज्यदृक् ... युक्तम्`
+
+The comparison supports a limited set of observations:
+
+1. The quarter-related addition for benefic aspect and subtraction
+   for malefic aspect have clear parallels in Sripati's planetary
+   Shadbala discussion and in Kesava's commentary.
+2. The Sripati edition separately quotes a verse attributed to
+   Parashara that also describes quarter-aspect adjustment. Its exact
+   BPHS locus remains unidentified in this edition.
+3. Kesava's commentary gives an explicit proportional explanation
+   of the quarter-aspect operation.
+4. These parallels strengthen the contextual plausibility of reading
+   `पाद` in BPHS 27.19 as a quarter-related adjustment.
+5. They do not independently settle the syntax, antecedent, or exact
+   scope of every expression in BPHS 27.19.
+
+A particularly important distinction concerns Mercury and Jupiter.
+Sripati's discussion immediately after Sloka 20 says that Bhava
+strength is the strength of its lord, to which the entire aspects of
+Jupiter and Mercury upon the Bhava are added. That statement concerns
+Bhava Bala, not the planetary Shadbala adjustment in Sloka 20.
+It must not be merged with BPHS 27.19's `ज्ञेज्यदृक्` expression
+without separate grammatical and contextual proof.
+
+Likewise, Kesava's quarter-aspect explanation does not, by itself,
+establish that the full Mercury-Jupiter aspect exception in BPHS 27.19
+has the same object or computational role.
+
+### 47.7 Evidence classification and implementation boundary
+
+**Supported by the examined editions:**
+
+- A quarter of benefic aspect is added in the planetary-strength
+  discussion.
+- A quarter of malefic aspect is subtracted.
+- Sripati's translation explicitly applies the adjustment to the
+  aggregate of five previously described strengths.
+- Kesava's commentary explains the quarter as one fourth of the
+  relevant aspect aggregate.
+- Kesava's Hindi commentary identifies Drik Bala as part of the
+  six-strength aggregate.
+
+**Not established by this comparison:**
+
+- That the Sripati or Kesava passages are direct manuscript witnesses
+  to the exact BPHS 27.19 wording.
+- The precise BPHS textual locus of the verse introduced by
+  `Cf. पराशरः` in the Sripati edition.
+- The full grammatical scope and antecedent of `तत्` in BPHS 27.19.
+- The exact meaning and operation of `ज्ञेज्यदृक्` in BPHS 27.19.
+- Whether all editions use identical aspect units, normalization,
+  aggregation order, or computational limits.
+- A complete executable Drik Bala algorithm for this project.
+
+**Implementation decision unchanged:**
+
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation = "not_calculated"`.
+- No quantitative Drik Bala implementation is authorized by this
+  comparative evidence alone.
+- The source audit remains separate from executable calculation.
+
+### 47.8 Next source-critical work
+
+The next investigation should:
+
+1. Check the relevant printed page images for Sripati pages 51–52
+   and Kesava pages 117–119, especially the Sanskrit verse readings.
+2. Identify whether the Parashara-attributed verse in Sripati can be
+   located independently in a BPHS edition, and collate its variants.
+3. Examine the grammar and context of `ज्ञेज्यदृक्` in BPHS 27.19
+   without importing the Bhava Bala rule from Sripati.
+4. Keep the planetary Shadbala, Bhava Bala, and planetary-war
+   adjustments as separate computational topics.
