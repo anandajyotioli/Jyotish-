@@ -2942,3 +2942,149 @@ The evidence supports a quarter-related aspect adjustment and
 the inclusion of Mercury and Jupiter aspects. It does not yet
 establish the complete numerical procedure or authorize
 implementation.
+
+## 46. 1923 Khemraj Archive Candidate: Parallel Shadbala and Bhava Bala Commentary
+
+### 46.1 Source identity and page-control limitations
+
+The Internet Archive item
+`reoo-brihat-parashara-hora-shastra-subodhini-commentary`
+is catalogued as a 1923 Khemaraj Shrikrishnadas edition with
+Subodhini commentary attributed to Shridhara. The inspected scans
+carry the running heading `बृहत्पाराशरहोरासारांशः` and the
+Uttarakhanda heading `षड्बलादिवर्णनाध्यायः`.
+
+The catalogue title and printed running title are not identical.
+This audit therefore identifies the evidence by archive item and
+scanned leaf. It does not assume that the catalogue title alone
+establishes the exact textual recension.
+
+BookReader manifest page labels are not treated as reliable printed
+page identifiers. The scanned images take priority. OCR page-number
+recognition is inconsistent, particularly for leaf 514.
+
+### 46.2 Inspected scans and OCR method
+
+The inspected files were:
+
+- `leaf_511.jpg`: Shadbala verse 32 and commentary.
+- `leaf_512.jpg`: continuation of verse 32 and a worked Sun example.
+- `leaf_513.jpg`: verse 33 and Bhava Bala commentary.
+- `leaf_514.jpg`: verse 34, its commentary, and verse 35.
+
+Each image was OCR-processed with Tesseract using `hin+nep` and
+page-segmentation modes 4, 6, 11, and 12. These are OCR observations,
+not diplomatic transcriptions. Sanskrit compounds, conjuncts, and
+numerals remain error-prone.
+
+### 46.3 Verse 32: planetary Shadbala
+
+The verse and commentary on leaf 511 concern adjustment of the five
+previously described strengths by Drishti Bala. Although the verse
+OCR is damaged, the commentary repeatedly preserves recognisable
+fragments:
+
+- `उक्तानां पंचविधानामपि बलानां दृष्टिबलेन संस्कारम्`
+- `पूर्वोक्तानि स्थानादिपंचविधानि बलानि`
+- `चतुर्थांशः`
+
+The Hindi explanation describes combining the five strengths,
+assessing benefic and malefic aspects, taking a quarter-related
+amount, and adjusting the combined strength according to the
+relative aspect contribution.
+
+Leaf 512 continues the explanation with a worked Sun example.
+The OCR preserves:
+
+- `अस्य चतुर्थांशः`
+- `जातमेतत् सूर्यषड्बलम्`
+- `एवं सर्वत्र नेयम्`
+- `इति ग्रहाणां षड्बलविचारः`
+
+The exact Sanskrit wording and numerical example still require
+direct image verification. The available evidence supports a
+quarter-related aspect adjustment in the planetary Shadbala
+discussion, but does not establish a complete formula, units,
+normalisation, caps, or aggregation order.
+
+### 46.4 Verse 33: Bhava Bala
+
+Leaf 513 moves from planetary Shadbala to Bhava Bala. The Hindi
+explanation describes taking the previously obtained strength of
+the relevant house lord and adjusting it by the difference between
+benefic and malefic aspect contributions using a quarter-related
+amount.
+
+The commentary OCR also preserves `बुधगुरुदृष्टयः`, indicating
+that Mercury and Jupiter are discussed in this Bhava Bala passage.
+The exact Sanskrit verse and its syntax are not sufficiently clear
+in OCR to be quoted as a verified reading.
+
+This passage is distinct from verse 32: verse 32 concerns planetary
+Shadbala, whereas verse 33 concerns Bhava Bala.
+
+### 46.5 Verse 34: special Bhava Bala adjustment
+
+Leaf 514 contains verse 34 and its commentary. Across the OCR modes,
+the Hindi explanation consistently conveys this distinction:
+
+- Association of the relevant bhava with Jupiter or Mercury: add one
+  full unit to the previously obtained Bhava Bala.
+- Association with Saturn or Mars: subtract one full unit.
+
+The Sanskrit verse and commentary are not sufficiently stable in
+OCR to certify every compound or inflection. This is therefore an
+OCR-supported paraphrase of the Hindi explanation, not a verified
+Sanskrit quotation.
+
+This special Bhava Bala adjustment is distinct from the
+quarter-related aspect adjustments discussed in verses 32–33. It
+does not establish the precise meaning or scope of `ज्ञेज्यदृक्`
+in Santhanam's BPHS 27.19.
+
+### 46.6 Relationship to BPHS 27.19
+
+The inspected archive candidate provides parallel commentary on:
+
+1. Quarter-related benefic/malefic aspect adjustments in planetary
+   Shadbala (verse 32).
+2. A related but distinct Bhava Bala adjustment (verse 33).
+3. A special full-unit Bhava Bala adjustment associated in the
+   Hindi explanation with Jupiter/Mercury versus Saturn/Mars
+   (verse 34).
+
+It does not provide a verified direct witness for the Santhanam
+27.19 wording:
+
+`पापदृक्‌पादहीनं तच्छुभदृक्‌पादयुक् तथा।
+बलैक्यं ज्ञेज्यदृक्‌युक्तमेवं खेटबलं भवेत्‌॥`
+
+OCR searches of the downloaded text did not reliably locate the
+target expressions. OCR non-detection does not prove that the verse
+is absent from the entire volume. The inspected leaves show a
+differently numbered Shadbala/Bhava Bala sequence; this alone does
+not establish a separate recension.
+
+The parallel passages make the quarter-adjustment concept
+contextually relevant, but they do not resolve the target verse's
+antecedent, the exact scope of `ज्ञेज्यदृक्`, or the numerical
+conventions needed for implementation.
+
+### 46.7 Evidence classification and implementation boundary
+
+- **Observed scan evidence:** page images for leaves 511–514 and
+  their visible running headings.
+- **OCR-supported reading:** Hindi explanations of verses 32–34,
+  subject to the limitations described above.
+- **Not established:** diplomatic Sanskrit transcriptions, a
+  critical-edition comparison, or a direct printed witness for the
+  exact Santhanam 27.19 reading.
+- **Not authorised:** conversion of these parallel passages into
+  executable Drishti Bala or Bhava Bala rules.
+
+No code or rule registry change follows from this inspection.
+`CLASSICAL_RULES` remains empty, and
+`drik_bala_aggregation = "not_calculated"` remains unchanged.
+Quantitative Drishti and Drik Bala remain unimplemented pending
+resolution of the primary-text reading, grammatical scope, units,
+aggregation sequence, and calculation conventions.
