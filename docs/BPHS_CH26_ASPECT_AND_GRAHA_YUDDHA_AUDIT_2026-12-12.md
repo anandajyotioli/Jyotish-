@@ -4762,3 +4762,108 @@ A numerical shortcut in a modern commentary is not automatically a literal Sansk
 - Enjoy Learning Sanskrit, BPHS Chapter 26, verses 10–12.
 - VedicPupil, BPHS Chapter 26, verses 10–12.
 - Siva.sh, BPHS Chapter 26, verses 10–12.
+
+## 59. Santhanam pp. 256–257 — Correction Record for Section 58
+
+### 59.1 Reason for correction
+
+The online searchable text of the Santhanam Vol. I edition has now been inspected around printed pages 256–257. This reveals that Section 58 omitted important commentary evidence and overstated the completeness of its account.
+
+This section records the correction without silently rewriting the earlier audit.
+
+### 59.2 Printed page 256 — separate procedures for all three planets
+
+The searchable text identifies three consecutive commentary headings:
+
+- 9–10. Special Consideration for Saturn's Aspects.
+- 11. Special Consideration for Mars' Aspects.
+- 12. Special Consideration for Jupiter's Aspects.
+
+The commentary therefore does not give a Saturn-only special procedure on this page.
+
+The searchable English text describes Saturn's procedure in terms of:
+- More than one sign: double the degrees after ignoring the sign.
+- More than nine signs: double the elapsed degrees.
+- More than two signs: halve the degrees beyond two signs and deduct from sixty.
+- More than eight signs: add thirty to the degrees.
+- Other cases: use the preceding general procedure.
+
+The exact syntax and interval boundaries still require visual collation with the printed page.
+
+For Mars, the searchable commentary states:
+- Subtract Mars's longitude from the aspected planet's longitude.
+- At three or seven signs plus degrees, subtract the degrees from sixty.
+- In another interval, add half the degrees and fifteen.
+- At a further sign interval, one Rupa is the value.
+
+However, the OCR/searchable text has lost the sign-count expression in the latter two clauses. It must not be reconstructed by guessing.
+
+For Jupiter, the searchable commentary states:
+- Subtract Jupiter's longitude from the aspected planet's longitude.
+- At three or seven signs plus degrees, halve the degrees and add forty-five.
+- At four or eight signs plus degrees, subtract the degrees from sixty.
+- Other cases follow the preceding general procedure.
+
+This confirms that the Santhanam commentary treats Saturn, Mars, and Jupiter separately. It does not by itself settle every Sanskrit reading or counting convention.
+
+### 59.3 Printed page 257 — all three simplified additions
+
+The searchable text on printed page 257 gives a simplified commentary-level formula for all three planets:
+
+- Mars: add 15 Virupas in the stated 90°–120° and 210°–240° regions. The second interval's final endpoint is OCR-damaged in the searchable copy and requires visual verification.
+- Jupiter: add 30 Virupas in the 120°–150° and 240°–270° regions.
+- Saturn: add 45 Virupas in the 60°–90° and 270°–300° regions.
+
+This corrects the incomplete statement in Section 58.3, which recorded only Saturn's addition.
+
+These additions are presented by Santhanam as a simple formula following the general speculum rules. They must not be assumed to be literal translations of verses 26.10–12.
+
+The searchable text is also insufficient to decide whether the additions are applied to every point in the stated intervals, how endpoints are handled, or how the result is constrained to the 0–60 Virupa range.
+
+### 59.4 Important distinction: verse procedures versus commentary shortcut
+
+The following are separate evidence layers:
+
+1. Sanskrit verses 26.10–12.
+2. Santhanam's planet-specific commentary on printed page 256.
+3. Santhanam's simplified additions on printed page 257.
+4. Modern digital translations of the Sanskrit verses.
+5. Any numerical implementation derived from these materials.
+
+Agreement or disagreement between these layers must be documented rather than resolved by silently choosing one.
+
+### 59.5 Corrections required to Section 58
+
+1. Section 58.3 must not describe the page 257 shortcut as Saturn-only. Mars and Jupiter additions are also present.
+2. Section 58.4 must not present the Mars sign-count clause as settled. The searchable commentary loses the relevant sign expression, and the digital translation's interpretation of `अङ्गभे` requires further checking.
+3. Section 58.5 must include the separate Santhanam commentary procedure on page 256 and distinguish it from the page 257 shortcut.
+4. The apparent tension between BPHS 26.4 and the wording of 26.11 remains unresolved. Neither a Sanskrit emendation nor a changed sign count is authorized.
+5. The endpoint and numerical range behaviour of all three page 257 additions remain unverified.
+
+### 59.6 Source limitations
+
+The inspected online Santhanam copy is searchable text hosted by Scribd. Its OCR contains damaged words and missing expressions. It is useful for locating the commentary and identifying questions, but it is not a substitute for visual inspection of the printed pages.
+
+The page 256 Mars interval cannot be restored from the missing OCR words alone. The page 257 Mars endpoint is likewise not accepted as final until visually checked.
+
+### 59.7 Implementation boundary
+
+- This correction record does not authorize implementation of any special-aspect formula.
+- Do not treat the page 257 additions as Sanskrit verse text.
+- Do not infer missing sign counts from expected traditional aspects.
+- Do not combine the three planet-specific procedures into one generic adjustment.
+- Keep the general curve, planet-specific commentary, and special full-aspect statements separate.
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+
+### 59.8 References
+
+- R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Chapter 26, printed pages 256–257.
+- Santhanam Vol. I searchable copy, Chapter 26, aspect evaluation and special considerations:
+  https://es.scribd.com/doc/109737377/68036908-BPHS-Santhanam-Vol-1
+- Santhanam Vol. I, searchable excerpt of printed pages 257–258:
+  https://www.scribd.com/document/1069209816/BPHS-1-RSanthanam-1-16
+- Enjoy Learning Sanskrit, BPHS Chapter 26, verses 10–12:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
+- VedicPupil, BPHS Chapter 26:
+  https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-26
