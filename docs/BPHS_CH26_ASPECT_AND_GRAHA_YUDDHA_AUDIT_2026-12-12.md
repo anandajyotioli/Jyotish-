@@ -4968,3 +4968,94 @@ Section 58.4 must not treat the sixth-sign one-Rupa clause as evidence that Mars
   https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/verse-11/
 - ParasharaHora, BPHS Chapter 26, Mars verse translation:
   https://www.parasharahora.app/learn/bphs/read/26
+
+## 61. Parallel Santhanam Copy — Corroboration and Evidence Limits
+
+### 61.1 Additional searchable copy located
+
+A second online access point for R. Santhanam's Brihat Parashara Hora Sastra, Vol. I, was inspected through a searchable 482-page Scribd copy.
+
+The document identifies:
+- Translator/commentator: R. Santhanam.
+- Publisher: Ranjan Publications.
+- Volume: I.
+- Chapter 26: Evaluation of Planetary Aspects.
+- Chapter 26 begins at printed page 251.
+
+This is another searchable access point to the same Santhanam edition, not an independently established Sanskrit manuscript witness.
+
+### 61.2 Mars commentary — printed page 256
+
+The Scribd text extraction independently exposes the English Mars commentary heading and its operational statements:
+
+- Three or seven signs plus degrees: reduce the degrees from 60.
+- Above two signs: increase the degrees by half of themselves and add 15.
+- At six signs: one Rupa is the stated value.
+
+The extracted wording is consistent with the searchable Yandex-hosted Santhanam PDF already recorded in Section 60.
+
+The sign-count text in the Scribd extraction is partially obscured by extraction gaps. It does not supply a clean independent Sanskrit reading for the Mars verse.
+
+### 61.3 Mars simplified interval — printed page 257
+
+The Scribd searchable extraction states the Mars addition as:
+
+`90–120 degrees or 210–249 degrees`
+
+It explicitly places the value 249 in the extracted text, corroborating the same reading in the other searchable Santhanam PDF.
+
+This is useful corroboration of the searchable transcription. It does not constitute visual confirmation of the final printed digit.
+
+### 61.4 Adjacent Jupiter and Saturn notes
+
+The same extraction places the Jupiter and Saturn simplified additions immediately after the Mars statement:
+
+- Jupiter: 120–150 degrees or 240–270 degrees; add 30 Virupas.
+- Saturn: 60–90 degrees or 270–300 degrees; add 45 Virupas.
+
+These remain commentary-level simplified additions and must not be confused with the Sanskrit special-aspect verses themselves.
+
+### 61.5 Witness classification
+
+The two searchable access points are:
+1. The full Santhanam Vol. I PDF hosted on Yandex storage.
+2. The searchable 482-page Santhanam Vol. I copy on Scribd.
+
+Both identify the same translator and publisher. They are not demonstrated to be independent editions, manuscript witnesses, or independent Sanskrit textual traditions.
+
+Therefore:
+- Agreement on 210–249 strengthens confidence in the searchable Santhanam reading.
+- It does not establish the physical printed glyph beyond doubt.
+- It does not resolve the Sanskrit line discrepancy recorded in Section 60.4.
+- It does not justify emending the Sanskrit text.
+
+### 61.6 Remaining visual-collation requirements
+
+The following still require direct inspection of the printed page image:
+
+1. The final digit of the Mars interval on printed page 257.
+2. The Sanskrit line and its exact alignment under the Mars heading on printed page 256.
+3. The exact sign-count expression in the six-sign Mars clause.
+4. Whether page layout, line wrapping, or extraction order caused the apparent Sanskrit discrepancy.
+
+No visual inspection is claimed in this section.
+
+### 61.7 Implementation boundary
+
+This additional searchable copy does not authorize implementation.
+
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+- Do not infer a six-to-seven-sign interval from the exact six-sign statement.
+- Do not silently emend either Sanskrit reading.
+- Do not treat the 210–249 commentary interval as a verified production algorithm.
+- Keep ordinary aspect calculations and planet-specific commentary additions separately documented.
+
+### 61.8 References
+
+- R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Chapter 26, Scribd searchable copy, printed pages 256–258:
+  https://www.scribd.com/doc/133113539/BRIHAT-PARASHARA-HORA-SHASTRA-Vol-1-En-gI-isht-rans-I-a-tion-c-ommenlary-annotation-and-editing-by-R-SANTHANAM
+- Santhanam Vol. I, Yandex-hosted searchable PDF:
+  https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
+- eLibrary of Yoga, Santhanam Vol. I and Vol. II archive metadata:
+  https://elibraryofyoga.com/items/13b2600f-95fd-4bb5-86b4-a18396c68993
