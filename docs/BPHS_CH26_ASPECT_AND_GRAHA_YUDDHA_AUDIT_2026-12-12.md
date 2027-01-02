@@ -5137,3 +5137,76 @@ The scan locator does not authorize calculation changes.
   https://archive.org/details/BPHSEnglish/page/n255/mode/2up
 - Source catalogue recording the Santhanam scan page-to-leaf mapping:
   https://acharane.com/sources/
+
+## 63. Chapter 26 Split Copy — Additional Searchable Corroboration
+
+### 63.1 Newly located access point
+
+A separately indexed Scribd document titled `BPHS - 1 RSanthanam (1)-16` was located. Its extracted text contains the end of Chapter 26, including the ordinary aspect rules, special-planet additions, and the beginning of Chapter 27.
+
+The extracted page sequence identifies:
+- Printed page 257 at the beginning of the relevant passage.
+- Printed page 258 immediately after the Mars addition.
+- Printed page 259 onward for the aspect-value table.
+
+This provides a useful page-sequence cross-check against the full Santhanam PDF extraction.
+
+### 63.2 Mars interval reading
+
+The extracted text states:
+
+`Mars: 90–120 degrees or 210–249 degrees, add 15 Virupas`
+
+The first interval is OCR-corrupted in the extraction (`9G120`), but the second interval is rendered as `210-249`.
+
+The passage begins under the printed page 257 heading and continues onto page 258. Therefore, the Mars addition must be understood across the page boundary rather than assigned wholly to one page without checking the printed layout.
+
+### 63.3 Angle-direction instruction
+
+The same extracted passage repeats Santhanam's operational instruction:
+
+- Deduct the aspected longitude from the aspector longitude.
+- If the aspected longitude is smaller, increase it by 360 degrees to facilitate deduction.
+
+This is the same operational wording already recorded in Sections 54–56. It does not resolve the grammatical-direction conflict identified there.
+
+Do not silently replace the Sanskrit grammatical reading or the previously documented target-minus-aspector working interpretation.
+
+### 63.4 Source relationship and independence
+
+This Scribd document is another access path to text attributed to the same Santhanam Vol. I edition.
+
+Its uploader, document segmentation, and relationship to the full Internet Archive item do not establish an independent printed edition or Sanskrit manuscript witness.
+
+Accordingly:
+- It corroborates the searchable `210–249` reading.
+- It helps confirm the printed-page sequence around pages 257–259.
+- It does not visually verify the printed digit.
+- It does not resolve the Sanskrit Mars verse discrepancy.
+- It is not an independent textual witness.
+
+### 63.5 Evidence status
+
+The present evidence hierarchy is:
+
+1. Santhanam full searchable PDF extraction.
+2. Santhanam searchable Scribd copy recorded in Section 61.
+3. Chapter 26 split Scribd extraction recorded here.
+4. Internet Archive scan locator recorded in Section 62, not yet visually inspected in this audit.
+
+The agreement of searchable text strengthens the transcription reading `210–249`, but all searchable copies may ultimately derive from the same edition or digitization lineage.
+
+No claim of direct visual collation is made.
+
+### 63.6 Implementation boundary
+
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+- Do not treat `210–249` as a verified production algorithm.
+- Do not resolve the longitude-direction conflict by majority vote among translations.
+- Do not emend the Sanskrit Mars verse from extracted text alone.
+
+### 63.7 Reference
+
+- Scribd, `BPHS - 1 RSanthanam (1)-16`, Chapter 26, extracted printed pages 257–259:
+  https://www.scribd.com/document/1069209816/BPHS-1-RSanthanam-1-16
