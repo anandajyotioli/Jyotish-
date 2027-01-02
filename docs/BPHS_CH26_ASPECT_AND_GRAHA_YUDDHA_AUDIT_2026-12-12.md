@@ -4867,3 +4867,104 @@ The page 256 Mars interval cannot be restored from the missing OCR words alone. 
   https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/
 - VedicPupil, BPHS Chapter 26:
   https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-26
+
+## 60. Santhanam Printed Text — Mars Clause Recovery and Witness Discrepancy
+
+### 60.1 New evidence and reason for correction
+
+A full searchable copy of R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, was located. Its extracted text includes the commentary on printed pages 256–257.
+
+This evidence corrects two statements in Section 59:
+
+1. The searchable commentary on printed page 256 does preserve the Mars sign-count conditions.
+2. The searchable page 257 Mars interval is 210°–249°, not 210°–240°.
+
+The extracted PDF text is useful evidence, but it is not a substitute for visual inspection of the printed page.
+
+### 60.2 Mars commentary on printed page 256
+
+The searchable Santhanam commentary states:
+
+- At three or seven signs plus degrees, reduce the degrees from sixty.
+- Above two signs, increase the degrees by half of themselves and add fifteen.
+- If the sum is six signs, one Rupa is the value.
+
+This recovers the sign-count expression that Section 59.2 had described as missing from the searchable text.
+
+The six-sign clause must be recorded exactly as the commentary states it. It must not automatically be expanded into a whole interval from six to seven signs unless a separate textual witness or explicit commentary establishes that interval.
+
+### 60.3 Mars addition on printed page 257
+
+The searchable Santhanam text states:
+
+`90–120 degrees or 210–249 degrees`
+
+For these stated regions, add 15 Virupas to the value obtained from the speculum.
+
+This corrects Section 59.3, which recorded the second region as 210°–240°.
+
+The value 249° is the reading in the searchable PDF text. Its final printed digit still requires visual collation before it is treated as definitively established from the physical printed page.
+
+### 60.4 Sanskrit witness discrepancy
+
+The Sanskrit verses published by Wikisource, SanskritDocuments, Enjoy Learning Sanskrit, and other digital transcriptions give the Mars verse as:
+
+`त्रिसप्तभे तु भौमस्य षष्टिरत्र लवोनिता ।`
+`सार्धांशास्तिथिसंयुक्ता द्विभे रूपं सदाऽङ्गभे ॥`
+
+The searchable Santhanam PDF extraction around the Mars commentary heading also exposes a Sanskrit line in a different form:
+
+`द्विस्थाने तु भोगस्य दृष्टेः स्वाभाविता ।`
+`साध्यसिद्धिर्विज्ञेया द्विगुणं स्वदृशोऽन्तरे ॥`
+
+This apparent difference must not be dismissed as an OCR error without inspecting the printed page. It may reflect a different reading, layout/extraction alignment, or a transcription problem.
+
+No emendation is authorized at this stage.
+
+### 60.5 What is and is not resolved
+
+Resolved from the searchable Santhanam commentary:
+
+- The Mars clause above two signs includes adding half the degrees and fifteen.
+- The six-sign clause is stated as one Rupa.
+- The simplified Mars addition is printed in searchable text as 90°–120° and 210°–249°.
+
+Still unresolved:
+
+1. Whether the Sanskrit line extracted from Santhanam is correctly aligned with the Mars verse on the printed page.
+2. Whether the six-sign one-Rupa statement applies only at the exact six-sign point or to a wider interval.
+3. Whether the printed page 257 endpoint is unambiguously 249°.
+4. How the commentary's planet-specific calculations interact with the ordinary curve and its endpoint rules.
+5. Whether the simplified additions can exceed 60 Virupas when mechanically added to the ordinary curve.
+
+### 60.6 Corrections to earlier audit sections
+
+Section 59.2 must be read with this correction: the Mars sign-count conditions are present in the searchable PDF text and are not missing there.
+
+Section 59.3 must be read with this correction: the searchable Mars interval is 210°–249°, not 210°–240°.
+
+Section 58.4 must not treat the sixth-sign one-Rupa clause as evidence that Mars's special sign-based full aspects in BPHS 26.4 are at the sixth sign. The two passages require separate interpretation and may describe different aspects or stages of calculation.
+
+### 60.7 Implementation boundary
+
+- This correction does not authorize production implementation.
+- Do not expand the exact six-sign statement into a six-to-seven-sign interval without evidence.
+- Do not replace the digital Sanskrit verse with the Santhanam extracted line without visual collation.
+- Do not silently change the 249° endpoint to 240°.
+- Do not assume that the simple +15 Virupa addition is always bounded by 60.
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+
+### 60.8 References
+
+- R. Santhanam, Brihat Parashara Hora Sastra, Vol. I, Chapter 26, printed pages 256–257, searchable PDF extraction.
+- Santhanam Vol. I PDF, chapter 26, lines corresponding to printed pages 256–258:
+  https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
+- Sanskrit Wikisource, BPHS Chapter 26:
+  https://sa.wikisource.org/wiki/बृहत्पाराशरहोराशास्त्रम्_26
+- SanskritDocuments, BPHS Chapters 21–30:
+  https://sanskritdocuments.org/doc_z_misc_sociology_astrology/par2130.html
+- Enjoy Learning Sanskrit, BPHS 26.11:
+  https://enjoylearningsanskrit.com/scriptures/parashara/chapter-26/verse-11/
+- ParasharaHora, BPHS Chapter 26, Mars verse translation:
+  https://www.parasharahora.app/learn/bphs/read/26
