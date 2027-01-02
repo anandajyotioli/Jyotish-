@@ -5059,3 +5059,81 @@ This additional searchable copy does not authorize implementation.
   https://storage.yandexcloud.net/j108/library/hr6fkynz/Maharishi_Parashara_-_Brihat_Parasara_Hora_Sastra_%28Vol._1%29.pdf
 - eLibrary of Yoga, Santhanam Vol. I and Vol. II archive metadata:
   https://elibraryofyoga.com/items/13b2600f-95fd-4bb5-86b4-a18396c68993
+
+## 62. Internet Archive Scan Locator — Printed Pages 256–257
+
+### 62.1 Original scan collection located
+
+An Internet Archive item for R. Santhanam's Brihat Parashara Hora Sastra, Vol. I, was located:
+
+- Internet Archive identifier: `BPHSEnglish`
+- Volume file: `BPHS - 1 RSanthanam`
+- Translator/commentator: R. Santhanam
+- Publisher: Ranjan Publications
+
+The item is a scan-based book collection, providing a route to inspect page images rather than relying only on extracted PDF text.
+
+### 62.2 Page-to-leaf mapping
+
+A separate source catalogue records the mapping for this Santhanam Vol. I scan as:
+
+`printed page = Archive leaf + 2`
+
+Using that mapping:
+
+- Printed page 256 corresponds to Archive leaf `n254`.
+- Printed page 257 corresponds to Archive leaf `n255`.
+
+Direct viewer locations:
+
+- Printed page 256:
+  https://archive.org/details/BPHSEnglish/page/n254/mode/2up
+- Printed page 257:
+  https://archive.org/details/BPHSEnglish/page/n255/mode/2up
+
+This is a page locator derived from the catalogue's stated mapping. The two page images have not yet been visually inspected in this audit.
+
+### 62.3 Questions for direct image collation
+
+When the page images are accessible, inspect and record:
+
+1. Whether the Mars Sanskrit verse is actually printed under the Mars heading on page 256.
+2. The exact Sanskrit aksharas and line breaks in that passage.
+3. Whether the extracted alternative Sanskrit line belongs to Mars, another passage, or a displaced text block.
+4. The exact printed digits in the page 257 Mars interval, especially the final digit of `249`.
+5. Whether the page layout or table continuation affects interpretation of the stated angular interval.
+
+Record the visible reading separately from OCR and searchable text. Do not silently normalize damaged or ambiguous characters.
+
+### 62.4 Evidence status
+
+The Internet Archive item and page mapping provide a direct route to the scan, but locating a scan is not the same as inspecting it.
+
+Therefore, at this stage:
+
+- No claim is made that page 256 has been visually read.
+- No claim is made that page 257 visibly confirms 249.
+- The Santhanam searchable-text reading remains `210°–249°`.
+- The Sanskrit witness discrepancy in Section 60.4 remains unresolved.
+- Sections 60 and 61 remain searchable-text evidence, not visual-collation evidence.
+
+### 62.5 Implementation boundary
+
+The scan locator does not authorize calculation changes.
+
+- `CLASSICAL_RULES` remains empty.
+- `drik_bala_aggregation` remains `not_calculated`.
+- Do not infer missing Sanskrit from translation.
+- Do not promote OCR output to a verified printed reading.
+- Do not treat the page-to-leaf mapping as proof of the content of either page.
+
+### 62.6 References
+
+- Internet Archive, BPHSEnglish, Santhanam Vol. I:
+  https://archive.org/details/BPHSEnglish
+- Printed page 256, leaf n254:
+  https://archive.org/details/BPHSEnglish/page/n254/mode/2up
+- Printed page 257, leaf n255:
+  https://archive.org/details/BPHSEnglish/page/n255/mode/2up
+- Source catalogue recording the Santhanam scan page-to-leaf mapping:
+  https://acharane.com/sources/
